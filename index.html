@@ -7,17 +7,17 @@
   <script>document.write('<scr'+'ipt src="https:/'+'/telegram.org/js/telegram-web-app.js"></scr'+'ipt>');</script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #17212b; color: #fff; min-height: 100vh; padding-bottom: 80px; }
-    .topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #17212b; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    body { background: #141d26; color: #fff; min-height: 100vh; padding-bottom: 82px; }
+    .topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(20,29,38,0.96); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; letter-spacing: 0.4px; }
     .logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #2ea6ff, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 900; }
-    .bal-btn { display: flex; align-items: center; gap: 6px; background: #232e3c; border: none; padding: 6px 12px; border-radius: 99px; font-weight: 800; color: #f5b642; cursor: pointer; }
+    .bal-btn { display: flex; align-items: center; gap: 6px; background: #1f2a38; border: 1px solid rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 99px; font-weight: 800; color: #f5b642; cursor: pointer; }
     .plus { background: #2ea6ff; color: #fff; border-radius: 50%; width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
     .container { max-width: 640px; margin: 0 auto; padding: 14px; }
     .tab { display: none; } .tab.active { display: block; } .hidden { display: none !important; }
     h2 { font-size: 17px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .grid-cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .case-card { position: relative; background: #202b38; border-radius: 16px; padding: 14px 10px 12px; text-align: center; cursor: pointer; overflow: hidden; transition: transform 0.15s; }
+    .case-card { position: relative; background: linear-gradient(180deg, #212d3d, #19222e); border-radius: 16px; padding: 14px 10px 12px; text-align: center; cursor: pointer; overflow: hidden; transition: transform 0.15s; }
     .case-card:active { transform: scale(0.95); }
     .case-tag { position: absolute; top: 10px; left: 10px; background: rgba(46,166,255,0.16); color: #2ea6ff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
     .gift-3d { width: 70px; height: 70px; object-fit: contain; margin: 4px auto 8px; display: block; }
@@ -27,51 +27,56 @@
     .star-ico { width: 14px !important; height: 14px !important; flex-shrink: 0; vertical-align: middle; }
     .back-btn { background: #232e3c; border: none; color: #fff; padding: 8px 14px; border-radius: 10px; font-weight: 700; margin-bottom: 12px; cursor: pointer; }
     .tracks-wrapper { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .roulette-box { position: relative; background: #1d2733; border-radius: 14px; padding: 10px 0; overflow: hidden; contain: layout paint; }
+    .roulette-box { position: relative; background: #1a232e; border-radius: 14px; padding: 10px 0; overflow: hidden; contain: layout paint; }
     .pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #2ea6ff; z-index: 10; transform: translateX(-50%); }
     .track { display: flex; gap: 8px; will-change: transform; transform: translate3d(0,0,0); }
-    .cell { flex: 0 0 92px; height: 94px; background: #24303f; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
+    .cell { flex: 0 0 92px; height: 94px; background: #222e3d; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
     .cell .gift-3d { width: 52px; height: 52px; margin: 0; }
     .cell small { font-size: 11px; color: #f5b642; font-weight: 800; margin-top: 4px; }
     .controls { display: flex; gap: 8px; margin-bottom: 18px; }
-    .mult { background: #232e3c; border: none; color: #8b9bb4; padding: 12px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+    .mult { background: #222e3d; border: none; color: #8b9bb4; padding: 12px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; }
     .mult.active { background: #2ea6ff; color: #fff; }
-    .btn-main { flex: 1; background: #2ea6ff; border: none; color: #fff; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .btn-main:disabled { opacity: 0.45; }
+    .btn-main { flex: 1; background: linear-gradient(135deg, #2ea6ff, #1b86f5); border: none; color: #fff; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 4px 16px rgba(46,166,255,0.3); }
+    .btn-main:disabled { opacity: 0.4; box-shadow: none; }
     .grid-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tg-card { position: relative; background: #202b38; border-radius: 14px; padding: 12px 6px 10px; text-align: center; overflow: hidden; }
+    .tg-card { position: relative; background: #1f2a38; border-radius: 14px; padding: 12px 6px 10px; text-align: center; overflow: hidden; }
     .ribbon { position: absolute; top: 11px; right: -23px; background: #2b82d9; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 25px; transform: rotate(45deg); }
     .tg-card .gift-3d { width: 64px; height: 64px; margin-bottom: 6px; transition: transform 0.2s ease; }
     .tg-card:active .gift-3d { transform: scale(1.08); }
     .sell-btn { margin-top: 7px; width: 100%; background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 5px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .wheel-box { background: #1e2836; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 14px; }
-    .wheel-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 12px; }
+
+    /* Премиальный Апгрейдер */
+    .upg-hero { background: radial-gradient(circle at 50% 0%, #26374d 0%, #18222e 75%); border-radius: 24px; padding: 18px 14px 16px; text-align: center; margin-bottom: 16px; border: 1px solid rgba(46,166,255,0.22); box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+    .wheel-stage { position: relative; width: 224px; height: 224px; margin: 0 auto 14px; }
+    .wheel-glow { position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle, rgba(46,166,255,0.22) 0%, transparent 70%); pointer-events: none; }
     .spinner { position: absolute; inset: 0; pointer-events: none; will-change: transform; transform: translate3d(0,0,0); }
-    .needle { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #fff; }
-    .wheel-mid { position: absolute; inset: 32px; border-radius: 50%; background: #17212b; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .u-mult { font-size: 11px; font-weight: 800; color: #34d399; background: rgba(16,185,129,0.15); padding: 2px 8px; border-radius: 99px; margin-top: 3px; }
-    .mode-switch { display: flex; background: #141c26; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
-    .mode-btn { flex: 1; background: none; border: none; color: #7f91a4; padding: 8px; border-radius: 9px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .needle { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 20px solid #fff; filter: drop-shadow(0 0 8px #2ea6ff); }
+    .wheel-core { position: absolute; inset: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 25%, #233042, #141c26); border: 2px solid rgba(255,255,255,0.09); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: inset 0 4px 14px rgba(0,0,0,0.65); }
+    .u-mult { font-size: 11px; font-weight: 900; color: #34d399; background: rgba(16,185,129,0.16); padding: 2px 9px; border-radius: 99px; margin-top: 4px; letter-spacing: 0.4px; }
+    .mode-switch { display: flex; background: #111821; padding: 4px; border-radius: 12px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.05); }
+    .mode-btn { flex: 1; background: none; border: none; color: #7f91a4; padding: 8px; border-radius: 9px; font-weight: 800; font-size: 12px; cursor: pointer; transition: 0.15s; }
     .mode-btn.active { background: #2ea6ff; color: #fff; }
-    .u-slots { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .u-slot { flex: 1; background: #151e29; border: 1px dashed rgba(255,255,255,0.16); border-radius: 14px; padding: 8px; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; }
-    .u-slot.filled { border-style: solid; border-color: rgba(46,166,255,0.45); background: #223042; color: #fff; }
-    .u-slot .gift-3d { width: 44px; height: 44px; margin-bottom: 4px; }
-    .star-bet-input { width: 88px; padding: 6px; border-radius: 8px; border: 1px solid #2ea6ff; background: #0f161e; color: #f5b642; font-weight: 900; font-size: 15px; text-align: center; margin-top: 4px; }
+    .u-slots { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .u-slot { flex: 1; background: rgba(17,24,33,0.85); border: 1px dashed rgba(255,255,255,0.18); border-radius: 16px; padding: 10px 6px; min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; transition: 0.2s; }
+    .u-slot.filled { border-style: solid; border-color: rgba(46,166,255,0.55); background: #1f2c3d; color: #fff; }
+    .u-slot .gift-3d { width: 46px; height: 46px; margin-bottom: 4px; }
+    .star-bet-input { width: 92px; padding: 6px; border-radius: 9px; border: 1px solid #2ea6ff; background: #0e141c; color: #f5b642; font-weight: 900; font-size: 16px; text-align: center; margin-top: 4px; }
     .bet-chips { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
-    .bet-chips button { background: #263344; border: none; color: #cbd5e1; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .mini-card { background: #202b38; border-radius: 12px; padding: 8px; text-align: center; cursor: pointer; border: 2px solid transparent; }
-    .mini-card .gift-3d { width: 44px; height: 44px; margin-bottom: 4px; }
-    .mini-card.sel { border-color: #2ea6ff; background: #253447; }
-    .empty-hint { grid-column: 1/-1; background: #1e2836; border-radius: 14px; padding: 18px; text-align: center; color: #7f91a4; font-size: 13px; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #17212b; border-top: 1px solid rgba(255,255,255,0.06); padding: 8px 0; z-index: 30; }
+    .bet-chips button { background: #233142; border: 1px solid rgba(255,255,255,0.06); color: #e2e8f0; padding: 6px 11px; border-radius: 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .bet-chips button:active { background: #2ea6ff; color: #fff; }
+    .mini-card { background: #1f2a38; border-radius: 13px; padding: 8px 4px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: 0.15s; }
+    .mini-card .gift-3d { width: 46px; height: 46px; margin-bottom: 4px; }
+    .mini-card.sel { border-color: #2ea6ff; background: #25364a; transform: translateY(-2px); }
+    .empty-hint { grid-column: 1/-1; background: #1b2532; border-radius: 14px; padding: 18px; text-align: center; color: #7f91a4; font-size: 13px; border: 1px dashed rgba(255,255,255,0.08); }
+
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #141d26; border-top: 1px solid rgba(255,255,255,0.06); padding: 8px 0; z-index: 30; }
     .nav button { flex: 1; background: none; border: none; color: #7f91a4; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .nav button.active { color: #2ea6ff; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal-card { background: #202b38; border-radius: 18px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
-    .modal-card input, .withdraw-box input { width: 100%; padding: 11px; border-radius: 12px; border: none; background: #17212b; color: #fff; font-size: 16px; font-weight: 800; text-align: center; margin: 10px 0; }
-    .withdraw-box { margin-top: 18px; background: #202b38; padding: 14px; border-radius: 14px; }
-    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #232e3c; border: 1px solid #2ea6ff; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 90; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { background: #1f2a38; border-radius: 18px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
+    .modal-card input, .withdraw-box input { width: 100%; padding: 11px; border-radius: 12px; border: none; background: #141d26; color: #fff; font-size: 16px; font-weight: 800; text-align: center; margin: 10px 0; }
+    .withdraw-box { margin-top: 18px; background: #1f2a38; padding: 14px; border-radius: 14px; }
+    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #222f40; border: 1px solid #2ea6ff; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 90; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
   </style>
 </head>
 <body>
@@ -99,20 +104,27 @@
     </div>
     <div id="tab-upgrade" class="tab">
       <h2>⚡ Апгрейд подарков</h2>
-      <div class="wheel-box">
+      <div class="upg-hero">
         <div class="mode-switch">
           <button id="mode-inv" class="mode-btn active" onclick="setUpgMode('inv')">🎒 Из инвентаря</button>
-          <button id="mode-stars" class="mode-btn" onclick="setUpgMode('stars')">⭐ Звёздами</button>
+          <button id="mode-stars" class="mode-btn" onclick="setUpgMode('stars')">⭐ Звёздами с баланса</button>
         </div>
-        <div class="wheel-wrap">
-          <svg viewBox="0 0 200 200" width="200" height="200">
-            <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="15" />
-            <circle id="win-arc" cx="100" cy="100" r="84" fill="none" stroke="#2ea6ff" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 528" transform="rotate(-90 100 100)" />
+        <div class="wheel-stage">
+          <div class="wheel-glow"></div>
+          <svg viewBox="0 0 224 224" width="224" height="224">
+            <defs><linearGradient id="uGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2ea6ff"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
+            <circle cx="112" cy="112" r="94" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="16" />
+            <circle cx="112" cy="112" r="81" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="2" stroke-dasharray="4 6" />
+            <circle id="win-arc" cx="112" cy="112" r="94" fill="none" stroke="url(#uGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 590" transform="rotate(-90 112 112)" />
           </svg>
           <div id="spinner" class="spinner"><div class="needle"></div></div>
-          <div class="wheel-mid"><div id="u-chance" style="font-size:22px;font-weight:900;">0.0%</div><div style="font-size:10px;color:#7f91a4;">ШАНС</div><div id="u-mult" class="u-mult">×0.00</div></div>
+          <div class="wheel-core">
+            <div id="u-chance" style="font-size:25px;font-weight:900;">0.0%</div>
+            <div style="font-size:10px;color:#7f91a4;font-weight:700;">ШАНС</div>
+            <div id="u-mult" class="u-mult">×0.00</div>
+          </div>
         </div>
-        <div class="u-slots"><div id="slot-src" class="u-slot">1. Ставка</div><div style="color:#2ea6ff;font-weight:900;">➔</div><div id="slot-tgt" class="u-slot">2. Цель</div></div>
+        <div class="u-slots"><div id="slot-src" class="u-slot">1. Ставка</div><div style="color:#2ea6ff;font-size:18px;font-weight:900;">➔</div><div id="slot-tgt" class="u-slot">2. Цель</div></div>
         <div id="bet-chips" class="bet-chips hidden">
           <button onclick="quickBet(10)">10 ⭐</button><button onclick="quickBet(25)">25 ⭐</button><button onclick="quickBet(50)">50 ⭐</button><button onclick="quickBet(100)">100 ⭐</button><button onclick="quickBet(Math.floor(st.bal))">MAX</button>
         </div>
@@ -154,29 +166,29 @@
   </div>
   <script>
     const STAR = '<svg class="star-ico" viewBox="0 0 24 24"><path fill="#f5b642" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
-    const TG3D = "https:/" + "/em-content.zobj.net" + "/source/telegram/386/";
+    const TG3D = "https:/" + "/cdn.jsdelivr.net" + "/gh/Tarikul-Islam-Anik/Animated-Fluent-Emojis@master/Emojis/";
     const ITEMS = [
-      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, p: "dog-face_1f436.webp", em: "🐶" },
-      { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true, p: "statue-of-liberty_1f5fd.webp", em: "🗽" },
-      { id: "icecream", name: "Ice Cream", price: 336, label: "336+", market: true, p: "soft-ice-cream_1f366.webp", em: "🍦" },
-      { id: "ramen", name: "Instant Ramen", price: 336, label: "336+", market: true, p: "steaming-bowl_1f35c.webp", em: "🍜" },
-      { id: "cup", name: "Golden Trophy", price: 100, label: "100", market: false, p: "trophy_1f3c6.webp", em: "🏆" },
-      { id: "ring", name: "Diamond Ring", price: 100, label: "100", market: false, p: "ring_1f48d.webp", em: "💍" },
-      { id: "diamond", name: "Blue Gem", price: 100, label: "100", market: false, p: "gem-stone_1f48e.webp", em: "💎" },
-      { id: "cake", name: "Birthday Cake", price: 50, label: "50", market: false, p: "birthday-cake_1f382.webp", em: "🎂" },
-      { id: "bouquet", name: "Bouquet", price: 50, label: "50", market: false, p: "bouquet_1f490.webp", em: "💐" },
-      { id: "rocket", name: "Space Rocket", price: 50, label: "50", market: false, p: "rocket_1f680.webp", em: "🚀" },
-      { id: "champagne", name: "Champagne", price: 50, label: "50", market: false, p: "bottle-with-popping-cork_1f37e.webp", em: "🍾" },
-      { id: "gift_box", name: "Gift Box", price: 25, label: "25", market: false, p: "wrapped-gift_1f381.webp", em: "🎁" },
-      { id: "rose", name: "Red Rose", price: 25, label: "25", market: false, p: "rose_1f339.webp", em: "🌹" },
-      { id: "heart_bow", name: "Heart Ribbon", price: 15, label: "15", market: false, p: "heart-with-ribbon_1f49d.webp", em: "💝" },
-      { id: "bear", name: "Teddy Bear", price: 15, label: "15", market: false, p: "teddy-bear_1f9f8.webp", em: "🧸" }
+      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, p: "Animals/Dog%20Face.png", em: "🐶" },
+      { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true, p: "Travel%20and%20places/Statue%20of%20Liberty.png", em: "🗽" },
+      { id: "icecream", name: "Ice Cream", price: 336, label: "336+", market: true, p: "Food/Soft%20Ice%20Cream.png", em: "🍦" },
+      { id: "ramen", name: "Instant Ramen", price: 336, label: "336+", market: true, p: "Food/Steaming%20Bowl.png", em: "🍜" },
+      { id: "cup", name: "Golden Trophy", price: 100, label: "100", market: false, p: "Activities/Trophy.png", em: "🏆" },
+      { id: "ring", name: "Diamond Ring", price: 100, label: "100", market: false, p: "Objects/Ring.png", em: "💍" },
+      { id: "diamond", name: "Blue Gem", price: 100, label: "100", market: false, p: "Objects/Gem%20Stone.png", em: "💎" },
+      { id: "cake", name: "Birthday Cake", price: 50, label: "50", market: false, p: "Food/Birthday%20Cake.png", em: "🎂" },
+      { id: "bouquet", name: "Bouquet", price: 50, label: "50", market: false, p: "Animals/Bouquet.png", em: "💐" },
+      { id: "rocket", name: "Space Rocket", price: 50, label: "50", market: false, p: "Travel%20and%20places/Rocket.png", em: "🚀" },
+      { id: "champagne", name: "Champagne", price: 50, label: "50", market: false, p: "Food/Bottle%20with%20Popping%20Cork.png", em: "🍾" },
+      { id: "gift_box", name: "Gift Box", price: 25, label: "25", market: false, p: "Objects/Wrapped%20Gift.png", em: "🎁" },
+      { id: "rose", name: "Red Rose", price: 25, label: "25", market: false, p: "Animals/Rose.png", em: "🌹" },
+      { id: "heart_bow", name: "Heart Ribbon", price: 15, label: "15", market: false, p: "Smilies/Heart%20with%20Ribbon.png", em: "💝" },
+      { id: "bear", name: "Teddy Bear", price: 15, label: "15", market: false, p: "Objects/Teddy%20Bear.png", em: "🧸" }
     ];
     const CASES = [
-      { id: "basic", name: "Базовый бокс", tag: "START", price: 25, p: "wrapped-gift_1f381.webp", em: "🎁", drops: [{id:"heart_bow",w:42},{id:"bear",w:38},{id:"rose",w:10},{id:"gift_box",w:6},{id:"cake",w:2.5},{id:"rocket",w:1.5}] },
-      { id: "party", name: "Праздничный", tag: "TOP", price: 65, p: "birthday-cake_1f382.webp", em: "🎂", drops: [{id:"rose",w:38},{id:"gift_box",w:35},{id:"cake",w:12},{id:"bouquet",w:8},{id:"champagne",w:4},{id:"cup",w:2},{id:"ring",w:1}] },
-      { id: "luxury", name: "Люкс NFT", tag: "RARE", price: 140, p: "gem-stone_1f48e.webp", em: "💎", drops: [{id:"cake",w:38},{id:"rocket",w:36},{id:"cup",w:10},{id:"ring",w:8},{id:"diamond",w:5},{id:"torch",w:2},{id:"snoop",w:1}] },
-      { id: "market", name: "Маркет Дроп", tag: "NFT", price: 220, p: "trophy_1f3c6.webp", em: "🏆", drops: [{id:"cup",w:36},{id:"ring",w:36},{id:"diamond",w:12},{id:"torch",w:6},{id:"icecream",w:5},{id:"ramen",w:3.5},{id:"snoop",w:1.5}] }
+      { id: "basic", name: "Базовый бокс", tag: "START", price: 25, p: "Objects/Wrapped%20Gift.png", em: "🎁", drops: [{id:"heart_bow",w:42},{id:"bear",w:38},{id:"rose",w:10},{id:"gift_box",w:6},{id:"cake",w:2.5},{id:"rocket",w:1.5}] },
+      { id: "party", name: "Праздничный", tag: "TOP", price: 65, p: "Food/Birthday%20Cake.png", em: "🎂", drops: [{id:"rose",w:38},{id:"gift_box",w:35},{id:"cake",w:12},{id:"bouquet",w:8},{id:"champagne",w:4},{id:"cup",w:2},{id:"ring",w:1}] },
+      { id: "luxury", name: "Люкс NFT", tag: "RARE", price: 140, p: "Objects/Gem%20Stone.png", em: "💎", drops: [{id:"cake",w:38},{id:"rocket",w:36},{id:"cup",w:10},{id:"ring",w:8},{id:"diamond",w:5},{id:"torch",w:2},{id:"snoop",w:1}] },
+      { id: "market", name: "Маркет Дроп", tag: "NFT", price: 220, p: "Activities/Trophy.png", em: "🏆", drops: [{id:"cup",w:36},{id:"ring",w:36},{id:"diamond",w:12},{id:"torch",w:6},{id:"icecream",w:5},{id:"ramen",w:3.5},{id:"snoop",w:1.5}] }
     ];
     const modelHtml = it => `<img class="gift-3d" src="${TG3D + it.p}" onerror="this.outerHTML='<div style=font-size:44px;line-height:64px>${it.em}</div>'">`;
     const pricePill = it => `<div class="tg-star-pill ${it.market ? 'sparkle' : ''}">${STAR}<span>${it.label}</span></div>`;
@@ -185,10 +197,10 @@
     const getTg = () => window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     window.addEventListener("load", () => { const t = getTg(); if (t) { t.ready(); t.expand(); } });
 
-    let st = JSON.parse(localStorage.getItem("vexis_tg_v12") || '{"bal":150,"inv":[],"adds":[]}');
+    let st = JSON.parse(localStorage.getItem("vexis_tg_v13") || '{"bal":150,"inv":[],"adds":[]}');
     const q = new URLSearchParams(location.search), addAmt = parseInt(q.get("add") || "0", 10), addId = q.get("add_id");
     if (addAmt > 0 && addId && !st.adds.includes(addId)) { st.bal += addAmt; st.adds.push(addId); history.replaceState({}, "", location.pathname); }
-    function save() { localStorage.setItem("vexis_tg_v12", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
+    function save() { localStorage.setItem("vexis_tg_v13", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
     const getIt = id => ITEMS.find(x => x.id === id);
 
     function goTab(t) {
@@ -252,8 +264,8 @@
     }
     function calcUpg(bet) {
       const tIt = uTgt ? getIt(uTgt) : null, btn = document.getElementById("u-btn"), arc = document.getElementById("win-arc");
-      if (bet > 0 && tIt && tIt.price > bet) { const ch = Math.max(1, Math.min(80, (bet / tIt.price) * 85)); arc.setAttribute("stroke-dasharray", `${(ch / 100) * 528} 528`); document.getElementById("u-chance").textContent = ch.toFixed(1) + "%"; document.getElementById("u-mult").textContent = `×${(tIt.price / bet).toFixed(2)}`; btn.disabled = false; btn.dataset.ch = ch; btn.dataset.bet = bet; btn.textContent = `Улучшить (${ch.toFixed(1)}%)`; }
-      else { arc.setAttribute("stroke-dasharray", "0 528"); document.getElementById("u-chance").textContent = "0.0%"; document.getElementById("u-mult").textContent = "×0.00"; btn.disabled = true; btn.textContent = bet > 0 ? "Выбери цель" : "Выбери ставку"; }
+      if (bet > 0 && tIt && tIt.price > bet) { const ch = Math.max(1, Math.min(80, (bet / tIt.price) * 85)); arc.setAttribute("stroke-dasharray", `${(ch / 100) * 590} 590`); document.getElementById("u-chance").textContent = ch.toFixed(1) + "%"; document.getElementById("u-mult").textContent = `×${(tIt.price / bet).toFixed(2)}`; btn.disabled = false; btn.dataset.ch = ch; btn.dataset.bet = bet; btn.textContent = `Улучшить (${ch.toFixed(1)}%)`; }
+      else { arc.setAttribute("stroke-dasharray", "0 590"); document.getElementById("u-chance").textContent = "0.0%"; document.getElementById("u-mult").textContent = "×0.00"; btn.disabled = true; btn.textContent = bet > 0 ? "Выбери цель" : "Выбери ставку"; }
     }
     function runUpgrade() {
       if (upgBusy) return; const btn = document.getElementById("u-btn"), ch = parseFloat(btn.dataset.ch || "0"), bet = parseFloat(btn.dataset.bet || "0");
