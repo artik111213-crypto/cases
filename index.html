@@ -11,62 +11,64 @@
     .topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #17212b; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
     .logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #2ea6ff, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 900; }
-    .bal-btn { display: flex; align-items: center; gap: 6px; background: #232e3c; border: 1px solid rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 99px; font-weight: 800; color: #f5b642; cursor: pointer; }
+    .bal-btn { display: flex; align-items: center; gap: 6px; background: #232e3c; border: none; padding: 6px 12px; border-radius: 99px; font-weight: 800; color: #f5b642; cursor: pointer; }
     .plus { background: #2ea6ff; color: #fff; border-radius: 50%; width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
     .container { max-width: 640px; margin: 0 auto; padding: 14px; }
     .tab { display: none; } .tab.active { display: block; } .hidden { display: none !important; }
     h2 { font-size: 17px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .grid-cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .case-card { position: relative; background: #202b38; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 14px 10px 12px; text-align: center; cursor: pointer; overflow: hidden; }
+    .case-card { position: relative; background: #202b38; border-radius: 16px; padding: 14px 10px 12px; text-align: center; cursor: pointer; overflow: hidden; transition: transform 0.15s; }
+    .case-card:active { transform: scale(0.95); }
     .case-tag { position: absolute; top: 10px; left: 10px; background: rgba(46,166,255,0.16); color: #2ea6ff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
-    .gift-3d { width: 70px; height: 70px; object-fit: contain; margin: 4px auto 8px; display: block; }
+    .gift-3d { width: 70px; height: 70px; object-fit: contain; margin: 4px auto 8px; display: block; border: none; outline: none; }
     .tg-star-pill { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: rgba(245,182,66,0.15); color: #f5b642; padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 13px; }
     .tg-star-pill.sparkle::before { content: "✦"; position: absolute; left: -5px; top: -3px; font-size: 9px; color: #ffd573; }
     .tg-star-pill.sparkle::after { content: "✦"; position: absolute; right: -5px; bottom: -2px; font-size: 8px; color: #ffd573; }
     .star-ico { width: 14px !important; height: 14px !important; flex-shrink: 0; }
     .back-btn { background: #232e3c; border: none; color: #fff; padding: 8px 14px; border-radius: 10px; font-weight: 700; margin-bottom: 12px; cursor: pointer; }
     .tracks-wrapper { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .roulette-box { position: relative; background: #1d2733; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 10px 0; overflow: hidden; contain: layout paint; }
+    .roulette-box { position: relative; background: #1d2733; border-radius: 14px; padding: 10px 0; overflow: hidden; contain: layout paint; }
     .pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #2ea6ff; z-index: 10; transform: translateX(-50%); }
     .track { display: flex; gap: 8px; will-change: transform; transform: translate3d(0,0,0); }
     .cell { flex: 0 0 92px; height: 94px; background: #24303f; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
     .cell .gift-3d { width: 50px; height: 50px; margin: 0; }
     .cell small { font-size: 11px; color: #f5b642; font-weight: 800; margin-top: 4px; }
     .controls { display: flex; gap: 8px; margin-bottom: 18px; }
-    .mult { background: #232e3c; border: 1px solid rgba(255,255,255,0.08); color: #8b9bb4; padding: 12px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; }
-    .mult.active { background: #2ea6ff; color: #fff; border-color: #2ea6ff; }
+    .mult { background: #232e3c; border: none; color: #8b9bb4; padding: 12px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+    .mult.active { background: #2ea6ff; color: #fff; }
     .btn-main { flex: 1; background: #2ea6ff; border: none; color: #fff; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
     .btn-main:disabled { opacity: 0.45; }
     .grid-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tg-card { position: relative; background: #202b38; border-radius: 14px; padding: 12px 6px 10px; text-align: center; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+    .tg-card { position: relative; background: #202b38; border-radius: 14px; padding: 12px 6px 10px; text-align: center; overflow: hidden; }
     .ribbon { position: absolute; top: 11px; right: -23px; background: #2b82d9; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 25px; transform: rotate(45deg); }
-    .tg-card .gift-3d { width: 62px; height: 62px; margin-bottom: 6px; }
-    .sell-btn { margin-top: 7px; width: 100%; background: rgba(255,255,255,0.07); border: none; color: #fff; padding: 5px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .wheel-box { background: #1e2836; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 14px; border: 1px solid rgba(46,166,255,0.22); }
+    .tg-card .gift-3d { width: 62px; height: 62px; margin-bottom: 6px; transition: transform 0.25s ease; }
+    .tg-card:hover .gift-3d, .tg-card:active .gift-3d { transform: scale(1.1) rotate(-4deg); }
+    .sell-btn { margin-top: 7px; width: 100%; background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 5px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .wheel-box { background: #1e2836; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 14px; }
     .wheel-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 12px; }
     .spinner { position: absolute; inset: 0; pointer-events: none; will-change: transform; transform: translate3d(0,0,0); }
     .needle { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #fff; }
-    .wheel-mid { position: absolute; inset: 32px; border-radius: 50%; background: #17212b; border: 2px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .wheel-mid { position: absolute; inset: 32px; border-radius: 50%; background: #17212b; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .u-mult { font-size: 11px; font-weight: 800; color: #34d399; background: rgba(16,185,129,0.15); padding: 2px 8px; border-radius: 99px; margin-top: 3px; }
     .mode-switch { display: flex; background: #141c26; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
     .mode-btn { flex: 1; background: none; border: none; color: #7f91a4; padding: 8px; border-radius: 9px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .mode-btn.active { background: #2ea6ff; color: #fff; }
     .u-slots { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .u-slot { flex: 1; background: #151e29; border: 1px dashed rgba(255,255,255,0.18); border-radius: 14px; padding: 8px; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; }
-    .u-slot.filled { border-style: solid; border-color: rgba(46,166,255,0.45); color: #fff; }
+    .u-slot { flex: 1; background: #151e29; border-radius: 14px; padding: 8px; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; }
+    .u-slot.filled { background: #223042; color: #fff; }
     .u-slot .gift-3d { width: 44px; height: 44px; margin-bottom: 4px; }
     .star-bet-input { width: 88px; padding: 6px; border-radius: 8px; border: 1px solid #2ea6ff; background: #0f161e; color: #f5b642; font-weight: 900; font-size: 15px; text-align: center; margin-top: 4px; }
     .bet-chips { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
     .bet-chips button { background: #263344; border: none; color: #cbd5e1; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .mini-card { background: #202b38; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 8px; text-align: center; cursor: pointer; }
+    .mini-card { background: #202b38; border-radius: 12px; padding: 8px; text-align: center; cursor: pointer; border: 2px solid transparent; }
     .mini-card .gift-3d { width: 42px; height: 42px; margin-bottom: 4px; }
-    .mini-card.sel { border-color: #2ea6ff; background: rgba(46,166,255,0.18); }
+    .mini-card.sel { border-color: #2ea6ff; background: #253447; }
     .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #17212b; border-top: 1px solid rgba(255,255,255,0.06); padding: 8px 0; z-index: 30; }
     .nav button { flex: 1; background: none; border: none; color: #7f91a4; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .nav button.active { color: #2ea6ff; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card { background: #202b38; border-radius: 18px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
-    .modal-card input, .withdraw-box input { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: #17212b; color: #fff; font-size: 16px; font-weight: 800; text-align: center; margin: 10px 0; }
+    .modal-card input, .withdraw-box input { width: 100%; padding: 11px; border-radius: 12px; border: none; background: #17212b; color: #fff; font-size: 16px; font-weight: 800; text-align: center; margin: 10px 0; }
     .withdraw-box { margin-top: 18px; background: #202b38; padding: 14px; border-radius: 14px; }
     .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #232e3c; border: 1px solid #2ea6ff; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 90; }
   </style>
@@ -153,15 +155,15 @@
     const STAR = '<svg class="star-ico" viewBox="0 0 24 24"><path fill="#f5b642" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
     const CDN = "https:/" + "/cdn.jsdelivr.net" + "/gh/Tarikul-Islam-Anik/Telegram-Animated-Emojis@main/";
     const ITEMS = [
-      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, p: "Animals%20and%20Nature/Dog%20Face.webp", em: "🐶" },
+      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, p: "Animals%20and%20Nature/Dog.webp", em: "🐕" },
       { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true, p: "Travel%20and%20Places/Statue%20Of%20Liberty.webp", em: "🗽" },
-      { id: "icecream", name: "Ice Cream", price: 336, label: "336+", market: true, p: "Food%20and%20Drink/Soft%20Ice%20Cream.webp", em: "🍦" },
-      { id: "ramen", name: "Instant Ramen", price: 336, label: "336+", market: true, p: "Food%20and%20Drink/Steaming%20Bowl.webp", em: "🍜" },
+      { id: "icecream", name: "Ice Cream", price: 336, label: "336+", market: true, p: "Food%20and%20Drink/Ice%20Cream.webp", em: "🍨" },
+      { id: "ramen", name: "Instant Ramen", price: 336, label: "336+", market: true, p: "Food%20and%20Drink/Spaghetti.webp", em: "🍝" },
       { id: "cup", name: "Golden Trophy", price: 100, label: "100", market: false, p: "Activity/Trophy.webp", em: "🏆" },
       { id: "ring", name: "Diamond Ring", price: 100, label: "100", market: false, p: "Objects/Ring.webp", em: "💍" },
       { id: "diamond", name: "Blue Gem", price: 100, label: "100", market: false, p: "Objects/Gem%20Stone.webp", em: "💎" },
       { id: "cake", name: "Birthday Cake", price: 50, label: "50", market: false, p: "Food%20and%20Drink/Birthday%20Cake.webp", em: "🎂" },
-      { id: "bouquet", name: "Bouquet", price: 50, label: "50", market: false, p: "Animals%20and%20Nature/Bouquet.webp", em: "💐" },
+      { id: "bouquet", name: "Bouquet", price: 50, label: "50", market: false, p: "Animals%20and%20Nature/Hibiscus.webp", em: "🌺" },
       { id: "rocket", name: "Space Rocket", price: 50, label: "50", market: false, p: "Travel%20and%20Places/Rocket.webp", em: "🚀" },
       { id: "champagne", name: "Champagne", price: 50, label: "50", market: false, p: "Food%20and%20Drink/Bottle%20With%20Popping%20Cork.webp", em: "🍾" },
       { id: "gift_box", name: "Gift Box", price: 25, label: "25", market: false, p: "Objects/Wrapped%20Gift.webp", em: "🎁" },
@@ -175,17 +177,17 @@
       { id: "luxury", name: "Люкс NFT", tag: "RARE", price: 140, p: "Objects/Gem%20Stone.webp", em: "💎", drops: [{id:"cake",w:38},{id:"rocket",w:36},{id:"cup",w:10},{id:"ring",w:8},{id:"diamond",w:5},{id:"torch",w:2},{id:"snoop",w:1}] },
       { id: "market", name: "Маркет Дроп", tag: "NFT", price: 220, p: "Activity/Trophy.webp", em: "🏆", drops: [{id:"cup",w:36},{id:"ring",w:36},{id:"diamond",w:12},{id:"torch",w:6},{id:"icecream",w:5},{id:"ramen",w:3.5},{id:"snoop",w:1.5}] }
     ];
-    const modelHtml = it => `<img class="gift-3d" src="${CDN + it.p}" loading="lazy" onerror="this.outerHTML='<div style=font-size:44px;line-height:64px>${it.em}</div>'">`;
+    const modelHtml = it => `<img class="gift-3d" src="${CDN + it.p}" onerror="this.outerHTML='<div style=font-size:44px;line-height:64px>${it.em}</div>'">`;
     const pricePill = it => `<div class="tg-star-pill ${it.market ? 'sparkle' : ''}">${STAR}<span>${it.label}</span></div>`;
     const renderCard = (it, btn = "") => `<div class="tg-card">${it.market ? '<div class="ribbon">маркет</div>' : ''}${modelHtml(it)}${pricePill(it)}${btn}</div>`;
     function showToast(txt) { const el = document.getElementById("toast"); el.textContent = txt; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2500); }
     const getTg = () => window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     window.addEventListener("load", () => { const t = getTg(); if (t) { t.ready(); t.expand(); } });
 
-    let st = JSON.parse(localStorage.getItem("vexis_tg_v10") || '{"bal":150,"inv":[],"adds":[]}');
+    let st = JSON.parse(localStorage.getItem("vexis_tg_v11") || '{"bal":150,"inv":[],"adds":[]}');
     const q = new URLSearchParams(location.search), addAmt = parseInt(q.get("add") || "0", 10), addId = q.get("add_id");
     if (addAmt > 0 && addId && !st.adds.includes(addId)) { st.bal += addAmt; st.adds.push(addId); history.replaceState({}, "", location.pathname); }
-    function save() { localStorage.setItem("vexis_tg_v10", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
+    function save() { localStorage.setItem("vexis_tg_v11", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
     const getIt = id => ITEMS.find(x => x.id === id);
 
     function goTab(t) {
