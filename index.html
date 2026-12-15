@@ -8,7 +8,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #17212b; color: #fff; min-height: 100vh; padding-bottom: 80px; }
-    .topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(23,33,43,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #17212b; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
     .logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #2ea6ff, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 900; }
     .bal-btn { display: flex; align-items: center; gap: 6px; background: #232e3c; border: 1px solid rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 99px; font-weight: 800; color: #f5b642; cursor: pointer; }
@@ -17,44 +17,47 @@
     .tab { display: none; } .tab.active { display: block; } .hidden { display: none !important; }
     h2 { font-size: 17px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .grid-cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .case-card { position: relative; background: linear-gradient(180deg, #232f3e, #1b2430); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 14px 10px 12px; text-align: center; cursor: pointer; overflow: hidden; }
+    .case-card { position: relative; background: #202b38; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 14px 10px 12px; text-align: center; cursor: pointer; overflow: hidden; }
     .case-tag { position: absolute; top: 10px; left: 10px; background: rgba(46,166,255,0.16); color: #2ea6ff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
-    .gift-3d { width: 72px; height: 72px; object-fit: contain; margin: 4px auto 8px; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45)); }
+    .gift-3d { width: 70px; height: 70px; object-fit: contain; margin: 4px auto 8px; display: block; }
     .tg-star-pill { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: rgba(245,182,66,0.15); color: #f5b642; padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 13px; }
     .tg-star-pill.sparkle::before { content: "✦"; position: absolute; left: -5px; top: -3px; font-size: 9px; color: #ffd573; }
     .tg-star-pill.sparkle::after { content: "✦"; position: absolute; right: -5px; bottom: -2px; font-size: 8px; color: #ffd573; }
     .star-ico { width: 14px !important; height: 14px !important; flex-shrink: 0; }
     .back-btn { background: #232e3c; border: none; color: #fff; padding: 8px 14px; border-radius: 10px; font-weight: 700; margin-bottom: 12px; cursor: pointer; }
     .tracks-wrapper { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .roulette-box { position: relative; background: #1d2733; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 10px 0; overflow: hidden; }
-    .pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #2ea6ff; box-shadow: 0 0 12px #2ea6ff; z-index: 10; transform: translateX(-50%); }
-    .track { display: flex; gap: 8px; will-change: transform; }
-    .cell { flex: 0 0 92px; height: 96px; background: #24303f; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
-    .cell .gift-3d { width: 52px; height: 52px; margin: 0; }
+    .roulette-box { position: relative; background: #1d2733; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 10px 0; overflow: hidden; contain: layout paint; }
+    .pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #2ea6ff; z-index: 10; transform: translateX(-50%); }
+    .track { display: flex; gap: 8px; will-change: transform; transform: translate3d(0,0,0); }
+    .cell { flex: 0 0 92px; height: 94px; background: #24303f; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
+    .cell .gift-3d { width: 50px; height: 50px; margin: 0; }
     .cell small { font-size: 11px; color: #f5b642; font-weight: 800; margin-top: 4px; }
     .controls { display: flex; gap: 8px; margin-bottom: 18px; }
     .mult { background: #232e3c; border: 1px solid rgba(255,255,255,0.08); color: #8b9bb4; padding: 12px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; }
     .mult.active { background: #2ea6ff; color: #fff; border-color: #2ea6ff; }
-    .btn-main { flex: 1; background: linear-gradient(135deg, #2ea6ff, #1d8cf8); border: none; color: #fff; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .btn-main { flex: 1; background: #2ea6ff; border: none; color: #fff; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
     .btn-main:disabled { opacity: 0.45; }
     .grid-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tg-card { position: relative; background: linear-gradient(180deg, #232f3e, #1b2430); border-radius: 14px; padding: 12px 6px 10px; text-align: center; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+    .tg-card { position: relative; background: #202b38; border-radius: 14px; padding: 12px 6px 10px; text-align: center; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
     .ribbon { position: absolute; top: 11px; right: -23px; background: #2b82d9; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 25px; transform: rotate(45deg); }
-    .tg-card .gift-3d { width: 64px; height: 64px; margin-bottom: 6px; }
+    .tg-card .gift-3d { width: 62px; height: 62px; margin-bottom: 6px; }
     .sell-btn { margin-top: 7px; width: 100%; background: rgba(255,255,255,0.07); border: none; color: #fff; padding: 5px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .wheel-box { background: radial-gradient(circle at 50% 20%, #263447, #1c2532); border-radius: 22px; padding: 16px; text-align: center; margin-bottom: 14px; border: 1px solid rgba(46,166,255,0.2); }
+    .wheel-box { background: #1e2836; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 14px; border: 1px solid rgba(46,166,255,0.22); }
     .wheel-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 12px; }
-    .spinner { position: absolute; inset: 0; pointer-events: none; }
-    .needle { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #fff; filter: drop-shadow(0 0 10px #2ea6ff); }
-    .wheel-mid { position: absolute; inset: 32px; border-radius: 50%; background: #1c2532; border: 2px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .spinner { position: absolute; inset: 0; pointer-events: none; will-change: transform; transform: translate3d(0,0,0); }
+    .needle { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #fff; }
+    .wheel-mid { position: absolute; inset: 32px; border-radius: 50%; background: #17212b; border: 2px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .u-mult { font-size: 11px; font-weight: 800; color: #34d399; background: rgba(16,185,129,0.15); padding: 2px 8px; border-radius: 99px; margin-top: 3px; }
     .mode-switch { display: flex; background: #141c26; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
     .mode-btn { flex: 1; background: none; border: none; color: #7f91a4; padding: 8px; border-radius: 9px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .mode-btn.active { background: #2ea6ff; color: #fff; }
-    .u-slots { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .u-slot { flex: 1; background: rgba(20,27,36,0.75); border: 1px dashed rgba(255,255,255,0.18); border-radius: 14px; padding: 8px; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; }
+    .u-slots { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .u-slot { flex: 1; background: #151e29; border: 1px dashed rgba(255,255,255,0.18); border-radius: 14px; padding: 8px; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; }
     .u-slot.filled { border-style: solid; border-color: rgba(46,166,255,0.45); color: #fff; }
     .u-slot .gift-3d { width: 44px; height: 44px; margin-bottom: 4px; }
-    .star-bet-input { width: 86px; padding: 7px; border-radius: 10px; border: 1px solid #2ea6ff; background: #141c26; color: #f5b642; font-weight: 900; font-size: 15px; text-align: center; margin-top: 4px; }
+    .star-bet-input { width: 88px; padding: 6px; border-radius: 8px; border: 1px solid #2ea6ff; background: #0f161e; color: #f5b642; font-weight: 900; font-size: 15px; text-align: center; margin-top: 4px; }
+    .bet-chips { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
+    .bet-chips button { background: #263344; border: none; color: #cbd5e1; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .mini-card { background: #202b38; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 8px; text-align: center; cursor: pointer; }
     .mini-card .gift-3d { width: 42px; height: 42px; margin-bottom: 4px; }
     .mini-card.sel { border-color: #2ea6ff; background: rgba(46,166,255,0.18); }
@@ -65,7 +68,7 @@
     .modal-card { background: #202b38; border-radius: 18px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
     .modal-card input, .withdraw-box input { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: #17212b; color: #fff; font-size: 16px; font-weight: 800; text-align: center; margin: 10px 0; }
     .withdraw-box { margin-top: 18px; background: #202b38; padding: 14px; border-radius: 14px; }
-    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #232e3c; border: 1px solid rgba(46,166,255,0.5); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 90; }
+    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #232e3c; border: 1px solid #2ea6ff; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 90; }
   </style>
 </head>
 <body>
@@ -96,7 +99,7 @@
       <div class="wheel-box">
         <div class="mode-switch">
           <button id="mode-inv" class="mode-btn active" onclick="setUpgMode('inv')">🎒 Из инвентаря</button>
-          <button id="mode-stars" class="mode-btn" onclick="setUpgMode('stars')">⭐ С баланса</button>
+          <button id="mode-stars" class="mode-btn" onclick="setUpgMode('stars')">⭐ Звёздами</button>
         </div>
         <div class="wheel-wrap">
           <svg viewBox="0 0 200 200" width="200" height="200">
@@ -104,9 +107,12 @@
             <circle id="win-arc" cx="100" cy="100" r="84" fill="none" stroke="#2ea6ff" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 528" transform="rotate(-90 100 100)" />
           </svg>
           <div id="spinner" class="spinner"><div class="needle"></div></div>
-          <div class="wheel-mid"><div id="u-chance" style="font-size:22px;font-weight:900;">0.0%</div><div style="font-size:10px;color:#7f91a4;">ШАНС</div></div>
+          <div class="wheel-mid"><div id="u-chance" style="font-size:22px;font-weight:900;">0.0%</div><div style="font-size:10px;color:#7f91a4;">ШАНС</div><div id="u-mult" class="u-mult">×0.00</div></div>
         </div>
         <div class="u-slots"><div id="slot-src" class="u-slot">Ставка</div><div style="color:#2ea6ff;font-weight:900;">➔</div><div id="slot-tgt" class="u-slot">Цель</div></div>
+        <div id="bet-chips" class="bet-chips hidden">
+          <button onclick="quickBet(10)">10 ⭐</button><button onclick="quickBet(25)">25 ⭐</button><button onclick="quickBet(50)">50 ⭐</button><button onclick="quickBet(100)">100 ⭐</button><button onclick="quickBet(Math.floor(st.bal))">MAX</button>
+        </div>
         <button id="u-btn" class="btn-main" style="width:100%;" disabled onclick="runUpgrade()">Выбери цель</button>
       </div>
       <div id="u-inv-block" style="margin-bottom:12px;"><b style="font-size:13px;color:#7f91a4;">Твой инвентарь:</b><div id="u-inv" class="grid-items" style="margin-top:6px;"></div></div>
@@ -145,7 +151,7 @@
   </div>
   <script>
     const STAR = '<svg class="star-ico" viewBox="0 0 24 24"><path fill="#f5b642" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
-    const CDN = "https:/" + "/cdn.jsdelivr.net/gh/Tarikul-Islam-Anik/Telegram-Animated-Emojis@main/";
+    const CDN = "https:/" + "/cdn.jsdelivr.net" + "/gh/Tarikul-Islam-Anik/Telegram-Animated-Emojis@main/";
     const ITEMS = [
       { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, p: "Animals%20and%20Nature/Dog%20Face.webp", em: "🐶" },
       { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true, p: "Travel%20and%20Places/Statue%20Of%20Liberty.webp", em: "🗽" },
@@ -169,17 +175,17 @@
       { id: "luxury", name: "Люкс NFT", tag: "RARE", price: 140, p: "Objects/Gem%20Stone.webp", em: "💎", drops: [{id:"cake",w:38},{id:"rocket",w:36},{id:"cup",w:10},{id:"ring",w:8},{id:"diamond",w:5},{id:"torch",w:2},{id:"snoop",w:1}] },
       { id: "market", name: "Маркет Дроп", tag: "NFT", price: 220, p: "Activity/Trophy.webp", em: "🏆", drops: [{id:"cup",w:36},{id:"ring",w:36},{id:"diamond",w:12},{id:"torch",w:6},{id:"icecream",w:5},{id:"ramen",w:3.5},{id:"snoop",w:1.5}] }
     ];
-    const modelHtml = it => `<img class="gift-3d" src="${CDN + it.p}" onerror="this.outerHTML='<div style=font-size:44px;line-height:64px>${it.em}</div>'">`;
+    const modelHtml = it => `<img class="gift-3d" src="${CDN + it.p}" loading="lazy" onerror="this.outerHTML='<div style=font-size:44px;line-height:64px>${it.em}</div>'">`;
     const pricePill = it => `<div class="tg-star-pill ${it.market ? 'sparkle' : ''}">${STAR}<span>${it.label}</span></div>`;
     const renderCard = (it, btn = "") => `<div class="tg-card">${it.market ? '<div class="ribbon">маркет</div>' : ''}${modelHtml(it)}${pricePill(it)}${btn}</div>`;
     function showToast(txt) { const el = document.getElementById("toast"); el.textContent = txt; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2500); }
     const getTg = () => window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     window.addEventListener("load", () => { const t = getTg(); if (t) { t.ready(); t.expand(); } });
 
-    let st = JSON.parse(localStorage.getItem("vexis_tg_v9") || '{"bal":150,"inv":[],"adds":[]}');
+    let st = JSON.parse(localStorage.getItem("vexis_tg_v10") || '{"bal":150,"inv":[],"adds":[]}');
     const q = new URLSearchParams(location.search), addAmt = parseInt(q.get("add") || "0", 10), addId = q.get("add_id");
     if (addAmt > 0 && addId && !st.adds.includes(addId)) { st.bal += addAmt; st.adds.push(addId); history.replaceState({}, "", location.pathname); }
-    function save() { localStorage.setItem("vexis_tg_v9", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
+    function save() { localStorage.setItem("vexis_tg_v10", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
     const getIt = id => ITEMS.find(x => x.id === id);
 
     function goTab(t) {
@@ -199,7 +205,7 @@
       document.getElementById("drops-grid").innerHTML = curCase.drops.map(d => getIt(d.id)).sort((a,b) => b.price - a.price).map(it => renderCard(it)).join("");
     }
     function closeCase() { if (!spinning) { document.getElementById("view-open").classList.add("hidden"); document.getElementById("view-list").classList.remove("hidden"); } }
-    function buildTracks(n) { document.getElementById("tracks-wrapper").innerHTML = Array.from({length: n}, (_, idx) => `<div class="roulette-box"><div class="pointer"></div><div id="track-${idx}" class="track">${Array.from({length: 14}, (__, i) => { const it = getIt(curCase.drops[(i + idx) % curCase.drops.length].id); return `<div class="cell">${modelHtml(it)}<small>⭐ ${it.label}</small></div>`; }).join("")}</div></div>`).join(""); }
+    function buildTracks(n) { document.getElementById("tracks-wrapper").innerHTML = Array.from({length: n}, (_, idx) => `<div class="roulette-box"><div class="pointer"></div><div id="track-${idx}" class="track">${Array.from({length: 12}, (__, i) => { const it = getIt(curCase.drops[(i + idx) % curCase.drops.length].id); return `<div class="cell">${modelHtml(it)}<small>⭐ ${it.label}</small></div>`; }).join("")}</div></div>`).join(""); }
     function setMult(m) { if (spinning) return; mult = m; document.querySelectorAll(".mult").forEach(b => b.classList.toggle("active", Number(b.dataset.m) === m)); document.getElementById("cost").textContent = (curCase.price * mult).toLocaleString("ru-RU"); buildTracks(mult); }
     function roll(c) { const tot = c.drops.reduce((s, d) => s + d.w, 0); let r = Math.random() * tot; for (const d of c.drops) { if (r < d.w) return getIt(d.id); r -= d.w; } return getIt(c.drops[0].id); }
 
@@ -208,17 +214,17 @@
       st.bal -= cost; save(); spinning = true; document.getElementById("spin-btn").disabled = true;
       const wins = Array.from({length: mult}, () => roll(curCase));
       wins.forEach((winItem, idx) => {
-        const tr = document.getElementById(`track-${idx}`); tr.style.transition = "none"; tr.style.transform = "translateX(0)";
-        tr.innerHTML = Array.from({length: 38}, (_, i) => { const it = i === 30 ? winItem : roll(curCase); return `<div class="cell">${modelHtml(it)}<small>⭐ ${it.label}</small></div>`; }).join("");
-        const shift = 30 * 100 + 46 - tr.parentElement.offsetWidth / 2;
-        requestAnimationFrame(() => { tr.style.transition = `transform ${3.2 + idx * 0.35}s cubic-bezier(0.12, 0.85, 0.18, 1)`; tr.style.transform = `translateX(-${shift}px)`; });
+        const tr = document.getElementById(`track-${idx}`); tr.style.transition = "none"; tr.style.transform = "translate3d(0,0,0)";
+        tr.innerHTML = Array.from({length: 30}, (_, i) => { const it = i === 24 ? winItem : roll(curCase); return `<div class="cell">${modelHtml(it)}<small>⭐ ${it.label}</small></div>`; }).join("");
+        const shift = 24 * 100 + 46 - tr.parentElement.offsetWidth / 2;
+        requestAnimationFrame(() => { tr.style.transition = `transform ${2.8 + idx * 0.3}s cubic-bezier(0.15, 0.85, 0.2, 1)`; tr.style.transform = `translate3d(-${shift}px,0,0)`; });
       });
       setTimeout(() => {
         spinning = false; document.getElementById("spin-btn").disabled = false;
         lastWinUids = wins.map(w => { const uid = "u" + Math.random().toString(36).slice(2); st.inv.push({ uid, id: w.id }); return uid; });
         save(); document.getElementById("win-show").innerHTML = wins.map(w => `<div style="width:95px;">${renderCard(w)}</div>`).join("");
         document.getElementById("win-sell-val").textContent = wins.reduce((s,w) => s + w.price, 0); document.getElementById("m-win").classList.remove("hidden");
-      }, 3400 + mult * 350);
+      }, 3000 + mult * 300);
     }
 
     function sellLastWin() { let add = 0; st.inv = st.inv.filter(x => { if (lastWinUids.includes(x.uid)) { add += getIt(x.id).price; return false; } return true; }); st.bal += add; save(); document.getElementById("m-win").classList.add("hidden"); }
@@ -226,8 +232,9 @@
     function sellOne(uid) { const idx = st.inv.findIndex(x => x.uid === uid); if (idx > -1) { st.bal += getIt(st.inv[idx].id).price; st.inv.splice(idx, 1); save(); renderInv(); } }
     function sellAll() { st.bal += st.inv.reduce((s, x) => s + getIt(x.id).price, 0); st.inv = []; save(); renderInv(); }
 
-    let upgMode = "inv", uSrc = null, uStarBet = 20, uTgt = "cup", upgBusy = false, deg = 0;
-    function setUpgMode(m) { if (upgBusy) return; upgMode = m; document.getElementById("mode-inv").classList.toggle("active", m === "inv"); document.getElementById("mode-stars").classList.toggle("active", m === "stars"); document.getElementById("u-inv-block").classList.toggle("hidden", m === "stars"); renderUpg(); }
+    let upgMode = "inv", uSrc = null, uStarBet = 25, uTgt = "cup", upgBusy = false, deg = 0;
+    function setUpgMode(m) { if (upgBusy) return; upgMode = m; document.getElementById("mode-inv").classList.toggle("active", m === "inv"); document.getElementById("mode-stars").classList.toggle("active", m === "stars"); document.getElementById("u-inv-block").classList.toggle("hidden", m === "stars"); document.getElementById("bet-chips").classList.toggle("hidden", m !== "stars"); renderUpg(); }
+    function quickBet(v) { if (upgBusy) return; uStarBet = Math.max(5, v); renderUpg(); }
     function renderUpg() {
       document.getElementById("u-inv").innerHTML = st.inv.map(x => { const it = getIt(x.id); return `<div class="mini-card ${x.uid === uSrc ? 'sel' : ''}" onclick="uSrc='${x.uid}';renderUpg()">${modelHtml(it)}${pricePill(it)}</div>`; }).join("") || "<div style='grid-column:1/-1;color:#7f91a4;font-size:12px;'>Нет подарков</div>";
       document.getElementById("u-tgt").innerHTML = [...ITEMS].sort((a,b) => a.price - b.price).map(it => `<div class="mini-card ${it.id === uTgt ? 'sel' : ''}" onclick="uTgt='${it.id}';renderUpg()">${modelHtml(it)}${pricePill(it)}</div>`).join("");
@@ -240,8 +247,8 @@
     }
     function calcUpg(b) {
       const bet = b !== undefined ? b : (upgMode === "stars" ? uStarBet : (getIt(st.inv.find(x => x.uid === uSrc)?.id)?.price || 0)), tIt = uTgt ? getIt(uTgt) : null, btn = document.getElementById("u-btn"), arc = document.getElementById("win-arc");
-      if (bet > 0 && tIt && tIt.price > bet) { const ch = Math.max(1, Math.min(80, (bet / tIt.price) * 85)); arc.setAttribute("stroke-dasharray", `${(ch / 100) * 528} 528`); document.getElementById("u-chance").textContent = ch.toFixed(1) + "%"; btn.disabled = false; btn.dataset.ch = ch; btn.dataset.bet = bet; btn.textContent = `Улучшить (${ch.toFixed(1)}%)`; }
-      else { arc.setAttribute("stroke-dasharray", "0 528"); document.getElementById("u-chance").textContent = "0.0%"; btn.disabled = true; btn.textContent = "Цель должна быть дороже"; }
+      if (bet > 0 && tIt && tIt.price > bet) { const ch = Math.max(1, Math.min(80, (bet / tIt.price) * 85)); arc.setAttribute("stroke-dasharray", `${(ch / 100) * 528} 528`); document.getElementById("u-chance").textContent = ch.toFixed(1) + "%"; document.getElementById("u-mult").textContent = `×${(tIt.price / bet).toFixed(2)}`; btn.disabled = false; btn.dataset.ch = ch; btn.dataset.bet = bet; btn.textContent = `Улучшить (${ch.toFixed(1)}%)`; }
+      else { arc.setAttribute("stroke-dasharray", "0 528"); document.getElementById("u-chance").textContent = "0.0%"; document.getElementById("u-mult").textContent = "×0.00"; btn.disabled = true; btn.textContent = "Цель должна быть дороже"; }
     }
     function runUpgrade() {
       if (upgBusy) return; const btn = document.getElementById("u-btn"), ch = parseFloat(btn.dataset.ch || "0"), bet = parseFloat(btn.dataset.bet || "0");
@@ -249,8 +256,8 @@
       upgBusy = true; btn.disabled = true; if (upgMode === "stars") { st.bal -= bet; save(); }
       const win = Math.random() * 100 < ch, winDeg = (ch / 100) * 360;
       deg = Math.ceil(deg / 360) * 360 + 1800 + (win ? (5 + Math.random() * (winDeg - 10)) : (winDeg + 5 + Math.random() * (350 - winDeg)));
-      const sp = document.getElementById("spinner"); sp.style.transition = "transform 3.5s cubic-bezier(0.15, 0.88, 0.22, 1)"; sp.style.transform = `rotate(${deg}deg)`;
-      setTimeout(() => { upgBusy = false; if (upgMode === "inv") { st.inv = st.inv.filter(x => x.uid !== uSrc); uSrc = null; } if (win) { const won = getIt(uTgt); st.inv.push({ uid: "u" + Date.now(), id: won.id }); save(); showToast(`🎉 Получен ${won.name}!`); } else { save(); showToast("💥 Не повезло!"); } renderUpg(); }, 3650);
+      const sp = document.getElementById("spinner"); sp.style.transition = "transform 3.2s cubic-bezier(0.15, 0.88, 0.22, 1)"; sp.style.transform = `rotate(${deg}deg)`;
+      setTimeout(() => { upgBusy = false; if (upgMode === "inv") { st.inv = st.inv.filter(x => x.uid !== uSrc); uSrc = null; } if (win) { const won = getIt(uTgt); st.inv.push({ uid: "u" + Date.now(), id: won.id }); save(); showToast(`🎉 Получен ${won.name}!`); } else { save(); showToast("💥 Не повезло!"); } renderUpg(); }, 3350);
     }
     function openTopup() { document.getElementById("m-topup").classList.remove("hidden"); }
     function sendTopup() { const amount = parseInt(document.getElementById("t-amt").value || "0", 10); if (amount < 10) return showToast("Минимум 10 ⭐"); const t = getTg(); if (t) t.sendData(JSON.stringify({ action: "topup", amount })); }
