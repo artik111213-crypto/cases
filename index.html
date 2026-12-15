@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Vexis Cases — Telegram Gifts</title>
   <script src="https://telegram.org"></script>
+  <script src="https://cloudflare.com"></script>
   <style>
     :root {
-      --bg-main: #0c121a;
-      --bg-card: #16202c;
+      --bg-main: #0b1017;
       --accent: #2ea6ff;
       --gold: #f5b642;
       --purple: #8b5cf6;
@@ -26,7 +26,7 @@
     }
 
     body {
-      background: radial-gradient(circle at 50% -10%, #1a293d 0%, var(--bg-main) 55%);
+      background: radial-gradient(circle at 50% -10%, #19283c 0%, var(--bg-main) 58%);
       color: #fff;
       min-height: 100vh;
       padding-bottom: 92px;
@@ -35,7 +35,7 @@
 
     @keyframes floatGift {
       0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-5px) scale(1.04); }
+      50% { transform: translateY(-4px) scale(1.03); }
     }
 
     @keyframes pulseGlow {
@@ -67,7 +67,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 16px;
-      background: rgba(12, 18, 26, 0.88);
+      background: rgba(11, 16, 23, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
@@ -110,8 +110,6 @@
       font-weight: 800;
       color: var(--gold);
       cursor: pointer;
-      transition: transform 0.15s;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
     .bal-btn:active { transform: scale(0.94); }
 
@@ -131,14 +129,7 @@
     .tab.active { display: block; animation: tabFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
     .hidden { display: none !important; }
 
-    h2 {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    h2 { font-size: 17px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
 
     .grid-cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
 
@@ -178,7 +169,6 @@
       font-weight: 900;
       padding: 2px 8px;
       border-radius: 99px;
-      letter-spacing: 0.4px;
     }
 
     .gift-3d {
@@ -186,10 +176,13 @@
       height: 74px;
       object-fit: contain;
       margin: 4px auto 8px;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
       animation: floatGift 3.4s ease-in-out infinite;
     }
+    .gift-3d img, .gift-3d svg { width: 100%; height: 100%; object-fit: contain; }
 
     .tg-star-pill {
       position: relative;
@@ -215,18 +208,7 @@
 
     .star-ico { width: 14px !important; height: 14px !important; flex-shrink: 0; vertical-align: middle; }
 
-    .back-btn {
-      background: #1c2634;
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      cursor: pointer;
-    }
-    .back-btn:active { transform: scale(0.95); }
-
+    .back-btn { background: #1c2634; border: 1px solid var(--border); color: #fff; padding: 8px 14px; border-radius: 12px; font-weight: 700; margin-bottom: 12px; cursor: pointer; }
     .tracks-wrapper { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
 
     .roulette-box {
@@ -238,15 +220,7 @@
       overflow: hidden;
       box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.7);
     }
-    .roulette-box::before, .roulette-box::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 36px;
-      z-index: 5;
-      pointer-events: none;
-    }
+    .roulette-box::before, .roulette-box::after { content: ""; position: absolute; top: 0; bottom: 0; width: 36px; z-index: 5; pointer-events: none; }
     .roulette-box::before { left: 0; background: linear-gradient(90deg, #121922, transparent); }
     .roulette-box::after { right: 0; background: linear-gradient(-90deg, #121922, transparent); }
 
@@ -279,22 +253,8 @@
     .cell .gift-3d { width: 54px; height: 54px; margin: 0; animation: none; }
     .cell small { font-size: 11px; color: var(--gold); font-weight: 800; margin-top: 5px; }
     .controls { display: flex; gap: 8px; margin-bottom: 18px; }
-
-    .mult {
-      background: #1b2533;
-      border: 1px solid var(--border);
-      color: #8b9bb4;
-      padding: 12px 14px;
-      border-radius: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .mult.active {
-      background: var(--accent);
-      border-color: #60a5fa;
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(46, 166, 255, 0.4);
-    }
+    .mult { background: #1b2533; border: 1px solid var(--border); color: #8b9bb4; padding: 12px 14px; border-radius: 13px; font-weight: 800; cursor: pointer; }
+    .mult.active { background: var(--accent); border-color: #60a5fa; color: #fff; box-shadow: 0 4px 14px rgba(46, 166, 255, 0.4); }
 
     .btn-main {
       position: relative;
@@ -313,18 +273,8 @@
       justify-content: center;
       gap: 6px;
       box-shadow: 0 6px 20px rgba(46, 166, 255, 0.38);
-      transition: transform 0.15s, opacity 0.2s;
     }
-    .btn-main::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      animation: shimmerBtn 3.2s infinite;
-    }
+    .btn-main::after { content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent); animation: shimmerBtn 3.2s infinite; }
     .btn-main:active { transform: scale(0.96); }
     .btn-main:disabled { opacity: 0.45; box-shadow: none; }
     .btn-main:disabled::after { display: none; }
@@ -344,66 +294,21 @@
     .tg-card.rarity-epic { border-color: rgba(139, 92, 246, 0.45); background: radial-gradient(circle at 50% 25%, rgba(139, 92, 246, 0.16), #141c26 75%); }
     .tg-card.rarity-rare { border-color: rgba(46, 166, 255, 0.35); background: radial-gradient(circle at 50% 25%, rgba(46, 166, 255, 0.12), #141c26 75%); }
 
-    .ribbon {
-      position: absolute;
-      top: 10px;
-      right: -24px;
-      background: linear-gradient(90deg, #8b5cf6, #ec4899);
-      color: #fff;
-      font-size: 8px;
-      font-weight: 900;
-      padding: 2px 25px;
-      transform: rotate(45deg);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
+    .ribbon { position: absolute; top: 10px; right: -24px; background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; font-size: 8px; font-weight: 900; padding: 2px 25px; transform: rotate(45deg); text-transform: uppercase; }
     .tg-card .gift-3d { width: 62px; height: 62px; margin-bottom: 4px; }
     .gift-name { font-size: 11px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
 
-    .sell-btn {
-      margin-top: 7px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      color: #fff;
-      padding: 6px;
-      border-radius: 9px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .sell-btn { margin-top: 7px; width: 100%; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.06); color: #fff; padding: 6px; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .sell-btn:active { background: rgba(255, 255, 255, 0.18); }
 
-    .upg-hero {
-      background: radial-gradient(circle at 50% 0%, #22334a 0%, #131b26 78%);
-      border-radius: 24px;
-      padding: 18px 14px 16px;
-      text-align: center;
-      margin-bottom: 16px;
-      border: 1px solid rgba(46, 166, 255, 0.25);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
-    }
-
+    .upg-hero { background: radial-gradient(circle at 50% 0%, #22334a 0%, #131b26 78%); border-radius: 24px; padding: 18px 14px 16px; text-align: center; margin-bottom: 16px; border: 1px solid rgba(46, 166, 255, 0.25); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5); }
     .wheel-stage { position: relative; width: 224px; height: 224px; margin: 0 auto 14px; }
     .wheel-glow { position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle, rgba(46, 166, 255, 0.26) 0%, transparent 70%); pointer-events: none; animation: pulseGlow 3s infinite; }
     .spinner { position: absolute; inset: 0; pointer-events: none; will-change: transform; transform: translate3d(0,0,0); }
     .needle { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 21px solid #fff; filter: drop-shadow(0 0 10px #2ea6ff); }
-
-    .wheel-core {
-      position: absolute;
-      inset: 36px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 25%, #1e293b, #0f1620);
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.75);
-    }
-
+    .wheel-core { position: absolute; inset: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 25%, #1e293b, #0f1620); border: 2px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.75); }
     .u-mult { font-size: 11px; font-weight: 900; color: #34d399; background: rgba(16, 185, 129, 0.18); padding: 2px 10px; border-radius: 99px; margin-top: 4px; }
+
     .mode-switch { display: flex; background: #0d131c; padding: 4px; border-radius: 13px; margin-bottom: 14px; border: 1px solid var(--border); }
     .mode-btn { flex: 1; background: none; border: none; color: #7f91a4; padding: 8px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .mode-btn.active { background: var(--accent); color: #fff; }
@@ -416,23 +321,12 @@
     .star-bet-input { width: 92px; padding: 6px; border-radius: 9px; border: 1px solid var(--accent); background: #0a0f16; color: var(--gold); font-weight: 900; font-size: 16px; text-align: center; margin-top: 4px; }
     .bet-chips { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
     .bet-chips button { background: #1a2432; border: 1px solid var(--border); color: #e2e8f0; padding: 6px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
+
     .mini-card { background: #18222f; border: 1px solid var(--border); border-radius: 13px; padding: 8px 4px; text-align: center; cursor: pointer; }
     .mini-card.sel { border-color: var(--accent); background: #1f3147; box-shadow: 0 0 14px rgba(46, 166, 255, 0.35); }
     .mini-card .gift-3d { width: 46px; height: 46px; margin-bottom: 4px; animation: none; }
     .empty-hint { grid-column: 1/-1; background: #161f2b; border-radius: 14px; padding: 18px; text-align: center; color: #7f91a4; font-size: 13px; border: 1px dashed rgba(255, 255, 255, 0.1); }
-    .nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      background: rgba(12, 18, 26, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
-      padding: 8px 0 10px;
-      z-index: 30;
-    }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: rgba(11, 16, 23, 0.94); backdrop-filter: blur(16px); border-top: 1px solid var(--border); padding: 8px 0 10px; z-index: 30; }
     .nav button { flex: 1; background: none; border: none; color: #64748b; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
     .nav button.active { color: var(--accent); }
 
@@ -564,68 +458,69 @@
     </div>
   </div>
   <script>
+    const BOT_USERNAME = "VexisCasesBot"; // ⚠️ ВПИШИТЕ СЮДА ЮЗЕРНЕЙМ ВАШЕГО БОТА БЕЗ @
     const STAR = '<svg class="star-ico" viewBox="0 0 24 24"><path fill="#f5b642" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
-    const TG_CDN = "https://fragment.com";
-    const FB_CDN = "https://githubusercontent.com";
+    const TG_GIFT_CDN = "https://changes.tg";
+    const FB_3D_CDN = "https://githubusercontent.com";
 
     const ITEMS = [
-      // Редкие коллекционные NFT-подарки Telegram (Маркет)
-      { id: "pepe", name: "Plush Pepe", price: 1500, label: "1500+", market: true, tg: "plushpepe/thumb.webp", fb: "Animals/Frog.png", em: "🐸" },
-      { id: "cap", name: "Durov's Cap", price: 950, label: "950+", market: true, tg: "durovscap/thumb.webp", fb: "Objects/Billed%20Cap.png", em: "🧢" },
-      { id: "watch", name: "Swiss Watch", price: 650, label: "650+", market: true, tg: "swisswatch/thumb.webp", fb: "Travel%20and%20places/Watch.png", em: "⌚" },
-      { id: "cigar", name: "Vintage Cigar", price: 480, label: "480+", market: true, tg: "vintagecigar/thumb.webp", fb: "Objects/Cigarette.png", em: "🚬" },
-      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, tg: "snoopdogg/thumb.webp", fb: "Animals/Dog%20Face.png", em: "🐶" },
-      { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true, tg: "libertytorch/thumb.webp", fb: "Travel%20and%20places/Statue%20of%20Liberty.png", em: "🗽" },
-      { id: "icecream", name: "Ice Cream", price: 336, label: "336+", market: true, tg: "icecream/thumb.webp", fb: "Food/Soft%20Ice%20Cream.png", em: "🍦" },
-      { id: "ramen", name: "Instant Ramen", price: 336, label: "336+", market: true, tg: "instantramen/thumb.webp", fb: "Food/Steaming%20Bowl.png", em: "🍜" },
-      { id: "helm", name: "Spiked Helmet", price: 250, label: "250+", market: true, tg: "spikedhelmet/thumb.webp", fb: "Objects/Military%20Helmet.png", em: "🪖" },
-      { id: "bag", name: "Loot Bag", price: 200, label: "200+", market: true, tg: "lootbag/thumb.webp", fb: "Objects/Money%20Bag.png", em: "💰" },
-      { id: "potion", name: "Love Potion", price: 150, label: "150+", market: true, tg: "lovepotion/thumb.webp", fb: "Objects/Alembic.png", em: "🧪" },
-      { id: "lolpop", name: "Lol Pop", price: 120, label: "120+", market: true, tg: "lolpop/thumb.webp", fb: "Food/Lollipop.png", em: "🍭" },
+      // Редкие коллекционные NFT-подарки из Telegram (Маркет)
+      { id: "pepe", name: "Plush Pepe", price: 1500, label: "1500+", market: true, tg: "Plush%20Pepe/5170250947678437525.webp", fb: "Animals/Frog.png", em: "🐸" },
+      { id: "cap", name: "Durov's Cap", price: 950, label: "950+", market: true, tg: "Durov's%20Cap/5170145012310081615.webp", fb: "Objects/Billed%20Cap.png", em: "🧢" },
+      { id: "watch", name: "Swiss Watch", price: 650, label: "650+", market: true, tg: "Swiss%20Watch/5170564780938756245.webp", fb: "Travel%20and%20places/Watch.png", em: "⌚" },
+      { id: "cigar", name: "Vintage Cigar", price: 480, label: "480+", market: true, tg: "Vintage%20Cigar/5170690322832818290.webp", fb: "Objects/Cigarette.png", em: "🚬" },
+      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, tg: "Snoop%20Dogg/5465665476971471368.webp", fb: "Animals/Dog%20Face.png", em: "🐶" },
+      { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true, tg: "Liberty%20Torch/5170314324215857265.webp", fb: "Travel%20and%20places/Statue%20of%20Liberty.png", em: "🗽" },
+      { id: "icecream", name: "Ice Cream", price: 336, label: "336+", market: true, tg: "Ice%20Cream/5170521118301225164.webp", fb: "Food/Soft%20Ice%20Cream.png", em: "🍦" },
+      { id: "ramen", name: "Instant Ramen", price: 336, label: "336+", market: true, tg: "Instant%20Ramen/5170144170496491616.webp", fb: "Food/Steaming%20Bowl.png", em: "🍜" },
+      { id: "helm", name: "Spiked Helmet", price: 250, label: "250+", market: true, tg: "Spiked%20Helmet/5170233102089322756.webp", fb: "Objects/Military%20Helmet.png", em: "🪖" },
+      { id: "bag", name: "Loot Bag", price: 200, label: "200+", market: true, tg: "Loot%20Bag/5170144170496491616.webp", fb: "Objects/Money%20Bag.png", em: "💰" },
+      { id: "potion", name: "Love Potion", price: 150, label: "150+", market: true, tg: "Love%20Potion/5170250947678437525.webp", fb: "Objects/Alembic.png", em: "🧪" },
+      { id: "lolpop", name: "Lol Pop", price: 120, label: "120+", market: true, tg: "Lol%20Pop/5170233102089322756.webp", fb: "Food/Lollipop.png", em: "🍭" },
 
       // Оригинальные подарки Telegram за 100 ⭐
-      { id: "cup", name: "Golden Trophy", price: 100, label: "100", market: false, tg: "trophy/thumb.webp", fb: "Activities/Trophy.png", em: "🏆" },
-      { id: "ring", name: "Diamond Ring", price: 100, label: "100", market: false, tg: "diamondring/thumb.webp", fb: "Objects/Ring.png", em: "💍" },
-      { id: "diamond", name: "Blue Gem", price: 100, label: "100", market: false, tg: "gem/thumb.webp", fb: "Objects/Gem%20Stone.png", em: "💎" },
+      { id: "cup", name: "Golden Trophy", price: 100, label: "100", market: false, tg: "Trophy/5168043875654172773.webp", fb: "Activities/Trophy.png", em: "🏆" },
+      { id: "ring", name: "Diamond Ring", price: 100, label: "100", market: false, tg: "Ring/5170690322832818290.webp", fb: "Objects/Ring.png", em: "💍" },
+      { id: "diamond", name: "Blue Gem", price: 100, label: "100", market: false, tg: "Diamond/5170521118301225164.webp", fb: "Objects/Gem%20Stone.png", em: "💎" },
 
       // Оригинальные подарки Telegram за 50 ⭐
-      { id: "cake", name: "Birthday Cake", price: 50, label: "50", market: false, tg: "cake/thumb.webp", fb: "Food/Birthday%20Cake.png", em: "🎂" },
-      { id: "bouquet", name: "Bouquet", price: 50, label: "50", market: false, tg: "bouquet/thumb.webp", fb: "Animals/Bouquet.png", em: "💐" },
-      { id: "rocket", name: "Space Rocket", price: 50, label: "50", market: false, tg: "rocket/thumb.webp", fb: "Travel%20and%20places/Rocket.png", em: "🚀" },
-      { id: "champagne", name: "Champagne", price: 50, label: "50", market: false, tg: "champagne/thumb.webp", fb: "Food/Bottle%20with%20Popping%20Cork.png", em: "🍾" },
+      { id: "cake", name: "Birthday Cake", price: 50, label: "50", market: false, tg: "Cake/5170144170496491616.webp", fb: "Food/Birthday%20Cake.png", em: "🎂" },
+      { id: "bouquet", name: "Bouquet", price: 50, label: "50", market: false, tg: "Bouquet/5170314324215857265.webp", fb: "Animals/Bouquet.png", em: "💐" },
+      { id: "rocket", name: "Space Rocket", price: 50, label: "50", market: false, tg: "Rocket/5170564780938756245.webp", fb: "Travel%20and%20places/Rocket.png", em: "🚀" },
+      { id: "champagne", name: "Champagne", price: 50, label: "50", market: false, tg: "Champagne/5168103777563050263.webp", fb: "Food/Bottle%20with%20Popping%20Cork.png", em: "🍾" },
 
       // Оригинальные подарки Telegram за 25 ⭐ (ТОЛЬКО Коробка и Роза)
-      { id: "gift_box", name: "Gift Box", price: 25, label: "25", market: false, tg: "gift/thumb.webp", fb: "Activities/Wrapped%20Gift.png", em: "🎁" },
-      { id: "rose", name: "Red Rose", price: 25, label: "25", market: false, tg: "rose/thumb.webp", fb: "Animals/Rose.png", em: "🌹" },
+      { id: "gift_box", name: "Gift Box", price: 25, label: "25", market: false, tg: "Gift/5170250947678437525.webp", fb: "Activities/Wrapped%20Gift.png", em: "🎁" },
+      { id: "rose", name: "Red Rose", price: 25, label: "25", market: false, tg: "Rose/5168103777563050263.webp", fb: "Animals/Rose.png", em: "🌹" },
 
-      // Оригинальные подарки Telegram за 15 ⭐ (ТОЛЬКО Мишка и Сердце)
-      { id: "bear", name: "Teddy Bear", price: 15, label: "15", market: false, tg: "teddybear/thumb.webp", fb: "Activities/Teddy%20Bear.png", em: "🧸" },
-      { id: "heart_bow", name: "Heart Ribbon", price: 15, label: "15", market: false, tg: "heart/thumb.webp", fb: "Smilies/Heart%20with%20Ribbon.png", em: "💝" }
+      // Оригинальные подарки Telegram за 15 ⭐ (Красивый Мишка + Сердце)
+      { id: "bear", name: "Teddy Bear", price: 15, label: "15", market: false, tg: "Bear/5170233102089322756.webp", fb: "Activities/Teddy%20Bear.png", em: "🧸" },
+      { id: "heart_bow", name: "Heart Ribbon", price: 15, label: "15", market: false, tg: "Heart/5170145012310081615.webp", fb: "Smilies/Heart%20with%20Ribbon.png", em: "💝" }
     ];
 
     const CASES = [
-      { id: "basic", name: "Базовый бокс", tag: "START", price: 25, tg: "teddybear/thumb.webp", fb: "Activities/Teddy%20Bear.png", em: "🧸", drops: [{id:"bear",w:42},{id:"heart_bow",w:38},{id:"rose",w:10},{id:"gift_box",w:6},{id:"cake",w:2.5},{id:"rocket",w:1.5}] },
-      { id: "party", name: "Праздничный", tag: "TOP", price: 65, tg: "cake/thumb.webp", fb: "Food/Birthday%20Cake.png", em: "🎂", drops: [{id:"rose",w:35},{id:"gift_box",w:33},{id:"cake",w:14},{id:"bouquet",w:9},{id:"champagne",w:5},{id:"cup",w:2.5},{id:"ring",w:1.5}] },
-      { id: "tg_coll", name: "Коллекция ТГ", tag: "NEW", price: 110, tg: "gift/thumb.webp", fb: "Activities/Wrapped%20Gift.png", em: "🎁", drops: [{id:"cake",w:34},{id:"bouquet",w:30},{id:"diamond",w:15},{id:"lolpop",w:10},{id:"potion",w:6},{id:"bag",w:3.5},{id:"helm",w:1.5}] },
-      { id: "luxury", name: "Люкс NFT", tag: "RARE", price: 160, tg: "gem/thumb.webp", fb: "Objects/Gem%20Stone.png", em: "💎", drops: [{id:"cup",w:36},{id:"ring",w:34},{id:"diamond",w:14},{id:"potion",w:8},{id:"torch",w:4},{id:"snoop",w:2.5},{id:"watch",w:1.5}] },
-      { id: "market", name: "Маркет Дроп", tag: "VIP", price: 350, tg: "plushpepe/thumb.webp", fb: "Animals/Frog.png", em: "🐸", drops: [{id:"bag",w:32},{id:"helm",w:28},{id:"ramen",w:16},{id:"icecream",w:12},{id:"cigar",w:6},{id:"watch",w:3.5},{id:"cap",w:1.8},{id:"pepe",w:0.7}] }
+      { id: "basic", name: "Базовый бокс", tag: "START", price: 25, tg: "Bear/5170233102089322756.webp", fb: "Activities/Teddy%20Bear.png", em: "🧸", drops: [{id:"bear",w:42},{id:"heart_bow",w:38},{id:"rose",w:10},{id:"gift_box",w:6},{id:"cake",w:2.5},{id:"rocket",w:1.5}] },
+      { id: "party", name: "Праздничный", tag: "TOP", price: 65, tg: "Cake/5170144170496491616.webp", fb: "Food/Birthday%20Cake.png", em: "🎂", drops: [{id:"rose",w:35},{id:"gift_box",w:33},{id:"cake",w:14},{id:"bouquet",w:9},{id:"champagne",w:5},{id:"cup",w:2.5},{id:"ring",w:1.5}] },
+      { id: "tg_coll", name: "Коллекция ТГ", tag: "NEW", price: 110, tg: "Gift/5170250947678437525.webp", fb: "Activities/Wrapped%20Gift.png", em: "🎁", drops: [{id:"cake",w:34},{id:"bouquet",w:30},{id:"diamond",w:15},{id:"lolpop",w:10},{id:"potion",w:6},{id:"bag",w:3.5},{id:"helm",w:1.5}] },
+      { id: "luxury", name: "Люкс NFT", tag: "RARE", price: 160, tg: "Diamond/5170521118301225164.webp", fb: "Objects/Gem%20Stone.png", em: "💎", drops: [{id:"cup",w:36},{id:"ring",w:34},{id:"diamond",w:14},{id:"potion",w:8},{id:"torch",w:4},{id:"snoop",w:2.5},{id:"watch",w:1.5}] },
+      { id: "market", name: "Маркет Дроп", tag: "VIP", price: 350, tg: "Plush%20Pepe/5170250947678437525.webp", fb: "Animals/Frog.png", em: "🐸", drops: [{id:"bag",w:32},{id:"helm",w:28},{id:"ramen",w:16},{id:"icecream",w:12},{id:"cigar",w:6},{id:"watch",w:3.5},{id:"cap",w:1.8},{id:"pepe",w:0.7}] }
     ];
 
     const getTg = () => window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     const haptic = (type = "light") => { try { const h = getTg()?.HapticFeedback; if (!h) return; if (type === "success" || type === "error") h.notificationOccurred(type); else h.impactOccurred(type); } catch(e){} };
 
     const getRarityClass = p => p >= 350 ? "rarity-legendary" : p >= 100 ? "rarity-epic" : p >= 50 ? "rarity-rare" : "";
-    const modelHtml = it => `<img class="gift-3d" src="${TG_CDN + it.tg}" data-fb="${FB_CDN + it.fb}" onerror="if(!this.dataset.step){this.dataset.step='1';this.src=this.dataset.fb;}else{this.outerHTML='<div style=font-size:44px;line-height:62px>${it.em}</div>';}">`;
+    const modelHtml = it => `<div class="gift-3d"><img src="${TG_GIFT_CDN + it.tg}" data-fb="${FB_3D_CDN + it.fb}" onerror="if(!this.dataset.step){this.dataset.step='1';this.src=this.dataset.fb;}else{this.outerHTML='<div style=font-size:44px;line-height:62px>${it.em}</div>';}"></div>`;
     const pricePill = it => `<div class="tg-star-pill ${it.market ? 'sparkle' : ''}">${STAR}<span>${it.label}</span></div>`;
     const renderCard = (it, btn = "") => `<div class="tg-card ${getRarityClass(it.price)}">${it.market ? '<div class="ribbon">маркет</div>' : ''}${modelHtml(it)}<div class="gift-name">${it.name}</div>${pricePill(it)}${btn}</div>`;
 
-    function showToast(txt) { const el = document.getElementById("toast"); el.textContent = txt; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2500); }
+    function showToast(txt) { const el = document.getElementById("toast"); el.textContent = txt; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2800); }
     window.addEventListener("load", () => { const t = getTg(); if (t) { t.ready(); t.expand(); } });
 
-    let st = JSON.parse(localStorage.getItem("vexis_tg_v15") || '{"bal":150,"inv":[],"adds":[]}');
+    let st = JSON.parse(localStorage.getItem("vexis_tg_v16") || '{"bal":150,"inv":[],"adds":[]}');
     const q = new URLSearchParams(location.search), addAmt = parseInt(q.get("add") || "0", 10), addId = q.get("add_id");
     if (addAmt > 0 && addId && !st.adds.includes(addId)) { st.bal += addAmt; st.adds.push(addId); history.replaceState({}, "", location.pathname); }
-    function save() { localStorage.setItem("vexis_tg_v15", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
+    function save() { localStorage.setItem("vexis_tg_v16", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
     save();
     const getIt = id => ITEMS.find(x => x.id === id);
 
@@ -648,8 +543,22 @@
       document.getElementById("drops-grid").innerHTML = curCase.drops.map(d => getIt(d.id)).sort((a,b) => b.price - a.price).map(it => renderCard(it)).join("");
     }
     function closeCase() { if (!spinning) { haptic("light"); document.getElementById("view-open").classList.add("hidden"); document.getElementById("view-list").classList.remove("hidden"); } }
-    function buildTracks(n) { document.getElementById("tracks-wrapper").innerHTML = Array.from({length: n}, (_, idx) => `<div class="roulette-box"><div class="pointer"></div><div id="track-${idx}" class="track">${Array.from({length: 12}, (__, i) => { const it = getIt(curCase.drops[(i + idx) % curCase.drops.length].id); return `<div class="cell">${modelHtml(it)}<small>⭐ ${it.label}</small></div>`; }).join("")}</div></div>`).join(""); }
-    function setMult(m) { if (spinning) return; haptic("light"); mult = m; document.querySelectorAll(".mult").forEach(b => b.classList.toggle("active", Number(b.dataset.m) === m)); document.getElementById("cost").textContent = (curCase.price * mult).toLocaleString("ru-RU"); buildTracks(mult); }
+    function buildTracks(n) {
+      document.getElementById("tracks-wrapper").innerHTML = Array.from({length: n}, (_, idx) => `<div class="roulette-box"><div class="pointer"></div><div id="track-${idx}" class="track">${Array.from({length: 12}, (__, i) => {
+        const it = getIt(curCase.drops[(i + idx) % curCase.drops.length].id);
+        return `<div class="cell">${modelHtml(it, false)}<small>⭐ ${it.label}</small></div>`;
+      }).join("")}</div></div>`).join("");
+    }
+
+    function setMult(m) {
+      if (spinning) return;
+      haptic("light");
+      mult = m;
+      document.querySelectorAll(".mult").forEach(b => b.classList.toggle("active", Number(b.dataset.m) === m));
+      document.getElementById("cost").textContent = (curCase.price * mult).toLocaleString("ru-RU");
+      buildTracks(mult);
+    }
+
     function roll(c) {
       const tot = c.drops.reduce((s, d) => s + d.w, 0);
       let r = Math.random() * tot;
@@ -676,7 +585,7 @@
         tr.style.transform = "translate3d(0,0,0)";
         tr.innerHTML = Array.from({length: 30}, (_, i) => {
           const it = i === 24 ? winItem : roll(curCase);
-          return `<div class="cell">${modelHtml(it)}<small>⭐ ${it.label}</small></div>`;
+          return `<div class="cell">${modelHtml(it, false)}<small>⭐ ${it.label}</small></div>`;
         }).join("");
         const shift = 24 * 100 + 46 - tr.parentElement.offsetWidth / 2;
         requestAnimationFrame(() => {
@@ -772,7 +681,7 @@
     function renderUpg() {
       document.getElementById("u-inv").innerHTML = st.inv.map(x => {
         const it = getIt(x.id);
-        return `<div class="mini-card ${x.uid === uSrc ? 'sel' : ''}" onclick="haptic('light');uSrc='${x.uid}';uTgt=null;renderUpg()">${modelHtml(it)}<div class="gift-name">${it.name}</div>${pricePill(it)}</div>`;
+        return `<div class="mini-card ${x.uid === uSrc ? 'sel' : ''}" onclick="haptic('light');uSrc='${x.uid}';uTgt=null;renderUpg()">${modelHtml(it, false)}<div class="gift-name">${it.name}</div>${pricePill(it)}</div>`;
       }).join("") || "<div class='empty-hint'>В инвентаре нет подарков</div>";
 
       const sBox = document.getElementById("slot-src"), tBox = document.getElementById("slot-tgt");
@@ -792,7 +701,7 @@
       if (uTgt && !validTargets.some(x => x.id === uTgt)) uTgt = null;
 
       document.getElementById("u-tgt").innerHTML = bet > 0
-        ? (validTargets.map(it => `<div class="mini-card ${it.id === uTgt ? 'sel' : ''}" onclick="haptic('light');uTgt='${it.id}';renderUpg()">${modelHtml(it)}<div class="gift-name">${it.name}</div>${pricePill(it)}</div>`).join("") || "<div class='empty-hint'>Нет подарков дороже этой ставки</div>")
+        ? (validTargets.map(it => `<div class="mini-card ${it.id === uTgt ? 'sel' : ''}" onclick="haptic('light');uTgt='${it.id}';renderUpg()">${modelHtml(it, false)}<div class="gift-name">${it.name}</div>${pricePill(it)}</div>`).join("") || "<div class='empty-hint'>Нет подарков дороже этой ставки</div>")
         : "<div class='empty-hint'>Сначала выбери ставку выше ☝️</div>";
 
       const tIt = uTgt ? getIt(uTgt) : null;
@@ -866,23 +775,27 @@
       const amt = parseInt(document.getElementById("t-amt").value || "0", 10);
       if (amt < 10) return showToast("Минимум 10 ⭐");
       const t = getTg();
-      if (t) {
+      if (t && t.initData) {
         t.sendData(JSON.stringify({ action: "topup", amount: amt }));
         t.close();
-      } else showToast("Откройте через Telegram-бота");
+      } else {
+        showToast("⚠️ Откройте игру через кнопку /start в боте!");
+      }
     }
 
     function withdraw() {
       const amt = parseInt(document.getElementById("w-amt").value || "0", 10);
       if (amt < 100) return showToast("Вывод от 100 ⭐");
       if (st.bal < amt) return showToast("Недостаточно звёзд");
-      st.bal -= amt;
-      save();
       const t = getTg();
-      if (t) {
+      if (t && t.initData) {
+        st.bal -= amt;
+        save();
         t.sendData(JSON.stringify({ action: "withdraw_balance", amount: amt }));
         t.close();
-      } else showToast("Заявка отправлена!");
+      } else {
+        showToast("⚠️ Для вывода откройте игру через кнопку /start в боте!");
+      }
     }
   </script>
 </body>
