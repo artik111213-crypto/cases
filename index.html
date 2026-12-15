@@ -4,87 +4,79 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Vexis Cases</title>
-  <script src="https://telegram.org"></script>
+  <script>document.write('<scr'+'ipt src="https:/'+'/telegram.org/js/telegram-web-app.js"></scr'+'ipt>');</script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #17212b; color: #fff; min-height: 100vh; padding-bottom: 84px; }
-    .topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(23, 33, 43, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    body { background: #17212b; color: #fff; min-height: 100vh; padding-bottom: 80px; }
+    .topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(23,33,43,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
     .logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #2ea6ff, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 900; }
     .bal-btn { display: flex; align-items: center; gap: 6px; background: #232e3c; border: 1px solid rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 99px; font-weight: 800; color: #f5b642; cursor: pointer; }
     .plus { background: #2ea6ff; color: #fff; border-radius: 50%; width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
     .container { max-width: 640px; margin: 0 auto; padding: 14px; }
-    .tab { display: none; }
-    .tab.active { display: block; }
-    .hidden { display: none !important; }
+    .tab { display: none; } .tab.active { display: block; } .hidden { display: none !important; }
     h2 { font-size: 17px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .grid-cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .case-card { background: linear-gradient(180deg, #253242 0%, #1b2430 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 14px; text-align: center; cursor: pointer; transition: 0.15s; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
-    .case-card:active { transform: scale(0.96); }
-    .case-svg { width: 92px; height: 92px; margin: 0 auto 8px; filter: drop-shadow(0 12px 16px rgba(0,0,0,0.6)); }
-    .tg-star-pill { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: rgba(245, 182, 66, 0.15); color: #f5b642; padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 13px; }
+    .case-card { position: relative; background: linear-gradient(180deg, #232f3e, #1b2430); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 14px 10px 12px; text-align: center; cursor: pointer; overflow: hidden; }
+    .case-tag { position: absolute; top: 10px; left: 10px; background: rgba(46,166,255,0.16); color: #2ea6ff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+    .gift-3d { width: 72px; height: 72px; object-fit: contain; margin: 4px auto 8px; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45)); }
+    .tg-star-pill { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: rgba(245,182,66,0.15); color: #f5b642; padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 13px; }
     .tg-star-pill.sparkle::before { content: "✦"; position: absolute; left: -5px; top: -3px; font-size: 9px; color: #ffd573; }
     .tg-star-pill.sparkle::after { content: "✦"; position: absolute; right: -5px; bottom: -2px; font-size: 8px; color: #ffd573; }
-    .star-ico { width: 14px !important; height: 14px !important; flex-shrink: 0; display: inline-block; margin: 0 !important; }
+    .star-ico { width: 14px !important; height: 14px !important; flex-shrink: 0; }
     .back-btn { background: #232e3c; border: none; color: #fff; padding: 8px 14px; border-radius: 10px; font-weight: 700; margin-bottom: 12px; cursor: pointer; }
     .tracks-wrapper { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .roulette-box { position: relative; background: #1d2733; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 10px 0; overflow: hidden; box-shadow: inset 0 0 20px rgba(0,0,0,0.45); }
+    .roulette-box { position: relative; background: #1d2733; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 10px 0; overflow: hidden; }
     .pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #2ea6ff; box-shadow: 0 0 12px #2ea6ff; z-index: 10; transform: translateX(-50%); }
     .track { display: flex; gap: 8px; will-change: transform; }
-    .cell { flex: 0 0 92px; height: 98px; background: #24303f; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
-    .cell svg { width: 60px; height: 60px; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.5)); }
+    .cell { flex: 0 0 92px; height: 96px; background: #24303f; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
+    .cell .gift-3d { width: 52px; height: 52px; margin: 0; }
     .cell small { font-size: 11px; color: #f5b642; font-weight: 800; margin-top: 4px; }
     .controls { display: flex; gap: 8px; margin-bottom: 18px; }
     .mult { background: #232e3c; border: 1px solid rgba(255,255,255,0.08); color: #8b9bb4; padding: 12px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; }
     .mult.active { background: #2ea6ff; color: #fff; border-color: #2ea6ff; }
-    .btn-main { flex: 1; background: linear-gradient(135deg, #2ea6ff, #1d8cf8); border: none; color: #fff; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; box-shadow: 0 4px 15px rgba(46,166,255,0.35); }
+    .btn-main { flex: 1; background: linear-gradient(135deg, #2ea6ff, #1d8cf8); border: none; color: #fff; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
     .btn-main:disabled { opacity: 0.45; }
     .grid-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tg-card { position: relative; background: linear-gradient(180deg, #243040 0%, #1b2430 100%); border-radius: 14px; padding: 12px 6px 10px; text-align: center; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
-    .ribbon { position: absolute; top: 11px; right: -23px; background: #2b82d9; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 25px; transform: rotate(45deg); box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
-    .tg-card > svg { width: 70px; height: 70px; margin: 0 auto 8px; display: block; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.55)); }
+    .tg-card { position: relative; background: linear-gradient(180deg, #232f3e, #1b2430); border-radius: 14px; padding: 12px 6px 10px; text-align: center; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+    .ribbon { position: absolute; top: 11px; right: -23px; background: #2b82d9; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 25px; transform: rotate(45deg); }
+    .tg-card .gift-3d { width: 64px; height: 64px; margin-bottom: 6px; }
     .sell-btn { margin-top: 7px; width: 100%; background: rgba(255,255,255,0.07); border: none; color: #fff; padding: 5px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .wheel-box { background: radial-gradient(circle at 50% 20%, #263447 0%, #1c2532 100%); border-radius: 22px; padding: 16px; text-align: center; margin-bottom: 14px; border: 1px solid rgba(46,166,255,0.2); }
-    .wheel-wrap { position: relative; width: 210px; height: 210px; margin: 0 auto 12px; }
+    .wheel-box { background: radial-gradient(circle at 50% 20%, #263447, #1c2532); border-radius: 22px; padding: 16px; text-align: center; margin-bottom: 14px; border: 1px solid rgba(46,166,255,0.2); }
+    .wheel-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 12px; }
     .spinner { position: absolute; inset: 0; pointer-events: none; }
     .needle { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #fff; filter: drop-shadow(0 0 10px #2ea6ff); }
-    .wheel-mid { position: absolute; inset: 34px; border-radius: 50%; background: radial-gradient(circle, #24303f, #18202c); border: 2px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .u-mult-tag { font-size: 11px; font-weight: 800; color: #34d399; background: rgba(16,185,129,0.15); padding: 2px 8px; border-radius: 99px; margin-top: 4px; }
+    .wheel-mid { position: absolute; inset: 32px; border-radius: 50%; background: #1c2532; border: 2px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .mode-switch { display: flex; background: #141c26; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
     .mode-btn { flex: 1; background: none; border: none; color: #7f91a4; padding: 8px; border-radius: 9px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .mode-btn.active { background: #2ea6ff; color: #fff; }
     .u-slots { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .u-slot { flex: 1; background: rgba(20, 27, 36, 0.75); border: 1px dashed rgba(255,255,255,0.18); border-radius: 14px; padding: 10px; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; }
+    .u-slot { flex: 1; background: rgba(20,27,36,0.75); border: 1px dashed rgba(255,255,255,0.18); border-radius: 14px; padding: 8px; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; }
     .u-slot.filled { border-style: solid; border-color: rgba(46,166,255,0.45); color: #fff; }
-    .u-slot > svg { width: 48px; height: 48px; margin-bottom: 4px; }
-    .star-bet-input { width: 90px; padding: 8px; border-radius: 10px; border: 1px solid #2ea6ff; background: #141c26; color: #f5b642; font-weight: 900; font-size: 16px; text-align: center; margin-top: 4px; }
+    .u-slot .gift-3d { width: 44px; height: 44px; margin-bottom: 4px; }
+    .star-bet-input { width: 86px; padding: 7px; border-radius: 10px; border: 1px solid #2ea6ff; background: #141c26; color: #f5b642; font-weight: 900; font-size: 15px; text-align: center; margin-top: 4px; }
     .mini-card { background: #202b38; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 8px; text-align: center; cursor: pointer; }
-    .mini-card > svg { width: 46px; height: 46px; margin: 0 auto 4px; display: block; }
+    .mini-card .gift-3d { width: 42px; height: 42px; margin-bottom: 4px; }
     .mini-card.sel { border-color: #2ea6ff; background: rgba(46,166,255,0.18); }
     .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #17212b; border-top: 1px solid rgba(255,255,255,0.06); padding: 8px 0; z-index: 30; }
     .nav button { flex: 1; background: none; border: none; color: #7f91a4; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .nav button.active { color: #2ea6ff; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card { background: #202b38; border-radius: 18px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
-    .modal-card input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: #17212b; color: #fff; font-size: 18px; font-weight: 800; text-align: center; margin: 12px 0; }
+    .modal-card input, .withdraw-box input { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: #17212b; color: #fff; font-size: 16px; font-weight: 800; text-align: center; margin: 10px 0; }
     .withdraw-box { margin-top: 18px; background: #202b38; padding: 14px; border-radius: 14px; }
-    .withdraw-box input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: #17212b; color: #fff; margin: 8px 0; }
+    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #232e3c; border: 1px solid rgba(46,166,255,0.5); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 90; }
   </style>
 </head>
 <body>
+  <div id="toast" class="toast hidden"></div>
   <div class="topbar">
     <div class="brand"><div class="logo">V</div> VEXIS CASES</div>
-    <button class="bal-btn" onclick="openTopup()">
-      <svg class="star-ico" viewBox="0 0 24 24"><path fill="#f5b642" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
-      <span id="bal">150</span> <span class="plus">+</span>
-    </button>
+    <button class="bal-btn" onclick="openTopup()"><svg class="star-ico" viewBox="0 0 24 24"><path fill="#f5b642" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg><span id="bal">150</span><span class="plus">+</span></button>
   </div>
   <div class="container">
     <div id="tab-cases" class="tab active">
-      <div id="view-list">
-        <h2>🎁 Подарки и кейсы</h2>
-        <div id="cases-grid" class="grid-cases"></div>
-      </div>
+      <div id="view-list"><h2>🎁 Подарки и кейсы</h2><div id="cases-grid" class="grid-cases"></div></div>
       <div id="view-open" class="hidden">
         <button class="back-btn" onclick="closeCase()">← Назад</button>
         <h2 id="case-title">Кейс</h2>
@@ -95,7 +87,7 @@
           <button class="mult" data-m="3" onclick="setMult(3)">×3</button>
           <button id="spin-btn" class="btn-main" onclick="spin()">Открыть за ⭐ <span id="cost">25</span></button>
         </div>
-        <h2 style="font-size:13px;color:#7f91a4;letter-spacing:0.5px;">ЧТО МОЖЕТ ВЫПАСТЬ</h2>
+        <h2 style="font-size:13px;color:#7f91a4;">ЧТО МОЖЕТ ВЫПАСТЬ</h2>
         <div id="drops-grid" class="grid-items"></div>
       </div>
     </div>
@@ -104,29 +96,20 @@
       <div class="wheel-box">
         <div class="mode-switch">
           <button id="mode-inv" class="mode-btn active" onclick="setUpgMode('inv')">🎒 Из инвентаря</button>
-          <button id="mode-stars" class="mode-btn" onclick="setUpgMode('stars')">⭐ Звёздами с баланса</button>
+          <button id="mode-stars" class="mode-btn" onclick="setUpgMode('stars')">⭐ С баланса</button>
         </div>
         <div class="wheel-wrap">
-          <svg viewBox="0 0 210 210" width="210" height="210">
-            <defs><linearGradient id="uGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2ea6ff"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
-            <circle cx="105" cy="105" r="88" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="16" />
-            <circle id="win-arc" cx="105" cy="105" r="88" fill="none" stroke="url(#uGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 553" transform="rotate(-90 105 105)" />
+          <svg viewBox="0 0 200 200" width="200" height="200">
+            <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="15" />
+            <circle id="win-arc" cx="100" cy="100" r="84" fill="none" stroke="#2ea6ff" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 528" transform="rotate(-90 100 100)" />
           </svg>
           <div id="spinner" class="spinner"><div class="needle"></div></div>
-          <div class="wheel-mid">
-            <div id="u-chance" style="font-size:24px;font-weight:900;">0.0%</div>
-            <div style="font-size:10px;color:#7f91a4;font-weight:700;">ШАНС</div>
-            <div id="u-mult" class="u-mult-tag">×0.00</div>
-          </div>
+          <div class="wheel-mid"><div id="u-chance" style="font-size:22px;font-weight:900;">0.0%</div><div style="font-size:10px;color:#7f91a4;">ШАНС</div></div>
         </div>
-        <div class="u-slots">
-          <div id="slot-src" class="u-slot">Твой подарок</div>
-          <div style="font-size:20px;color:#2ea6ff;font-weight:900;">➔</div>
-          <div id="slot-tgt" class="u-slot">Цель</div>
-        </div>
-        <button id="u-btn" class="btn-main" style="width:100%;" disabled onclick="runUpgrade()">Выбери ставку и цель</button>
+        <div class="u-slots"><div id="slot-src" class="u-slot">Ставка</div><div style="color:#2ea6ff;font-weight:900;">➔</div><div id="slot-tgt" class="u-slot">Цель</div></div>
+        <button id="u-btn" class="btn-main" style="width:100%;" disabled onclick="runUpgrade()">Выбери цель</button>
       </div>
-      <div id="u-inv-block" style="margin-bottom:12px;"><b style="font-size:13px;color:#7f91a4;">1. Выбери подарок из инвентаря:</b><div id="u-inv" class="grid-items" style="margin-top:6px;"></div></div>
+      <div id="u-inv-block" style="margin-bottom:12px;"><b style="font-size:13px;color:#7f91a4;">Твой инвентарь:</b><div id="u-inv" class="grid-items" style="margin-top:6px;"></div></div>
       <div><b style="font-size:13px;color:#7f91a4;">Желаемый подарок:</b><div id="u-tgt" class="grid-items" style="margin-top:6px;"></div></div>
     </div>
     <div id="tab-inv" class="tab">
@@ -156,67 +139,47 @@
     <div class="modal-card">
       <h3 style="color:#f5b642;margin-bottom:12px;">🎉 ВЫ ВЫИГРАЛИ!</h3>
       <div id="win-show" style="margin-bottom:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;"></div>
-      <button class="btn-main" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('m-win').classList.add('hidden')">Забрать в инвентарь</button>
+      <button class="btn-main" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('m-win').classList.add('hidden')">Забрать</button>
       <button class="sell-btn" onclick="sellLastWin()">Продать за ⭐ <span id="win-sell-val">0</span></button>
     </div>
   </div>
   <script>
-    const STAR_ICON = '<svg class="star-ico" viewBox="0 0 24 24"><path fill="#f5b642" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
-
-    const SVG = {
-      heart_bow: '<svg viewBox="0 0 100 100"><defs><radialGradient id="g_hb" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#ffb3d1"/><stop offset="45%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#881337"/></radialGradient></defs><ellipse cx="50" cy="91" rx="22" ry="4" fill="#000" opacity="0.35"/><path d="M50 86C50 86 10 59 10 34C10 20 21 11 34 11C41 11 47 15 50 22C53 15 59 11 66 11C79 11 90 20 90 34C90 59 50 86 50 86Z" fill="url(#g_hb)"/><ellipse cx="30" cy="24" rx="9" ry="4.5" transform="rotate(-25 30 24)" fill="#fff" opacity="0.5"/><path d="M13 47C38 54 62 40 87 29" stroke="#facc15" stroke-width="9" stroke-linecap="round"/><circle cx="48" cy="44" r="8" fill="#ca8a04"/><path d="M48 44L28 31L33 52Z" fill="#fef08a"/><path d="M48 44L68 31L63 52Z" fill="#fef08a"/></svg>',
-      bear: '<svg viewBox="0 0 100 100"><defs><radialGradient id="g_br" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="55%" stop-color="#b45309"/><stop offset="100%" stop-color="#451a03"/></radialGradient></defs><ellipse cx="50" cy="92" rx="24" ry="4" fill="#000" opacity="0.35"/><circle cx="27" cy="23" r="12" fill="url(#g_br)"/><circle cx="73" cy="23" r="12" fill="url(#g_br)"/><circle cx="27" cy="23" r="6" fill="#fef3c7" opacity="0.6"/><circle cx="73" cy="23" r="6" fill="#fef3c7" opacity="0.6"/><ellipse cx="50" cy="69" rx="25" ry="22" fill="url(#g_br)"/><ellipse cx="50" cy="71" rx="13" ry="12" fill="#fde68a" opacity="0.5"/><circle cx="50" cy="39" r="22" fill="url(#g_br)"/><ellipse cx="50" cy="45" rx="10" ry="7.5" fill="#fef3c7"/><circle cx="50" cy="42" r="3.5" fill="#1c1917"/><circle cx="41" cy="35" r="2.8" fill="#1c1917"/><circle cx="59" cy="35" r="2.8" fill="#1c1917"/></svg>',
-      gift_box: '<svg viewBox="0 0 100 100"><defs><linearGradient id="g_gb" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stop-color="#fde047"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><ellipse cx="50" cy="91" rx="28" ry="4" fill="#000" opacity="0.35"/><rect x="16" y="36" width="68" height="51" rx="10" fill="url(#g_gb)"/><rect x="12" y="24" width="76" height="15" rx="6" fill="#fef08a"/><rect x="43" y="24" width="14" height="63" fill="#ef4444"/><path d="M50 24C36 8 23 15 32 24H68C77 15 64 8 50 24Z" fill="#dc2626"/></svg>',
-      rose: '<svg viewBox="0 0 100 100"><defs><radialGradient id="g_rs" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#fda4af"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></radialGradient></defs><path d="M50 52V88" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/><path d="M50 72C35 72 28 61 28 61C28 61 39 57 50 65" fill="#22c55e"/><circle cx="50" cy="35" r="23" fill="url(#g_rs)"/><path d="M34 29C38 17 62 17 66 29C70 41 58 53 50 53C42 53 30 41 34 29Z" fill="none" stroke="#ffe4e6" stroke-width="2.5"/></svg>',
-      cake: '<svg viewBox="0 0 100 100"><defs><linearGradient id="g_ck" x1="0" y1="45" x2="0" y2="88"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs><ellipse cx="50" cy="90" rx="30" ry="4" fill="#000" opacity="0.35"/><rect x="16" y="47" width="68" height="38" rx="12" fill="url(#g_ck)"/><path d="M16 56C25 64 33 51 42 60C50 68 58 51 67 60C75 68 81 53 84 58V47H16V56Z" fill="#f472b6"/><rect x="32" y="26" width="6" height="21" rx="3" fill="#ec4899"/><rect x="47" y="24" width="6" height="23" rx="3" fill="#8b5cf6"/><rect x="62" y="26" width="6" height="21" rx="3" fill="#3b82f6"/><circle cx="35" cy="20" r="4" fill="#facc15"/><circle cx="50" cy="18" r="4" fill="#facc15"/><circle cx="65" cy="20" r="4" fill="#facc15"/></svg>',
-      bouquet: '<svg viewBox="0 0 100 100"><polygon points="30,52 70,52 55,89 45,89" fill="#0284c7"/><circle cx="35" cy="37" r="14" fill="#f43f5e"/><circle cx="65" cy="37" r="14" fill="#facc15"/><circle cx="50" cy="26" r="15" fill="#ec4899"/><circle cx="50" cy="46" r="14" fill="#a855f7"/></svg>',
-      rocket: '<svg viewBox="0 0 100 100"><path d="M22 78L12 88L28 85Z" fill="#f97316"/><path d="M33 67C43 39 67 21 84 16C79 33 61 57 33 67Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M69 19L84 16L81 31Z" fill="#ef4444"/><circle cx="58" cy="42" r="9" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/></svg>',
-      cup: '<svg viewBox="0 0 100 100"><defs><linearGradient id="g_cp" x1="20" y1="20" x2="80" y2="80"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient></defs><path d="M28 20H72L65 55C63 63 57 67 50 67C43 67 37 63 35 55L28 20Z" fill="url(#g_cp)"/><path d="M28 27H18C18 42 27 46 34 46" fill="none" stroke="#eab308" stroke-width="5"/><path d="M72 27H82C82 42 73 46 66 46" fill="none" stroke="#eab308" stroke-width="5"/><rect x="45" y="67" width="10" height="14" fill="#ca8a04"/><rect x="33" y="81" width="34" height="8" rx="4" fill="#a16207"/></svg>',
-      ring: '<svg viewBox="0 0 100 100"><circle cx="50" cy="59" r="24" fill="none" stroke="#e2e8f0" stroke-width="8"/><polygon points="35,19 65,19 73,32 50,47 27,32" fill="#38bdf8" stroke="#bae6fd" stroke-width="2"/></svg>',
-      diamond: '<svg viewBox="0 0 100 100"><defs><linearGradient id="g_dm" x1="20" y1="20" x2="80" y2="85"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="50%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><polygon points="27,21 73,21 90,42 50,88 10,42" fill="url(#g_dm)"/><polygon points="27,21 73,21 90,42 10,42" fill="#bae6fd"/><polygon points="50,21 67,42 50,88 33,42" fill="#fff" opacity="0.32"/></svg>',
-      champagne: '<svg viewBox="0 0 100 100"><path d="M29 77L56 41L69 52L42 87Z" fill="#15803d"/><rect x="58" y="33" width="11" height="15" transform="rotate(40 58 33)" fill="#facc15"/><circle cx="75" cy="23" r="5" fill="#fef08a"/><circle cx="83" cy="34" r="4" fill="#fff"/></svg>',
-      torch: '<svg viewBox="0 0 100 100"><polygon points="39,48 61,48 55,89 45,89" fill="#64748b"/><ellipse cx="50" cy="46" rx="17" ry="5" fill="#94a3b8"/><path d="M50 12C64 25 65 38 50 44C35 38 36 25 50 12Z" fill="#facc15"/><path d="M50 21C57 30 57 38 50 42C43 38 43 30 50 21Z" fill="#f97316"/></svg>',
-      icecream: '<svg viewBox="0 0 100 100"><polygon points="31,44 69,44 60,88 40,88" fill="#d97706"/><ellipse cx="50" cy="35" rx="23" ry="17" fill="#f8fafc"/><path d="M33 29C44 23 56 23 67 29" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/></svg>',
-      snoop: '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="73" rx="21" ry="18" fill="#dc2626"/><circle cx="50" cy="42" r="19" fill="#92400e"/><ellipse cx="33" cy="46" rx="6" ry="15" fill="#451a03"/><ellipse cx="67" cy="46" rx="6" ry="15" fill="#451a03"/><rect x="35" y="36" width="30" height="8" rx="3" fill="#0f172a"/><path d="M33 25H69L62 17H39Z" fill="#2ea6ff"/></svg>',
-      ramen: '<svg viewBox="0 0 100 100"><polygon points="17,48 83,48 75,83 25,83" fill="#f8fafc"/><rect x="21" y="58" width="58" height="12" fill="#ef4444"/><path d="M25 46C34 38 42 50 50 42C58 34 66 50 75 42" stroke="#facc15" stroke-width="6" stroke-linecap="round"/><line x1="23" y1="29" x2="79" y2="38" stroke="#92400e" stroke-width="4"/></svg>'
-    };
-
+    const STAR = '<svg class="star-ico" viewBox="0 0 24 24"><path fill="#f5b642" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
+    const CDN = "https:/" + "/cdn.jsdelivr.net/gh/Tarikul-Islam-Anik/Telegram-Animated-Emojis@main/";
     const ITEMS = [
-      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true },
-      { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true },
-      { id: "icecream", name: "Choco Cone", price: 336, label: "336+", market: true },
-      { id: "ramen", name: "Spicy Ramen", price: 336, label: "336+", market: true },
-      { id: "cup", name: "Golden Cup", price: 100, label: "100", market: false },
-      { id: "ring", name: "Diamond Ring", price: 100, label: "100", market: false },
-      { id: "diamond", name: "Blue Gem", price: 100, label: "100", market: false },
-      { id: "cake", name: "Party Cake", price: 50, label: "50", market: false },
-      { id: "bouquet", name: "Flower Mix", price: 50, label: "50", market: false },
-      { id: "rocket", name: "Space Rocket", price: 50, label: "50", market: false },
-      { id: "champagne", name: "Champagne", price: 50, label: "50", market: false },
-      { id: "gift_box", name: "Mystery Box", price: 25, label: "25", market: false },
-      { id: "rose", name: "Scarlet Rose", price: 25, label: "25", market: false },
-      { id: "heart_bow", name: "Ribbon Heart", price: 15, label: "15", market: false },
-      { id: "bear", name: "Plush Bear", price: 15, label: "15", market: false }
+      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, p: "Animals%20and%20Nature/Dog%20Face.webp", em: "🐶" },
+      { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true, p: "Travel%20and%20Places/Statue%20Of%20Liberty.webp", em: "🗽" },
+      { id: "icecream", name: "Ice Cream", price: 336, label: "336+", market: true, p: "Food%20and%20Drink/Soft%20Ice%20Cream.webp", em: "🍦" },
+      { id: "ramen", name: "Instant Ramen", price: 336, label: "336+", market: true, p: "Food%20and%20Drink/Steaming%20Bowl.webp", em: "🍜" },
+      { id: "cup", name: "Golden Trophy", price: 100, label: "100", market: false, p: "Activity/Trophy.webp", em: "🏆" },
+      { id: "ring", name: "Diamond Ring", price: 100, label: "100", market: false, p: "Objects/Ring.webp", em: "💍" },
+      { id: "diamond", name: "Blue Gem", price: 100, label: "100", market: false, p: "Objects/Gem%20Stone.webp", em: "💎" },
+      { id: "cake", name: "Birthday Cake", price: 50, label: "50", market: false, p: "Food%20and%20Drink/Birthday%20Cake.webp", em: "🎂" },
+      { id: "bouquet", name: "Bouquet", price: 50, label: "50", market: false, p: "Animals%20and%20Nature/Bouquet.webp", em: "💐" },
+      { id: "rocket", name: "Space Rocket", price: 50, label: "50", market: false, p: "Travel%20and%20Places/Rocket.webp", em: "🚀" },
+      { id: "champagne", name: "Champagne", price: 50, label: "50", market: false, p: "Food%20and%20Drink/Bottle%20With%20Popping%20Cork.webp", em: "🍾" },
+      { id: "gift_box", name: "Gift Box", price: 25, label: "25", market: false, p: "Objects/Wrapped%20Gift.webp", em: "🎁" },
+      { id: "rose", name: "Red Rose", price: 25, label: "25", market: false, p: "Animals%20and%20Nature/Rose.webp", em: "🌹" },
+      { id: "heart_bow", name: "Heart Ribbon", price: 15, label: "15", market: false, p: "Smileys/Heart%20With%20Ribbon.webp", em: "💝" },
+      { id: "bear", name: "Teddy Bear", price: 15, label: "15", market: false, p: "Objects/Teddy%20Bear.webp", em: "🧸" }
     ];
-
     const CASES = [
-      { id: "basic", name: "Базовый бокс", price: 25, ico: "gift_box", drops: [{id:"heart_bow",w:42},{id:"bear",w:38},{id:"rose",w:10},{id:"gift_box",w:6},{id:"cake",w:2.5},{id:"rocket",w:1.5}] },
-      { id: "party", name: "Праздничный", price: 65, ico: "cake", drops: [{id:"rose",w:38},{id:"gift_box",w:35},{id:"cake",w:12},{id:"bouquet",w:8},{id:"champagne",w:4},{id:"cup",w:2},{id:"ring",w:1}] },
-      { id: "luxury", name: "Люкс NFT", price: 140, ico: "diamond", drops: [{id:"cake",w:38},{id:"rocket",w:36},{id:"cup",w:10},{id:"ring",w:8},{id:"diamond",w:5},{id:"torch",w:2},{id:"snoop",w:1}] },
-      { id: "market", name: "Маркет Дроп", price: 220, ico: "snoop", drops: [{id:"cup",w:36},{id:"ring",w:36},{id:"diamond",w:12},{id:"torch",w:6},{id:"icecream",w:5},{id:"ramen",w:3.5},{id:"snoop",w:1.5}] }
+      { id: "basic", name: "Базовый бокс", tag: "START", price: 25, p: "Objects/Wrapped%20Gift.webp", em: "🎁", drops: [{id:"heart_bow",w:42},{id:"bear",w:38},{id:"rose",w:10},{id:"gift_box",w:6},{id:"cake",w:2.5},{id:"rocket",w:1.5}] },
+      { id: "party", name: "Праздничный", tag: "TOP", price: 65, p: "Food%20and%20Drink/Birthday%20Cake.webp", em: "🎂", drops: [{id:"rose",w:38},{id:"gift_box",w:35},{id:"cake",w:12},{id:"bouquet",w:8},{id:"champagne",w:4},{id:"cup",w:2},{id:"ring",w:1}] },
+      { id: "luxury", name: "Люкс NFT", tag: "RARE", price: 140, p: "Objects/Gem%20Stone.webp", em: "💎", drops: [{id:"cake",w:38},{id:"rocket",w:36},{id:"cup",w:10},{id:"ring",w:8},{id:"diamond",w:5},{id:"torch",w:2},{id:"snoop",w:1}] },
+      { id: "market", name: "Маркет Дроп", tag: "NFT", price: 220, p: "Activity/Trophy.webp", em: "🏆", drops: [{id:"cup",w:36},{id:"ring",w:36},{id:"diamond",w:12},{id:"torch",w:6},{id:"icecream",w:5},{id:"ramen",w:3.5},{id:"snoop",w:1.5}] }
     ];
+    const modelHtml = it => `<img class="gift-3d" src="${CDN + it.p}" onerror="this.outerHTML='<div style=font-size:44px;line-height:64px>${it.em}</div>'">`;
+    const pricePill = it => `<div class="tg-star-pill ${it.market ? 'sparkle' : ''}">${STAR}<span>${it.label}</span></div>`;
+    const renderCard = (it, btn = "") => `<div class="tg-card">${it.market ? '<div class="ribbon">маркет</div>' : ''}${modelHtml(it)}${pricePill(it)}${btn}</div>`;
+    function showToast(txt) { const el = document.getElementById("toast"); el.textContent = txt; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2500); }
+    const getTg = () => window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    window.addEventListener("load", () => { const t = getTg(); if (t) { t.ready(); t.expand(); } });
 
-    function pricePill(it) { return `<div class="tg-star-pill ${it.market ? 'sparkle' : ''}">${STAR_ICON}<span>${it.label}</span></div>`; }
-    function renderCard(it, extraBtn = "") { return `<div class="tg-card">${it.market ? '<div class="ribbon">маркет</div>' : ''}${SVG[it.id]}${pricePill(it)}${extraBtn}</div>`; }
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) { tg.ready(); tg.expand(); }
-
-    let st = JSON.parse(localStorage.getItem("vexis_tg_v7") || '{"bal":150,"inv":[],"adds":[]}');
-    const q = new URLSearchParams(location.search);
-    const addAmt = parseInt(q.get("add") || "0", 10), addId = q.get("add_id");
+    let st = JSON.parse(localStorage.getItem("vexis_tg_v9") || '{"bal":150,"inv":[],"adds":[]}');
+    const q = new URLSearchParams(location.search), addAmt = parseInt(q.get("add") || "0", 10), addId = q.get("add_id");
     if (addAmt > 0 && addId && !st.adds.includes(addId)) { st.bal += addAmt; st.adds.push(addId); history.replaceState({}, "", location.pathname); }
-
-    function save() { localStorage.setItem("vexis_tg_v7", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
+    function save() { localStorage.setItem("vexis_tg_v9", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
     const getIt = id => ITEMS.find(x => x.id === id);
 
     function goTab(t) {
@@ -224,11 +187,9 @@
       document.querySelectorAll(".nav button").forEach(e => e.classList.remove("active"));
       document.getElementById("tab-" + t).classList.add("active");
       document.querySelector(`.nav button[data-t="${t}"]`).classList.add("active");
-      if (t === "inv") renderInv();
-      if (t === "upgrade") renderUpg();
+      if (t === "inv") renderInv(); if (t === "upgrade") renderUpg();
     }
-
-    document.getElementById("cases-grid").innerHTML = CASES.map(c => `<div class="case-card" onclick="openCase('${c.id}')"><div class="case-svg">${SVG[c.ico]}</div><div style="font-weight:800;font-size:14px;margin-bottom:6px;">${c.name}</div><div class="tg-star-pill">${STAR_ICON}<span>${c.price}</span></div></div>`).join("");
+    document.getElementById("cases-grid").innerHTML = CASES.map(c => `<div class="case-card" onclick="openCase('${c.id}')"><div class="case-tag">${c.tag}</div>${modelHtml(c)}<div style="font-weight:800;font-size:14px;margin-bottom:6px;">${c.name}</div><div class="tg-star-pill">${STAR}<span>${c.price}</span></div></div>`).join("");
 
     let curCase = null, mult = 1, spinning = false, lastWinUids = [];
     function openCase(id) {
@@ -238,20 +199,9 @@
       document.getElementById("drops-grid").innerHTML = curCase.drops.map(d => getIt(d.id)).sort((a,b) => b.price - a.price).map(it => renderCard(it)).join("");
     }
     function closeCase() { if (!spinning) { document.getElementById("view-open").classList.add("hidden"); document.getElementById("view-list").classList.remove("hidden"); } }
-
-    function buildTracks(count) {
-      document.getElementById("tracks-wrapper").innerHTML = Array.from({length: count}, (_, idx) => `<div class="roulette-box"><div class="pointer"></div><div id="track-${idx}" class="track">${Array.from({length: 14}, (__, i) => { const it = getIt(curCase.drops[(i + idx) % curCase.drops.length].id); return `<div class="cell">${SVG[it.id]}<small>⭐ ${it.label}</small></div>`; }).join("")}</div></div>`).join("");
-    }
-    function setMult(m) {
-      if (spinning) return; mult = m;
-      document.querySelectorAll(".mult").forEach(b => b.classList.toggle("active", Number(b.dataset.m) === m));
-      document.getElementById("cost").textContent = (curCase.price * mult).toLocaleString("ru-RU"); buildTracks(mult);
-    }
-    function roll(c) {
-      const tot = c.drops.reduce((s, d) => s + d.w, 0); let r = Math.random() * tot;
-      for (const d of c.drops) { if (r < d.w) return getIt(d.id); r -= d.w; }
-      return getIt(c.drops[0].id);
-    }
+    function buildTracks(n) { document.getElementById("tracks-wrapper").innerHTML = Array.from({length: n}, (_, idx) => `<div class="roulette-box"><div class="pointer"></div><div id="track-${idx}" class="track">${Array.from({length: 14}, (__, i) => { const it = getIt(curCase.drops[(i + idx) % curCase.drops.length].id); return `<div class="cell">${modelHtml(it)}<small>⭐ ${it.label}</small></div>`; }).join("")}</div></div>`).join(""); }
+    function setMult(m) { if (spinning) return; mult = m; document.querySelectorAll(".mult").forEach(b => b.classList.toggle("active", Number(b.dataset.m) === m)); document.getElementById("cost").textContent = (curCase.price * mult).toLocaleString("ru-RU"); buildTracks(mult); }
+    function roll(c) { const tot = c.drops.reduce((s, d) => s + d.w, 0); let r = Math.random() * tot; for (const d of c.drops) { if (r < d.w) return getIt(d.id); r -= d.w; } return getIt(c.drops[0].id); }
 
     function spin() {
       if (spinning) return; const cost = curCase.price * mult; if (st.bal < cost) return openTopup();
@@ -259,8 +209,8 @@
       const wins = Array.from({length: mult}, () => roll(curCase));
       wins.forEach((winItem, idx) => {
         const tr = document.getElementById(`track-${idx}`); tr.style.transition = "none"; tr.style.transform = "translateX(0)";
-        tr.innerHTML = Array.from({length: 38}, (_, i) => { const it = i === 30 ? winItem : roll(curCase); return `<div class="cell">${SVG[it.id]}<small>⭐ ${it.label}</small></div>`; }).join("");
-        const shift = 30 * 100 + 46 - tr.parentElement.offsetWidth / 2 + (Math.random() - 0.5) * 30;
+        tr.innerHTML = Array.from({length: 38}, (_, i) => { const it = i === 30 ? winItem : roll(curCase); return `<div class="cell">${modelHtml(it)}<small>⭐ ${it.label}</small></div>`; }).join("");
+        const shift = 30 * 100 + 46 - tr.parentElement.offsetWidth / 2;
         requestAnimationFrame(() => { tr.style.transition = `transform ${3.2 + idx * 0.35}s cubic-bezier(0.12, 0.85, 0.18, 1)`; tr.style.transform = `translateX(-${shift}px)`; });
       });
       setTimeout(() => {
@@ -271,49 +221,27 @@
       }, 3400 + mult * 350);
     }
 
-    function sellLastWin() {
-      let add = 0; st.inv = st.inv.filter(x => { if (lastWinUids.includes(x.uid)) { add += getIt(x.id).price; return false; } return true; });
-      st.bal += add; save(); document.getElementById("m-win").classList.add("hidden");
-    }
-    function renderInv() {
-      const g = document.getElementById("inv-grid");
-      g.innerHTML = st.inv.length ? st.inv.map(x => renderCard(getIt(x.id), `<button class="sell-btn" onclick="sellOne('${x.uid}')">Продать</button>`)).join("") : `<p style="grid-column:1/-1;text-align:center;color:#7f91a4;padding:24px;">Пусто. Открой кейс!</p>`;
-    }
+    function sellLastWin() { let add = 0; st.inv = st.inv.filter(x => { if (lastWinUids.includes(x.uid)) { add += getIt(x.id).price; return false; } return true; }); st.bal += add; save(); document.getElementById("m-win").classList.add("hidden"); }
+    function renderInv() { const g = document.getElementById("inv-grid"); g.innerHTML = st.inv.length ? st.inv.map(x => renderCard(getIt(x.id), `<button class="sell-btn" onclick="sellOne('${x.uid}')">Продать</button>`)).join("") : `<p style="grid-column:1/-1;text-align:center;color:#7f91a4;padding:24px;">Пусто</p>`; }
     function sellOne(uid) { const idx = st.inv.findIndex(x => x.uid === uid); if (idx > -1) { st.bal += getIt(st.inv[idx].id).price; st.inv.splice(idx, 1); save(); renderInv(); } }
     function sellAll() { st.bal += st.inv.reduce((s, x) => s + getIt(x.id).price, 0); st.inv = []; save(); renderInv(); }
 
     let upgMode = "inv", uSrc = null, uStarBet = 20, uTgt = "cup", upgBusy = false, deg = 0;
-    function setUpgMode(m) {
-      if (upgBusy) return; upgMode = m;
-      document.getElementById("mode-inv").classList.toggle("active", m === "inv"); document.getElementById("mode-stars").classList.toggle("active", m === "stars");
-      document.getElementById("u-inv-block").classList.toggle("hidden", m === "stars"); renderUpg();
-    }
+    function setUpgMode(m) { if (upgBusy) return; upgMode = m; document.getElementById("mode-inv").classList.toggle("active", m === "inv"); document.getElementById("mode-stars").classList.toggle("active", m === "stars"); document.getElementById("u-inv-block").classList.toggle("hidden", m === "stars"); renderUpg(); }
     function renderUpg() {
-      document.getElementById("u-inv").innerHTML = st.inv.map(x => { const it = getIt(x.id); return `<div class="mini-card ${x.uid === uSrc ? 'sel' : ''}" onclick="uSrc='${x.uid}';renderUpg()">${SVG[it.id]}${pricePill(it)}</div>`; }).join("") || "<div style='grid-column:1/-1;color:#7f91a4;font-size:12px;'>Нет подарков</div>";
-      document.getElementById("u-tgt").innerHTML = [...ITEMS].sort((a,b) => a.price - b.price).map(it => `<div class="mini-card ${it.id === uTgt ? 'sel' : ''}" onclick="uTgt='${it.id}';renderUpg()">${SVG[it.id]}${pricePill(it)}</div>`).join("");
+      document.getElementById("u-inv").innerHTML = st.inv.map(x => { const it = getIt(x.id); return `<div class="mini-card ${x.uid === uSrc ? 'sel' : ''}" onclick="uSrc='${x.uid}';renderUpg()">${modelHtml(it)}${pricePill(it)}</div>`; }).join("") || "<div style='grid-column:1/-1;color:#7f91a4;font-size:12px;'>Нет подарков</div>";
+      document.getElementById("u-tgt").innerHTML = [...ITEMS].sort((a,b) => a.price - b.price).map(it => `<div class="mini-card ${it.id === uTgt ? 'sel' : ''}" onclick="uTgt='${it.id}';renderUpg()">${modelHtml(it)}${pricePill(it)}</div>`).join("");
       const sBox = document.getElementById("slot-src"), tBox = document.getElementById("slot-tgt"), tIt = uTgt ? getIt(uTgt) : null;
-      tBox.classList.toggle("filled", !!tIt); tBox.innerHTML = tIt ? `${SVG[tIt.id]}${pricePill(tIt)}` : "Цель";
-      let betVal = 0;
-      if (upgMode === "inv") {
-        const sObj = st.inv.find(x => x.uid === uSrc), sIt = sObj ? getIt(sObj.id) : null;
-        sBox.classList.toggle("filled", !!sIt); sBox.innerHTML = sIt ? `${SVG[sIt.id]}${pricePill(sIt)}` : "Твой подарок"; betVal = sIt ? sIt.price : 0;
-      } else {
-        sBox.classList.add("filled"); sBox.innerHTML = `<span>Ставка ⭐</span><input class="star-bet-input" type="number" min="5" value="${uStarBet}" oninput="uStarBet=Math.max(0,Number(this.value));calcUpgChance()">`; betVal = uStarBet;
-      }
-      calcUpgChance(betVal);
+      tBox.classList.toggle("filled", !!tIt); tBox.innerHTML = tIt ? `${modelHtml(tIt)}${pricePill(tIt)}` : "Цель";
+      let bet = 0;
+      if (upgMode === "inv") { const sIt = getIt(st.inv.find(x => x.uid === uSrc)?.id); sBox.classList.toggle("filled", !!sIt); sBox.innerHTML = sIt ? `${modelHtml(sIt)}${pricePill(sIt)}` : "Подарок"; bet = sIt ? sIt.price : 0; }
+      else { sBox.classList.add("filled"); sBox.innerHTML = `<span>Ставка ⭐</span><input class="star-bet-input" type="number" min="5" value="${uStarBet}" oninput="uStarBet=Math.max(0,Number(this.value));calcUpg()">`; bet = uStarBet; }
+      calcUpg(bet);
     }
-    function calcUpgChance(overrideBet) {
-      const betVal = overrideBet !== undefined ? overrideBet : (upgMode === "stars" ? uStarBet : (getIt(st.inv.find(x => x.uid === uSrc)?.id)?.price || 0));
-      const tIt = uTgt ? getIt(uTgt) : null, btn = document.getElementById("u-btn"), arc = document.getElementById("win-arc");
-      if (betVal > 0 && tIt && tIt.price > betVal) {
-        const ch = Math.max(1, Math.min(80, (betVal / tIt.price) * 85));
-        arc.setAttribute("stroke-dasharray", `${(ch / 100) * 553} 553`); document.getElementById("u-chance").textContent = ch.toFixed(1) + "%";
-        document.getElementById("u-mult").textContent = `×${(tIt.price / betVal).toFixed(2)}`; btn.disabled = false; btn.dataset.ch = ch; btn.dataset.bet = betVal;
-        btn.textContent = upgMode === "stars" ? `Улучшить за ⭐ ${betVal} (${ch.toFixed(1)}%)` : `Улучшить (${ch.toFixed(1)}%)`;
-      } else {
-        arc.setAttribute("stroke-dasharray", "0 553"); document.getElementById("u-chance").textContent = "0.0%"; document.getElementById("u-mult").textContent = "×0.00";
-        btn.disabled = true; btn.textContent = "Выбери цель дороже ставки";
-      }
+    function calcUpg(b) {
+      const bet = b !== undefined ? b : (upgMode === "stars" ? uStarBet : (getIt(st.inv.find(x => x.uid === uSrc)?.id)?.price || 0)), tIt = uTgt ? getIt(uTgt) : null, btn = document.getElementById("u-btn"), arc = document.getElementById("win-arc");
+      if (bet > 0 && tIt && tIt.price > bet) { const ch = Math.max(1, Math.min(80, (bet / tIt.price) * 85)); arc.setAttribute("stroke-dasharray", `${(ch / 100) * 528} 528`); document.getElementById("u-chance").textContent = ch.toFixed(1) + "%"; btn.disabled = false; btn.dataset.ch = ch; btn.dataset.bet = bet; btn.textContent = `Улучшить (${ch.toFixed(1)}%)`; }
+      else { arc.setAttribute("stroke-dasharray", "0 528"); document.getElementById("u-chance").textContent = "0.0%"; btn.disabled = true; btn.textContent = "Цель должна быть дороже"; }
     }
     function runUpgrade() {
       if (upgBusy) return; const btn = document.getElementById("u-btn"), ch = parseFloat(btn.dataset.ch || "0"), bet = parseFloat(btn.dataset.bet || "0");
@@ -322,39 +250,11 @@
       const win = Math.random() * 100 < ch, winDeg = (ch / 100) * 360;
       deg = Math.ceil(deg / 360) * 360 + 1800 + (win ? (5 + Math.random() * (winDeg - 10)) : (winDeg + 5 + Math.random() * (350 - winDeg)));
       const sp = document.getElementById("spinner"); sp.style.transition = "transform 3.5s cubic-bezier(0.15, 0.88, 0.22, 1)"; sp.style.transform = `rotate(${deg}deg)`;
-      setTimeout(() => {
-        upgBusy = false; if (upgMode === "inv") { st.inv = st.inv.filter(x => x.uid !== uSrc); uSrc = null; }
-        if (win) { const won = getIt(uTgt); st.inv.push({ uid: "u" + Date.now(), id: won.id }); save(); alert(`🎉 УСПЕХ! Вы получили ${won.name} (⭐ ${won.label})!`); }
-        else { save(); alert("💥 Не повезло! Ставка сгорела."); }
-        renderUpg();
-      }, 3650);
+      setTimeout(() => { upgBusy = false; if (upgMode === "inv") { st.inv = st.inv.filter(x => x.uid !== uSrc); uSrc = null; } if (win) { const won = getIt(uTgt); st.inv.push({ uid: "u" + Date.now(), id: won.id }); save(); showToast(`🎉 Получен ${won.name}!`); } else { save(); showToast("💥 Не повезло!"); } renderUpg(); }, 3650);
     }
     function openTopup() { document.getElementById("m-topup").classList.remove("hidden"); }
-    function sendTopup() {
-      const amount = parseInt(document.getElementById("t-amt").value || "0", 10);
-      if (amount < 10) return alert("Минимум 10 ⭐");
-      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        tg.sendData(JSON.stringify({ action: "topup", amount }));
-      } else {
-        st.bal += amount;
-        save();
-        document.getElementById("m-topup").classList.add("hidden");
-      }
-    }
-
-    function withdraw() {
-      const amount = parseInt(document.getElementById("w-amt").value || "0", 10);
-      if (amount < 100) return alert("Вывод от 100 ⭐");
-      if (st.bal < amount) return alert("Недостаточно звёзд");
-      st.bal -= amount;
-      save();
-      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        tg.sendData(JSON.stringify({ action: "withdraw_balance", amount }));
-      } else {
-        alert("Заявка создана!");
-      }
-    }
-
+    function sendTopup() { const amount = parseInt(document.getElementById("t-amt").value || "0", 10); if (amount < 10) return showToast("Минимум 10 ⭐"); const t = getTg(); if (t) t.sendData(JSON.stringify({ action: "topup", amount })); }
+    function withdraw() { const amount = parseInt(document.getElementById("w-amt").value || "0", 10); if (amount < 100) return showToast("Вывод от 100 ⭐"); if (st.bal < amount) return showToast("Недостаточно звёзд"); st.bal -= amount; save(); const t = getTg(); if (t) t.sendData(JSON.stringify({ action: "withdraw_balance", amount })); }
     save();
   </script>
 </body>
