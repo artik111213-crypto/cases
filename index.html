@@ -6,7 +6,7 @@
   <title>Vexis Cases</title>
   <script>document.write('<scr'+'ipt src="https:/'+'/telegram.org/js/telegram-web-app.js"></scr'+'ipt>');</script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #17212b; color: #fff; min-height: 100vh; padding-bottom: 80px; }
     .topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #17212b; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
@@ -20,29 +20,29 @@
     .case-card { position: relative; background: #202b38; border-radius: 16px; padding: 14px 10px 12px; text-align: center; cursor: pointer; overflow: hidden; transition: transform 0.15s; }
     .case-card:active { transform: scale(0.95); }
     .case-tag { position: absolute; top: 10px; left: 10px; background: rgba(46,166,255,0.16); color: #2ea6ff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
-    .gift-3d { width: 70px; height: 70px; object-fit: contain; margin: 4px auto 8px; display: block; border: none; outline: none; }
+    .gift-3d { width: 70px; height: 70px; object-fit: contain; margin: 4px auto 8px; display: block; }
     .tg-star-pill { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: rgba(245,182,66,0.15); color: #f5b642; padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 13px; }
     .tg-star-pill.sparkle::before { content: "✦"; position: absolute; left: -5px; top: -3px; font-size: 9px; color: #ffd573; }
     .tg-star-pill.sparkle::after { content: "✦"; position: absolute; right: -5px; bottom: -2px; font-size: 8px; color: #ffd573; }
-    .star-ico { width: 14px !important; height: 14px !important; flex-shrink: 0; }
+    .star-ico { width: 14px !important; height: 14px !important; flex-shrink: 0; vertical-align: middle; }
     .back-btn { background: #232e3c; border: none; color: #fff; padding: 8px 14px; border-radius: 10px; font-weight: 700; margin-bottom: 12px; cursor: pointer; }
     .tracks-wrapper { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
     .roulette-box { position: relative; background: #1d2733; border-radius: 14px; padding: 10px 0; overflow: hidden; contain: layout paint; }
     .pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #2ea6ff; z-index: 10; transform: translateX(-50%); }
     .track { display: flex; gap: 8px; will-change: transform; transform: translate3d(0,0,0); }
     .cell { flex: 0 0 92px; height: 94px; background: #24303f; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
-    .cell .gift-3d { width: 50px; height: 50px; margin: 0; }
+    .cell .gift-3d { width: 52px; height: 52px; margin: 0; }
     .cell small { font-size: 11px; color: #f5b642; font-weight: 800; margin-top: 4px; }
     .controls { display: flex; gap: 8px; margin-bottom: 18px; }
     .mult { background: #232e3c; border: none; color: #8b9bb4; padding: 12px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; }
     .mult.active { background: #2ea6ff; color: #fff; }
-    .btn-main { flex: 1; background: #2ea6ff; border: none; color: #fff; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .btn-main { flex: 1; background: #2ea6ff; border: none; color: #fff; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-main:disabled { opacity: 0.45; }
     .grid-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .tg-card { position: relative; background: #202b38; border-radius: 14px; padding: 12px 6px 10px; text-align: center; overflow: hidden; }
     .ribbon { position: absolute; top: 11px; right: -23px; background: #2b82d9; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 25px; transform: rotate(45deg); }
-    .tg-card .gift-3d { width: 62px; height: 62px; margin-bottom: 6px; transition: transform 0.25s ease; }
-    .tg-card:hover .gift-3d, .tg-card:active .gift-3d { transform: scale(1.1) rotate(-4deg); }
+    .tg-card .gift-3d { width: 64px; height: 64px; margin-bottom: 6px; transition: transform 0.2s ease; }
+    .tg-card:active .gift-3d { transform: scale(1.08); }
     .sell-btn { margin-top: 7px; width: 100%; background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 5px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .wheel-box { background: #1e2836; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 14px; }
     .wheel-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 12px; }
@@ -54,15 +54,16 @@
     .mode-btn { flex: 1; background: none; border: none; color: #7f91a4; padding: 8px; border-radius: 9px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .mode-btn.active { background: #2ea6ff; color: #fff; }
     .u-slots { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .u-slot { flex: 1; background: #151e29; border-radius: 14px; padding: 8px; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; }
-    .u-slot.filled { background: #223042; color: #fff; }
+    .u-slot { flex: 1; background: #151e29; border: 1px dashed rgba(255,255,255,0.16); border-radius: 14px; padding: 8px; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #8b9bb4; }
+    .u-slot.filled { border-style: solid; border-color: rgba(46,166,255,0.45); background: #223042; color: #fff; }
     .u-slot .gift-3d { width: 44px; height: 44px; margin-bottom: 4px; }
     .star-bet-input { width: 88px; padding: 6px; border-radius: 8px; border: 1px solid #2ea6ff; background: #0f161e; color: #f5b642; font-weight: 900; font-size: 15px; text-align: center; margin-top: 4px; }
     .bet-chips { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
     .bet-chips button { background: #263344; border: none; color: #cbd5e1; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .mini-card { background: #202b38; border-radius: 12px; padding: 8px; text-align: center; cursor: pointer; border: 2px solid transparent; }
-    .mini-card .gift-3d { width: 42px; height: 42px; margin-bottom: 4px; }
+    .mini-card .gift-3d { width: 44px; height: 44px; margin-bottom: 4px; }
     .mini-card.sel { border-color: #2ea6ff; background: #253447; }
+    .empty-hint { grid-column: 1/-1; background: #1e2836; border-radius: 14px; padding: 18px; text-align: center; color: #7f91a4; font-size: 13px; }
     .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #17212b; border-top: 1px solid rgba(255,255,255,0.06); padding: 8px 0; z-index: 30; }
     .nav button { flex: 1; background: none; border: none; color: #7f91a4; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .nav button.active { color: #2ea6ff; }
@@ -90,7 +91,7 @@
           <button class="mult active" data-m="1" onclick="setMult(1)">×1</button>
           <button class="mult" data-m="2" onclick="setMult(2)">×2</button>
           <button class="mult" data-m="3" onclick="setMult(3)">×3</button>
-          <button id="spin-btn" class="btn-main" onclick="spin()">Открыть за ⭐ <span id="cost">25</span></button>
+          <button id="spin-btn" class="btn-main" onclick="spin()">Открыть за <svg class="star-ico" viewBox="0 0 24 24"><path fill="#ffd573" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg><span id="cost">25</span></button>
         </div>
         <h2 style="font-size:13px;color:#7f91a4;">ЧТО МОЖЕТ ВЫПАСТЬ</h2>
         <div id="drops-grid" class="grid-items"></div>
@@ -111,14 +112,14 @@
           <div id="spinner" class="spinner"><div class="needle"></div></div>
           <div class="wheel-mid"><div id="u-chance" style="font-size:22px;font-weight:900;">0.0%</div><div style="font-size:10px;color:#7f91a4;">ШАНС</div><div id="u-mult" class="u-mult">×0.00</div></div>
         </div>
-        <div class="u-slots"><div id="slot-src" class="u-slot">Ставка</div><div style="color:#2ea6ff;font-weight:900;">➔</div><div id="slot-tgt" class="u-slot">Цель</div></div>
+        <div class="u-slots"><div id="slot-src" class="u-slot">1. Ставка</div><div style="color:#2ea6ff;font-weight:900;">➔</div><div id="slot-tgt" class="u-slot">2. Цель</div></div>
         <div id="bet-chips" class="bet-chips hidden">
           <button onclick="quickBet(10)">10 ⭐</button><button onclick="quickBet(25)">25 ⭐</button><button onclick="quickBet(50)">50 ⭐</button><button onclick="quickBet(100)">100 ⭐</button><button onclick="quickBet(Math.floor(st.bal))">MAX</button>
         </div>
-        <button id="u-btn" class="btn-main" style="width:100%;" disabled onclick="runUpgrade()">Выбери цель</button>
+        <button id="u-btn" class="btn-main" style="width:100%;" disabled onclick="runUpgrade()">Выбери ставку</button>
       </div>
-      <div id="u-inv-block" style="margin-bottom:12px;"><b style="font-size:13px;color:#7f91a4;">Твой инвентарь:</b><div id="u-inv" class="grid-items" style="margin-top:6px;"></div></div>
-      <div><b style="font-size:13px;color:#7f91a4;">Желаемый подарок:</b><div id="u-tgt" class="grid-items" style="margin-top:6px;"></div></div>
+      <div id="u-inv-block" style="margin-bottom:14px;"><b style="font-size:13px;color:#7f91a4;">1. Выбери подарок из инвентаря:</b><div id="u-inv" class="grid-items" style="margin-top:6px;"></div></div>
+      <div><b style="font-size:13px;color:#7f91a4;">2. Доступные цели (дороже ставки):</b><div id="u-tgt" class="grid-items" style="margin-top:6px;"></div></div>
     </div>
     <div id="tab-inv" class="tab">
       <h2>🎒 Мои подарки <button class="sell-btn" style="width:auto;padding:6px 12px;" onclick="sellAll()">Продать всё</button></h2>
@@ -153,41 +154,41 @@
   </div>
   <script>
     const STAR = '<svg class="star-ico" viewBox="0 0 24 24"><path fill="#f5b642" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
-    const CDN = "https:/" + "/cdn.jsdelivr.net" + "/gh/Tarikul-Islam-Anik/Telegram-Animated-Emojis@main/";
+    const TG3D = "https:/" + "/em-content.zobj.net" + "/source/telegram/386/";
     const ITEMS = [
-      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, p: "Animals%20and%20Nature/Dog.webp", em: "🐕" },
-      { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true, p: "Travel%20and%20Places/Statue%20Of%20Liberty.webp", em: "🗽" },
-      { id: "icecream", name: "Ice Cream", price: 336, label: "336+", market: true, p: "Food%20and%20Drink/Ice%20Cream.webp", em: "🍨" },
-      { id: "ramen", name: "Instant Ramen", price: 336, label: "336+", market: true, p: "Food%20and%20Drink/Spaghetti.webp", em: "🍝" },
-      { id: "cup", name: "Golden Trophy", price: 100, label: "100", market: false, p: "Activity/Trophy.webp", em: "🏆" },
-      { id: "ring", name: "Diamond Ring", price: 100, label: "100", market: false, p: "Objects/Ring.webp", em: "💍" },
-      { id: "diamond", name: "Blue Gem", price: 100, label: "100", market: false, p: "Objects/Gem%20Stone.webp", em: "💎" },
-      { id: "cake", name: "Birthday Cake", price: 50, label: "50", market: false, p: "Food%20and%20Drink/Birthday%20Cake.webp", em: "🎂" },
-      { id: "bouquet", name: "Bouquet", price: 50, label: "50", market: false, p: "Animals%20and%20Nature/Hibiscus.webp", em: "🌺" },
-      { id: "rocket", name: "Space Rocket", price: 50, label: "50", market: false, p: "Travel%20and%20Places/Rocket.webp", em: "🚀" },
-      { id: "champagne", name: "Champagne", price: 50, label: "50", market: false, p: "Food%20and%20Drink/Bottle%20With%20Popping%20Cork.webp", em: "🍾" },
-      { id: "gift_box", name: "Gift Box", price: 25, label: "25", market: false, p: "Objects/Wrapped%20Gift.webp", em: "🎁" },
-      { id: "rose", name: "Red Rose", price: 25, label: "25", market: false, p: "Animals%20and%20Nature/Rose.webp", em: "🌹" },
-      { id: "heart_bow", name: "Heart Ribbon", price: 15, label: "15", market: false, p: "Smileys/Heart%20With%20Ribbon.webp", em: "💝" },
-      { id: "bear", name: "Teddy Bear", price: 15, label: "15", market: false, p: "Objects/Teddy%20Bear.webp", em: "🧸" }
+      { id: "snoop", name: "Snoop Dogg", price: 374, label: "374+", market: true, p: "dog-face_1f436.webp", em: "🐶" },
+      { id: "torch", name: "Liberty Torch", price: 336, label: "336+", market: true, p: "statue-of-liberty_1f5fd.webp", em: "🗽" },
+      { id: "icecream", name: "Ice Cream", price: 336, label: "336+", market: true, p: "soft-ice-cream_1f366.webp", em: "🍦" },
+      { id: "ramen", name: "Instant Ramen", price: 336, label: "336+", market: true, p: "steaming-bowl_1f35c.webp", em: "🍜" },
+      { id: "cup", name: "Golden Trophy", price: 100, label: "100", market: false, p: "trophy_1f3c6.webp", em: "🏆" },
+      { id: "ring", name: "Diamond Ring", price: 100, label: "100", market: false, p: "ring_1f48d.webp", em: "💍" },
+      { id: "diamond", name: "Blue Gem", price: 100, label: "100", market: false, p: "gem-stone_1f48e.webp", em: "💎" },
+      { id: "cake", name: "Birthday Cake", price: 50, label: "50", market: false, p: "birthday-cake_1f382.webp", em: "🎂" },
+      { id: "bouquet", name: "Bouquet", price: 50, label: "50", market: false, p: "bouquet_1f490.webp", em: "💐" },
+      { id: "rocket", name: "Space Rocket", price: 50, label: "50", market: false, p: "rocket_1f680.webp", em: "🚀" },
+      { id: "champagne", name: "Champagne", price: 50, label: "50", market: false, p: "bottle-with-popping-cork_1f37e.webp", em: "🍾" },
+      { id: "gift_box", name: "Gift Box", price: 25, label: "25", market: false, p: "wrapped-gift_1f381.webp", em: "🎁" },
+      { id: "rose", name: "Red Rose", price: 25, label: "25", market: false, p: "rose_1f339.webp", em: "🌹" },
+      { id: "heart_bow", name: "Heart Ribbon", price: 15, label: "15", market: false, p: "heart-with-ribbon_1f49d.webp", em: "💝" },
+      { id: "bear", name: "Teddy Bear", price: 15, label: "15", market: false, p: "teddy-bear_1f9f8.webp", em: "🧸" }
     ];
     const CASES = [
-      { id: "basic", name: "Базовый бокс", tag: "START", price: 25, p: "Objects/Wrapped%20Gift.webp", em: "🎁", drops: [{id:"heart_bow",w:42},{id:"bear",w:38},{id:"rose",w:10},{id:"gift_box",w:6},{id:"cake",w:2.5},{id:"rocket",w:1.5}] },
-      { id: "party", name: "Праздничный", tag: "TOP", price: 65, p: "Food%20and%20Drink/Birthday%20Cake.webp", em: "🎂", drops: [{id:"rose",w:38},{id:"gift_box",w:35},{id:"cake",w:12},{id:"bouquet",w:8},{id:"champagne",w:4},{id:"cup",w:2},{id:"ring",w:1}] },
-      { id: "luxury", name: "Люкс NFT", tag: "RARE", price: 140, p: "Objects/Gem%20Stone.webp", em: "💎", drops: [{id:"cake",w:38},{id:"rocket",w:36},{id:"cup",w:10},{id:"ring",w:8},{id:"diamond",w:5},{id:"torch",w:2},{id:"snoop",w:1}] },
-      { id: "market", name: "Маркет Дроп", tag: "NFT", price: 220, p: "Activity/Trophy.webp", em: "🏆", drops: [{id:"cup",w:36},{id:"ring",w:36},{id:"diamond",w:12},{id:"torch",w:6},{id:"icecream",w:5},{id:"ramen",w:3.5},{id:"snoop",w:1.5}] }
+      { id: "basic", name: "Базовый бокс", tag: "START", price: 25, p: "wrapped-gift_1f381.webp", em: "🎁", drops: [{id:"heart_bow",w:42},{id:"bear",w:38},{id:"rose",w:10},{id:"gift_box",w:6},{id:"cake",w:2.5},{id:"rocket",w:1.5}] },
+      { id: "party", name: "Праздничный", tag: "TOP", price: 65, p: "birthday-cake_1f382.webp", em: "🎂", drops: [{id:"rose",w:38},{id:"gift_box",w:35},{id:"cake",w:12},{id:"bouquet",w:8},{id:"champagne",w:4},{id:"cup",w:2},{id:"ring",w:1}] },
+      { id: "luxury", name: "Люкс NFT", tag: "RARE", price: 140, p: "gem-stone_1f48e.webp", em: "💎", drops: [{id:"cake",w:38},{id:"rocket",w:36},{id:"cup",w:10},{id:"ring",w:8},{id:"diamond",w:5},{id:"torch",w:2},{id:"snoop",w:1}] },
+      { id: "market", name: "Маркет Дроп", tag: "NFT", price: 220, p: "trophy_1f3c6.webp", em: "🏆", drops: [{id:"cup",w:36},{id:"ring",w:36},{id:"diamond",w:12},{id:"torch",w:6},{id:"icecream",w:5},{id:"ramen",w:3.5},{id:"snoop",w:1.5}] }
     ];
-    const modelHtml = it => `<img class="gift-3d" src="${CDN + it.p}" onerror="this.outerHTML='<div style=font-size:44px;line-height:64px>${it.em}</div>'">`;
+    const modelHtml = it => `<img class="gift-3d" src="${TG3D + it.p}" onerror="this.outerHTML='<div style=font-size:44px;line-height:64px>${it.em}</div>'">`;
     const pricePill = it => `<div class="tg-star-pill ${it.market ? 'sparkle' : ''}">${STAR}<span>${it.label}</span></div>`;
     const renderCard = (it, btn = "") => `<div class="tg-card">${it.market ? '<div class="ribbon">маркет</div>' : ''}${modelHtml(it)}${pricePill(it)}${btn}</div>`;
     function showToast(txt) { const el = document.getElementById("toast"); el.textContent = txt; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2500); }
     const getTg = () => window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     window.addEventListener("load", () => { const t = getTg(); if (t) { t.ready(); t.expand(); } });
 
-    let st = JSON.parse(localStorage.getItem("vexis_tg_v11") || '{"bal":150,"inv":[],"adds":[]}');
+    let st = JSON.parse(localStorage.getItem("vexis_tg_v12") || '{"bal":150,"inv":[],"adds":[]}');
     const q = new URLSearchParams(location.search), addAmt = parseInt(q.get("add") || "0", 10), addId = q.get("add_id");
     if (addAmt > 0 && addId && !st.adds.includes(addId)) { st.bal += addAmt; st.adds.push(addId); history.replaceState({}, "", location.pathname); }
-    function save() { localStorage.setItem("vexis_tg_v11", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
+    function save() { localStorage.setItem("vexis_tg_v12", JSON.stringify(st)); document.getElementById("bal").textContent = Math.floor(st.bal).toLocaleString("ru-RU"); }
     const getIt = id => ITEMS.find(x => x.id === id);
 
     function goTab(t) {
@@ -234,23 +235,25 @@
     function sellOne(uid) { const idx = st.inv.findIndex(x => x.uid === uid); if (idx > -1) { st.bal += getIt(st.inv[idx].id).price; st.inv.splice(idx, 1); save(); renderInv(); } }
     function sellAll() { st.bal += st.inv.reduce((s, x) => s + getIt(x.id).price, 0); st.inv = []; save(); renderInv(); }
 
-    let upgMode = "inv", uSrc = null, uStarBet = 25, uTgt = "cup", upgBusy = false, deg = 0;
-    function setUpgMode(m) { if (upgBusy) return; upgMode = m; document.getElementById("mode-inv").classList.toggle("active", m === "inv"); document.getElementById("mode-stars").classList.toggle("active", m === "stars"); document.getElementById("u-inv-block").classList.toggle("hidden", m === "stars"); document.getElementById("bet-chips").classList.toggle("hidden", m !== "stars"); renderUpg(); }
-    function quickBet(v) { if (upgBusy) return; uStarBet = Math.max(5, v); renderUpg(); }
+    let upgMode = "inv", uSrc = null, uStarBet = 0, uTgt = null, upgBusy = false, deg = 0;
+    function setUpgMode(m) { if (upgBusy) return; upgMode = m; uSrc = null; uTgt = null; uStarBet = 0; document.getElementById("mode-inv").classList.toggle("active", m === "inv"); document.getElementById("mode-stars").classList.toggle("active", m === "stars"); document.getElementById("u-inv-block").classList.toggle("hidden", m === "stars"); document.getElementById("bet-chips").classList.toggle("hidden", m !== "stars"); renderUpg(); }
+    function quickBet(v) { if (upgBusy) return; uStarBet = Math.max(0, v); uTgt = null; renderUpg(); }
     function renderUpg() {
-      document.getElementById("u-inv").innerHTML = st.inv.map(x => { const it = getIt(x.id); return `<div class="mini-card ${x.uid === uSrc ? 'sel' : ''}" onclick="uSrc='${x.uid}';renderUpg()">${modelHtml(it)}${pricePill(it)}</div>`; }).join("") || "<div style='grid-column:1/-1;color:#7f91a4;font-size:12px;'>Нет подарков</div>";
-      document.getElementById("u-tgt").innerHTML = [...ITEMS].sort((a,b) => a.price - b.price).map(it => `<div class="mini-card ${it.id === uTgt ? 'sel' : ''}" onclick="uTgt='${it.id}';renderUpg()">${modelHtml(it)}${pricePill(it)}</div>`).join("");
-      const sBox = document.getElementById("slot-src"), tBox = document.getElementById("slot-tgt"), tIt = uTgt ? getIt(uTgt) : null;
-      tBox.classList.toggle("filled", !!tIt); tBox.innerHTML = tIt ? `${modelHtml(tIt)}${pricePill(tIt)}` : "Цель";
+      document.getElementById("u-inv").innerHTML = st.inv.map(x => { const it = getIt(x.id); return `<div class="mini-card ${x.uid === uSrc ? 'sel' : ''}" onclick="uSrc='${x.uid}';uTgt=null;renderUpg()">${modelHtml(it)}${pricePill(it)}</div>`; }).join("") || "<div class='empty-hint'>В инвентаре нет подарков</div>";
+      const sBox = document.getElementById("slot-src"), tBox = document.getElementById("slot-tgt");
       let bet = 0;
-      if (upgMode === "inv") { const sIt = getIt(st.inv.find(x => x.uid === uSrc)?.id); sBox.classList.toggle("filled", !!sIt); sBox.innerHTML = sIt ? `${modelHtml(sIt)}${pricePill(sIt)}` : "Подарок"; bet = sIt ? sIt.price : 0; }
-      else { sBox.classList.add("filled"); sBox.innerHTML = `<span>Ставка ⭐</span><input class="star-bet-input" type="number" min="5" value="${uStarBet}" oninput="uStarBet=Math.max(0,Number(this.value));calcUpg()">`; bet = uStarBet; }
+      if (upgMode === "inv") { const sIt = getIt(st.inv.find(x => x.uid === uSrc)?.id); sBox.classList.toggle("filled", !!sIt); sBox.innerHTML = sIt ? `${modelHtml(sIt)}${pricePill(sIt)}` : "1. Подарок"; bet = sIt ? sIt.price : 0; }
+      else { sBox.classList.toggle("filled", uStarBet > 0); sBox.innerHTML = `<span>Ставка ⭐</span><input class="star-bet-input" type="number" min="5" placeholder="0" value="${uStarBet || ''}" oninput="uStarBet=Math.max(0,Number(this.value));uTgt=null;renderUpg()">`; bet = uStarBet; }
+      const validTargets = bet > 0 ? ITEMS.filter(it => it.price > bet).sort((a,b) => a.price - b.price) : [];
+      if (uTgt && !validTargets.some(x => x.id === uTgt)) uTgt = null;
+      document.getElementById("u-tgt").innerHTML = bet > 0 ? (validTargets.map(it => `<div class="mini-card ${it.id === uTgt ? 'sel' : ''}" onclick="uTgt='${it.id}';renderUpg()">${modelHtml(it)}${pricePill(it)}</div>`).join("") || "<div class='empty-hint'>Нет подарков дороже этой ставки</div>") : "<div class='empty-hint'>Сначала выбери ставку выше ☝️</div>";
+      const tIt = uTgt ? getIt(uTgt) : null; tBox.classList.toggle("filled", !!tIt); tBox.innerHTML = tIt ? `${modelHtml(tIt)}${pricePill(tIt)}` : "2. Цель";
       calcUpg(bet);
     }
-    function calcUpg(b) {
-      const bet = b !== undefined ? b : (upgMode === "stars" ? uStarBet : (getIt(st.inv.find(x => x.uid === uSrc)?.id)?.price || 0)), tIt = uTgt ? getIt(uTgt) : null, btn = document.getElementById("u-btn"), arc = document.getElementById("win-arc");
+    function calcUpg(bet) {
+      const tIt = uTgt ? getIt(uTgt) : null, btn = document.getElementById("u-btn"), arc = document.getElementById("win-arc");
       if (bet > 0 && tIt && tIt.price > bet) { const ch = Math.max(1, Math.min(80, (bet / tIt.price) * 85)); arc.setAttribute("stroke-dasharray", `${(ch / 100) * 528} 528`); document.getElementById("u-chance").textContent = ch.toFixed(1) + "%"; document.getElementById("u-mult").textContent = `×${(tIt.price / bet).toFixed(2)}`; btn.disabled = false; btn.dataset.ch = ch; btn.dataset.bet = bet; btn.textContent = `Улучшить (${ch.toFixed(1)}%)`; }
-      else { arc.setAttribute("stroke-dasharray", "0 528"); document.getElementById("u-chance").textContent = "0.0%"; document.getElementById("u-mult").textContent = "×0.00"; btn.disabled = true; btn.textContent = "Цель должна быть дороже"; }
+      else { arc.setAttribute("stroke-dasharray", "0 528"); document.getElementById("u-chance").textContent = "0.0%"; document.getElementById("u-mult").textContent = "×0.00"; btn.disabled = true; btn.textContent = bet > 0 ? "Выбери цель" : "Выбери ставку"; }
     }
     function runUpgrade() {
       if (upgBusy) return; const btn = document.getElementById("u-btn"), ch = parseFloat(btn.dataset.ch || "0"), bet = parseFloat(btn.dataset.bet || "0");
