@@ -403,7 +403,6 @@
       return `<img src="${url}" class="${cls}" loading="lazy" onerror="onImgErr(this)">`;
     }
 
-    // ОФИЦИАЛЬНЫЕ ПОДАРКИ TELEGRAM (БЕЗ НФТ И ION GEM; ЗА 100 ★ ТОЛЬКО АЛМАЗ, КОЛЬЦО И КУБОК)
     const GIFTS = [
       { id: 'bear', name: 'Teddy Bear', img: `${TG_CDN}/originals/5170233102089322756/Original.png`, price: 15 },
       { id: 'heart', name: 'Heart Box', img: `${TG_CDN}/originals/5170145012310081615/Original.png`, price: 15 },
@@ -425,7 +424,7 @@
       { id: 'lux', badge: 'RARE', name: 'Люкс Бокс', img: `${TG_CDN}/models/Astral%20Shard/png/Original.png`, price: 160, drops: ['bouquet', 'rocket', 'ring', 'trophy', 'diamond'] },
       { id: 'market', badge: 'VIP', name: 'Маркет Дроп', img: `${TG_CDN}/models/Loot%20Bag/png/Original.png`, price: 350, drops: ['diamond', 'ring', 'trophy'] }
     ];
-    let state = JSON.parse(localStorage.getItem('vexis_v5')) || {
+    let state = JSON.parse(localStorage.getItem('vexis_v6')) || {
       balance: 150,
       inventory: [],
       claimedIds: []
@@ -445,7 +444,7 @@
     })();
 
     function save() {
-      localStorage.setItem('vexis_v5', JSON.stringify(state));
+      localStorage.setItem('vexis_v6', JSON.stringify(state));
       document.getElementById('bal-val').innerText = state.balance;
     }
 
@@ -565,7 +564,7 @@
 
       lastWon = [];
       const winIndex = 36;
-      const itemStep = 102;
+      const itemStep = 102; // 92px карточка + 10px отступ
 
       for (let r = 0; r < mult; r++) {
         const wonGift = pickRandomDrop(activeCase);
@@ -582,9 +581,10 @@
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            const jitter = (Math.random() - 0.5) * 44;
-            const offset = -(winIndex * itemStep + 46 + jitter);
-            track.style.transition = `transform ${3.2 + r * 0.25}s cubic-bezier(0.1, 0.85, 0.18, 1)`;
+            // Случайный сдвиг от -42px до +42px внутри карточки (эффект недокрута / перекрута)
+            const randomEdgeOffset = (Math.random() * 84) - 42;
+            const offset = -(winIndex * itemStep + 46 + randomEdgeOffset);
+            track.style.transition = `transform ${3.3 + r * 0.25}s cubic-bezier(0.08, 0.88, 0.16, 1)`;
             track.style.transform = `translateX(${offset}px)`;
           });
         });
@@ -594,7 +594,7 @@
         spinning = false;
         document.getElementById('btn-spin').disabled = false;
         showWinModal();
-      }, 3500 + (mult - 1) * 250);
+      }, 3600 + (mult - 1) * 250);
     }
 
     function showWinModal() {
