@@ -164,7 +164,6 @@
         <div class="items-grid" id="room-drops"></div>
       </div>
     </div>
-
     <div id="tab-upgrade" class="tab">
       <div class="section-head" id="lbl-upg-head">⚡ Апгрейд подарков</div>
       <div class="upg-box" id="upg-arena-box">
@@ -232,7 +231,6 @@
       <div id="inv-grid"></div>
     </div>
   </div>
-
   <nav>
     <button class="nav-btn active" onclick="goTab('cases', this)">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.18A3 3 0 0 0 15 3c-1.3 0-2.4.84-2.82 2h-.36A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 1-1zm-6 0a1 1 0 0 1 1 1v1H8a1 1 0 1 1 0-2h1zm-5 4h7v2H4V9zm2 4h5v6H6v-6zm12 6h-5v-6h5v6zm2-8h-7V9h7v2z"/></svg>
@@ -299,7 +297,6 @@
       if (url === 'STAR') return STAR_SVG;
       return '<img src="' + url + '" class="' + cls + '" loading="lazy" onerror="onImgErr(this)">';
     }
-
     const GIFTS = [
       { id: 'stars1_5', name: '1–5 ★', label: '1–5', img: 'STAR', price: 3, minStars: 1, maxStars: 5, isStars: true, rarity: 'gray' },
       { id: 'bear', name: 'Teddy Bear', img: TG_CDN + '/originals/5170233102089322756/Original.png', price: 15, rarity: 'gray' },
@@ -843,6 +840,7 @@
     }
 
     function spinUpgrade() {
+      if (upgMode === 'inv' && (selInvIdx === null || !state.inventory[selInvIdx])) return;
       const bet = getBetAmount();
       if (!bet || (!upgMult && !selTarget) || upgSpinning) return;
 
