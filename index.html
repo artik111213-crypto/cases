@@ -60,7 +60,7 @@
     .mult-btn.active { background: var(--blue-grad); color: #fff; border-color: transparent; }
     .fast-btn { padding: 0 11px; height: 44px; background: var(--card); border: 1px solid var(--border-light); color: var(--muted); border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
     .fast-btn.active { background: rgba(251, 191, 36, 0.18); color: var(--gold); border-color: rgba(251, 191, 36, 0.55); }
-    .btn-primary { flex: 1; min-width: 120px; background: var(--blue-grad); color: #fff; border: none; border-radius: 14px; padding: 13px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 18px var(--blue-glow); }
+    .btn-primary { flex: 1; min-width: 110px; background: var(--blue-grad); color: #fff; border: none; border-radius: 14px; padding: 13px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 18px var(--blue-glow); }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
     .items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .item-card { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; }
@@ -94,7 +94,7 @@
     .slot-badge { position: absolute; top: 6px; right: 6px; background: #2563eb; color: #fff; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 7px; }
     .upg-arrow-mid { width: 30px; height: 30px; border-radius: 50%; background: var(--card-inner); border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center; color: #60a5fa; font-size: 14px; font-weight: 900; }
     .bet-input-row { display: flex; gap: 8px; margin-bottom: 8px; }
-    .bet-input { flex: 1; background: var(--card-inner); border: 1px solid var(--border-light); border-radius: 12px; padding: 10px 12px; color: var(--gold); font-size: 14px; font-weight: 800; outline: none; text-align: center; }
+    .bet-input { flex: 1; min-width: 0; width: 100%; background: var(--card-inner); border: 1px solid var(--border-light); border-radius: 12px; padding: 10px 12px; color: var(--gold); font-size: 14px; font-weight: 800; outline: none; text-align: center; }
     .quick-bets { display: flex; gap: 6px; margin-bottom: 10px; }
     .q-btn { flex: 1; padding: 9px 4px; background: var(--card-inner); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 11px; font-weight: 800; cursor: pointer; }
     .q-btn.x-btn { border-color: rgba(59, 130, 246, 0.45); color: #60a5fa; }
@@ -184,14 +184,20 @@
       <div id="upg-targets-list"></div>
     </div>
     <div id="tab-arena" class="tab">
-      <div class="section-head">⚔️ Общая Арена (Джекпот)</div>
+      <div class="section-head">⚔️ Общая Арена</div>
       <div class="upg-box" style="text-align:center;">
-        <div style="font-size:11px;color:var(--muted);font-weight:800;">ОБЩИЙ БАНК ИГРОКОВ</div>
-        <div style="font-size:34px;font-weight:900;color:var(--gold);margin:6px 0;">★ <span id="arena-pot">0</span></div>
-        <div id="arena-status" style="font-size:12px;color:#60a5fa;font-weight:800;margin-bottom:14px;">Ожидание игроков (минимум 2 ставки)...</div>
+        <div class="wheel-stage" style="margin:0 auto 14px;">
+          <svg id="arena-wheel-svg" class="wheel-svg" viewBox="0 0 200 200"></svg>
+          <div class="wheel-inner">
+            <div class="chance-lbl">ОБЩИЙ БАНК</div>
+            <div class="chance-big" style="font-size:26px;">★ <span id="arena-pot">0</span></div>
+            <div id="arena-timer" class="chance-mult" style="margin-top:4px;">Сделай ставку</div>
+          </div>
+          <div class="wheel-spinner" id="arena-spinner" style="transition: transform 4.5s cubic-bezier(0.12, 0.85, 0.18, 1);"><div class="wheel-arrow"></div></div>
+        </div>
         <div class="bet-input-row">
-          <input type="number" id="arena-bet-input" class="bet-input" min="10" value="25" placeholder="Ставка в ★ (от 10)"/>
-          <button class="btn-primary" style="flex:0 0 auto;" onclick="joinArena()">Поставить ★</button>
+          <input type="number" id="arena-bet-input" class="bet-input" min="10" value="25" placeholder="Ставка в ★"/>
+          <button class="btn-primary" style="flex:0 0 auto;min-width:110px;" onclick="joinArena()">Поставить ★</button>
         </div>
         <div class="quick-bets">
           <button class="q-btn" onclick="document.getElementById('arena-bet-input').value=10">10 ★</button>
@@ -200,7 +206,7 @@
           <button class="q-btn" onclick="document.getElementById('arena-bet-input').value=state.balance">MAX</button>
         </div>
       </div>
-      <div class="sub-label">УЧАСТНИКИ ТЕКУЩЕГО РАУНДА</div>
+      <div class="sub-label">УЧАСТНИКИ РАУНДА</div>
       <div id="arena-players-list"></div>
     </div>
     <div id="tab-inv" class="tab">
@@ -227,13 +233,19 @@
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
-    const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
+    const TG_CDN = 'https://changes.tg';
     const STAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>';
+
     function onImgErr(el) {
-      if (!el.dataset.triedOrig && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) { el.dataset.triedOrig = '1'; el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png'); return; }
-      if (!el.dataset.triedBase) { el.dataset.triedBase = '1'; el.src = TG_CDN + '/originals/5170250947678437525/Original.png'; }
+      if (!el.dataset.triedOrig && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
+        el.dataset.triedOrig = '1'; el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png'); return;
+      }
+      if (!el.dataset.triedBase) {
+        el.dataset.triedBase = '1'; el.src = TG_CDN + '/originals/5170250947678437525/Original.png';
+      }
     }
     const giftImg = (url, cls = '', alt = '') => url === 'STAR' ? STAR_SVG : '<img src="' + url + '" alt="' + alt + '" class="' + cls + '" loading="lazy" onerror="onImgErr(this)">';
+
     const GIFTS = [
       { id: 'stars1_5', nameRu: '1–5 ★', nameEn: '1–5 ★', label: '1–5', img: 'STAR', price: 3, minStars: 1, maxStars: 5, isStars: true, rarity: 'gray' },
       { id: 'bear', nameRu: 'Плюшевый мишка', nameEn: 'Teddy Bear', img: TG_CDN + '/originals/5170233102089322756/Original.png', price: 15, rarity: 'gray' },
@@ -263,8 +275,8 @@
       { id: 'nft_valentine', nameRu: 'Валентинка • Рубин', nameEn: 'Valentine Box • Ruby', img: TG_CDN + '/models/Valentine%20Box/png/Ruby.png', price: 1068, rarity: 'purple' },
       { id: 'nft_trapped', nameRu: 'Сердце в клетке', nameEn: 'Trapped Heart • Crystal', img: TG_CDN + '/models/Trapped%20Heart/png/Crystal.png', price: 1621, rarity: 'purple' },
       { id: 'nft_candle', nameRu: 'Свеча • Золото', nameEn: 'B-Day Candle • Gold', img: TG_CDN + '/models/B-Day%20Candle/png/Gold.png', price: 538, rarity: 'blue' },
-      { id: 'nft_candycane', nameRu: 'Трость • Мята', nameEn: 'Candy Cane • Peppermint', img: TG_CDN + '/models/Candy%20Cane/png/Peppermint.png', price: 598, rarity: 'blue' },
-      { id: 'nft_snake', nameRu: 'Змея • Изумруд', nameEn: 'Snake Box • Emerald', img: TG_CDN + '/models/Snake%20Box/png/Emerald.png', price: 494, rarity: 'blue' },
+      { id: 'nft_candycane', nameRu: 'Трость • Мята', nameEn: 'Candy Cane • Peppermint', img: TG_CDN + '/models/Candy%20Cane/png/Peppermint.png', price: 598, rarity: 'blue' }
+      ,{ id: 'nft_snake', nameRu: 'Змея • Изумруд', nameEn: 'Snake Box • Emerald', img: TG_CDN + '/models/Snake%20Box/png/Emerald.png', price: 494, rarity: 'blue' },
       { id: 'nft_jester', nameRu: 'Шут • Арлекин', nameEn: 'Jester Hat • Harlequin', img: TG_CDN + '/models/Jester%20Hat/png/Harlequin.png', price: 549, rarity: 'blue' },
       { id: 'nft_berry', nameRu: 'Ягоды • Полночь', nameEn: 'Berry Box • Midnight', img: TG_CDN + '/models/Berry%20Box/png/Midnight.png', price: 1081, rarity: 'purple' },
       { id: 'nft_heels', nameRu: 'Туфли • Звёздный свет', nameEn: 'Sky Stilettos • Starlight', img: TG_CDN + '/models/Sky%20Stilettos/png/Starlight.png', price: 3897, rarity: 'purple' },
@@ -298,8 +310,10 @@
       { id: 'nft_berry2', nameRu: 'Ягоды • Тьма', nameEn: 'Berry Box • Dark', img: TG_CDN + '/models/Berry%20Box/png/Dark.png', price: 1674, rarity: 'purple' },
       { id: 'nft_cap', nameRu: 'Кепка Дурова', nameEn: "Durov's Cap", img: TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png', price: 85273, rarity: 'purple' }
     ];
+
     const RARITY_ORDER = { purple: 1, blue: 2, gray: 3 };
     const sortByColorAndPrice = list => list.slice().sort((a, b) => ((RARITY_ORDER[a.rarity] || 3) - (RARITY_ORDER[b.rarity] || 3)) || (b.price - a.price));
+
     const CASES = [
       { id: 'c1', badgeRu: 'СТАРТ', badgeEn: 'START', nameRu: 'Стартовый бокс', nameEn: 'Starter Box', price: 15, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_vice', 'nft_ramen', 'nft_swag', 'nft_key', 'nft_chimp', 'nft_hat'] },
       { id: 'c3', badgeRu: 'ЛЮБОВЬ', badgeEn: 'LOVE', nameRu: 'Романтик Сет', nameEn: 'Romantic Set', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_hypno', 'nft_valentine', 'nft_trapped'] },
@@ -313,16 +327,50 @@
       { id: 'c10', badgeRu: 'ВИП', badgeEn: 'VIP', nameRu: 'Чёрный бархат', nameEn: 'Black Velvet', price: 100, drops: ['rocket', 'cake', 'trophy', 'diamond', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'] }
     ];
     const I18N = {
-      ru: { casesHead: '🎁 Подарки и кейсы', back: '← Назад', fast: '⚡ Фаст', fastOn: '⚡ Фаст-режим включён', fastOff: '🐢 Обычная прокрутка', demo: '🎮 Демо', demoOn: '🎮 Демо-режим включён (бесплатно)', demoOff: '💎 Обычный режим', demoSpin: 'Демо-открытие (0 ★)', demoWonTag: 'Демо-выигрыш не сохраняется в инвентарь', openFor: 'Открыть за ★', canDrop: 'ЧТО МОЖЕТ ВЫПАСТЬ', upgHead: '⚡ Апгрейд подарков', fromInv: '🎒 Из инвентаря', fromBal: '★ Звёздами с баланса', chance: 'ШАНС', slotGift: '1. Подарок', slotBet: '1. Ставка', slotTarget: '2. Цель', betPlaceholder: 'Введи свою ставку в ★', pickBet: 'Выбери ставку', pickTarget: 'Выбери цель или ×2/×4/×8', upgFor: 'Апгрейд за', step1Inv: '1. Выбери подарок из инвентаря:', step2Targets: '2. Или выбери конкретный подарок-цель:', emptyInv: 'В инвентаре нет подарков', pickBetFirst: 'Сначала выбери ставку выше ☝️', noTargets: 'Нет целей дороже вашей ставки', invHead: '🎒 Мои подарки', sellAll: 'Продать всё', withdrawTitle: '💸 Вывод звёзд (от 100 ★)', withdrawDesc: 'Укажи сумму вывода — заявка уйдёт админу в Telegram.', withdrawBtn: 'Вывести', invEmptyBig: 'Инвентарь пуст. Откройте кейс!', sellBtn: 'Продать', navCases: 'Кейсы', navUpg: 'Апгрейд', navInv: 'Инвентарь', topupTitle: 'Пополнение ★', topupDesc: 'Оплата через официальные Telegram Stars (мин. 10 ★)', close: 'Закрыть', payTg: 'Оплатить в TG', winTitle: '🎉 ВЫ ВЫИГРАЛИ!', claim: 'Забрать', sellFor: 'Продать за ★', great: 'Отлично', noStars: 'Недостаточно звёзд!', maxBal: 'Максимум равен вашему балансу!', upgWin: '🎉 Успех! Получен', upgLose: '💥 Не повезло! Ставка сгорела', soldFor: 'Продано за ★', soldAllFor: 'Продано всё за ★', invEmptyToast: 'Инвентарь пуст', minTopup: 'Минимум 10 ★', minWithdraw: 'Вывод доступен от 100 ★!', starsWord: 'звёзд', addedStars: '🎉 Зачислено +{n} ★ от бота!', claimedToast: 'Подарки добавлены в инвентарь!', wModalTitle: '💸 Вывод звёзд', wModalDesc: 'Введи сумму звёзд для вывода (минимум 100 ★)', wModalSend: 'Отправить заявку', withdrawSentToast: 'Заявка создана и отправлена на вывод, ожидайте!' },
-      en: { casesHead: '🎁 Gifts & Cases', back: '← Back', fast: '⚡ Fast', fastOn: '⚡ Fast mode enabled', fastOff: '🐢 Normal spin', demo: '🎮 Demo', demoOn: '🎮 Demo mode enabled (free)', demoOff: '💎 Normal mode', demoSpin: 'Demo Spin (0 ★)', demoWonTag: 'Demo drop is not saved to inventory', openFor: 'Open for ★', canDrop: 'POSSIBLE DROPS', upgHead: '⚡ Gift Upgrader', fromInv: '🎒 From Inventory', fromBal: '★ Balance Stars', chance: 'CHANCE', slotGift: '1. Gift', slotBet: '1. Bet', slotTarget: '2. Target', betPlaceholder: 'Enter your bet in ★', pickBet: 'Select a bet', pickTarget: 'Select target or ×2/×4/×8', upgFor: 'Upgrade for', step1Inv: '1. Pick a gift from inventory:', step2Targets: '2. Or pick a specific target gift:', emptyInv: 'No gifts in inventory', pickBetFirst: 'Select your bet above first ☝️', noTargets: 'No targets more expensive than your bet', invHead: '🎒 My Gifts', sellAll: 'Sell all', withdrawTitle: '💸 Withdraw Stars (from 100 ★)', withdrawDesc: 'Enter amount — request will be sent to admin in Telegram.', withdrawBtn: 'Withdraw', invEmptyBig: 'Inventory is empty. Open a case!', sellBtn: 'Sell', navCases: 'Cases', navUpg: 'Upgrade', navInv: 'Inventory', topupTitle: 'Top Up ★', topupDesc: 'Pay via official Telegram Stars (min. 10 ★)', close: 'Close', payTg: 'Pay in TG', winTitle: '🎉 YOU WON!', claim: 'Claim', sellFor: 'Sell for ★', great: 'Awesome', noStars: 'Not enough stars!', maxBal: 'Maximum equals your balance!', upgWin: '🎉 Success! You got', upgLose: '💥 Bad luck! Bet burned', soldFor: 'Sold for ★', soldAllFor: 'Sold all for ★', invEmptyToast: 'Inventory is empty', minTopup: 'Minimum 10 ★', minWithdraw: 'Withdrawal available from 100 ★!', starsWord: 'stars', addedStars: '🎉 Credited +{n} ★ from bot!', claimedToast: 'Gifts added to inventory!', wModalTitle: '💸 Withdraw Stars', wModalDesc: 'Enter amount to withdraw (minimum 100 ★)', wModalSend: 'Send Request', withdrawSentToast: 'Withdrawal request created and sent, please wait!' }
+      ru: {
+        casesHead: '🎁 Подарки и кейсы', back: '← Назад', fast: '⚡ Фаст', fastOn: '⚡ Фаст-режим включён', fastOff: '🐢 Обычная прокрутка',
+        demo: '🎮 Демо', demoOn: '🎮 Демо-режим включён (бесплатно)', demoOff: '💎 Обычный режим', demoSpin: 'Демо-открытие (0 ★)', demoWonTag: 'Демо-выигрыш не сохраняется в инвентарь',
+        openFor: 'Открыть за ★', canDrop: 'ЧТО МОЖЕТ ВЫПАСТЬ', upgHead: '⚡ Апгрейд подарков', fromInv: '🎒 Из инвентаря', fromBal: '★ Звёздами с баланса',
+        chance: 'ШАНС', slotGift: '1. Подарок', slotBet: '1. Ставка', slotTarget: '2. Цель', betPlaceholder: 'Введи свою ставку в ★',
+        pickBet: 'Выбери ставку', pickTarget: 'Выбери цель или ×2/×4/×8', upgFor: 'Апгрейд за', step1Inv: '1. Выбери подарок из инвентаря:',
+        step2Targets: '2. Или выбери конкретный подарок-цель:', emptyInv: 'В инвентаре нет подарков', pickBetFirst: 'Сначала выбери ставку выше ☝️',
+        noTargets: 'Нет целей дороже вашей ставки', invHead: '🎒 Мои подарки', sellAll: 'Продать всё', withdrawTitle: '💸 Вывод звёзд (от 100 ★)',
+        withdrawDesc: 'Укажи сумму вывода — заявка уйдёт админу в Telegram.', withdrawBtn: 'Вывести', invEmptyBig: 'Инвентарь пуст. Откройте кейс!',
+        sellBtn: 'Продать', navCases: 'Кейсы', navUpg: 'Апгрейд', navInv: 'Инвентарь', topupTitle: 'Пополнение ★',
+        topupDesc: 'Оплата через официальные Telegram Stars (мин. 10 ★)', close: 'Закрыть', payTg: 'Оплатить в TG', winTitle: '🎉 ВЫ ВЫИГРАЛИ!',
+        claim: 'Забрать', sellFor: 'Продать за ★', great: 'Отлично', noStars: 'Недостаточно звёзд!', maxBal: 'Максимум равен вашему балансу!',
+        upgWin: '🎉 Успех! Получен', upgLose: '💥 Не повезло! Ставка сгорела', soldFor: 'Продано за ★', soldAllFor: 'Продано всё за ★',
+        invEmptyToast: 'Инвентарь пуст', minTopup: 'Минимум 10 ★', minWithdraw: 'Вывод доступен от 100 ★!', starsWord: 'звёзд',
+        addedStars: '🎉 Зачислено +{n} ★ от бота!', claimedToast: 'Подарки добавлены в инвентарь!',
+        wModalTitle: '💸 Вывод звёзд', wModalDesc: 'Введи сумму звёзд для вывода (минимум 100 ★)', wModalSend: 'Отправить заявку',
+        withdrawSentToast: 'Заявка создана и отправлена на вывод, ожидайте!'
+      },
+      en: {
+        casesHead: '🎁 Gifts & Cases', back: '← Back', fast: '⚡ Fast', fastOn: '⚡ Fast mode enabled', fastOff: '🐢 Normal spin',
+        demo: '🎮 Demo', demoOn: '🎮 Demo mode enabled (free)', demoOff: '💎 Normal mode', demoSpin: 'Demo Spin (0 ★)', demoWonTag: 'Demo drop is not saved to inventory',
+        openFor: 'Open for ★', canDrop: 'POSSIBLE DROPS', upgHead: '⚡ Gift Upgrader', fromInv: '🎒 From Inventory', fromBal: '★ Balance Stars',
+        chance: 'CHANCE', slotGift: '1. Gift', slotBet: '1. Bet', slotTarget: '2. Target', betPlaceholder: 'Enter your bet in ★',
+        pickBet: 'Select a bet', pickTarget: 'Select target or ×2/×4/×8', upgFor: 'Upgrade for', step1Inv: '1. Pick a gift from inventory:',
+        step2Targets: '2. Or pick a specific target gift:', emptyInv: 'No gifts in inventory', pickBetFirst: 'Select your bet above first ☝️',
+        noTargets: 'No targets more expensive than your bet', invHead: '🎒 My Gifts', sellAll: 'Sell all', withdrawTitle: '💸 Withdraw Stars (from 100 ★)',
+        withdrawDesc: 'Enter amount — request will be sent to admin in Telegram.', withdrawBtn: 'Withdraw', invEmptyBig: 'Inventory is empty. Open a case!',
+        sellBtn: 'Sell', navCases: 'Cases', navUpg: 'Upgrade', navInv: 'Inventory', topupTitle: 'Top Up ★',
+        topupDesc: 'Pay via official Telegram Stars (min. 10 ★)', close: 'Close', payTg: 'Pay in TG', winTitle: '🎉 YOU WON!',
+        claim: 'Claim', sellFor: 'Sell for ★', great: 'Awesome', noStars: 'Not enough stars!', maxBal: 'Maximum equals your balance!',
+        upgWin: '🎉 Success! You got', upgLose: '💥 Bad luck! Bet burned', soldFor: 'Sold for ★', soldAllFor: 'Sold all for ★',
+        invEmptyToast: 'Inventory is empty', minTopup: 'Minimum 10 ★', minWithdraw: 'Withdrawal available from 100 ★!', starsWord: 'stars',
+        addedStars: '🎉 Credited +{n} ★ from bot!', claimedToast: 'Gifts added to inventory!',
+        wModalTitle: '💸 Withdraw Stars', wModalDesc: 'Enter amount to withdraw (minimum 100 ★)', wModalSend: 'Send Request',
+        withdrawSentToast: 'Withdrawal request created and sent, please wait!'
+      }
     };
-    let state = JSON.parse(localStorage.getItem('vexis_v43')) || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
+
+    let state = { balance: 0, inventory: [], claimedIds: [], lang: localStorage.getItem('vexis_lang') || 'ru' };
     const t = k => (I18N[state.lang] || I18N.ru)[k] || k;
     const caseTitle = c => state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn);
     const caseBadge = c => state.lang === 'en' ? (c.badgeEn || c.badgeRu) : (c.badgeRu || c.badgeEn);
     const giftName = g => state.lang === 'en' ? (g.nameEn || g.nameRu || g.name) : (g.nameRu || g.nameEn || g.name);
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
-    function save() { localStorage.setItem('vexis_v43', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) { const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = 'none', 2800); }
     function applyLang() {
       document.getElementById('lang-btn').innerText = '🌐 ' + state.lang.toUpperCase();
@@ -332,14 +380,6 @@
       renderCases(); if (activeCase) { document.getElementById('room-title').innerText = caseTitle(activeCase); renderRoomDrops(); updateSpinBtn(); }
       renderUpgrade(); renderInv();
     }
-    (function checkUrlStars() {
-      const params = new URLSearchParams(window.location.search), add = parseInt(params.get('add'), 10), addId = params.get('add_id');
-      if (add > 0 && addId && !state.claimedIds.includes(addId)) {
-        state.balance += add; state.claimedIds.push(addId); save();
-        setTimeout(() => toast(t('addedStars').replace('{n}', add)), 300);
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
-    })();
     function goTab(name, btn) {
       if (spinning || upgSpinning) return;
       document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
@@ -347,6 +387,7 @@
       document.getElementById('tab-' + name).classList.add('active'); btn.classList.add('active');
       if (name === 'upgrade') renderUpgrade(); if (name === 'inv') renderInv(); if (name === 'arena') loadArena();
     }
+
     let activeCase = null, mult = 1, fastMode = false, demoMode = false, spinning = false, lastWon = [];
     const COVERS = { c1: 'Top%20Hat/png/Velvet.png', c3: 'Trapped%20Heart/png/Crystal.png', c4: 'B-Day%20Candle/png/Gold.png', c2: 'Input%20Key/png/Cyber.png', c7: 'Spring%20Basket/png/Meadow.png', c5: 'Sky%20Stilettos/png/Starlight.png', c6: 'Swiss%20Watch/png/Matrix.png', c8: 'Mad%20Pumpkin/png/Ghost.png', c9: 'Low%20Rider/png/Midnight.png', c10: "Durov's%20Cap/png/Monochrome.png" };
     function renderCases() {
@@ -421,45 +462,75 @@
       const giftsOnly = lastWon.filter(g => !g.isStars), autoStars = lastWon.filter(g => g.isStars).reduce((s, g) => s + g.price, 0), sellTot = giftsOnly.reduce((s, g) => s + g.price, 0);
       document.getElementById('win-preview').innerHTML = lastWon.map((g, i) => '<div class="win-box" style="animation-delay:' + (i * 0.08) + 's;">' + giftImg(g.img, 'win-card-img') + '<div style="font-size:12px;font-weight:800;">' + (g.isStars ? ('+' + g.price + ' ★') : giftName(g)) + '</div><div style="font-size:12px;color:var(--gold);font-weight:900;">★ ' + g.price + '</div></div>').join('');
       const act = document.getElementById('win-actions');
-      if (demoMode) { lastWon = []; act.innerHTML = '<div style="width:100%;"><div style="font-size:11px;color:var(--muted);margin-bottom:10px;">' + t('demoWonTag') + '</div><button class="btn-primary" style="width:100%;" onclick="closeModal(\'modal-win\')">' + t('great') + '</button></div>'; return openModal('modal-win'); }
-
+      if (demoMode) {
+        lastWon = [];
+        act.innerHTML = '<div style="width:100%;"><div style="font-size:11px;color:var(--muted);margin-bottom:10px;">' + t('demoWonTag') + '</div><button class="btn-primary" style="width:100%;" onclick="closeModal(\'modal-win\')">' + t('great') + '</button></div>';
+        return openModal('modal-win');
+      }
       lastWon.forEach(item => pushLiveFeed(item));
       if (autoStars > 0) { state.balance += autoStars; save(); }
-      if (!giftsOnly.length) { lastWon = []; act.innerHTML = '<button class="btn-primary" onclick="closeModal(\'modal-win\')">' + t('great') + ' (+' + autoStars + ' ★)</button>'; }
-      else { lastWon = giftsOnly; act.innerHTML = '<button class="btn-sec" onclick="claimWin()">' + t('claim') + '</button><button class="btn-primary" onclick="sellWin()">' + t('sellFor') + ' ' + sellTot + '</button>'; }
+      if (!giftsOnly.length) {
+        lastWon = [];
+        act.innerHTML = '<button class="btn-primary" onclick="closeModal(\'modal-win\')">' + t('great') + ' (+' + autoStars + ' ★)</button>';
+      } else {
+        lastWon = giftsOnly;
+        act.innerHTML = '<button class="btn-sec" onclick="claimWin()">' + t('claim') + '</button><button class="btn-primary" onclick="sellWin()">' + t('sellFor') + ' ' + sellTot + '</button>';
+      }
       openModal('modal-win');
     }
+
     function claimWin() { state.inventory.push(...lastWon); lastWon = []; save(); closeModal('modal-win'); toast(t('claimedToast')); }
     function sellWin() { const tot = lastWon.reduce((s, g) => s + g.price, 0); state.balance += tot; lastWon = []; save(); closeModal('modal-win'); toast(t('soldFor') + ' ' + tot); }
     let upgMode = 'inv', selInvIdx = null, selBalBet = 0, selTarget = null, upgMult = null, upgSpinning = false, currentWheelDeg = 0;
     const updateXBtns = () => [2, 4, 8].forEach(m => document.getElementById('xbtn-' + m).classList.toggle('active', upgMult === m));
+
     function setUpgMode(m) {
-      if (upgSpinning) return; upgMode = m; selInvIdx = null; selBalBet = 0; selTarget = null; upgMult = null;
-      document.getElementById('custom-bal-bet').value = ''; document.getElementById('utab-inv').classList.toggle('active', m === 'inv'); document.getElementById('utab-bal').classList.toggle('active', m === 'bal');
-      document.getElementById('upg-inv-block').style.display = m === 'inv' ? 'block' : 'none'; document.getElementById('bal-quick-wrap').style.display = m === 'bal' ? 'block' : 'none';
+      if (upgSpinning) return;
+      upgMode = m; selInvIdx = null; selBalBet = 0; selTarget = null; upgMult = null;
+      document.getElementById('custom-bal-bet').value = '';
+      document.getElementById('utab-inv').classList.toggle('active', m === 'inv');
+      document.getElementById('utab-bal').classList.toggle('active', m === 'bal');
+      document.getElementById('upg-inv-block').style.display = m === 'inv' ? 'block' : 'none';
+      document.getElementById('bal-quick-wrap').style.display = m === 'bal' ? 'block' : 'none';
       updateXBtns(); renderUpgrade();
     }
+
     function onCustomBetInput(val) {
-      if (upgSpinning) return; let n = parseInt(val, 10);
-      if (isNaN(n) || n <= 0) selBalBet = 0; else { if (n > state.balance) { n = state.balance; document.getElementById('custom-bal-bet').value = n || ''; toast(t('maxBal')); } selBalBet = n; }
-      if (selTarget && selTarget.price <= selBalBet) selTarget = null; renderUpgrade();
+      if (upgSpinning) return;
+      let n = parseInt(val, 10);
+      if (isNaN(n) || n <= 0) selBalBet = 0;
+      else {
+        if (n > state.balance) { n = state.balance; document.getElementById('custom-bal-bet').value = n || ''; toast(t('maxBal')); }
+        selBalBet = n;
+      }
+      if (selTarget && selTarget.price <= selBalBet) selTarget = null;
+      renderUpgrade();
     }
+
     function setBalBet(v) {
       if (upgSpinning) return;
-      if (v === 'max') selBalBet = state.balance; else { if (state.balance < v) return toast(t('noStars')); selBalBet = v; }
-      document.getElementById('custom-bal-bet').value = selBalBet || ''; if (selTarget && selTarget.price <= selBalBet) selTarget = null; renderUpgrade();
-
+      if (v === 'max') selBalBet = state.balance;
+      else { if (state.balance < v) return toast(t('noStars')); selBalBet = v; }
+      document.getElementById('custom-bal-bet').value = selBalBet || '';
+      if (selTarget && selTarget.price <= selBalBet) selTarget = null;
+      renderUpgrade();
     }
+
     function toggleUpgMult(m) { if (!upgSpinning) { upgMult = (upgMult === m) ? null : m; if (upgMult) selTarget = null; updateXBtns(); renderUpgrade(); } }
     function pickUpgInv(idx) { if (!upgSpinning) { selInvIdx = idx; selTarget = null; renderUpgrade(); } }
     function pickUpgTarget(id) { if (!upgSpinning) { upgMult = null; updateXBtns(); selTarget = GIFTS.find(g => g.id === id); renderUpgrade(); } }
     const getBetAmount = () => (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx].price : (upgMode === 'bal' ? selBalBet : 0);
+
     function getUniqueTargets(bet) {
       const ord = { gray: 1, blue: 2, purple: 3 }, seen = new Set();
       return GIFTS.filter(g => !g.isStars && g.price > bet).sort((a, b) => ((ord[a.rarity] || 1) - (ord[b.rarity] || 1)) || (a.price - b.price)).filter(g => {
-        const k = (g.nameEn || g.nameRu || '').split('•')[0].trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true;
+        const k = (g.nameEn || g.nameRu || '').split('•')[0].trim().toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
       });
     }
+
     function renderUpgrade() {
       const bet = getBetAmount(), left = document.getElementById('slot-left'), right = document.getElementById('slot-right'), cur = (upgMode === 'inv' && selInvIdx !== null) ? state.inventory[selInvIdx] : null;
       left.className = (cur || (upgMode === 'bal' && selBalBet > 0)) ? 'upg-slot filled' : 'upg-slot';
@@ -471,16 +542,21 @@
         const chance = upgMult ? (100 / upgMult) : Math.min(85, (bet / selTarget.price) * 94), mv = upgMult ? upgMult.toFixed(2) : (selTarget.price / bet).toFixed(2);
         document.getElementById('upg-chance').innerText = chance.toFixed(1) + '%'; document.getElementById('upg-mult').innerText = '×' + mv;
         prog.style.strokeDashoffset = circ - (chance / 100) * circ; btn.disabled = false; btn.innerText = t('upgFor') + ' ' + bet + ' ★';
-      } else { document.getElementById('upg-chance').innerText = '0.0%'; document.getElementById('upg-mult').innerText = '×0.00'; prog.style.strokeDashoffset = circ; btn.disabled = true; btn.innerText = bet > 0 ? t('pickTarget') : t('pickBet'); }
+      } else {
+        document.getElementById('upg-chance').innerText = '0.0%'; document.getElementById('upg-mult').innerText = '×0.00'; prog.style.strokeDashoffset = circ; btn.disabled = true; btn.innerText = bet > 0 ? t('pickTarget') : t('pickBet');
+      }
       if (upgMode === 'inv') {
         const el = document.getElementById('upg-inv-list');
-
         el.innerHTML = !state.inventory.length ? ('<div class="empty-banner">' + t('emptyInv') + '</div>') : ('<div class="items-grid">' + sortByColorAndPrice(state.inventory.map((g, i) => Object.assign({}, g, { _idx: i }))).map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + (selInvIdx === g._idx ? ' selected' : '') + '" onclick="pickUpgInv(' + g._idx + ')">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div></div>').join('') + '</div>');
       }
       const tEl = document.getElementById('upg-targets-list');
       if (!bet) tEl.innerHTML = '<div class="empty-banner">' + t('pickBetFirst') + '</div>';
-      else { const list = getUniqueTargets(bet); tEl.innerHTML = !list.length ? ('<div class="empty-banner">' + t('noTargets') + '</div>') : ('<div class="items-grid">' + list.map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + (selTarget && selTarget.id === g.id ? ' selected' : '') + '" onclick="pickUpgTarget(\'' + g.id + '\')">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div></div>').join('') + '</div>'); }
+      else {
+        const list = getUniqueTargets(bet);
+        tEl.innerHTML = !list.length ? ('<div class="empty-banner">' + t('noTargets') + '</div>') : ('<div class="items-grid">' + list.map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + (selTarget && selTarget.id === g.id ? ' selected' : '') + '" onclick="pickUpgTarget(\'' + g.id + '\')">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div></div>').join('') + '</div>');
+      }
     }
+
     function spinUpgrade() {
       if ((upgMode === 'inv' && (selInvIdx === null || !state.inventory[selInvIdx])) || upgSpinning) return;
       const bet = getBetAmount(); if (!bet || (!upgMult && !selTarget)) return;
@@ -503,10 +579,15 @@
         save(); renderUpgrade();
       }, 3350);
     }
-    function renderInv() { const box = document.getElementById('inv-grid'); box.innerHTML = !state.inventory.length ? ('<div class="empty-banner">' + t('invEmptyBig') + '</div>') : ('<div class="items-grid">' + sortByColorAndPrice(state.inventory.map((g, i) => Object.assign({}, g, { _idx: i }))).map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div><button class="btn-sec" style="width:100%;padding:6px;font-size:11px;margin-top:8px;" onclick="sellOne(' + g._idx + ')">' + t('sellBtn') + '</button></div>').join('') + '</div>'); }
+
+    function renderInv() {
+      const box = document.getElementById('inv-grid');
+      box.innerHTML = !state.inventory.length ? ('<div class="empty-banner">' + t('invEmptyBig') + '</div>') : ('<div class="items-grid">' + sortByColorAndPrice(state.inventory.map((g, i) => Object.assign({}, g, { _idx: i }))).map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div><button class="btn-sec" style="width:100%;padding:6px;font-size:11px;margin-top:8px;" onclick="sellOne(' + g._idx + ')">' + t('sellBtn') + '</button></div>').join('') + '</div>');
+    }
     function sellOne(i) { const it = state.inventory[i]; state.balance += it.price; state.inventory.splice(i, 1); save(); renderInv(); toast(t('soldFor') + ' ' + it.price); }
     function sellAll() { if (!state.inventory.length) return toast(t('invEmptyToast')); const tot = state.inventory.reduce((s, g) => s + g.price, 0); state.balance += tot; state.inventory = []; save(); renderInv(); toast(t('soldAllFor') + ' ' + tot); }
     const openModal = id => document.getElementById(id).classList.add('open'), closeModal = id => document.getElementById(id).classList.remove('open');
+
     function sendTopup() {
       const amt = parseInt(document.getElementById('topup-amount').value, 10); if (!amt || amt < 10) return toast(t('minTopup')); closeModal('modal-topup');
       if (tg && typeof tg.openTelegramLink === 'function') { tg.openTelegramLink('https://t.me_' + amt); tg.close(); }
@@ -514,72 +595,176 @@
     }
     function openWithdrawModal() { if (state.balance < 100) return toast(t('minWithdraw')); const inp = document.getElementById('withdraw-amount'); inp.max = state.balance; inp.value = state.balance; openModal('modal-withdraw'); }
     function submitWithdraw() {
-      const amt = parseInt(document.getElementById('withdraw-amount').value, 10); if (!amt || amt < 100) return toast(t('minWithdraw')); if (amt > state.balance) return toast(t('maxBal'));
+      const amt = parseInt(document.getElementById('withdraw-amount').value, 10);
+      if (!amt || amt < 100) return toast(t('minWithdraw'));
+      if (amt > state.balance) return toast(t('maxBal'));
       state.balance -= amt; save(); closeModal('modal-withdraw'); toast(t('withdrawSentToast'));
       if (tg && typeof tg.openTelegramLink === 'function') setTimeout(() => { tg.openTelegramLink('https://t.me_' + amt); tg.close(); }, 400);
       else if (tg && tg.initData) tg.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance }));
     }
-    const FB_URL = 'https://firebaseio.com', tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
-    const uid = tgUser ? String(tgUser.id) : 'guest_local', uName = tgUser ? (tgUser.first_name || 'Player') : 'Guest', origSave = save;
-    save = function() { origSave(); if (uid !== 'guest_local') fetch(FB_URL + '/users/' + uid + '.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: uName, username: tgUser.username ? '@' + tgUser.username : '', balance: state.balance, inventory: state.inventory }) }).catch(() => {}); };
-    function pushLiveFeed(item) { if (item) fetch(FB_URL + '/live_feed.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user: uName, nameRu: item.nameRu || item.name || 'Gift', nameEn: item.nameEn || item.name || 'Gift', img: item.img || 'STAR', price: item.price || 0, ts: Date.now() }) }).then(loadLiveFeed).catch(() => {}); }
-    function loadLiveFeed() { fetch(FB_URL + '/live_feed.json?orderBy="$key"&limitToLast=12').then(r => r.json()).then(data => { const bar = document.getElementById('live-feed-list'); if (bar && data) bar.innerHTML = Object.values(data).reverse().map(it => { const title = state.lang === 'en' ? (it.nameEn || it.nameRu) : (it.nameRu || it.nameEn); return '<div class="live-chip">' + giftImg(it.img, '', title) + '<div><div style="font-weight:800;color:#f8fafc;">' + (it.user || 'Player') + '</div><div style="font-size:10px;color:var(--gold);">' + title + ' (★ ' + it.price + ')</div></div></div>'; }).join(''); }).catch(() => {}); }
-    let arenaFinishedRound = null;
-    async function joinArena() {
-      const amt = parseInt(document.getElementById('arena-bet-input').value, 10); if (!amt || amt < 10) return toast('Минимум 10 ★'); if (state.balance < amt) return toast(t('noStars'));
-      const data = (await (await fetch(FB_URL + '/arena.json')).json()) || {}; state.balance -= amt; save();
-      const players = data.players || {}, prev = players[uid] ? players[uid].bet : 0; players[uid] = { uid: uid, name: uName, bet: prev + amt };
-      const patch = { players: players }; if (!data.roundId) patch.roundId = 'r_' + Date.now(); if (Object.keys(players).length >= 2 && !data.endTime) patch.endTime = Date.now() + 20000;
-      await fetch(FB_URL + '/arena.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) }); toast('Ставка ' + amt + ' ★ принята!'); loadArena();
+
+    const FB_URL = 'https://firebaseio.com';
+    const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+    const uid = tgUser ? String(tgUser.id) : 'guest_local', uName = tgUser ? (tgUser.first_name || 'Player') : 'Guest';
+    const ARENA_COLORS = ['#3b82f6', '#10b981', '#a855f7', '#f59e0b', '#ec4899', '#06b6d4', '#ef4444'];
+
+    function save() {
+      localStorage.setItem('vexis_lang', state.lang);
+      document.getElementById('bal-val').innerText = state.balance;
+      if (uid !== 'guest_local') {
+        fetch(FB_URL + '/users/' + uid + '.json', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: uName,
+            username: tgUser && tgUser.username ? '@' + tgUser.username : '',
+            balance: state.balance,
+            inventory: state.inventory
+          })
+        }).catch(() => {});
+      }
     }
+
+    function pushLiveFeed(item) {
+      if (!item) return;
+      fetch(FB_URL + '/live_feed.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user: uName,
+          nameRu: item.nameRu || item.name || 'Gift',
+          nameEn: item.nameEn || item.name || 'Gift',
+          img: item.img || 'STAR',
+          price: item.price || 0,
+          ts: Date.now()
+        })
+      }).then(loadLiveFeed).catch(() => {});
+    }
+
+    function loadLiveFeed() {
+      fetch(FB_URL + '/live_feed.json?orderBy="$key"&limitToLast=10')
+        .then(r => r.json())
+        .then(data => {
+          const bar = document.getElementById('live-feed-list');
+          if (!bar || !data) return;
+          bar.innerHTML = Object.values(data).reverse().map(it => {
+            const title = state.lang === 'en' ? (it.nameEn || it.nameRu) : (it.nameRu || it.nameEn);
+            return '<div class="live-chip">' + giftImg(it.img, '', title) + '<div><div style="font-weight:800;color:#f8fafc;">' + (it.user || 'Player') + '</div><div style="font-size:10px;color:var(--gold);">' + title + ' (★ ' + it.price + ')</div></div></div>';
+          }).join('');
+        }).catch(() => {});
+    }
+
+    let arenaRolledRound = null, arenaSpinDeg = 0;
+
+    function drawArenaWheel(list, totalPot) {
+      const svg = document.getElementById('arena-wheel-svg');
+      if (!svg) return;
+      if (!list.length || totalPot <= 0) {
+        svg.innerHTML = '<circle cx="100" cy="100" r="82" fill="none" stroke="#1e293b" stroke-width="16"/>';
+        return;
+      }
+      let offset = 0, html = '';
+      list.forEach((p, idx) => {
+        const len = (p.bet / totalPot) * 515.22;
+        const col = ARENA_COLORS[idx % ARENA_COLORS.length];
+        html += '<circle cx="100" cy="100" r="82" fill="none" stroke="' + col + '" stroke-width="16" stroke-dasharray="' + len + ' ' + 515.22 + '" stroke-dashoffset="-' + offset + '"/>';
+        offset += len;
+      });
+      svg.innerHTML = html;
+    }
+
+    async function joinArena() {
+      const amt = parseInt(document.getElementById('arena-bet-input').value, 10);
+      if (!amt || amt < 10) return toast('Минимум 10 ★');
+      if (state.balance < amt) return toast(t('noStars'));
+      const data = (await (await fetch(FB_URL + '/arena.json')).json()) || {};
+      state.balance -= amt; save();
+      const players = data.players || {}, prev = players[uid] ? players[uid].bet : 0;
+      players[uid] = { uid: uid, name: uName, bet: prev + amt };
+      const patch = { players: players, status: 'open' };
+      if (!data.roundId) {
+        patch.roundId = 'r_' + Date.now();
+        patch.endTime = Date.now() + 30000;
+        patch.winAngle = Math.floor(Math.random() * 36000) / 100;
+      }
+      await fetch(FB_URL + '/arena.json', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch)
+      });
+      toast('Ставка ' + amt + ' ★ в банке!');
+      loadArena();
+    }
+
     async function loadArena() {
       try {
-        const data = await (await fetch(FB_URL + '/arena.json')).json(), potEl = document.getElementById('arena-pot'), stEl = document.getElementById('arena-status'), listEl = document.getElementById('arena-players-list');
-        if (!potEl || !listEl) return; if (!data || !data.players) { potEl.innerText = '0'; stEl.innerText = 'Ожидание игроков (минимум 2 ставки)...'; listEl.innerHTML = '<div class="empty-banner">Пока нет ставок. Будь первым!</div>'; return; }
-        const list = Object.values(data.players), totalPot = list.reduce((s, p) => s + p.bet, 0); potEl.innerText = totalPot;
-        listEl.innerHTML = list.map(p => '<div class="upg-box" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;"><div style="font-weight:800;font-size:13px;">👤 ' + p.name + '</div><div style="display:flex;gap:8px;align-items:center;"><span style="font-size:11px;color:#34d399;font-weight:800;">' + ((p.bet / totalPot) * 100).toFixed(1) + '%</span><span class="price-pill">★ ' + p.bet + '</span></div></div>').join('');
-        if (data.endTime) {
-          const left = Math.max(0, Math.ceil((data.endTime - Date.now()) / 1000)); stEl.innerText = left > 0 ? ('⏳ Розыгрыш банка через ' + left + ' сек...') : '🎲 Определяем победителя...';
-          if (left === 0 && arenaFinishedRound !== data.roundId) {
-            arenaFinishedRound = data.roundId; let seed = 0; for (let i = 0; i < data.roundId.length; i++) seed = (seed * 31 + data.roundId.charCodeAt(i)) % 100000;
-            let ticket = (seed / 100000) * totalPot, winner = list[0]; for (const p of list) { if (ticket < p.bet) { winner = p; break; } ticket -= p.bet; }
+        const data = await (await fetch(FB_URL + '/arena.json')).json();
+        const potEl = document.getElementById('arena-pot'), tmEl = document.getElementById('arena-timer'), listEl = document.getElementById('arena-players-list');
+        if (!potEl || !listEl) return;
+        if (!data || !data.players) {
+          potEl.innerText = '0'; tmEl.innerText = 'Сделай ставку';
+          drawArenaWheel([], 0);
+          listEl.innerHTML = '<div class="empty-banner">Банк пуст — поставь первым!</div>';
+          return;
+        }
+        const list = Object.values(data.players), totalPot = list.reduce((s, p) => s + p.bet, 0);
+        potEl.innerText = totalPot; drawArenaWheel(list, totalPot);
+        listEl.innerHTML = list.map((p, idx) => {
+          const col = ARENA_COLORS[idx % ARENA_COLORS.length];
+          return '<div class="upg-box" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid ' + col + ';"><div style="font-weight:800;font-size:13px;">' + p.name + '</div><div style="display:flex;gap:8px;align-items:center;"><span style="font-size:11px;color:#34d399;font-weight:800;">' + ((p.bet / totalPot) * 100).toFixed(1) + '%</span><span class="price-pill">★ ' + p.bet + '</span></div></div>';
+        }).join('');
+        const left = Math.max(0, Math.ceil((data.endTime - Date.now()) / 1000));
+        if (left > 0) tmEl.innerText = 'Старт через ' + left + ' сек';
+        else if (arenaRolledRound !== data.roundId) {
+          arenaRolledRound = data.roundId; tmEl.innerText = 'Крутим колесо!';
+          const angle = Number(data.winAngle || 0);
+          arenaSpinDeg = Math.ceil(arenaSpinDeg / 360) * 360 + 1800 + angle;
+          const sp = document.getElementById('arena-spinner');
+          if (sp) sp.style.transform = 'rotate(' + arenaSpinDeg + 'deg)';
+          let accDeg = 0, winner = list[0];
+          for (const p of list) {
+            const sDeg = (p.bet / totalPot) * 360;
+            if (angle >= accDeg && angle < accDeg + sDeg) { winner = p; break; }
+            accDeg += sDeg;
+          }
+          setTimeout(async () => {
             if (winner.uid === uid) {
-              state.balance += totalPot;
-              save();
-              toast('🏆 ВЫ ПОБЕДИЛИ НА АРЕНЕ! +' + totalPot + ' ★');
+              state.balance += totalPot; save();
+              toast('🏆 ВЫ ВЫИГРАЛИ БАНК АРЕНЫ: +' + totalPot + ' ★');
               pushLiveFeed({ img: 'STAR', nameRu: 'Победа на Арене', nameEn: 'Arena Win', price: totalPot });
               await fetch(FB_URL + '/arena.json', { method: 'DELETE' });
             } else {
               toast('🏆 Победитель Арены: ' + winner.name + ' (★ ' + totalPot + ')');
-              setTimeout(() => fetch(FB_URL + '/arena.json', { method: 'DELETE' }), 2500);
+              setTimeout(() => fetch(FB_URL + '/arena.json', { method: 'DELETE' }), 1500);
             }
-          }
-        } else {
-          stEl.innerText = 'Ожидание ещё 1 игрока для старта таймера...';
+          }, 4600);
         }
       } catch (e) {}
     }
 
-    (async function syncFromFirebase() {
-      if (uid !== 'guest_local') {
-        try {
-          const d = await (await fetch(FB_URL + '/users/' + uid + '.json')).json();
-          if (d && typeof d.balance === 'number') {
-            state.balance = d.balance;
-            state.inventory = Array.isArray(d.inventory) ? d.inventory : [];
-            origSave();
-          } else {
-            save();
-          }
-        } catch (e) {}
-      }
+    (async function fastBoot() {
       applyLang();
-      loadLiveFeed();
-      loadArena();
-      setInterval(loadLiveFeed, 6000);
-      setInterval(loadArena, 2500);
+      const tasks = [loadLiveFeed(), loadArena()];
+      if (uid !== 'guest_local') {
+        tasks.push(
+          fetch(FB_URL + '/users/' + uid + '.json')
+            .then(r => r.json())
+            .then(d => {
+              if (d && typeof d.balance === 'number') {
+                state.balance = d.balance;
+                state.inventory = Array.isArray(d.inventory) ? d.inventory : [];
+                document.getElementById('bal-val').innerText = state.balance;
+                renderUpgrade(); renderInv();
+              } else {
+                save();
+              }
+            }).catch(() => {})
+        );
+      }
+      await Promise.all(tasks);
+      setInterval(loadLiveFeed, 5000);
+      setInterval(loadArena, 1500);
     })();
   </script>
 </body>
 </html>
-
