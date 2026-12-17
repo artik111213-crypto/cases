@@ -43,7 +43,7 @@
     .case-card { position: relative; background: linear-gradient(180deg, rgba(24, 34, 54, 0.95) 0%, rgba(13, 19, 31, 0.98) 100%); border: 1px solid var(--border-light); border-radius: 20px; padding: 26px 12px 16px; text-align: center; cursor: pointer; transition: 0.2s; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
     .case-card:active { transform: scale(0.97); }
     .case-badge { position: absolute; top: 10px; left: 10px; font-size: 9px; font-weight: 900; padding: 3px 8px; border-radius: 7px; background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
-    .case-img { width: 90px; height: 84px; margin: 2px auto 10px; display: flex; align-items: center; justify-content: center; animation: floatModel 3.4s ease-in-out infinite; }
+    .case-img { width: 88px; height: 84px; margin: 2px auto 10px; display: flex; align-items: center; justify-content: center; animation: floatModel 3.4s ease-in-out infinite; }
     .case-card:nth-child(even) .case-img { animation-delay: 0.8s; }
     .case-title { font-weight: 800; font-size: 14px; margin-bottom: 8px; color: #f8fafc; }
     .price-pill { display: inline-flex; align-items: center; gap: 4px; background: var(--gold-bg); border: 1px solid rgba(251, 191, 36, 0.25); color: var(--gold); padding: 4px 11px; border-radius: 9px; font-size: 12px; font-weight: 800; }
@@ -221,6 +221,7 @@
       <div class="sub-label" id="lbl-step2-targets">2. Или выбери конкретный подарок-цель:</div>
       <div id="upg-targets-list"></div>
     </div>
+
     <div id="tab-inv" class="tab">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <div class="section-head" style="margin:0;" id="lbl-inv-head">🎒 Мои подарки</div>
@@ -299,6 +300,67 @@
       if (url === 'STAR') return STAR_SVG;
       return '<img src="' + url + '" alt="' + alt + '" class="' + cls + '" loading="lazy" onerror="onImgErr(this)">';
     }
+
+    const GIFTS = [
+      { id: 'stars1_5', nameRu: '1–5 ★', nameEn: '1–5 ★', label: '1–5', img: 'STAR', price: 3, minStars: 1, maxStars: 5, isStars: true, rarity: 'gray' },
+      { id: 'bear', nameRu: 'Плюшевый мишка', nameEn: 'Teddy Bear', img: TG_CDN + '/originals/5170233102089322756/Original.png', price: 15, rarity: 'gray' },
+      { id: 'heart', nameRu: 'Коробка-сердце', nameEn: 'Heart Box', img: TG_CDN + '/originals/5170145012310081615/Original.png', price: 15, rarity: 'gray' },
+      { id: 'rose', nameRu: 'Красная роза', nameEn: 'Red Rose', img: TG_CDN + '/originals/5168103777563050263/Original.png', price: 25, rarity: 'gray' },
+      { id: 'gift', nameRu: 'Подарочный бокс', nameEn: 'Gift Box', img: TG_CDN + '/originals/5170250947678437525/Original.png', price: 25, rarity: 'gray' },
+      { id: 'cake', nameRu: 'Праздничный торт', nameEn: 'Birthday Cake', img: TG_CDN + '/originals/5170144170496491616/Original.png', price: 50, rarity: 'gray' },
+      { id: 'bouquet', nameRu: 'Букет цветов', nameEn: 'Bouquet', img: TG_CDN + '/originals/5170314324215857265/Original.png', price: 50, rarity: 'gray' },
+      { id: 'rocket', nameRu: 'Звёздная ракета', nameEn: 'Star Rocket', img: TG_CDN + '/originals/5170564780938756245/Original.png', price: 50, rarity: 'gray' },
+      { id: 'champagne', nameRu: 'Шампанское', nameEn: 'Champagne', img: TG_CDN + '/originals/6028601630662853006/Original.png', price: 50, rarity: 'gray' },
+  <div class="modal-bg" id="modal-topup">
+    <div class="modal-card">
+      <div style="font-size:17px; font-weight:800;" id="lbl-topup-title">Пополнение ★</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;" id="lbl-topup-desc">Оплата через официальные Telegram Stars (мин. 10 ★)</div>
+      <input type="number" class="modal-input" id="topup-amount" value="50" min="10" />
+      <div class="btn-row">
+        <button class="btn-sec" id="btn-topup-close" onclick="closeModal('modal-topup')">Закрыть</button>
+        <button class="btn-primary" id="btn-topup-pay" onclick="sendTopup()">Оплатить в TG</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-bg" id="modal-withdraw">
+    <div class="modal-card">
+      <div style="font-size:17px; font-weight:800;" id="lbl-wmodal-title">💸 Вывод звёзд</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;" id="lbl-wmodal-desc">Введи сумму звёзд для вывода (минимум 100 ★)</div>
+      <input type="number" class="modal-input" id="withdraw-amount" value="100" min="100" />
+      <div class="btn-row">
+        <button class="btn-sec" id="btn-wmodal-close" onclick="closeModal('modal-withdraw')">Закрыть</button>
+        <button class="btn-primary" id="btn-wmodal-send" onclick="submitWithdraw()">Отправить заявку</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-bg" id="modal-win">
+    <div class="modal-card">
+      <div style="font-size:18px; font-weight:900;" id="lbl-win-title">🎉 ВЫ ВЫИГРАЛИ!</div>
+      <div id="win-preview" style="margin:16px 0; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"></div>
+      <div class="btn-row" id="win-actions"></div>
+    </div>
+  </div>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { tg.ready(); tg.expand(); }
+    const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
+    const STAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>';
+    function onImgErr(el) {
+      if (!el.dataset.triedOrig && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
+        el.dataset.triedOrig = '1';
+        el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png');
+        return;
+      }
+      if (!el.dataset.triedBase) {
+        el.dataset.triedBase = '1';
+        el.src = TG_CDN + '/originals/5170250947678437525/Original.png';
+      }
+    }
+    function giftImg(url, cls = '', alt = '') {
+      if (url === 'STAR') return STAR_SVG;
+      return '<img src="' + url + '" alt="' + alt + '" class="' + cls + '" loading="lazy" onerror="onImgErr(this)">';
+    }
+
     const GIFTS = [
       { id: 'stars1_5', nameRu: '1–5 ★', nameEn: '1–5 ★', label: '1–5', img: 'STAR', price: 3, minStars: 1, maxStars: 5, isStars: true, rarity: 'gray' },
       { id: 'bear', nameRu: 'Плюшевый мишка', nameEn: 'Teddy Bear', img: TG_CDN + '/originals/5170233102089322756/Original.png', price: 15, rarity: 'gray' },
@@ -324,14 +386,11 @@
       { id: 'nft_mood', nameRu: 'Лунный свет • Затмение', nameEn: 'Lunar Mood • Eclipse', img: TG_CDN + '/models/Lunar%20Mood/png/Eclipse.png', price: 551, rarity: 'blue' },
       { id: 'nft_tie', nameRu: 'Шёлковый галстук', nameEn: 'Silk Tie • Crimson', img: TG_CDN + '/models/Silk%20Tie/png/Crimson.png', price: 560, rarity: 'blue' },
       { id: 'nft_key2', nameRu: 'Ключ • Кибер', nameEn: 'Input Key • Cyber', img: TG_CDN + '/models/Input%20Key/png/Cyber.png', price: 617, rarity: 'purple' },
-      { id: 'nft_socks', nameRu: 'Носки • Уют', nameEn: 'Xmas Stocking • Cozy', img: TG_CDN + '/models/Xmas%20Stocking/png/Cozy.png', price: 499, rarity: 'blue' },
-      { id: 'nft_srocket', nameRu: 'Леденец • Радуга', nameEn: 'Lol Pop • Rainbow', img: TG_CDN + '/models/Lol%20Pop/png/Rainbow.png', price: 533, rarity: 'blue' },
       { id: 'nft_hypno', nameRu: 'Гипно-леденец', nameEn: 'Hypno Lollipop • Swirl', img: TG_CDN + '/models/Hypno%20Lollipop/png/Swirl.png', price: 622, rarity: 'blue' },
       { id: 'nft_valentine', nameRu: 'Валентинка • Рубин', nameEn: 'Valentine Box • Ruby', img: TG_CDN + '/models/Valentine%20Box/png/Ruby.png', price: 1068, rarity: 'purple' },
       { id: 'nft_trapped', nameRu: 'Сердце в клетке', nameEn: 'Trapped Heart • Crystal', img: TG_CDN + '/models/Trapped%20Heart/png/Crystal.png', price: 1621, rarity: 'purple' },
       { id: 'nft_candle', nameRu: 'Свеча • Золото', nameEn: 'B-Day Candle • Gold', img: TG_CDN + '/models/B-Day%20Candle/png/Gold.png', price: 538, rarity: 'blue' },
-      { id: 'nft_socks2', nameRu: 'Карамелька • Мята', nameEn: 'Candy Cane • Peppermint', img: TG_CDN + '/models/Candy%20Cane/png/Peppermint.png', price: 598, rarity: 'blue' },
-      { id: 'nft_dryer', nameRu: 'Свеча • Золото', nameEn: 'B-Day Candle • Gold', img: TG_CDN + '/models/B-Day%20Candle/png/Gold.png', price: 650, rarity: 'purple' },
+      { id: 'nft_candycane', nameRu: 'Трость • Мята', nameEn: 'Candy Cane • Peppermint', img: TG_CDN + '/models/Candy%20Cane/png/Peppermint.png', price: 598, rarity: 'blue' },
       { id: 'nft_snake', nameRu: 'Змея • Изумруд', nameEn: 'Snake Box • Emerald', img: TG_CDN + '/models/Snake%20Box/png/Emerald.png', price: 494, rarity: 'blue' },
       { id: 'nft_jester', nameRu: 'Шут • Арлекин', nameEn: 'Jester Hat • Harlequin', img: TG_CDN + '/models/Jester%20Hat/png/Harlequin.png', price: 549, rarity: 'blue' },
       { id: 'nft_berry', nameRu: 'Ягоды • Полночь', nameEn: 'Berry Box • Midnight', img: TG_CDN + '/models/Berry%20Box/png/Midnight.png', price: 1081, rarity: 'purple' },
@@ -346,13 +405,11 @@
       { id: 'nft_year2', nameRu: 'Большой год • Неон', nameEn: 'Big Year • Neon', img: TG_CDN + '/models/Big%20Year/png/Neon.png', price: 754, rarity: 'blue' },
       { id: 'nft_basket', nameRu: 'Корзина • Луг', nameEn: 'Spring Basket • Meadow', img: TG_CDN + '/models/Spring%20Basket/png/Meadow.png', price: 980, rarity: 'purple' },
       { id: 'nft_hat2', nameRu: 'Цилиндр • Маг', nameEn: 'Top Hat • Magician', img: TG_CDN + '/models/Top%20Hat/png/Magician.png', price: 1515, rarity: 'purple' },
-      { id: 'nft_candycane', nameRu: 'Трость • Мята', nameEn: 'Candy Cane • Peppermint', img: TG_CDN + '/models/Candy%20Cane/png/Peppermint.png', price: 506, rarity: 'blue' },
       { id: 'nft_drink', nameRu: 'Напиток • Какао', nameEn: 'Holiday Drink • Cocoa', img: TG_CDN + '/models/Holiday%20Drink/png/Cocoa.png', price: 596, rarity: 'blue' },
       { id: 'nft_medal', nameRu: 'Медаль • Чемпион', nameEn: 'Victory Medal • Champion', img: TG_CDN + '/models/Victory%20Medal/png/Champion.png', price: 627, rarity: 'blue' },
-      { id: 'nft_board', nameRu: 'Печенье • Глазурь', nameEn: 'Ginger Cookie • Glaze', img: TG_CDN + '/models/Ginger%20Cookie/png/Glaze.png', price: 713, rarity: 'blue' },
+      { id: 'nft_cookie', nameRu: 'Печенье • Глазурь', nameEn: 'Ginger Cookie • Glaze', img: TG_CDN + '/models/Ginger%20Cookie/png/Glaze.png', price: 705, rarity: 'blue' },
       { id: 'nft_jester2', nameRu: 'Шут • Король', nameEn: 'Jester Hat • Royal', img: TG_CDN + '/models/Jester%20Hat/png/Royal.png', price: 745, rarity: 'purple' },
-      { id: 'nft_mask1', nameRu: 'Маска • Фантом', nameEn: 'Myth Mask • Phantom', img: TG_CDN + '/models/Myth%20Mask/png/Phantom.png', price: 1579, rarity: 'purple' },
-      { id: 'nft_mask2', nameRu: 'Маска • Обсидиан', nameEn: 'Myth Mask • Obsidian', img: TG_CDN + '/models/Myth%20Mask/png/Obsidian.png', price: 3860, rarity: 'purple' },
+      { id: 'nft_mask1', nameRu: 'Тыква • Призрак', nameEn: 'Mad Pumpkin • Ghost', img: TG_CDN + '/models/Mad%20Pumpkin/png/Ghost.png', price: 1579, rarity: 'purple' },
       { id: 'nft_vice2', nameRu: 'Мороженое • Ягода', nameEn: 'Vice Cream • Berry', img: TG_CDN + '/models/Vice%20Cream/png/Berry.png', price: 498, rarity: 'blue' },
       { id: 'nft_pop2', nameRu: 'Леденец • Карамель', nameEn: 'Lol Pop • Caramel', img: TG_CDN + '/models/Lol%20Pop/png/Caramel.png', price: 511, rarity: 'blue' },
       { id: 'nft_tama', nameRu: 'Тамагочи • Кибер', nameEn: 'Tama Gadget • Cyber', img: TG_CDN + '/models/Tama%20Gadget/png/Cyber.png', price: 520, rarity: 'blue' },
@@ -363,7 +420,6 @@
       { id: 'nft_candy2', nameRu: 'Трость • Иней', nameEn: 'Candy Cane • Frost', img: TG_CDN + '/models/Candy%20Cane/png/Frost.png', price: 559, rarity: 'blue' },
       { id: 'nft_hypno2', nameRu: 'Гипно • Вихрь', nameEn: 'Hypno Lollipop • Vortex', img: TG_CDN + '/models/Hypno%20Lollipop/png/Vortex.png', price: 648, rarity: 'blue' },
       { id: 'nft_mcake2', nameRu: 'Мусс • Нуар', nameEn: 'Mousse Cake • Noir', img: TG_CDN + '/models/Mousse%20Cake/png/Noir.png', price: 662, rarity: 'blue' },
-      { id: 'nft_cookie', nameRu: 'Печенье • Глазурь', nameEn: 'Ginger Cookie • Glaze', img: TG_CDN + '/models/Ginger%20Cookie/png/Glaze.png', price: 705, rarity: 'blue' },
       { id: 'nft_year3', nameRu: 'Большой год • Хром', nameEn: 'Big Year • Chrome', img: TG_CDN + '/models/Big%20Year/png/Chrome.png', price: 790, rarity: 'blue' },
       { id: 'nft_santa', nameRu: 'Колпак Санты • Бархат', nameEn: 'Santa Hat • Velvet', img: TG_CDN + '/models/Santa%20Hat/png/Velvet.png', price: 932, rarity: 'purple' },
       { id: 'nft_berry2', nameRu: 'Ягоды • Тьма', nameEn: 'Berry Box • Dark', img: TG_CDN + '/models/Berry%20Box/png/Dark.png', price: 1674, rarity: 'purple' },
@@ -379,16 +435,15 @@
         return b.price - a.price;
       });
     }
-
     const CASES = [
       { id: 'c1', badgeRu: 'СТАРТ', badgeEn: 'START', nameRu: 'Стартовый бокс', nameEn: 'Starter Box', price: 15, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_vice', 'nft_ramen', 'nft_swag', 'nft_key', 'nft_chimp', 'nft_hat'] },
-      { id: 'c3', badgeRu: 'ЛЮБОВЬ', badgeEn: 'LOVE', nameRu: 'Романтик Сет', nameEn: 'Romantic Set', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_socks', 'nft_srocket', 'nft_hypno', 'nft_valentine', 'nft_trapped'] },
-      { id: 'c4', badgeRu: 'СЛАДКИЙ', badgeEn: 'SWEET', nameRu: 'Сладкий вечер', nameEn: 'Sweet Evening', price: 40, drops: ['heart', 'bear', 'gift', 'champagne', 'cake', 'bouquet', 'diamond', 'nft_sock', 'nft_ramen', 'nft_candle', 'nft_socks2', 'nft_dryer'] },
+      { id: 'c3', badgeRu: 'ЛЮБОВЬ', badgeEn: 'LOVE', nameRu: 'Романтик Сет', nameEn: 'Romantic Set', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_hypno', 'nft_valentine', 'nft_trapped'] },
+      { id: 'c4', badgeRu: 'СЛАДКИЙ', badgeEn: 'SWEET', nameRu: 'Сладкий вечер', nameEn: 'Sweet Evening', price: 40, drops: ['heart', 'bear', 'gift', 'champagne', 'cake', 'bouquet', 'diamond', 'nft_sock', 'nft_ramen', 'nft_candle', 'nft_candycane'] },
       { id: 'c2', badgeRu: 'ВЕЧЕРИНКА', badgeEn: 'PARTY', nameRu: 'Праздничный микс', nameEn: 'Festive Mix', price: 55, drops: ['heart', 'bear', 'rose', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_pop', 'nft_mood', 'nft_tie', 'nft_key2'] },
       { id: 'c7', badgeRu: 'МАГИЯ', badgeEn: 'MAGIC', nameRu: 'Сказочный карнавал', nameEn: 'Wonder Carnival', price: 65, drops: ['heart', 'bear', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_jack', 'nft_mcake', 'nft_year2', 'nft_basket', 'nft_hat2'] },
       { id: 'c5', badgeRu: 'ЗОЛОТО', badgeEn: 'GOLD', nameRu: 'Золотой трофей', nameEn: 'Golden Trophy', price: 85, drops: ['heart', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'ring', 'diamond', 'nft_snake', 'nft_jester', 'nft_berry', 'nft_heels'] },
       { id: 'c6', badgeRu: 'ЛЮКС', badgeEn: 'LUX', nameRu: 'Винтажный люкс', nameEn: 'Vintage Luxury', price: 95, drops: ['bear', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'nft_cupcake', 'nft_year', 'nft_mood', 'nft_erose', 'nft_watch', 'nft_cigar'] },
-      { id: 'c8', badgeRu: 'МИФ', badgeEn: 'MYTH', nameRu: 'Тайна масок', nameEn: 'Myth Masks', price: 100, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_candycane', 'nft_drink', 'nft_medal', 'nft_board', 'nft_jester2', 'nft_mask1', 'nft_mask2'] },
+      { id: 'c8', badgeRu: 'МИФ', badgeEn: 'MYTH', nameRu: 'Тайна масок', nameEn: 'Myth Masks', price: 100, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_candycane', 'nft_drink', 'nft_medal', 'nft_cookie', 'nft_jester2', 'nft_mask1'] },
       { id: 'c9', badgeRu: 'ДРАЙВ', badgeEn: 'DRIVE', nameRu: 'Ночной драйв', nameEn: 'Night Drive', price: 110, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'] },
       { id: 'c10', badgeRu: 'ВИП', badgeEn: 'VIP', nameRu: 'Чёрный бархат', nameEn: 'Black Velvet', price: 100, drops: ['rocket', 'cake', 'trophy', 'diamond', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'] }
     ];
@@ -433,7 +488,7 @@
         withdrawSentToast: 'Withdrawal request created and sent, please wait!'
       }
     };
-    let state = JSON.parse(localStorage.getItem('vexis_v39')) || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v40')) || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function caseBadge(c) { return state.lang === 'en' ? (c.badgeEn || c.badgeRu) : (c.badgeRu || c.badgeEn); }
@@ -474,7 +529,7 @@
       }
     })();
 
-    function save() { localStorage.setItem('vexis_v39', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() { localStorage.setItem('vexis_v40', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) {
       const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
       clearTimeout(el._t); el._t = setTimeout(function() { el.style.display = 'none'; }, 2800);
@@ -488,20 +543,21 @@
     }
     let activeCase = null, mult = 1, fastMode = false, demoMode = false, spinning = false, lastWon = [];
 
-    function caseModelSvg(c) {
-      const svgs = {
-        c1: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><ellipse cx="60" cy="96" rx="38" ry="6" fill="rgba(0,0,0,0.6)"/><path d="M35 82 L25 92 L42 88 Z M85 82 L95 92 L78 88 Z" fill="#0284c7"/><rect x="34" y="24" width="52" height="64" rx="26" fill="url(#g1)" stroke="#93c5fd" stroke-width="2.5"/><circle cx="60" cy="52" r="15" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="60" cy="52" r="7" fill="#7dd3fc"/><path d="M44 24 Q60 8 76 24" fill="#60a5fa"/></svg>',
-        c3: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#be123c"/></linearGradient></defs><ellipse cx="60" cy="96" rx="38" ry="6" fill="rgba(0,0,0,0.6)"/><path d="M60 88 C25 65 18 35 38 24 C50 18 60 28 60 34 C60 28 70 18 82 24 C102 35 95 65 60 88 Z" fill="url(#g3)" stroke="#fecdd3" stroke-width="2.5"/><circle cx="60" cy="54" r="11" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><path d="M57 52 L63 52 L61 59 L59 59 Z" fill="#fbbf24"/></svg>',
-        c4: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e879f9"/><stop offset="100%" stop-color="#7e22ce"/></linearGradient></defs><ellipse cx="60" cy="96" rx="42" ry="6" fill="rgba(0,0,0,0.6)"/><rect x="22" y="54" width="76" height="34" rx="8" fill="url(#g4)" stroke="#f5d0fe" stroke-width="2"/><rect x="30" y="34" width="60" height="22" rx="7" fill="#c084fc" stroke="#f5d0fe" stroke-width="2"/><rect x="57" y="16" width="6" height="18" rx="2" fill="#fde047"/><circle cx="60" cy="12" r="4" fill="#fb923c"/><path d="M22 64 Q35 72 48 64 T74 64 T98 64" fill="none" stroke="#fdf4ff" stroke-width="2.5"/></svg>',
-        c2: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><radialGradient id="g2" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#831843"/></radialGradient></defs><ellipse cx="60" cy="96" rx="36" ry="6" fill="rgba(0,0,0,0.6)"/><circle cx="60" cy="54" r="34" fill="url(#g2)" stroke="#fbcfe8" stroke-width="2.5"/><ellipse cx="60" cy="54" rx="34" ry="12" fill="none" stroke="#fbcfe8" stroke-width="1.5" opacity="0.6"/><ellipse cx="60" cy="54" rx="14" ry="34" fill="none" stroke="#fbcfe8" stroke-width="1.5" opacity="0.6"/><polygon points="60,12 64,22 74,22 66,28 69,38 60,32 51,38 54,28 46,22 56,22" fill="#fde047"/></svg>',
-        c7: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#065f46"/></linearGradient></defs><ellipse cx="60" cy="96" rx="36" ry="6" fill="rgba(0,0,0,0.6)"/><polygon points="60,14 90,38 78,86 42,86 30,38" fill="url(#g7)" stroke="#a7f3d0" stroke-width="2.5"/><polygon points="60,14 75,45 60,86 45,45" fill="rgba(255,255,255,0.22)"/><circle cx="60" cy="50" r="8" fill="#ecfdf5"/></svg>',
-        c5: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><ellipse cx="60" cy="96" rx="40" ry="6" fill="rgba(0,0,0,0.6)"/><path d="M22 36 L60 20 L98 36 L98 76 L60 90 L22 76 Z" fill="url(#g5)" stroke="#fef08a" stroke-width="2.5"/><path d="M22 36 L60 52 L98 36 M60 52 L60 90" fill="none" stroke="#fef08a" stroke-width="2"/><polygon points="60,34 65,44 76,45 68,52 70,63 60,57 50,63 52,52 44,45 55,44" fill="#0f172a"/></svg>',
-        c6: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#451a03"/></linearGradient></defs><ellipse cx="60" cy="96" rx="44" ry="6" fill="rgba(0,0,0,0.6)"/><rect x="16" y="32" width="88" height="54" rx="12" fill="url(#g6)" stroke="#fde68a" stroke-width="2.5"/><path d="M44 32 L44 22 Q60 14 76 22 L76 32" fill="none" stroke="#fde68a" stroke-width="3"/><rect x="16" y="50" width="88" height="6" fill="#0f172a"/><rect x="50" y="43" width="20" height="20" rx="5" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><polygon points="60,47 65,53 60,59 55,53" fill="#38bdf8"/></svg>',
-        c8: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#3b0764"/></linearGradient></defs><ellipse cx="60" cy="96" rx="36" ry="6" fill="rgba(0,0,0,0.6)"/><path d="M30 24 L90 24 L84 66 Q60 90 36 66 Z" fill="url(#g8)" stroke="#ddd6fe" stroke-width="2.5"/><ellipse cx="47" cy="46" rx="7" ry="4" fill="#0f172a"/><ellipse cx="73" cy="46" rx="7" ry="4" fill="#0f172a"/><path d="M48 64 Q60 72 72 64" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>',
-        c9: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><linearGradient id="g9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><ellipse cx="60" cy="96" rx="46" ry="6" fill="rgba(0,0,0,0.6)"/><polygon points="16,58 34,32 86,32 104,58 96,82 24,82" fill="url(#g9)" stroke="#67e8f9" stroke-width="2.5"/><polygon points="38,38 82,38 92,54 28,54" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/><circle cx="34" cy="70" r="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/><circle cx="86" cy="70" r="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/></svg>',
-        c10: '<svg viewBox="0 0 120 105" width="90" height="84"><defs><linearGradient id="g10" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#090d16"/></linearGradient></defs><ellipse cx="60" cy="96" rx="44" ry="6" fill="rgba(0,0,0,0.75)"/><path d="M20 78 L26 34 L45 50 L60 22 L75 50 L94 34 L100 78 Z" fill="url(#g10)" stroke="#fbbf24" stroke-width="2.8" stroke-linejoin="round"/><rect x="20" y="74" width="80" height="12" rx="4" fill="#fbbf24"/><circle cx="60" cy="58" r="7" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/></svg>'
+    function caseCoverImg(c) {
+      const covers = {
+        c1: TG_CDN + '/models/Top%20Hat/png/Velvet.png',
+        c3: TG_CDN + '/models/Trapped%20Heart/png/Crystal.png',
+        c4: TG_CDN + '/models/B-Day%20Candle/png/Gold.png',
+        c2: TG_CDN + '/models/Input%20Key/png/Cyber.png',
+        c7: TG_CDN + '/models/Spring%20Basket/png/Meadow.png',
+        c5: TG_CDN + '/models/Sky%20Stilettos/png/Starlight.png',
+        c6: TG_CDN + '/models/Swiss%20Watch/png/Matrix.png',
+        c8: TG_CDN + '/models/Mad%20Pumpkin/png/Ghost.png',
+        c9: TG_CDN + '/models/Low%20Rider/png/Midnight.png',
+        c10: TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png'
       };
-      return '<div class="case-img">' + (svgs[c.id] || svgs.c1) + '</div>';
+      const url = covers[c.id] || (TG_CDN + '/models/Top%20Hat/png/Velvet.png');
+      return '<div class="case-img"><img src="' + url + '" alt="' + caseTitle(c) + '" style="width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.65));" onerror="onImgErr(this)"></div>';
     }
 
     function renderCases() {
@@ -509,7 +565,7 @@
       document.getElementById('cases-grid').innerHTML = sortedCases.map(function(c) {
         return '<div class="case-card" onclick="openCaseRoom(\'' + c.id + '\')">' +
           '<div class="case-badge">' + caseBadge(c) + '</div>' +
-          caseModelSvg(c) +
+          caseCoverImg(c) +
           '<div class="case-title">' + caseTitle(c) + '</div>' +
           '<div class="price-pill">★ ' + c.price + '</div>' +
         '</div>';
@@ -652,7 +708,6 @@
       const validDrops = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean);
       return validDrops[Math.floor(Math.random() * validDrops.length)] || validDrops[0];
     }
-
     function buildRoulettes() {
       const wrap = document.getElementById('roulettes-container');
       const top4 = getTop4Expensive(activeCase);
