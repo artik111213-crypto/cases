@@ -4,13 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Vexis Cases</title>
-  <script>
-    (function() {
-      var s = document.createElement('script');
-      s.src = 'https://telegram.org' + '/js/telegram-web-app.js';
-      document.head.appendChild(s);
-    })();
-  </script>
+  <script src="https://telegram.org"></script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -71,13 +65,13 @@
     .r-item.rarity-purple::after { background: #a855f7; box-shadow: 0 0 10px #a855f7; }
     .r-item img, .r-item svg { width: 52px; height: 52px; object-fit: contain; }
     .r-item span { font-size: 11px; font-weight: 800; color: var(--gold); }
-    .controls-row { display: flex; gap: 6px; align-items: stretch; }
+    .controls-row { display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; }
     .mult-group { display: flex; gap: 5px; }
-    .mult-btn { width: 38px; background: var(--card); border: 1px solid var(--border); color: var(--muted); border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .mult-btn { width: 36px; height: 42px; background: var(--card); border: 1px solid var(--border); color: var(--muted); border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .mult-btn.active { background: var(--blue-grad); color: #fff; border-color: transparent; box-shadow: 0 0 12px var(--blue-glow); }
-    .fast-btn { padding: 0 10px; background: var(--card); border: 1px solid var(--border); color: var(--muted); border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+    .fast-btn { padding: 0 10px; height: 42px; background: var(--card); border: 1px solid var(--border); color: var(--muted); border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 3px; white-space: nowrap; }
     .fast-btn.active { background: rgba(251, 191, 36, 0.16); color: var(--gold); border-color: rgba(251, 191, 36, 0.5); }
-    .btn-primary { flex: 1; background: var(--blue-grad); color: #fff; border: none; border-radius: 12px; padding: 13px 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 16px var(--blue-glow); white-space: nowrap; }
+    .btn-primary { flex: 1; min-width: 140px; background: var(--blue-grad); color: #fff; border: none; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 16px var(--blue-glow); white-space: nowrap; }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
     .items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .item-card { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
@@ -163,6 +157,7 @@
             <button class="mult-btn" onclick="setMult(3, this)">×3</button>
           </div>
           <button class="fast-btn" id="btn-fast" onclick="toggleFast()">⚡ Фаст</button>
+          <button class="fast-btn" id="btn-demo" onclick="toggleDemo()">🎮 Демо</button>
           <button class="btn-primary" id="btn-spin" onclick="startSpin()">Открыть за ★ 20</button>
         </div>
         <div class="sub-label" id="lbl-can-drop">ЧТО МОЖЕТ ВЫПАСТЬ</div>
@@ -285,13 +280,8 @@
     </div>
   </div>
   <script>
-    function getTg() {
-      return (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-    }
-    setTimeout(function() {
-      var t = getTg();
-      if (t) { t.ready(); t.expand(); }
-    }, 80);
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { tg.ready(); tg.expand(); }
 
     const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
     const STAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -406,6 +396,8 @@
     const I18N = {
       ru: {
         casesHead: '🎁 Подарки и кейсы', back: '← Назад', fast: '⚡ Фаст', fastOn: '⚡ Фаст-режим включён', fastOff: '🐢 Обычная прокрутка',
+        demo: '🎮 Демо', demoOn: '🎮 Демо-режим включён (бесплатно)', demoOff: '💎 Обычный режим', demoSpin: 'Демо-открытие (0 ★)',
+        demoWonTag: 'Демо-выигрыш не сохраняется в инвентарь',
         openFor: 'Открыть за ★', canDrop: 'ЧТО МОЖЕТ ВЫПАСТЬ', upgHead: '⚡ Апгрейд подарков', fromInv: '🎒 Из инвентаря', fromBal: '★ Звёздами с баланса',
         chance: 'ШАНС', slotGift: '1. Подарок', slotBet: '1. Ставка', slotTarget: '2. Цель', betPlaceholder: 'Введи свою ставку в ★',
         pickBet: 'Выбери ставку', pickTarget: 'Выбери цель или ×2/×4/×8', upgFor: 'Апгрейд за', step1Inv: '1. Выбери подарок из инвентаря:',
@@ -422,6 +414,8 @@
       },
       en: {
         casesHead: '🎁 Gifts & Cases', back: '← Back', fast: '⚡ Fast', fastOn: '⚡ Fast mode enabled', fastOff: '🐢 Normal spin',
+        demo: '🎮 Demo', demoOn: '🎮 Demo mode enabled (free)', demoOff: '💎 Normal mode', demoSpin: 'Demo Spin (0 ★)',
+        demoWonTag: 'Demo drop is not saved to inventory',
         openFor: 'Open for ★', canDrop: 'POSSIBLE DROPS', upgHead: '⚡ Gift Upgrader', fromInv: '🎒 From Inventory', fromBal: '★ Balance Stars',
         chance: 'CHANCE', slotGift: '1. Gift', slotBet: '1. Bet', slotTarget: '2. Target', betPlaceholder: 'Enter your bet in ★',
         pickBet: 'Select a bet', pickTarget: 'Select target or ×2/×4/×8', upgFor: 'Upgrade for', step1Inv: '1. Pick a gift from inventory:',
@@ -437,7 +431,7 @@
         wModalTitle: '💸 Withdraw Stars', wModalDesc: 'Enter amount to withdraw (minimum 100 ★)', wModalSend: 'Send Request'
       }
     };
-    let state = JSON.parse(localStorage.getItem('vexis_v31')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v32')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
@@ -446,7 +440,7 @@
       const langBtn = document.getElementById('lang-btn');
       if (langBtn) langBtn.innerText = '🌐 ' + state.lang.toUpperCase();
       const map = {
-        'lbl-cases-head': 'casesHead', 'btn-back-room': 'back', 'btn-fast': 'fast', 'lbl-can-drop': 'canDrop',
+        'lbl-cases-head': 'casesHead', 'btn-back-room': 'back', 'btn-fast': 'fast', 'btn-demo': 'demo', 'lbl-can-drop': 'canDrop',
         'lbl-upg-head': 'upgHead', 'utab-inv': 'fromInv', 'utab-bal': 'fromBal', 'lbl-chance-tag': 'chance',
         'lbl-step1-inv': 'step1Inv', 'lbl-step2-targets': 'step2Targets', 'lbl-inv-head': 'invHead', 'btn-sell-all': 'sellAll',
         'lbl-withdraw-title': 'withdrawTitle', 'lbl-withdraw-desc': 'withdrawDesc', 'btn-withdraw': 'withdrawBtn',
@@ -472,7 +466,7 @@
       }
     })();
 
-    function save() { localStorage.setItem('vexis_v31', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() { localStorage.setItem('vexis_v32', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) {
       const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
       clearTimeout(el._t); el._t = setTimeout(function() { el.style.display = 'none'; }, 2800);
@@ -484,10 +478,11 @@
       if (name === 'upgrade') renderUpgrade(); if (name === 'inv') renderInv();
     }
 
-    let activeCase = null, mult = 1, fastMode = false, spinning = false, lastWon = new Array();
+    let activeCase = null, mult = 1, fastMode = false, demoMode = false, spinning = false, lastWon = new Array();
 
     function renderCases() {
-      document.getElementById('cases-grid').innerHTML = CASES.map(function(c) {
+      const sortedCases = CASES.slice().sort(function(a, b) { return a.price - b.price; });
+      document.getElementById('cases-grid').innerHTML = sortedCases.map(function(c) {
         return '<div class="case-card" onclick="openCaseRoom(\'' + c.id + '\')">' +
           '<div class="case-badge">' + c.badge + '</div>' +
           giftImg(c.img, 'case-img') +
@@ -498,7 +493,9 @@
     }
 
     function openCaseRoom(id) {
-      activeCase = CASES.find(function(c) { return c.id === id; }); mult = 1;
+      activeCase = CASES.find(function(c) { return c.id === id; }); mult = 1; demoMode = false;
+      const demoBtn = document.getElementById('btn-demo');
+      if (demoBtn) demoBtn.classList.remove('active');
       document.querySelectorAll('.mult-btn').forEach(function(b, i) { b.classList.toggle('active', i === 0); });
       document.getElementById('cases-home').style.display = 'none';
       document.getElementById('case-room').style.display = 'block';
@@ -527,6 +524,14 @@
       toast(fastMode ? t('fastOn') : t('fastOff'));
     }
 
+    function toggleDemo() {
+      if (spinning) return;
+      demoMode = !demoMode;
+      document.getElementById('btn-demo').classList.toggle('active', demoMode);
+      updateSpinBtn();
+      toast(demoMode ? t('demoOn') : t('demoOff'));
+    }
+
     function setMult(m, btn) {
       if (spinning) return;
       mult = m;
@@ -535,8 +540,34 @@
       buildRoulettes(); updateSpinBtn();
     }
 
-    function updateSpinBtn() { if (activeCase) document.getElementById('btn-spin').innerText = t('openFor') + ' ' + (activeCase.price * mult); }
+    function updateSpinBtn() {
+      if (!activeCase) return;
+      document.getElementById('btn-spin').innerText = demoMode ? t('demoSpin') : (t('openFor') + ' ' + (activeCase.price * mult));
+    }
+    function pickDemoDrop(c) {
+      const pool = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean);
+      const weights = pool.map(function(g) {
+        if (g.rarity === 'purple') return g.price > 3000 ? 6 : 16;
+        if (g.rarity === 'blue') return 26;
+        return 14;
+      });
+      const sum = weights.reduce(function(a, b) { return a + b; }, 0);
+      let r = Math.random() * sum;
+      let chosen = pool[0];
+      for (let i = 0; i < pool.length; i++) {
+        if (r < weights[i]) { chosen = pool[i]; break; }
+        r -= weights[i];
+      }
+      if (chosen.isStars) {
+        const amt = Math.floor(Math.random() * ((chosen.maxStars || 5) - (chosen.minStars || 1) + 1)) + (chosen.minStars || 1);
+        const labelName = state.lang === 'en' ? 'Balance (+' + amt + ' ★)' : 'На баланс (+' + amt + ' ★)';
+        return Object.assign({}, chosen, { price: amt, name: labelName });
+      }
+      return Object.assign({}, chosen);
+    }
+
     function pickRealDrop(c) {
+      if (demoMode) return pickDemoDrop(c);
       let chosen = null;
       if (c.realPool && c.realPool.length) {
         const sum = c.realPool.reduce(function(a, b) { return a + b.weight; }, 0);
@@ -582,8 +613,12 @@
     function startSpin() {
       if (spinning || !activeCase) return;
       const cost = activeCase.price * mult;
-      if (state.balance < cost) return toast(t('noStars'));
-      state.balance -= cost; save(); spinning = true;
+      if (!demoMode) {
+        if (state.balance < cost) return toast(t('noStars'));
+        state.balance -= cost;
+        save();
+      }
+      spinning = true;
       document.getElementById('btn-spin').disabled = true;
 
       lastWon = new Array();
@@ -621,7 +656,7 @@
     function showWinModal() {
       const giftsOnly = lastWon.filter(function(g) { return !g.isStars; }), starsOnly = lastWon.filter(function(g) { return g.isStars; });
       const autoStars = starsOnly.reduce(function(s, g) { return s + g.price; }, 0), giftsSellTotal = giftsOnly.reduce(function(s, g) { return s + g.price; }, 0);
-      if (autoStars > 0) { state.balance += autoStars; save(); }
+
       document.getElementById('win-preview').innerHTML = lastWon.map(function(g, idx) {
         return '<div class="win-box" style="animation-delay: ' + (idx * 0.08) + 's;">' +
           giftImg(g.img, 'win-card-img') +
@@ -629,7 +664,16 @@
           '<div style="font-size:11px; color:var(--gold); font-weight:800;">★ ' + g.price + '</div>' +
         '</div>';
       }).join('');
+
       const actionsEl = document.getElementById('win-actions');
+      if (demoMode) {
+        lastWon = new Array();
+        actionsEl.innerHTML = '<div style="width:100%;"><div style="font-size:11px; color:var(--muted); margin-bottom:10px;">' + t('demoWonTag') + '</div><button class="btn-primary" style="width:100%;" onclick="closeModal(\'modal-win\')">' + t('great') + '</button></div>';
+        openModal('modal-win');
+        return;
+      }
+
+      if (autoStars > 0) { state.balance += autoStars; save(); }
       if (giftsOnly.length === 0) { lastWon = new Array(); actionsEl.innerHTML = '<button class="btn-primary" onclick="closeModal(\'modal-win\')">' + t('great') + ' (+' + autoStars + ' ★)</button>'; }
       else { lastWon = giftsOnly; actionsEl.innerHTML = '<button class="btn-sec" onclick="claimWin()">' + t('claim') + '</button><button class="btn-primary" onclick="sellWin()">' + t('sellFor') + ' ' + giftsSellTotal + '</button>'; }
       openModal('modal-win');
@@ -689,7 +733,13 @@
     function getBetAmount() { return (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx].price : (upgMode === 'bal' ? selBalBet : 0); }
 
     function getUniqueTargets(bet) {
-      const sorted = sortByColorAndPrice(GIFTS.filter(function(g) { return !g.isStars && g.price > bet; }));
+      const lowToHighOrder = { gray: 1, blue: 2, purple: 3 };
+      const sorted = GIFTS.filter(function(g) { return !g.isStars && g.price > bet; }).sort(function(a, b) {
+        var rA = lowToHighOrder[a.rarity] || 1;
+        var rB = lowToHighOrder[b.rarity] || 1;
+        if (rA !== rB) return rA - rB;
+        return a.price - b.price;
+      });
       const seenModels = new Set();
       const unique = new Array();
       for (let i = 0; i < sorted.length; i++) {
@@ -844,6 +894,7 @@
         renderUpgrade();
       }, 3350);
     }
+
     function renderInv() {
       const box = document.getElementById('inv-grid');
       if (!state.inventory.length) {
@@ -903,4 +954,3 @@
   </script>
 </body>
 </html>
-
