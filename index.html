@@ -444,6 +444,7 @@
       { id: 'nft_berry2', name: 'Berry Box • Dark', img: `${TG_CDN}/models/Berry%20Box/png/Dark.png`, price: 1674, rarity: 'purple' },
       { id: 'nft_cap', name: "Durov's Cap • Monochrome", img: `${TG_CDN}/models/Durov%27s%20Cap/png/Monochrome.png`, price: 85273, rarity: 'purple' }
     ];
+
     const CASES = [
       { id: 'c1', badge: 'START', nameRu: 'Стартовый бокс', nameEn: 'Starter Box', img: `${TG_CDN}/models/Toy%20Bear/png/Original.png`, price: 20, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_vice', 'nft_ramen', 'nft_swag', 'nft_key', 'nft_chimp', 'nft_hat'], realPool: [{ id: 'stars1_5', weight: 38 }, { id: 'bear', weight: 35 }, { id: 'rose', weight: 20 }, { id: 'cake', weight: 7 }] },
       { id: 'c2', badge: 'PARTY', nameRu: 'Праздничный микс', nameEn: 'Festive Mix', img: `${TG_CDN}/models/Homemade%20Cake/png/Original.png`, price: 50, drops: ['heart', 'bear', 'rose', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_pop', 'nft_mood', 'nft_tie', 'nft_key2'], realPool: [{ id: 'heart', weight: 30 }, { id: 'bear', weight: 30 }, { id: 'rose', weight: 17 }, { id: 'gift', weight: 17 }, { id: 'cake', weight: 3 }, { id: 'bouquet', weight: 3 }] },
@@ -456,7 +457,6 @@
       { id: 'c9', badge: 'DRIVE', nameRu: 'Ночной драйв', nameEn: 'Night Drive', img: `${TG_CDN}/models/Low%20Rider/png/Original.png`, price: 90, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'], realPool: [{ id: 'heart', weight: 26 }, { id: 'gift', weight: 25 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 13 }] },
       { id: 'c10', badge: 'VIP', nameRu: 'Чёрный бархат', nameEn: 'Black Velvet', img: `${TG_CDN}/models/Durov%27s%20Cap/png/Original.png`, price: 95, drops: ['gift', 'rocket', 'cake', 'trophy', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'], realPool: [{ id: 'gift', weight: 32 }, { id: 'rocket', weight: 26 }, { id: 'cake', weight: 26 }, { id: 'trophy', weight: 16 }] }
     ];
-
     const I18N = {
       ru: {
         casesHead: '🎁 Подарки и кейсы', back: '← Назад', fast: '⚡ Фаст', fastOn: '⚡ Фаст-режим включён', fastOff: '🐢 Обычная прокрутка',
@@ -490,7 +490,7 @@
       }
     };
 
-    let state = JSON.parse(localStorage.getItem('vexis_v13')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v14')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
@@ -507,15 +507,12 @@
         'lbl-topup-desc': 'topupDesc', 'btn-topup-close': 'close', 'btn-topup-pay': 'payTg', 'lbl-win-title': 'winTitle'
       };
       for (const [id, key] of Object.entries(map)) { const el = document.getElementById(id); if (el) el.innerText = t(key); }
-           const betInp = document.getElementById('custom-bal-bet'); if (betInp) betInp.placeholder = t('betPlaceholder');
+      const betInp = document.getElementById('custom-bal-bet'); if (betInp) betInp.placeholder = t('betPlaceholder');
       renderCases();
       if (activeCase) { document.getElementById('room-title').innerText = caseTitle(activeCase); updateSpinBtn(); }
-      renderUpgrade();
-      renderInv();
+      renderUpgrade(); renderInv();
     }
 
-    (function checkUrlStars() {
-      const params = new URLSearchParams(window.location.search);
     (function checkUrlStars() {
       const params = new URLSearchParams(window.location.search);
       const add = parseInt(params.get('add'), 10);
@@ -527,7 +524,7 @@
       }
     })();
 
-    function save() { localStorage.setItem('vexis_v13', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() { localStorage.setItem('vexis_v14', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) {
       const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
       clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
@@ -551,7 +548,6 @@
         </div>
       `).join('');
     }
-
     function openCaseRoom(id) {
       activeCase = CASES.find(c => c.id === id); mult = 1;
       document.querySelectorAll('.mult-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
@@ -615,6 +611,7 @@
       }
       return { ...chosen };
     }
+
     function pickVisualSlot(c) { return GIFTS.find(g => g.id === c.drops[Math.floor(Math.random() * c.drops.length)]); }
 
     function buildRoulettes() {
@@ -681,7 +678,6 @@
 
     function claimWin() { state.inventory.push(...lastWon); lastWon = new Array(); save(); closeModal('modal-win'); toast(t('claimedToast')); }
     function sellWin() { const total = lastWon.reduce((s, g) => s + g.price, 0); state.balance += total; lastWon = new Array(); save(); closeModal('modal-win'); toast(`${t('soldFor')} ${total}`); }
-
     let upgMode = 'inv', selInvIdx = null, selBalBet = 0, selTarget = null, upgSpinning = false, currentWheelDeg = 0;
 
     function setUpgMode(m) {
@@ -765,53 +761,27 @@
 
       setTimeout(() => {
         upgSpinning = false;
-        if (isWin) {
-          state.inventory.push(wonItem);
-          arena.classList.add('win-flash');
-          toast(`${t('upgWin')} ${wonItem.name}`);
-        } else {
-          arena.classList.add('lose-flash');
-          toast(t('upgLose'));
-        }
+        if (isWin) { state.inventory.push(wonItem); arena.classList.add('win-flash'); toast(`${t('upgWin')} ${wonItem.name}`); }
+        else { arena.classList.add('lose-flash'); toast(t('upgLose')); }
         setTimeout(() => arena.classList.remove('win-flash', 'lose-flash'), 1200);
-        selTarget = null;
-        save();
-        renderUpgrade();
+        selTarget = null; save(); renderUpgrade();
       }, 3350);
     }
 
     function renderInv() {
       const box = document.getElementById('inv-grid');
-      box.innerHTML = !state.inventory.length
-        ? `<div class="empty-banner">${t('invEmptyBig')}</div>`
-        : `<div class="items-grid">${state.inventory.map((g, i) => `
-            <div class="item-card rarity-${g.rarity || 'gray'}" style="cursor:default;">
-              ${giftImg(g.img)}
-              <div class="item-name">${g.name}</div>
-              <div class="price-pill">★ ${g.price}</div>
-              <button class="btn-sec" style="width:100%; padding:6px; font-size:11px; margin-top:8px;" onclick="sellOne(${i})">${t('sellBtn')}</button>
-            </div>`).join('')}</div>`;
+      box.innerHTML = !state.inventory.length ? `<div class="empty-banner">${t('invEmptyBig')}</div>` :
+        `<div class="items-grid">${state.inventory.map((g, i) => `
+          <div class="item-card rarity-${g.rarity || 'gray'}" style="cursor:default;">
+            ${giftImg(g.img)}
+            <div class="item-name">${g.name}</div>
+            <div class="price-pill">★ ${g.price}</div>
+            <button class="btn-sec" style="width:100%; padding:6px; font-size:11px; margin-top:8px;" onclick="sellOne(${i})">${t('sellBtn')}</button>
+          </div>`).join('')}</div>`;
     }
 
-    function sellOne(i) {
-      const it = state.inventory[i];
-      state.balance += it.price;
-      state.inventory.splice(i, 1);
-      save();
-      renderInv();
-      toast(`${t('soldFor')} ${it.price}`);
-    }
-
-    function sellAll() {
-      if (!state.inventory.length) return toast(t('invEmptyToast'));
-      const total = state.inventory.reduce((s, g) => s + g.price, 0);
-      state.balance += total;
-      state.inventory = new Array();
-      save();
-      renderInv();
-      toast(`${t('soldAllFor')} ${total}`);
-    }
-
+    function sellOne(i) { const it = state.inventory[i]; state.balance += it.price; state.inventory.splice(i, 1); save(); renderInv(); toast(`${t('soldFor')} ${it.price}`); }
+    function sellAll() { if (!state.inventory.length) return toast(t('invEmptyToast')); const total = state.inventory.reduce((s, g) => s + g.price, 0); state.balance += total; state.inventory = new Array(); save(); renderInv(); toast(`${t('soldAllFor')} ${total}`); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -820,24 +790,14 @@
       if (!amt || amt < 10) return toast(t('minTopup'));
       const tgApp = getTg();
       if (tgApp) tgApp.sendData(JSON.stringify({ action: 'topup', amount: amt }));
-      else {
-        state.balance += amt;
-        save();
-        closeModal('modal-topup');
-        toast(`Test: +${amt} ★`);
-      }
+      else { state.balance += amt; save(); closeModal('modal-topup'); toast(`Test: +${amt} ★`); }
     }
 
     function requestWithdraw() {
       if (state.balance < 100) return toast(t('minWithdraw'));
       const amt = state.balance, tgApp = getTg();
-      if (tgApp) {
-        state.balance = 0;
-        save();
-        tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt }));
-      } else {
-        toast(`Withdraw request: ${amt} ★`);
-      }
+      if (tgApp) { state.balance = 0; save(); tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt })); }
+      else toast(`Withdraw request: ${amt} ★`);
     }
 
     save();
