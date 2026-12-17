@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+=<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Vexis Cases</title>
-  <script src="https://telegram.org"></script>
+  <script src="https://telegram.org" async></script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -84,32 +84,32 @@
     .item-card.selected { border-color: #38bdf8; box-shadow: 0 0 16px rgba(56, 189, 248, 0.35); }
     .item-card img, .item-card svg { width: 54px; height: 54px; object-fit: contain; margin: 0 auto 6px; display: block; }
     .item-name { font-size: 11px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .upg-box { position: relative; background: radial-gradient(circle at 50% 0%, #1c283e 0%, #0d131f 100%); border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 24px; padding: 18px 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08); transition: box-shadow 0.4s, border-color 0.4s; }
-    .upg-box.win-flash { border-color: var(--green); box-shadow: 0 0 42px rgba(16, 185, 129, 0.42); }
-    .upg-box.lose-flash { border-color: var(--red); box-shadow: 0 0 42px rgba(239, 68, 68, 0.36); }
-    .upg-tabs { display: flex; background: rgba(10, 15, 25, 0.85); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-bottom: 18px; }
-    .upg-tab { flex: 1; padding: 9px; border: none; border-radius: 10px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .upg-tab.active { background: var(--blue-grad); color: #fff; box-shadow: 0 2px 14px var(--blue-glow); }
-    .wheel-stage { position: relative; width: 218px; height: 218px; margin: 6px auto 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(circle, rgba(15,23,42,0.92) 52%, rgba(30,41,59,0.45) 100%); box-shadow: inset 0 0 28px rgba(0,0,0,0.85), 0 0 32px rgba(59, 130, 246, 0.2); }
-    .wheel-aura { position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle, rgba(59, 130, 246, 0.36) 0%, rgba(139, 92, 246, 0.14) 50%, transparent 74%); animation: pulseAura 3s ease-in-out infinite; pointer-events: none; }
-    .wheel-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.4)); }
+    .upg-box { position: relative; background: linear-gradient(180deg, #151f30 0%, #0f1622 100%); border: 1px solid var(--border-light); border-radius: 22px; padding: 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.5); transition: box-shadow 0.4s, border-color 0.4s; }
+    .upg-box.win-flash { border-color: var(--green); box-shadow: 0 0 36px rgba(16, 185, 129, 0.35); }
+    .upg-box.lose-flash { border-color: var(--red); box-shadow: 0 0 36px rgba(239, 68, 68, 0.3); }
+    .upg-tabs { display: flex; background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 18px; }
+    .upg-tab { flex: 1; padding: 9px; border: none; border-radius: 9px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .upg-tab.active { background: var(--blue-grad); color: #fff; box-shadow: 0 2px 12px var(--blue-glow); }
+    .wheel-stage { position: relative; width: 214px; height: 214px; margin: 6px auto 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(circle, rgba(15,23,42,0.9) 52%, rgba(30,41,59,0.4) 100%); box-shadow: inset 0 0 25px rgba(0,0,0,0.8), 0 0 28px rgba(59, 130, 246, 0.16); }
+    .wheel-aura { position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle, rgba(59, 130, 246, 0.34) 0%, rgba(139, 92, 246, 0.12) 48%, transparent 74%); animation: pulseAura 3s ease-in-out infinite; pointer-events: none; }
+    .wheel-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.35)); }
     .wheel-progress { transition: stroke-dashoffset 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-    .wheel-inner { position: relative; width: 148px; height: 148px; border-radius: 50%; background: radial-gradient(circle at 50% 25%, #1e2d4a 0%, #090e18 100%); border: 2px solid rgba(96, 165, 250, 0.26); box-shadow: inset 0 4px 18px rgba(255,255,255,0.07), 0 8px 22px rgba(0,0,0,0.7); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
-    .wheel-spinner { position: absolute; inset: -9px; pointer-events: none; z-index: 5; transition: transform 3.3s cubic-bezier(0.1, 0.88, 0.18, 1); }
-    .wheel-arrow { width: 0; height: 0; margin: 0 auto; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #fbbf24; filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.95)); }
+    .wheel-inner { position: relative; width: 146px; height: 146px; border-radius: 50%; background: radial-gradient(circle at 50% 25%, #1c2942 0%, #0a0f1a 100%); border: 2px solid rgba(96, 165, 250, 0.22); box-shadow: inset 0 4px 16px rgba(255,255,255,0.06), 0 8px 20px rgba(0,0,0,0.65); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
+    .wheel-spinner { position: absolute; inset: -8px; pointer-events: none; z-index: 5; transition: transform 3.3s cubic-bezier(0.1, 0.88, 0.18, 1); }
+    .wheel-arrow { width: 0; height: 0; margin: 0 auto; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 17px solid #fbbf24; filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.9)); }
     .chance-big { font-size: 28px; font-weight: 900; line-height: 1.05; background: linear-gradient(180deg, #ffffff 0%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .chance-lbl { font-size: 9px; font-weight: 800; color: var(--muted); letter-spacing: 1.2px; margin: 4px 0; }
-    .chance-mult { font-size: 11px; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.28); padding: 2px 9px; border-radius: 10px; }
+    .chance-lbl { font-size: 9px; font-weight: 800; color: var(--muted); letter-spacing: 1px; margin: 3px 0; }
+    .chance-mult { font-size: 11px; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.14); padding: 2px 8px; border-radius: 10px; }
     .upg-slots { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .upg-slot { flex: 1; height: 94px; background: rgba(11, 16, 26, 0.85); border: 1px dashed var(--border-light); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); font-weight: 700; gap: 4px; position: relative; transition: 0.2s; }
-    .upg-slot.filled { border-style: solid; border-color: #3b82f6; background: linear-gradient(180deg, rgba(30, 58, 138, 0.22) 0%, rgba(11, 16, 26, 0.9) 100%); color: var(--text); box-shadow: inset 0 0 16px rgba(59, 130, 246, 0.18); }
+    .upg-slot { flex: 1; height: 92px; background: var(--card-inner); border: 1px dashed var(--border-light); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); font-weight: 700; gap: 4px; position: relative; }
+    .upg-slot.filled { border-style: solid; border-color: #3b82f6; color: var(--text); }
     .upg-slot img, .upg-slot svg { width: 46px; height: 46px; object-fit: contain; }
-    .slot-badge { position: absolute; top: 6px; right: 6px; background: var(--blue-grad); color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 7px; box-shadow: 0 2px 8px var(--blue-glow); }
-    .upg-arrow-mid { width: 30px; height: 30px; border-radius: 50%; background: var(--card-inner); border: 1px solid rgba(59, 130, 246, 0.35); display: flex; align-items: center; justify-content: center; color: #60a5fa; font-size: 13px; font-weight: 900; box-shadow: 0 0 12px rgba(59, 130, 246, 0.2); }
+    .slot-badge { position: absolute; top: 6px; right: 6px; background: #2563eb; color: #fff; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 7px; }
+    .upg-arrow-mid { width: 28px; height: 28px; border-radius: 50%; background: var(--card-inner); border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center; color: #60a5fa; font-size: 13px; font-weight: 900; }
     .bet-input-row { display: flex; gap: 8px; margin-bottom: 8px; }
     .bet-input { flex: 1; background: var(--card-inner); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 12px; color: var(--gold); font-size: 14px; font-weight: 800; outline: none; text-align: center; }
     .quick-bets { display: flex; gap: 6px; margin-bottom: 10px; }
-    .q-btn { flex: 1; padding: 8px 4px; background: var(--card-inner); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .q-btn { flex: 1; padding: 8px 4px; background: var(--card-inner); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.15s; }
     .q-btn.x-btn { border-color: rgba(59, 130, 246, 0.45); color: #60a5fa; font-weight: 800; }
     .q-btn.x-btn.active { background: var(--blue-grad); color: #fff; border-color: transparent; box-shadow: 0 0 12px var(--blue-glow); }
     .empty-banner { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); }
@@ -223,6 +223,7 @@
       <div class="sub-label" id="lbl-step2-targets">2. Или выбери конкретный подарок-цель:</div>
       <div id="upg-targets-list"></div>
     </div>
+
     <div id="tab-inv" class="tab">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <div class="section-head" style="margin:0;" id="lbl-inv-head">🎒 Мои подарки</div>
@@ -238,7 +239,6 @@
       <div id="inv-grid"></div>
     </div>
   </div>
-
   <nav>
     <button class="nav-btn active" onclick="goTab('cases', this)">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.18A3 3 0 0 0 15 3c-1.3 0-2.4.84-2.82 2h-.36A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 1-1zm-6 0a1 1 0 0 1 1 1v1H8a1 1 0 1 1 0-2h1zm-5 4h7v2H4V9zm2 4h5v6H6v-6zm12 6h-5v-6h5v6zm2-8h-7V9h7v2z"/></svg>
@@ -253,7 +253,6 @@
       <span id="nav-lbl-inv">Инвентарь</span>
     </button>
   </nav>
-
   <div class="modal-bg" id="modal-topup">
     <div class="modal-card">
       <div style="font-size:17px; font-weight:800;" id="lbl-topup-title">Пополнение ★</div>
@@ -265,7 +264,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-bg" id="modal-withdraw">
     <div class="modal-card">
       <div style="font-size:17px; font-weight:800;" id="lbl-wmodal-title">💸 Вывод звёзд</div>
@@ -277,7 +275,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-bg" id="modal-win">
     <div class="modal-card">
       <div style="font-size:18px; font-weight:900;" id="lbl-win-title">🎉 ВЫ ВЫИГРАЛИ!</div>
@@ -288,10 +285,8 @@
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
-
     const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
     const STAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>';
-
     function onImgErr(el) {
       if (!el.dataset.triedOrig && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
         el.dataset.triedOrig = '1';
@@ -300,7 +295,6 @@
       }
       el.outerHTML = STAR_SVG;
     }
-
     function giftImg(url, cls = '') {
       if (url === 'STAR') return STAR_SVG;
       return '<img src="' + url + '" class="' + cls + '" loading="lazy" onerror="onImgErr(this)">';
@@ -352,29 +346,6 @@
       { id: 'nft_year2', name: 'Big Year • Neon', img: TG_CDN + '/models/Big%20Year/png/Neon.png', price: 754, rarity: 'blue' },
       { id: 'nft_basket', name: 'Spring Basket • Meadow', img: TG_CDN + '/models/Spring%20Basket/png/Meadow.png', price: 980, rarity: 'purple' },
       { id: 'nft_hat2', name: 'Top Hat • Magician', img: TG_CDN + '/models/Top%20Hat/png/Magician.png', price: 1515, rarity: 'purple' },
-      { id: 'nft_candy', name: 'Candy Cane • Peppermint', img: TG_CDN + '/models/Candy%20Cane/png/Peppermint.png', price: 506, rarity: 'blue' },
-      { id: 'nft_drink', name: 'Holiday Drink • Cocoa', img: TG_CDN + '/models/Holiday%20Drink/png/Cocoa.png', price: 596, rarity: 'blue' },
-      { id: 'nft_medal', name: 'Victory Medal • Champion', img: TG_CDN + '/models/Victory%20Medal/png/Champion.png', price: 627, rarity: 'blue' },
-      { id: 'nft_board', name: 'Surge Board • Wave', img: TG_CDN + '/models/Surge%20Board/png/Wave.png', price: 713, rarity: 'blue' },
-      { id: 'nft_jester2', name: 'Jester Hat • Royal', img: TG_CDN + '/models/Jester%20Hat/png/Royal.png', price: 745, rarity: 'purple' },
-      { id: 'nft_mask1', name: 'Myth Mask • Phantom', img: TG_CDN + '/models/Myth%20Mask/png/Phantom.png', price: 1579, rarity: 'purple' },
-      { id: 'nft_mask2', name: 'Myth Mask • Obsidian', img: TG_CDN + '/models/Myth%20Mask/png/Obsidian.png', price: 3860, rarity: 'purple' },
-      { id: 'nft_vice2', name: 'Vice Cream • Berry', img: TG_CDN + '/models/Vice%20Cream/png/Berry.png', price: 498, rarity: 'blue' },
-      { id: 'nft_pop2', name: 'Lol Pop • Caramel', img: TG_CDN + '/models/Lol%20Pop/png/Caramel.png', price: 511, rarity: 'blue' },
-      { id: 'nft_tama', name: 'Tama Gadget • Cyber', img: TG_CDN + '/models/Tama%20Gadget/png/Cyber.png', price: 520, rarity: 'blue' },
-      { id: 'nft_float', name: 'Pool Float • Flamingo', img: TG_CDN + '/models/Pool%20Float/png/Flamingo.png', price: 559, rarity: 'blue' },
-      { id: 'nft_snoop', name: 'Snoop Dogg • Gold', img: TG_CDN + '/models/Snoop%20Dogg/png/Gold.png', price: 871, rarity: 'purple' },
-      { id: 'nft_toybear', name: 'Toy Bear • Plush', img: TG_CDN + '/models/Toy%20Bear/png/Plush.png', price: 2979, rarity: 'purple' },
-      { id: 'nft_car', name: 'Low Rider • Midnight', img: TG_CDN + '/models/Low%20Rider/png/Midnight.png', price: 9921, rarity: 'purple' },
-      { id: 'nft_candy2', name: 'Candy Cane • Frost', img: TG_CDN + '/models/Candy%20Cane/png/Frost.png', price: 559, rarity: 'blue' },
-      { id: 'nft_hypno2', name: 'Hypno Lollipop • Vortex', img: TG_CDN + '/models/Hypno%20Lollipop/png/Vortex.png', price: 648, rarity: 'blue' },
-      { id: 'nft_mcake2', name: 'Mousse Cake • Noir', img: TG_CDN + '/models/Mousse%20Cake/png/Noir.png', price: 662, rarity: 'blue' },
-      { id: 'nft_cookie', name: 'Ginger Cookie • Glaze', img: TG_CDN + '/models/Ginger%20Cookie/png/Glaze.png', price: 705, rarity: 'blue' },
-      { id: 'nft_year3', name: 'Big Year • Chrome', img: TG_CDN + '/models/Big%20Year/png/Chrome.png', price: 790, rarity: 'blue' },
-      { id: 'nft_santa', name: 'Santa Hat • Velvet', img: TG_CDN + '/models/Santa%20Hat/png/Velvet.png', price: 932, rarity: 'purple' },
-      { id: 'nft_berry2', name: 'Berry Box • Dark', img: TG_CDN + '/models/Berry%20Box/png/Dark.png', price: 1674, rarity: 'purple' },
-      { id: 'nft_cap', name: "Durov's Cap • Monochrome", img: TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png', price: 85273, rarity: 'purple' }
-    ];
       { id: 'nft_candycane', name: 'Candy Cane • Peppermint', img: TG_CDN + '/models/Candy%20Cane/png/Peppermint.png', price: 506, rarity: 'blue' },
       { id: 'nft_drink', name: 'Holiday Drink • Cocoa', img: TG_CDN + '/models/Holiday%20Drink/png/Cocoa.png', price: 596, rarity: 'blue' },
       { id: 'nft_medal', name: 'Victory Medal • Champion', img: TG_CDN + '/models/Victory%20Medal/png/Champion.png', price: 627, rarity: 'blue' },
@@ -421,6 +392,7 @@
       { id: 'c9', badge: 'DRIVE', nameRu: 'Ночной драйв', nameEn: 'Night Drive', price: 90, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'], realPool: [{ id: 'heart', weight: 26 }, { id: 'gift', weight: 25 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 13 }] },
       { id: 'c10', badge: 'VIP', nameRu: 'Чёрный бархат', nameEn: 'Black Velvet', price: 95, drops: ['gift', 'rocket', 'cake', 'trophy', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'], realPool: [{ id: 'gift', weight: 32 }, { id: 'rocket', weight: 26 }, { id: 'cake', weight: 26 }, { id: 'trophy', weight: 16 }] }
     ];
+
     const I18N = {
       ru: {
         casesHead: '🎁 Подарки и кейсы', back: '← Назад', fast: '⚡ Фаст', fastOn: '⚡ Фаст-режим включён', fastOff: '🐢 Обычная прокрутка',
@@ -462,7 +434,7 @@
       }
     };
 
-    let state = JSON.parse(localStorage.getItem('vexis_v34')) || { balance: 0, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v34')) || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
@@ -509,7 +481,8 @@
       document.getElementById('tab-' + name).classList.add('active'); btn.classList.add('active');
       if (name === 'upgrade') renderUpgrade(); if (name === 'inv') renderInv();
     }
-    let activeCase = null, mult = 1, fastMode = false, demoMode = false, spinning = false, lastWon = new Array();
+
+    let activeCase = null, mult = 1, fastMode = false, demoMode = false, spinning = false, lastWon = [];
 
     function caseModelSvg(c) {
       const themes = {
@@ -524,18 +497,18 @@
         c9: { top: '#38bdf8', body: '#0284c7', dark: '#0c4a6e', rim: '#bae6fd', icon: '🏎️' },
         c10: { top: '#94a3b8', body: '#334155', dark: '#0f172a', rim: '#fbbf24', icon: '👑' }
       };
-      const t = themes[c.id] || themes.c1;
+      const th = themes[c.id] || themes.c1;
       return '<div class="case-img" style="display:flex;align-items:center;justify-content:center;">' +
         '<svg viewBox="0 0 100 100" width="76" height="76">' +
-          '<defs><linearGradient id="g_' + c.id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + t.top + '"/><stop offset="100%" stop-color="' + t.body + '"/></linearGradient></defs>' +
+          '<defs><linearGradient id="g_' + c.id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + th.top + '"/><stop offset="100%" stop-color="' + th.body + '"/></linearGradient></defs>' +
           '<ellipse cx="50" cy="88" rx="34" ry="7" fill="rgba(0,0,0,0.55)"/>' +
-          '<path d="M16 42 L50 56 L84 42 L84 74 L50 88 L16 74 Z" fill="' + t.dark + '" stroke="' + t.rim + '" stroke-width="1.5"/>' +
+          '<path d="M16 42 L50 56 L84 42 L84 74 L50 88 L16 74 Z" fill="' + th.dark + '" stroke="' + th.rim + '" stroke-width="1.5"/>' +
           '<path d="M16 42 L50 56 L50 88 L16 74 Z" fill="url(#g_' + c.id + ')" opacity="0.92"/>' +
-          '<path d="M14 34 L50 20 L86 34 L86 44 L50 58 L14 44 Z" fill="url(#g_' + c.id + ')" stroke="' + t.rim + '" stroke-width="1.8"/>' +
-          '<path d="M14 34 L50 48 L86 34" fill="none" stroke="' + t.rim + '" stroke-width="2"/>' +
+          '<path d="M14 34 L50 20 L86 34 L86 44 L50 58 L14 44 Z" fill="url(#g_' + c.id + ')" stroke="' + th.rim + '" stroke-width="1.8"/>' +
+          '<path d="M14 34 L50 48 L86 34" fill="none" stroke="' + th.rim + '" stroke-width="2"/>' +
           '<rect x="43" y="45" width="14" height="16" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>' +
           '<circle cx="50" cy="53" r="3" fill="#fbbf24"/>' +
-          '<text x="50" y="37" font-size="16" text-anchor="middle">' + t.icon + '</text>' +
+          '<text x="50" y="37" font-size="16" text-anchor="middle">' + th.icon + '</text>' +
         '</svg>' +
       '</div>';
     }
@@ -560,7 +533,6 @@
       document.getElementById('cases-home').style.display = 'none';
       document.getElementById('case-room').style.display = 'block';
       document.getElementById('room-title').innerText = caseTitle(activeCase);
-
       const sortedDrops = sortByColorAndPrice(activeCase.drops.map(function(gid) { return GIFTS.find(function(x) { return x.id === gid; }); }).filter(Boolean));
       document.getElementById('room-drops').innerHTML = sortedDrops.map(function(g) {
         const pTxt = g.label ? g.label : g.price;
@@ -681,9 +653,8 @@
       }
       spinning = true;
       document.getElementById('btn-spin').disabled = true;
-
       try {
-        lastWon = new Array();
+        lastWon = [];
         const winIndex = 54, itemStep = 102, baseSec = fastMode ? 0.65 : 4.2;
 
         for (let r = 0; r < mult; r++) {
@@ -691,7 +662,7 @@
           lastWon.push(wonGift);
           const track = document.getElementById('track-' + r);
           if (!track) continue;
-          let strip = new Array();
+          let strip = [];
           for (let i = 0; i < 65; i++) {
             const g = (i === winIndex) ? wonGift : pickVisualSlot(activeCase);
             const pTxt = (i === winIndex && g.isStars) ? g.price : (g.label ? g.label : g.price);
@@ -742,20 +713,21 @@
 
       const actionsEl = document.getElementById('win-actions');
       if (demoMode) {
-        lastWon = new Array();
+        lastWon = [];
         actionsEl.innerHTML = '<div style="width:100%;"><div style="font-size:11px; color:var(--muted); margin-bottom:10px;">' + t('demoWonTag') + '</div><button class="btn-primary" style="width:100%;" onclick="closeModal(\'modal-win\')">' + t('great') + '</button></div>';
         openModal('modal-win');
         return;
       }
 
       if (autoStars > 0) { state.balance += autoStars; save(); }
-      if (giftsOnly.length === 0) { lastWon = new Array(); actionsEl.innerHTML = '<button class="btn-primary" onclick="closeModal(\'modal-win\')">' + t('great') + ' (+' + autoStars + ' ★)</button>'; }
+      if (giftsOnly.length === 0) { lastWon = []; actionsEl.innerHTML = '<button class="btn-primary" onclick="closeModal(\'modal-win\')">' + t('great') + ' (+' + autoStars + ' ★)</button>'; }
       else { lastWon = giftsOnly; actionsEl.innerHTML = '<button class="btn-sec" onclick="claimWin()">' + t('claim') + '</button><button class="btn-primary" onclick="sellWin()">' + t('sellFor') + ' ' + giftsSellTotal + '</button>'; }
       openModal('modal-win');
     }
 
-    function claimWin() { state.inventory.push.apply(state.inventory, lastWon); lastWon = new Array(); save(); closeModal('modal-win'); toast(t('claimedToast')); }
-    function sellWin() { const total = lastWon.reduce(function(s, g) { return s + g.price; }, 0); state.balance += total; lastWon = new Array(); save(); closeModal('modal-win'); toast(t('soldFor') + ' ' + total); }
+    function claimWin() { state.inventory.push.apply(state.inventory, lastWon); lastWon = []; save(); closeModal('modal-win'); toast(t('claimedToast')); }
+    function sellWin() { const total = lastWon.reduce(function(s, g) { return s + g.price; }, 0); state.balance += total; lastWon = []; save(); closeModal('modal-win'); toast(t('soldFor') + ' ' + total); }
+
     let upgMode = 'inv', selInvIdx = null, selBalBet = 0, selTarget = null, upgMult = null, upgSpinning = false, currentWheelDeg = 0;
 
     function updateXBtns() {
@@ -802,7 +774,6 @@
       updateXBtns();
       renderUpgrade();
     }
-
     function pickUpgInv(idx) { if (!upgSpinning) { selInvIdx = idx; selTarget = null; renderUpgrade(); } }
     function pickUpgTarget(id) { if (!upgSpinning) { upgMult = null; updateXBtns(); selTarget = GIFTS.find(function(g) { return g.id === id; }); renderUpgrade(); } }
     function getBetAmount() { return (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx].price : (upgMode === 'bal' ? selBalBet : 0); }
@@ -816,7 +787,7 @@
         return a.price - b.price;
       });
       const seenModels = new Set();
-      const unique = new Array();
+      const unique = [];
       for (let i = 0; i < sorted.length; i++) {
         const g = sorted[i];
         const baseModel = g.name.split('•')[0].trim().toLowerCase();
@@ -976,7 +947,7 @@
     }
 
     function sellOne(i) { const it = state.inventory[i]; state.balance += it.price; state.inventory.splice(i, 1); save(); renderInv(); toast(t('soldFor') + ' ' + it.price); }
-    function sellAll() { if (!state.inventory.length) return toast(t('invEmptyToast')); const total = state.inventory.reduce(function(s, g) { return s + g.price; }, 0); state.balance += total; state.inventory = new Array(); save(); renderInv(); toast(t('soldAllFor') + ' ' + total); }
+    function sellAll() { if (!state.inventory.length) return toast(t('invEmptyToast')); const total = state.inventory.reduce(function(s, g) { return s + g.price; }, 0); state.balance += total; state.inventory = []; save(); renderInv(); toast(t('soldAllFor') + ' ' + total); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
