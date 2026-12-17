@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Vexis Cases</title>
-  <script src="https://telegram.org"></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://' + 'telegram.org' + '/js/telegram-web-app.js';
+      document.head.appendChild(s);
+    })();
+  </script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -114,17 +120,26 @@
     }
     .r-item img { width: 52px; height: 52px; object-fit: contain; }
     .r-item span { font-size: 11px; font-weight: 800; color: var(--gold); }
-    .controls-row { display: flex; gap: 8px; align-items: stretch; }
-    .mult-group { display: flex; gap: 6px; }
+    .controls-row { display: flex; gap: 6px; align-items: stretch; }
+    .mult-group { display: flex; gap: 5px; }
     .mult-btn {
-      width: 42px; background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; transition: 0.15s;
+      width: 38px; background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; transition: 0.15s;
     }
     .mult-btn.active { background: var(--blue-grad); color: #fff; border-color: transparent; box-shadow: 0 0 12px var(--blue-glow); }
+    .fast-btn {
+      padding: 0 10px; background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; transition: 0.15s;
+      display: flex; align-items: center; gap: 3px; white-space: nowrap;
+    }
+    .fast-btn.active {
+      background: rgba(251, 191, 36, 0.16); color: var(--gold); border-color: rgba(251, 191, 36, 0.5);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+    }
     .btn-primary {
       flex: 1; background: var(--blue-grad); color: #fff; border: none; border-radius: 12px;
-      padding: 13px 16px; font-size: 14px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 4px 16px var(--blue-glow); transition: 0.15s;
+      padding: 13px 12px; font-size: 13px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 16px var(--blue-glow); transition: 0.15s; white-space: nowrap;
     }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
     .items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -282,6 +297,7 @@
             <button class="mult-btn" onclick="setMult(2, this)">×2</button>
             <button class="mult-btn" onclick="setMult(3, this)">×3</button>
           </div>
+          <button class="fast-btn" id="btn-fast" onclick="toggleFast()">⚡ Фаст</button>
           <button class="btn-primary" id="btn-spin" onclick="startSpin()">Открыть за ★ 25</button>
         </div>
         <div class="sub-label">ЧТО МОЖЕТ ВЫПАСТЬ</div>
@@ -388,11 +404,16 @@
     </div>
   </div>
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) { tg.ready(); tg.expand(); }
+    function getTg() {
+      return (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    }
+    setTimeout(function() {
+      var t = getTg();
+      if (t) { t.ready(); t.expand(); }
+    }, 100);
 
-    const TG_CDN = 'https://changes.tg';
-    const FALLBACK_SVG = 'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://w3.org viewBox=%220 0 64 64%22%3E%3Crect x=%2212%22 y=%2224%22 width=%2240%22 height=%2230%22 rx=%226%22 fill=%22%233b82f6%22/%3E%3Crect x=%228%22 y=%2218%22 width=%2248%22 height=%228%22 rx=%223%22 fill=%22%2360a5fa%22/%3E%3Crect x=%2229%22 y=%2218%22 width=%226%22 height=%2236%22 fill=%22%23fbbf24%22/%3E%3C/svg%3E';
+    const TG_CDN = 'https://' + 'cdn.changes.tg' + '/gifts';
+    const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 64 64"><rect x="12" y="24" width="40" height="30" rx="6" fill="#3b82f6"/><rect x="8" y="18" width="48" height="8" rx="3" fill="#60a5fa"/><rect x="29" y="18" width="6" height="36" fill="#fbbf24"/></svg>');
 
     function onImgErr(el) {
       el.onerror = null;
@@ -424,7 +445,7 @@
       { id: 'lux', badge: 'RARE', name: 'Люкс Бокс', img: `${TG_CDN}/models/Astral%20Shard/png/Original.png`, price: 160, drops: ['bouquet', 'rocket', 'ring', 'trophy', 'diamond'] },
       { id: 'market', badge: 'VIP', name: 'Маркет Дроп', img: `${TG_CDN}/models/Loot%20Bag/png/Original.png`, price: 350, drops: ['diamond', 'ring', 'trophy'] }
     ];
-    let state = JSON.parse(localStorage.getItem('vexis_v6')) || {
+    let state = JSON.parse(localStorage.getItem('vexis_v7')) || {
       balance: 150,
       inventory: [],
       claimedIds: []
@@ -444,7 +465,7 @@
     })();
 
     function save() {
-      localStorage.setItem('vexis_v6', JSON.stringify(state));
+      localStorage.setItem('vexis_v7', JSON.stringify(state));
       document.getElementById('bal-val').innerText = state.balance;
     }
 
@@ -467,6 +488,7 @@
 
     let activeCase = null;
     let mult = 1;
+    let fastMode = false;
     let spinning = false;
     let lastWon = [];
 
@@ -509,6 +531,13 @@
       document.getElementById('cases-home').style.display = 'block';
       document.getElementById('case-room').style.display = 'none';
     }
+    function toggleFast() {
+      if (spinning) return;
+      fastMode = !fastMode;
+      document.getElementById('btn-fast').classList.toggle('active', fastMode);
+      toast(fastMode ? '⚡ Фаст-режим включён' : '🐢 Обычная прокрутка');
+    }
+
     function setMult(m, btn) {
       if (spinning) return;
       mult = m;
@@ -539,7 +568,7 @@
       let html = '';
       for (let r = 0; r < mult; r++) {
         let items = '';
-        for (let i = 0; i < 45; i++) {
+        for (let i = 0; i < 65; i++) {
           const g = GIFTS.find(x => x.id === activeCase.drops[i % activeCase.drops.length]);
           items += `<div class="r-item">${giftImg(g.img)}<span>★ ${g.price}</span></div>`;
         }
@@ -563,15 +592,16 @@
       document.getElementById('btn-spin').disabled = true;
 
       lastWon = [];
-      const winIndex = 36;
+      const winIndex = 54;
       const itemStep = 102; // 92px карточка + 10px отступ
+      const baseTime = fastMode ? 0.65 : 4.2;
 
       for (let r = 0; r < mult; r++) {
         const wonGift = pickRandomDrop(activeCase);
         lastWon.push(wonGift);
         const track = document.getElementById(`track-${r}`);
         let strip = [];
-        for (let i = 0; i < 45; i++) {
+        for (let i = 0; i < 65; i++) {
           const g = (i === winIndex) ? wonGift : pickRandomDrop(activeCase);
           strip.push(`<div class="r-item">${giftImg(g.img)}<span>★ ${g.price}</span></div>`);
         }
@@ -581,20 +611,23 @@
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            // Случайный сдвиг от -42px до +42px внутри карточки (эффект недокрута / перекрута)
+            // Рандомная остановка внутри карточки: от -42px до +42px (эффект недокрута / перекрута)
             const randomEdgeOffset = (Math.random() * 84) - 42;
             const offset = -(winIndex * itemStep + 46 + randomEdgeOffset);
-            track.style.transition = `transform ${3.3 + r * 0.25}s cubic-bezier(0.08, 0.88, 0.16, 1)`;
+            const dur = baseTime + (fastMode ? r * 0.08 : r * 0.3);
+            const ease = fastMode ? 'cubic-bezier(0.15, 0.85, 0.25, 1)' : 'cubic-bezier(0.05, 0.90, 0.12, 1)';
+            track.style.transition = `transform ${dur}s ${ease}`;
             track.style.transform = `translateX(${offset}px)`;
           });
         });
       }
 
+      const waitMs = fastMode ? (750 + (mult - 1) * 80) : (4400 + (mult - 1) * 300);
       setTimeout(() => {
         spinning = false;
         document.getElementById('btn-spin').disabled = false;
         showWinModal();
-      }, 3600 + (mult - 1) * 250);
+      }, waitMs);
     }
 
     function showWinModal() {
@@ -801,14 +834,16 @@
     function sendTopup() {
       const amt = parseInt(document.getElementById('topup-amount').value, 10);
       if (!amt || amt < 10) return toast('Минимум 10 ★');
-      if (tg) { tg.sendData(JSON.stringify({ action: 'topup', amount: amt })); }
+      const t = getTg();
+      if (t) { t.sendData(JSON.stringify({ action: 'topup', amount: amt })); }
       else { state.balance += amt; save(); closeModal('modal-topup'); toast(`Тест (не в ТГ): +${amt} ★`); }
     }
 
     function requestWithdraw() {
       if (state.balance < 100) return toast('Вывод доступен от 100 ★!');
       const amt = state.balance;
-      if (tg) { state.balance = 0; save(); tg.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt })); }
+      const t = getTg();
+      if (t) { state.balance = 0; save(); t.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt })); }
       else { toast(`Заявка на вывод ${amt} ★ (откройте в Telegram)`); }
     }
 
