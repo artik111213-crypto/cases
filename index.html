@@ -475,4 +475,111 @@
       if (upgMode === 'inv') {
         const el = document.getElementById('upg-inv-list');
 
+        el.innerHTML = !state.inventory.length ? ('<div class="empty-banner">' + t('emptyInv') + '</div>') : ('<div class="items-grid">' + sortByColorAndPrice(state.inventory.map((g, i) => Object.assign({}, g, { _idx: i }))).map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + (selInvIdx === g._idx ? ' selected' : '') + '" onclick="pickUpgInv(' + g._idx + ')">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div></div>').join('') + '</div>');
+      }
+      const tEl = document.getElementById('upg-targets-list');
+      if (!bet) tEl.innerHTML = '<div class="empty-banner">' + t('pickBetFirst') + '</div>';
+      else { const list = getUniqueTargets(bet); tEl.innerHTML = !list.length ? ('<div class="empty-banner">' + t('noTargets') + '</div>') : ('<div class="items-grid">' + list.map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + (selTarget && selTarget.id === g.id ? ' selected' : '') + '" onclick="pickUpgTarget(\'' + g.id + '\')">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div></div>').join('') + '</div>'); }
+    }
+    function spinUpgrade() {
+      if ((upgMode === 'inv' && (selInvIdx === null || !state.inventory[selInvIdx])) || upgSpinning) return;
+      const bet = getBetAmount(); if (!bet || (!upgMult && !selTarget)) return;
+      const isM = Boolean(upgMult), chance = isM ? (100 / upgMult) : Math.min(85, (bet / selTarget.price) * 94), mC = upgMult, wItem = selTarget, sBet = selBalBet;
+      if (upgMode === 'inv') { state.inventory.splice(selInvIdx, 1); selInvIdx = null; } else { if (state.balance < sBet) return toast(t('noStars')); state.balance -= sBet; }
+      save(); upgSpinning = true; document.getElementById('btn-upgrade').disabled = true;
+      const roll = Math.random() * 360, isWin = roll < (chance / 100) * 360;
+      currentWheelDeg = Math.ceil(currentWheelDeg / 360) * 360 + 1800 + roll;
+      document.getElementById('wheel-spinner').style.transform = 'rotate(' + currentWheelDeg + 'deg)';
+      const arena = document.getElementById('upg-arena-box');
+      setTimeout(() => {
+        upgSpinning = false;
+        if (isWin) {
+          arena.classList.add('win-flash');
+          if (isM) { const w = bet * mC; state.balance += w; toast(t('upgWin') + ' ' + w + ' ★'); pushLiveFeed({ img: 'STAR', nameRu: 'Апгрейд ×' + mC, nameEn: 'Upgrade ×' + mC, price: w }); }
+          else { state.inventory.push(wItem); toast(t('upgWin') + ' ' + giftName(wItem)); pushLiveFeed(wItem); }
+        } else { arena.classList.add('lose-flash'); toast(t('upgLose')); }
+        setTimeout(() => arena.classList.remove('win-flash', 'lose-flash'), 1200);
+        if (upgMode === 'bal') { selBalBet = state.balance >= sBet ? sBet : state.balance; document.getElementById('custom-bal-bet').value = selBalBet || ''; if (selTarget && selTarget.price <= selBalBet) selTarget = null; } else selTarget = null;
+        save(); renderUpgrade();
+      }, 3350);
+    }
+    function renderInv() { const box = document.getElementById('inv-grid'); box.innerHTML = !state.inventory.length ? ('<div class="empty-banner">' + t('invEmptyBig') + '</div>') : ('<div class="items-grid">' + sortByColorAndPrice(state.inventory.map((g, i) => Object.assign({}, g, { _idx: i }))).map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div><button class="btn-sec" style="width:100%;padding:6px;font-size:11px;margin-top:8px;" onclick="sellOne(' + g._idx + ')">' + t('sellBtn') + '</button></div>').join('') + '</div>'); }
+    function sellOne(i) { const it = state.inventory[i]; state.balance += it.price; state.inventory.splice(i, 1); save(); renderInv(); toast(t('soldFor') + ' ' + it.price); }
+    function sellAll() { if (!state.inventory.length) return toast(t('invEmptyToast')); const tot = state.inventory.reduce((s, g) => s + g.price, 0); state.balance += tot; state.inventory = []; save(); renderInv(); toast(t('soldAllFor') + ' ' + tot); }
+    const openModal = id => document.getElementById(id).classList.add('open'), closeModal = id => document.getElementById(id).classList.remove('open');
+    function sendTopup() {
+      const amt = parseInt(document.getElementById('topup-amount').value, 10); if (!amt || amt < 10) return toast(t('minTopup')); closeModal('modal-topup');
+      if (tg && typeof tg.openTelegramLink === 'function') { tg.openTelegramLink('https://t.me_' + amt); tg.close(); }
+      else if (tg && tg.initData) tg.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance }));
+    }
+    function openWithdrawModal() { if (state.balance < 100) return toast(t('minWithdraw')); const inp = document.getElementById('withdraw-amount'); inp.max = state.balance; inp.value = state.balance; openModal('modal-withdraw'); }
+    function submitWithdraw() {
+      const amt = parseInt(document.getElementById('withdraw-amount').value, 10); if (!amt || amt < 100) return toast(t('minWithdraw')); if (amt > state.balance) return toast(t('maxBal'));
+      state.balance -= amt; save(); closeModal('modal-withdraw'); toast(t('withdrawSentToast'));
+      if (tg && typeof tg.openTelegramLink === 'function') setTimeout(() => { tg.openTelegramLink('https://t.me_' + amt); tg.close(); }, 400);
+      else if (tg && tg.initData) tg.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance }));
+    }
+    const FB_URL = 'https://firebaseio.com', tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+    const uid = tgUser ? String(tgUser.id) : 'guest_local', uName = tgUser ? (tgUser.first_name || 'Player') : 'Guest', origSave = save;
+    save = function() { origSave(); if (uid !== 'guest_local') fetch(FB_URL + '/users/' + uid + '.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: uName, username: tgUser.username ? '@' + tgUser.username : '', balance: state.balance, inventory: state.inventory }) }).catch(() => {}); };
+    function pushLiveFeed(item) { if (item) fetch(FB_URL + '/live_feed.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user: uName, nameRu: item.nameRu || item.name || 'Gift', nameEn: item.nameEn || item.name || 'Gift', img: item.img || 'STAR', price: item.price || 0, ts: Date.now() }) }).then(loadLiveFeed).catch(() => {}); }
+    function loadLiveFeed() { fetch(FB_URL + '/live_feed.json?orderBy="$key"&limitToLast=12').then(r => r.json()).then(data => { const bar = document.getElementById('live-feed-list'); if (bar && data) bar.innerHTML = Object.values(data).reverse().map(it => { const title = state.lang === 'en' ? (it.nameEn || it.nameRu) : (it.nameRu || it.nameEn); return '<div class="live-chip">' + giftImg(it.img, '', title) + '<div><div style="font-weight:800;color:#f8fafc;">' + (it.user || 'Player') + '</div><div style="font-size:10px;color:var(--gold);">' + title + ' (★ ' + it.price + ')</div></div></div>'; }).join(''); }).catch(() => {}); }
+    let arenaFinishedRound = null;
+    async function joinArena() {
+      const amt = parseInt(document.getElementById('arena-bet-input').value, 10); if (!amt || amt < 10) return toast('Минимум 10 ★'); if (state.balance < amt) return toast(t('noStars'));
+      const data = (await (await fetch(FB_URL + '/arena.json')).json()) || {}; state.balance -= amt; save();
+      const players = data.players || {}, prev = players[uid] ? players[uid].bet : 0; players[uid] = { uid: uid, name: uName, bet: prev + amt };
+      const patch = { players: players }; if (!data.roundId) patch.roundId = 'r_' + Date.now(); if (Object.keys(players).length >= 2 && !data.endTime) patch.endTime = Date.now() + 20000;
+      await fetch(FB_URL + '/arena.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) }); toast('Ставка ' + amt + ' ★ принята!'); loadArena();
+    }
+    async function loadArena() {
+      try {
+        const data = await (await fetch(FB_URL + '/arena.json')).json(), potEl = document.getElementById('arena-pot'), stEl = document.getElementById('arena-status'), listEl = document.getElementById('arena-players-list');
+        if (!potEl || !listEl) return; if (!data || !data.players) { potEl.innerText = '0'; stEl.innerText = 'Ожидание игроков (минимум 2 ставки)...'; listEl.innerHTML = '<div class="empty-banner">Пока нет ставок. Будь первым!</div>'; return; }
+        const list = Object.values(data.players), totalPot = list.reduce((s, p) => s + p.bet, 0); potEl.innerText = totalPot;
+        listEl.innerHTML = list.map(p => '<div class="upg-box" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;"><div style="font-weight:800;font-size:13px;">👤 ' + p.name + '</div><div style="display:flex;gap:8px;align-items:center;"><span style="font-size:11px;color:#34d399;font-weight:800;">' + ((p.bet / totalPot) * 100).toFixed(1) + '%</span><span class="price-pill">★ ' + p.bet + '</span></div></div>').join('');
+        if (data.endTime) {
+          const left = Math.max(0, Math.ceil((data.endTime - Date.now()) / 1000)); stEl.innerText = left > 0 ? ('⏳ Розыгрыш банка через ' + left + ' сек...') : '🎲 Определяем победителя...';
+          if (left === 0 && arenaFinishedRound !== data.roundId) {
+            arenaFinishedRound = data.roundId; let seed = 0; for (let i = 0; i < data.roundId.length; i++) seed = (seed * 31 + data.roundId.charCodeAt(i)) % 100000;
+            let ticket = (seed / 100000) * totalPot, winner = list[0]; for (const p of list) { if (ticket < p.bet) { winner = p; break; } ticket -= p.bet; }
+            if (winner.uid === uid) {
+              state.balance += totalPot;
+              save();
+              toast('🏆 ВЫ ПОБЕДИЛИ НА АРЕНЕ! +' + totalPot + ' ★');
+              pushLiveFeed({ img: 'STAR', nameRu: 'Победа на Арене', nameEn: 'Arena Win', price: totalPot });
+              await fetch(FB_URL + '/arena.json', { method: 'DELETE' });
+            } else {
+              toast('🏆 Победитель Арены: ' + winner.name + ' (★ ' + totalPot + ')');
+              setTimeout(() => fetch(FB_URL + '/arena.json', { method: 'DELETE' }), 2500);
+            }
+          }
+        } else {
+          stEl.innerText = 'Ожидание ещё 1 игрока для старта таймера...';
+        }
+      } catch (e) {}
+    }
+
+    (async function syncFromFirebase() {
+      if (uid !== 'guest_local') {
+        try {
+          const d = await (await fetch(FB_URL + '/users/' + uid + '.json')).json();
+          if (d && typeof d.balance === 'number') {
+            state.balance = d.balance;
+            state.inventory = Array.isArray(d.inventory) ? d.inventory : [];
+            origSave();
+          } else {
+            save();
+          }
+        } catch (e) {}
+      }
+      applyLang();
+      loadLiveFeed();
+      loadArena();
+      setInterval(loadLiveFeed, 6000);
+      setInterval(loadArena, 2500);
+    })();
+  </script>
+</body>
+</html>
 
