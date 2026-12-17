@@ -107,15 +107,17 @@
     .chance-lbl { font-size: 9px; font-weight: 800; color: var(--muted); letter-spacing: 1px; margin: 3px 0; }
     .chance-mult { font-size: 11px; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.14); padding: 2px 8px; border-radius: 10px; }
     .upg-slots { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .upg-slot { flex: 1; height: 92px; background: var(--card-inner); border: 1px dashed var(--border-light); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); font-weight: 700; gap: 4px; }
+    .upg-slot { flex: 1; height: 92px; background: var(--card-inner); border: 1px dashed var(--border-light); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); font-weight: 700; gap: 4px; position: relative; }
     .upg-slot.filled { border-style: solid; border-color: #3b82f6; color: var(--text); }
     .upg-slot img, .upg-slot svg { width: 46px; height: 46px; object-fit: contain; }
+    .slot-badge { position: absolute; top: 6px; right: 6px; background: #2563eb; color: #fff; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 7px; }
     .upg-arrow-mid { width: 28px; height: 28px; border-radius: 50%; background: var(--card-inner); border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center; color: #60a5fa; font-size: 13px; font-weight: 900; }
     .bet-input-row { display: flex; gap: 8px; margin-bottom: 8px; }
     .bet-input { flex: 1; background: var(--card-inner); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 12px; color: var(--gold); font-size: 14px; font-weight: 800; outline: none; text-align: center; }
     .quick-bets { display: flex; gap: 6px; margin-bottom: 10px; }
-    .q-btn { flex: 1; padding: 8px 4px; background: var(--card-inner); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .q-btn { flex: 1; padding: 8px 4px; background: var(--card-inner); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.15s; }
     .q-btn.x-btn { border-color: rgba(59, 130, 246, 0.45); color: #60a5fa; font-weight: 800; }
+    .q-btn.x-btn.active { background: var(--blue-grad); color: #fff; border-color: transparent; box-shadow: 0 0 12px var(--blue-glow); }
     .empty-banner { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); }
     nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(11, 15, 23, 0.94); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 12px; z-index: 20; }
     .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; flex: 1; }
@@ -196,9 +198,9 @@
           <div class="upg-slot" id="slot-right">2. Цель</div>
         </div>
         <div class="quick-bets">
-          <button class="q-btn x-btn" onclick="pickMultiplierTarget(2)">×2</button>
-          <button class="q-btn x-btn" onclick="pickMultiplierTarget(4)">×4</button>
-          <button class="q-btn x-btn" onclick="pickMultiplierTarget(8)">×8</button>
+          <button class="q-btn x-btn" id="xbtn-2" onclick="toggleUpgMult(2)">×2 (50%)</button>
+          <button class="q-btn x-btn" id="xbtn-4" onclick="toggleUpgMult(4)">×4 (25%)</button>
+          <button class="q-btn x-btn" id="xbtn-8" onclick="toggleUpgMult(8)">×8 (12.5%)</button>
         </div>
         <div id="bal-quick-wrap" style="display:none;">
           <div class="bet-input-row"><input type="number" id="custom-bal-bet" class="bet-input" min="1" placeholder="Введи свою ставку в ★" oninput="onCustomBetInput(this.value)" /></div>
@@ -216,7 +218,7 @@
         <div class="sub-label" id="lbl-step1-inv">1. Выбери подарок из инвентаря:</div>
         <div id="upg-inv-list"></div>
       </div>
-      <div class="sub-label" id="lbl-step2-targets">2. Доступные цели (дороже ставки):</div>
+      <div class="sub-label" id="lbl-step2-targets">2. Или выбери конкретный подарок-цель:</div>
       <div id="upg-targets-list"></div>
     </div>
 
@@ -406,8 +408,8 @@
         casesHead: '🎁 Подарки и кейсы', back: '← Назад', fast: '⚡ Фаст', fastOn: '⚡ Фаст-режим включён', fastOff: '🐢 Обычная прокрутка',
         openFor: 'Открыть за ★', canDrop: 'ЧТО МОЖЕТ ВЫПАСТЬ', upgHead: '⚡ Апгрейд подарков', fromInv: '🎒 Из инвентаря', fromBal: '★ Звёздами с баланса',
         chance: 'ШАНС', slotGift: '1. Подарок', slotBet: '1. Ставка', slotTarget: '2. Цель', betPlaceholder: 'Введи свою ставку в ★',
-        pickBet: 'Выбери ставку', pickTarget: 'Выбери цель', upgFor: 'Апгрейд за', step1Inv: '1. Выбери подарок из инвентаря:',
-        step2Targets: '2. Доступные цели (дороже ставки):', emptyInv: 'В инвентаре нет подарков', pickBetFirst: 'Сначала выбери ставку выше ☝️',
+        pickBet: 'Выбери ставку', pickTarget: 'Выбери цель или ×2/×4/×8', upgFor: 'Апгрейд за', step1Inv: '1. Выбери подарок из инвентаря:',
+        step2Targets: '2. Или выбери конкретный подарок-цель:', emptyInv: 'В инвентаре нет подарков', pickBetFirst: 'Сначала выбери ставку выше ☝️',
         noTargets: 'Нет целей дороже вашей ставки', invHead: '🎒 Мои подарки', sellAll: 'Продать всё', withdrawTitle: '💸 Вывод звёзд (от 100 ★)',
         withdrawDesc: 'Укажи сумму вывода — заявка уйдёт админу в Telegram.', withdrawBtn: 'Вывести', invEmptyBig: 'Инвентарь пуст. Откройте кейс!',
         sellBtn: 'Продать', navCases: 'Кейсы', navUpg: 'Апгрейд', navInv: 'Инвентарь', topupTitle: 'Пополнение ★',
@@ -422,8 +424,8 @@
         casesHead: '🎁 Gifts & Cases', back: '← Back', fast: '⚡ Fast', fastOn: '⚡ Fast mode enabled', fastOff: '🐢 Normal spin',
         openFor: 'Open for ★', canDrop: 'POSSIBLE DROPS', upgHead: '⚡ Gift Upgrader', fromInv: '🎒 From Inventory', fromBal: '★ Balance Stars',
         chance: 'CHANCE', slotGift: '1. Gift', slotBet: '1. Bet', slotTarget: '2. Target', betPlaceholder: 'Enter your bet in ★',
-        pickBet: 'Select a bet', pickTarget: 'Select target', upgFor: 'Upgrade for', step1Inv: '1. Pick a gift from inventory:',
-        step2Targets: '2. Available targets (higher value):', emptyInv: 'No gifts in inventory', pickBetFirst: 'Select your bet above first ☝️',
+        pickBet: 'Select a bet', pickTarget: 'Select target or ×2/×4/×8', upgFor: 'Upgrade for', step1Inv: '1. Pick a gift from inventory:',
+        step2Targets: '2. Or pick a specific target gift:', emptyInv: 'No gifts in inventory', pickBetFirst: 'Select your bet above first ☝️',
         noTargets: 'No targets more expensive than your bet', invHead: '🎒 My Gifts', sellAll: 'Sell all', withdrawTitle: '💸 Withdraw Stars (from 100 ★)',
         withdrawDesc: 'Enter amount — request will be sent to admin in Telegram.', withdrawBtn: 'Withdraw', invEmptyBig: 'Inventory is empty. Open a case!',
         sellBtn: 'Sell', navCases: 'Cases', navUpg: 'Upgrade', navInv: 'Inventory', topupTitle: 'Top Up ★',
@@ -435,7 +437,7 @@
         wModalTitle: '💸 Withdraw Stars', wModalDesc: 'Enter amount to withdraw (minimum 100 ★)', wModalSend: 'Send Request'
       }
     };
-    let state = JSON.parse(localStorage.getItem('vexis_v30')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v31')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
@@ -470,7 +472,7 @@
       }
     })();
 
-    function save() { localStorage.setItem('vexis_v30', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() { localStorage.setItem('vexis_v31', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) {
       const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
       clearTimeout(el._t); el._t = setTimeout(function() { el.style.display = 'none'; }, 2800);
@@ -635,16 +637,24 @@
 
     function claimWin() { state.inventory.push.apply(state.inventory, lastWon); lastWon = new Array(); save(); closeModal('modal-win'); toast(t('claimedToast')); }
     function sellWin() { const total = lastWon.reduce(function(s, g) { return s + g.price; }, 0); state.balance += total; lastWon = new Array(); save(); closeModal('modal-win'); toast(t('soldFor') + ' ' + total); }
-    let upgMode = 'inv', selInvIdx = null, selBalBet = 0, selTarget = null, upgSpinning = false, currentWheelDeg = 0;
+    let upgMode = 'inv', selInvIdx = null, selBalBet = 0, selTarget = null, upgMult = null, upgSpinning = false, currentWheelDeg = 0;
+
+    function updateXBtns() {
+      [2, 4, 8].forEach(function(m) {
+        const b = document.getElementById('xbtn-' + m);
+        if (b) b.classList.toggle('active', upgMult === m);
+      });
+    }
 
     function setUpgMode(m) {
       if (upgSpinning) return;
-      upgMode = m; selInvIdx = null; selBalBet = 0; selTarget = null;
+      upgMode = m; selInvIdx = null; selBalBet = 0; selTarget = null; upgMult = null;
       const inp = document.getElementById('custom-bal-bet'); if (inp) inp.value = '';
       document.getElementById('utab-inv').classList.toggle('active', m === 'inv');
       document.getElementById('utab-bal').classList.toggle('active', m === 'bal');
       document.getElementById('upg-inv-block').style.display = m === 'inv' ? 'block' : 'none';
       document.getElementById('bal-quick-wrap').style.display = m === 'bal' ? 'block' : 'none';
+      updateXBtns();
       renderUpgrade();
     }
 
@@ -666,26 +676,17 @@
       renderUpgrade();
     }
 
-    function pickUpgInv(idx) { if (!upgSpinning) { selInvIdx = idx; selTarget = null; renderUpgrade(); } }
-    function pickUpgTarget(id) { if (!upgSpinning) { selTarget = GIFTS.find(function(g) { return g.id === id; }); renderUpgrade(); } }
-    function getBetAmount() { return (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx].price : (upgMode === 'bal' ? selBalBet : 0); }
-
-    function pickMultiplierTarget(multX) {
+    function toggleUpgMult(m) {
       if (upgSpinning) return;
-      const bet = getBetAmount();
-      if (!bet) return toast(t('pickBetFirst'));
-      const list = getUniqueTargets(bet);
-      if (!list.length) return toast(t('noTargets'));
-      const desired = bet * multX;
-      let best = list[0];
-      let minDiff = Math.abs(best.price - desired);
-      for (let i = 1; i < list.length; i++) {
-        const diff = Math.abs(list[i].price - desired);
-        if (diff < minDiff) { minDiff = diff; best = list[i]; }
-      }
-      selTarget = best;
+      upgMult = (upgMult === m) ? null : m;
+      if (upgMult) selTarget = null;
+      updateXBtns();
       renderUpgrade();
     }
+
+    function pickUpgInv(idx) { if (!upgSpinning) { selInvIdx = idx; selTarget = null; renderUpgrade(); } }
+    function pickUpgTarget(id) { if (!upgSpinning) { upgMult = null; updateXBtns(); selTarget = GIFTS.find(function(g) { return g.id === id; }); renderUpgrade(); } }
+    function getBetAmount() { return (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx].price : (upgMode === 'bal' ? selBalBet : 0); }
 
     function getUniqueTargets(bet) {
       const sorted = sortByColorAndPrice(GIFTS.filter(function(g) { return !g.isStars && g.price > bet; }));
@@ -704,10 +705,11 @@
 
     function renderUpgrade() {
       const bet = getBetAmount(), left = document.getElementById('slot-left'), right = document.getElementById('slot-right');
-      if (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) {
-        const it = state.inventory[selInvIdx];
+      const curItem = (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx] : null;
+
+      if (curItem) {
         left.className = 'upg-slot filled';
-        left.innerHTML = giftImg(it.img) + '<span>★ ' + it.price + '</span>';
+        left.innerHTML = giftImg(curItem.img) + '<span>★ ' + curItem.price + '</span>';
       } else if (upgMode === 'bal' && selBalBet > 0) {
         left.className = 'upg-slot filled';
         left.innerHTML = '<div style="font-size:26px; color:var(--gold);">★</div><span>' + selBalBet + ' ' + t('starsWord') + '</span>';
@@ -716,7 +718,14 @@
         left.innerText = upgMode === 'inv' ? t('slotGift') : t('slotBet');
       }
 
-      if (selTarget) {
+      if (bet > 0 && upgMult) {
+        right.className = 'upg-slot filled';
+        if (curItem) {
+          right.innerHTML = '<div class="slot-badge">×' + upgMult + '</div>' + giftImg(curItem.img) + '<span>' + upgMult + ' шт. (★ ' + (curItem.price * upgMult) + ')</span>';
+        } else {
+          right.innerHTML = '<div class="slot-badge">×' + upgMult + '</div><div style="font-size:26px; color:var(--gold);">★</div><span>' + (bet * upgMult) + ' ' + t('starsWord') + '</span>';
+        }
+      } else if (selTarget) {
         right.className = 'upg-slot filled';
         right.innerHTML = giftImg(selTarget.img) + '<span>★ ' + selTarget.price + '</span>';
       } else {
@@ -725,7 +734,14 @@
       }
 
       const btn = document.getElementById('btn-upgrade'), prog = document.getElementById('wheel-progress'), circ = 527.8;
-      if (bet > 0 && selTarget && selTarget.price > bet) {
+      if (bet > 0 && upgMult) {
+        const chance = 100 / upgMult;
+        document.getElementById('upg-chance').innerText = chance.toFixed(1) + '%';
+        document.getElementById('upg-mult').innerText = '×' + upgMult.toFixed(2);
+        prog.style.strokeDashoffset = circ - (chance / 100) * circ;
+        btn.disabled = false;
+        btn.innerText = t('upgFor') + ' ' + bet + ' ★';
+      } else if (bet > 0 && selTarget && selTarget.price > bet) {
         const multVal = (selTarget.price / bet).toFixed(2), chance = Math.min(85, (bet / selTarget.price) * 94);
         document.getElementById('upg-chance').innerText = chance.toFixed(1) + '%';
         document.getElementById('upg-mult').innerText = '×' + multVal;
@@ -778,26 +794,56 @@
 
     function spinUpgrade() {
       const bet = getBetAmount();
-      if (!bet || !selTarget || upgSpinning) return;
-      const chance = Math.min(85, (bet / selTarget.price) * 94), winZoneDeg = (chance / 100) * 360;
+      if (!bet || (!upgMult && !selTarget) || upgSpinning) return;
+
+      const isMultMode = Boolean(upgMult);
+      const chance = isMultMode ? (100 / upgMult) : Math.min(85, (bet / selTarget.price) * 94);
+      const winZoneDeg = (chance / 100) * 360;
+      const curItem = (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? Object.assign({}, state.inventory[selInvIdx]) : null;
+      const multCopy = upgMult;
+      const wonItem = selTarget;
+
       if (upgMode === 'inv') { state.inventory.splice(selInvIdx, 1); selInvIdx = null; }
       else { if (state.balance < selBalBet) return toast(t('noStars')); state.balance -= selBalBet; selBalBet = 0; document.getElementById('custom-bal-bet').value = ''; }
       save();
+
       upgSpinning = true; document.getElementById('btn-upgrade').disabled = true;
       const rollDeg = Math.random() * 360, isWin = rollDeg <= winZoneDeg;
       currentWheelDeg = Math.ceil(currentWheelDeg / 360) * 360 + 1800 + rollDeg;
       document.getElementById('wheel-spinner').style.transform = 'rotate(' + currentWheelDeg + 'deg)';
-      const wonItem = selTarget, arena = document.getElementById('upg-arena-box');
+      const arena = document.getElementById('upg-arena-box');
 
       setTimeout(function() {
         upgSpinning = false;
-        if (isWin) { state.inventory.push(wonItem); arena.classList.add('win-flash'); toast(t('upgWin') + ' ' + wonItem.name); }
-        else { arena.classList.add('lose-flash'); toast(t('upgLose')); }
+        if (isWin) {
+          arena.classList.add('win-flash');
+          if (isMultMode) {
+            if (curItem) {
+              for (let k = 0; k < multCopy; k++) {
+                const cleanCopy = Object.assign({}, curItem);
+                delete cleanCopy._idx;
+                state.inventory.push(cleanCopy);
+              }
+              toast(t('upgWin') + ' ' + curItem.name + ' ×' + multCopy);
+            } else {
+              const winStars = bet * multCopy;
+              state.balance += winStars;
+              toast(t('upgWin') + ' ' + winStars + ' ★');
+            }
+          } else {
+            state.inventory.push(wonItem);
+            toast(t('upgWin') + ' ' + wonItem.name);
+          }
+        } else {
+          arena.classList.add('lose-flash');
+          toast(t('upgLose'));
+        }
         setTimeout(function() { arena.classList.remove('win-flash', 'lose-flash'); }, 1200);
-        selTarget = null; save(); renderUpgrade();
+        selTarget = null;
+        save();
+        renderUpgrade();
       }, 3350);
     }
-
     function renderInv() {
       const box = document.getElementById('inv-grid');
       if (!state.inventory.length) {
@@ -857,3 +903,4 @@
   </script>
 </body>
 </html>
+
