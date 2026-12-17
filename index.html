@@ -7,63 +7,67 @@
   <script src="https://telegram.org"></script>
   <style>
     :root {
-      --bg: #070a11;
-      --bg-grad: radial-gradient(circle at 50% -10%, #1d2d50 0%, #0b101d 48%, #070a11 100%);
-      --card: rgba(19, 26, 40, 0.92);
-      --card-inner: #0b101a;
-      --border: rgba(51, 65, 85, 0.55);
-      --border-light: rgba(96, 165, 250, 0.28);
-      --blue-grad: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
-      --blue-glow: rgba(59, 130, 246, 0.45);
-      --gold: #fbbf24;
-      --gold-bg: rgba(251, 191, 36, 0.14);
-      --green: #10b981;
-      --red: #ef4444;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #070a11; --bg-grad: radial-gradient(circle at 50% -10%, #1d2d50 0%, #0b101d 48%, #070a11 100%);
+      --card: rgba(19, 26, 40, 0.92); --card-inner: #0b101a; --border: rgba(51, 65, 85, 0.55);
+      --border-light: rgba(96, 165, 250, 0.28); --blue-grad: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+      --blue-glow: rgba(59, 130, 246, 0.45); --gold: #fbbf24; --gold-bg: rgba(251, 191, 36, 0.14);
+      --green: #10b981; --red: #ef4444; --text: #f8fafc; --muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); background-image: var(--bg-grad); color: var(--text); min-height: 100vh; padding-bottom: 92px; user-select: none; overflow-x: hidden; }
     header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(7, 10, 17, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
-    .brand { font-weight: 900; font-size: 16px; letter-spacing: 1px; background: linear-gradient(90deg, #ffffff 0%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand { font-weight: 900; font-size: 16px; letter-spacing: 1px; background: linear-gradient(90deg, #fff 0%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .header-right { display: flex; align-items: center; gap: 8px; }
     .lang-btn { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-light); color: #f8fafc; padding: 6px 11px; border-radius: 14px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .balance-pill { display: flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(251, 191, 36, 0.35); padding: 4px 6px 4px 12px; border-radius: 20px; font-weight: 800; font-size: 13px; color: var(--gold); }
-    .btn-topup { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--blue-grad); color: #fff; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; z-index: 35; }
-    .live-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(11, 16, 26, 0.95); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; min-height: 44px; }
+    .btn-topup { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--blue-grad); color: #fff; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .live-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(11, 16, 26, 0.95); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
     .live-bar::-webkit-scrollbar { display: none; }
-    .live-tag { flex: 0 0 auto; font-size: 10px; font-weight: 900; color: #10b981; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 8px; border-radius: 8px; letter-spacing: 0.5px; }
-    .live-feed-scroll { display: flex; align-items: center; gap: 8px; }
+    .live-tag { flex: 0 0 auto; font-size: 10px; font-weight: 900; color: #10b981; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 8px; border-radius: 8px; }
     .live-chip { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 4px 8px; font-size: 11px; }
-    .live-chip img, .live-chip svg { width: 20px; height: 20px; object-fit: contain; }
+    .live-chip img, .live-chip svg { width: 22px; height: 22px; object-fit: contain; }
     .container { max-width: 540px; margin: 0 auto; padding: 18px 16px; }
-    .tab { display: none; }
-    .tab.active { display: block; animation: fadeIn 0.24s ease; }
+    .tab { display: none; } .tab.active { display: block; animation: fadeIn 0.24s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatModel { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.03); } }
+    @keyframes popWin { 0% { opacity: 0; transform: scale(0.5); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes pulseAura { 0%, 100% { opacity: 0.55; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.05); } }
+    .section-head { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 900; margin-bottom: 16px; }
+    .sub-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; margin: 18px 0 10px; }
+    .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .case-card { position: relative; background: linear-gradient(180deg, rgba(24, 34, 54, 0.95) 0%, rgba(13, 19, 31, 0.98) 100%); border: 1px solid var(--border-light); border-radius: 20px; padding: 26px 12px 16px; text-align: center; cursor: pointer; transition: 0.2s; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .case-card:active { transform: scale(0.97); }
+    .case-badge { position: absolute; top: 10px; left: 10px; font-size: 9px; font-weight: 900; padding: 3px 8px; border-radius: 7px; background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .case-img { width: 88px; height: 84px; margin: 2px auto 10px; display: flex; align-items: center; justify-content: center; animation: floatModel 3.4s ease-in-out infinite; }
+    .case-title { font-weight: 800; font-size: 14px; margin-bottom: 8px; color: #f8fafc; }
+    .price-pill { display: inline-flex; align-items: center; gap: 4px; background: var(--gold-bg); border: 1px solid rgba(251, 191, 36, 0.25); color: var(--gold); padding: 4px 11px; border-radius: 9px; font-size: 12px; font-weight: 800; }
+    .btn-back { background: var(--card); border: 1px solid var(--border-light); color: var(--text); padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer; margin-bottom: 14px; }
+    .roulette-wrapper { position: relative; background: var(--card); border: 1px solid var(--border-light); border-radius: 18px; padding: 14px 0; overflow: hidden; margin-bottom: 12px; box-shadow: inset 0 0 28px rgba(0,0,0,0.75); }
+    .roulette-pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fbbf24; transform: translateX(-50%); z-index: 10; box-shadow: 0 0 12px #fbbf24; }
+    .roulette-pointer::before, .roulette-pointer::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; }
+    .roulette-pointer::before { top: 0; border-top: 8px solid #fbbf24; } .roulette-pointer::after { bottom: 0; border-bottom: 8px solid #fbbf24; }
+    .roulette-track { display: flex; gap: 10px; padding-left: 50%; will-change: transform; }
     .r-item { flex: 0 0 92px; height: 108px; background: var(--card-inner); border: 1px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; position: relative; overflow: hidden; }
     .r-item::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
     .r-item.rarity-gray::after { background: #64748b; }
-    .r-item.rarity-blue { border-color: rgba(59, 130, 246, 0.5); background: linear-gradient(180deg, #0b101a 35%, rgba(37, 99, 235, 0.2) 100%); }
-    .r-item.rarity-blue::after { background: #3b82f6; }
-    .r-item.rarity-purple { border-color: rgba(168, 85, 247, 0.6); background: linear-gradient(180deg, #0b101a 35%, rgba(147, 51, 234, 0.26) 100%); }
-    .r-item.rarity-purple::after { background: #a855f7; }
+    .r-item.rarity-blue { border-color: rgba(59, 130, 246, 0.5); background: linear-gradient(180deg, #0b101a 35%, rgba(37, 99, 235, 0.2) 100%); } .r-item.rarity-blue::after { background: #3b82f6; }
+    .r-item.rarity-purple { border-color: rgba(168, 85, 247, 0.6); background: linear-gradient(180deg, #0b101a 35%, rgba(147, 51, 234, 0.26) 100%); } .r-item.rarity-purple::after { background: #a855f7; }
     .r-item img, .r-item svg { width: 52px; height: 52px; object-fit: contain; }
     .r-item span { font-size: 11px; font-weight: 800; color: var(--gold); }
     .controls-row { display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; }
     .mult-group { display: flex; gap: 5px; }
     .mult-btn { width: 38px; height: 44px; background: var(--card); border: 1px solid var(--border-light); color: var(--muted); border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .mult-btn.active { background: var(--blue-grad); color: #fff; border-color: transparent; }
-    .fast-btn { padding: 0 11px; height: 44px; background: var(--card); border: 1px solid var(--border-light); color: var(--muted); border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .fast-btn { padding: 0 11px; height: 44px; background: var(--card); border: 1px solid var(--border-light); color: var(--muted); border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
     .fast-btn.active { background: rgba(251, 191, 36, 0.18); color: var(--gold); border-color: rgba(251, 191, 36, 0.55); }
-    .btn-primary { flex: 1; min-width: 140px; background: var(--blue-grad); color: #fff; border: none; border-radius: 14px; padding: 13px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 18px var(--blue-glow); white-space: nowrap; }
+    .btn-primary { flex: 1; min-width: 140px; background: var(--blue-grad); color: #fff; border: none; border-radius: 14px; padding: 13px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 18px var(--blue-glow); }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
     .items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .item-card { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; }
     .item-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
     .item-card.rarity-gray::after { background: #64748b; }
-    .item-card.rarity-blue { border-color: rgba(59, 130, 246, 0.45); background: linear-gradient(180deg, var(--card) 50%, rgba(37, 99, 235, 0.18) 100%); }
-    .item-card.rarity-blue::after { background: #3b82f6; }
-    .item-card.rarity-purple { border-color: rgba(168, 85, 247, 0.55); background: linear-gradient(180deg, var(--card) 50%, rgba(147, 51, 234, 0.24) 100%); }
-    .item-card.rarity-purple::after { background: #a855f7; }
+    .item-card.rarity-blue { border-color: rgba(59, 130, 246, 0.45); background: linear-gradient(180deg, var(--card) 50%, rgba(37, 99, 235, 0.18) 100%); } .item-card.rarity-blue::after { background: #3b82f6; }
+    .item-card.rarity-purple { border-color: rgba(168, 85, 247, 0.55); background: linear-gradient(180deg, var(--card) 50%, rgba(147, 51, 234, 0.24) 100%); } .item-card.rarity-purple::after { background: #a855f7; }
     .item-card.selected { border-color: #38bdf8; box-shadow: 0 0 18px rgba(56, 189, 248, 0.45); transform: translateY(-2px); }
     .item-card img, .item-card svg { width: 54px; height: 54px; object-fit: contain; margin: 0 auto 6px; display: block; }
     .item-name { font-size: 11px; font-weight: 700; color: #f1f5f9; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -80,7 +84,7 @@
     .wheel-inner { position: relative; width: 148px; height: 148px; border-radius: 50%; background: radial-gradient(circle at 50% 25%, #1e2d4a 0%, #090e18 100%); border: 2px solid rgba(96, 165, 250, 0.28); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
     .wheel-spinner { position: absolute; inset: -9px; pointer-events: none; z-index: 5; transition: transform 3.3s cubic-bezier(0.1, 0.88, 0.18, 1); }
     .wheel-arrow { width: 0; height: 0; margin: 0 auto; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 19px solid #fbbf24; filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.95)); }
-    .chance-big { font-size: 30px; font-weight: 900; line-height: 1.05; background: linear-gradient(180deg, #ffffff 0%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .chance-big { font-size: 30px; font-weight: 900; line-height: 1.05; background: linear-gradient(180deg, #fff 0%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .chance-lbl { font-size: 9px; font-weight: 800; color: var(--muted); letter-spacing: 1px; margin: 3px 0; }
     .chance-mult { font-size: 12px; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.16); padding: 2px 9px; border-radius: 10px; }
     .upg-slots { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -98,8 +102,7 @@
     .empty-banner { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; font-size: 12px; color: var(--muted); }
     nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(7, 10, 17, 0.96); backdrop-filter: blur(16px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 12px; z-index: 40; }
     .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; flex: 1; }
-    .nav-btn.active { color: #60a5fa; }
-    .nav-btn svg { width: 21px; height: 21px; }
+    .nav-btn.active { color: #60a5fa; } .nav-btn svg { width: 21px; height: 21px; }
     .modal-bg { position: fixed; inset: 0; background: rgba(4, 7, 13, 0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
     .modal-bg.open { display: flex; }
     .modal-card { background: linear-gradient(180deg, #162033 0%, #0f1624 100%); border: 1px solid var(--border-light); border-radius: 22px; padding: 22px; width: 100%; max-width: 350px; text-align: center; }
@@ -116,23 +119,14 @@
     <div class="brand">VEXIS CASES</div>
     <div class="header-right">
       <button class="lang-btn" id="lang-btn" onclick="toggleLang()">🌐 RU</button>
-      <div class="balance-pill">
-        <span>★ <span id="bal-val">0</span></span>
-        <button class="btn-topup" onclick="openModal('modal-topup')">+</button>
-      </div>
+      <div class="balance-pill"><span>★ <span id="bal-val">0</span></span><button class="btn-topup" onclick="openModal('modal-topup')">+</button></div>
     </div>
   </header>
-  <div class="live-bar">
-    <div class="live-tag">● LIVE</div>
-    <div class="live-feed-scroll" id="live-feed-list"></div>
-  </div>
+  <div class="live-bar"><div class="live-tag">● LIVE</div><div id="live-feed-list" style="display:flex;gap:8px;"></div></div>
   <div id="toast" class="toast"></div>
   <div class="container">
     <div id="tab-cases" class="tab active">
-      <div id="cases-home">
-        <div class="section-head" id="lbl-cases-head">🎁 Подарки и кейсы</div>
-        <div class="cases-grid" id="cases-grid"></div>
-      </div>
+      <div id="cases-home"><div class="section-head" id="lbl-cases-head">🎁 Подарки и кейсы</div><div class="cases-grid" id="cases-grid"></div></div>
       <div id="case-room" style="display:none;">
         <button class="btn-back" id="btn-back-room" onclick="closeCaseRoom()">← Назад</button>
         <div class="section-head" id="room-title">Кейс</div>
@@ -161,51 +155,31 @@
         <div class="wheel-stage">
           <div class="wheel-aura"></div>
           <svg class="wheel-svg" viewBox="0 0 200 200">
-            <defs>
-              <linearGradient id="upgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="50%" stop-color="#3b82f6" />
-                <stop offset="100%" stop-color="#a855f7" />
-              </linearGradient>
-            </defs>
-            <circle cx="100" cy="100" r="92" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="3 6" />
-            <circle cx="100" cy="100" r="82" fill="none" stroke="#162032" stroke-width="14" />
-            <circle cx="100" cy="100" r="82" fill="none" stroke="#334155" stroke-width="14" stroke-dasharray="2 10.88" opacity="0.65" />
-            <circle id="wheel-progress" class="wheel-progress" cx="100" cy="100" r="82" fill="none" stroke="url(#upgGrad)" stroke-width="14" stroke-linecap="butt" stroke-dasharray="515.22" stroke-dashoffset="515.22" />
+            <defs><linearGradient id="upgGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="3 6"/>
+            <circle cx="100" cy="100" r="82" fill="none" stroke="#162032" stroke-width="14"/>
+            <circle id="wheel-progress" class="wheel-progress" cx="100" cy="100" r="82" fill="none" stroke="url(#upgGrad)" stroke-width="14" stroke-dasharray="515.22" stroke-dashoffset="515.22"/>
           </svg>
-          <div class="wheel-inner">
-            <div class="chance-big" id="upg-chance">0.0%</div>
-            <div class="chance-lbl" id="lbl-chance-tag">ШАНС</div>
-            <div class="chance-mult" id="upg-mult">×0.00</div>
-          </div>
+          <div class="wheel-inner"><div class="chance-big" id="upg-chance">0.0%</div><div class="chance-lbl" id="lbl-chance-tag">ШАНС</div><div class="chance-mult" id="upg-mult">×0.00</div></div>
           <div class="wheel-spinner" id="wheel-spinner"><div class="wheel-arrow"></div></div>
         </div>
-        <div class="upg-slots">
-          <div class="upg-slot" id="slot-left">1. Подарок</div>
-          <div class="upg-arrow-mid">➔</div>
-          <div class="upg-slot" id="slot-right">2. Цель</div>
-        </div>
+        <div class="upg-slots"><div class="upg-slot" id="slot-left">1. Подарок</div><div class="upg-arrow-mid">➔</div><div class="upg-slot" id="slot-right">2. Цель</div></div>
         <div class="quick-bets">
           <button class="q-btn x-btn" id="xbtn-2" onclick="toggleUpgMult(2)">×2 (50%)</button>
           <button class="q-btn x-btn" id="xbtn-4" onclick="toggleUpgMult(4)">×4 (25%)</button>
           <button class="q-btn x-btn" id="xbtn-8" onclick="toggleUpgMult(8)">×8 (12.5%)</button>
         </div>
         <div id="bal-quick-wrap" style="display:none;">
-          <div class="bet-input-row"><input type="number" id="custom-bal-bet" class="bet-input" min="1" placeholder="Введи свою ставку в ★" oninput="onCustomBetInput(this.value)" /></div>
+          <div class="bet-input-row"><input type="number" id="custom-bal-bet" class="bet-input" min="1" placeholder="Введи свою ставку в ★" oninput="onCustomBetInput(this.value)"/></div>
           <div class="quick-bets">
-            <button class="q-btn" onclick="setBalBet(10)">10 ★</button>
-            <button class="q-btn" onclick="setBalBet(25)">25 ★</button>
-            <button class="q-btn" onclick="setBalBet(50)">50 ★</button>
-            <button class="q-btn" onclick="setBalBet(100)">100 ★</button>
+            <button class="q-btn" onclick="setBalBet(10)">10 ★</button><button class="q-btn" onclick="setBalBet(25)">25 ★</button>
+            <button class="q-btn" onclick="setBalBet(50)">50 ★</button><button class="q-btn" onclick="setBalBet(100)">100 ★</button>
             <button class="q-btn" onclick="setBalBet('max')">MAX</button>
           </div>
         </div>
         <button class="btn-primary" id="btn-upgrade" style="width:100%;" disabled onclick="spinUpgrade()">Выбери ставку</button>
       </div>
-      <div id="upg-inv-block">
-        <div class="sub-label" id="lbl-step1-inv">1. Выбери подарок из инвентаря:</div>
-        <div id="upg-inv-list"></div>
-      </div>
+      <div id="upg-inv-block"><div class="sub-label" id="lbl-step1-inv">1. Выбери подарок из инвентаря:</div><div id="upg-inv-list"></div></div>
       <div class="sub-label" id="lbl-step2-targets">2. Или выбери конкретный подарок-цель:</div>
       <div id="upg-targets-list"></div>
     </div>
@@ -215,79 +189,36 @@
         <button class="btn-back" style="margin:0;" id="btn-sell-all" onclick="sellAll()">Продать всё</button>
       </div>
       <div class="upg-box" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <div>
-          <div style="font-size:13px; font-weight:800;" id="lbl-withdraw-title">💸 Вывод звёзд (от 100 ★)</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:2px;" id="lbl-withdraw-desc">Укажи сумму вывода — заявка уйдёт админу в Telegram.</div>
-        </div>
+        <div><div style="font-size:13px; font-weight:800;" id="lbl-withdraw-title">💸 Вывод звёзд (от 100 ★)</div><div style="font-size:11px; color:var(--muted); margin-top:2px;" id="lbl-withdraw-desc">Укажи сумму вывода — заявка уйдёт админу в Telegram.</div></div>
         <button class="btn-primary" style="flex:0 0 auto; padding:10px 14px; font-size:12px;" id="btn-withdraw" onclick="openWithdrawModal()">Вывести</button>
       </div>
       <div id="inv-grid"></div>
     </div>
   </div>
   <nav>
-    <button class="nav-btn active" onclick="goTab('cases', this)">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.18A3 3 0 0 0 15 3c-1.3 0-2.4.84-2.82 2h-.36A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 1-1zm-6 0a1 1 0 0 1 1 1v1H8a1 1 0 1 1 0-2h1zm-5 4h7v2H4V9zm2 4h5v6H6v-6zm12 6h-5v-6h5v6zm2-8h-7V9h7v2z"/></svg>
-      <span id="nav-lbl-cases">Кейсы</span>
-    </button>
-    <button class="nav-btn" onclick="goTab('upgrade', this)">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-      <span id="nav-lbl-upg">Апгрейд</span>
-    </button>
-    <button class="nav-btn" onclick="goTab('inv', this)">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg>
-      <span id="nav-lbl-inv">Инвентарь</span>
-    </button>
+    <button class="nav-btn active" onclick="goTab('cases', this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.18A3 3 0 0 0 15 3c-1.3 0-2.4.84-2.82 2h-.36A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 1-1zm-6 0a1 1 0 0 1 1 1v1H8a1 1 0 1 1 0-2h1zm-5 4h7v2H4V9zm2 4h5v6H6v-6zm12 6h-5v-6h5v6zm2-8h-7V9h7v2z"/></svg><span id="nav-lbl-cases">Кейсы</span></button>
+    <button class="nav-btn" onclick="goTab('upgrade', this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg><span id="nav-lbl-upg">Апгрейд</span></button>
+    <button class="nav-btn" onclick="goTab('inv', this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg><span id="nav-lbl-inv">Инвентарь</span></button>
   </nav>
-  <div class="modal-bg" id="modal-topup">
-    <div class="modal-card">
-      <div style="font-size:17px; font-weight:800;" id="lbl-topup-title">Пополнение ★</div>
-      <div style="font-size:12px; color:var(--muted); margin-top:4px;" id="lbl-topup-desc">Оплата через официальные Telegram Stars (мин. 10 ★)</div>
-      <input type="number" class="modal-input" id="topup-amount" value="50" min="10" />
-      <div class="btn-row">
-        <button class="btn-sec" id="btn-topup-close" onclick="closeModal('modal-topup')">Закрыть</button>
-        <button class="btn-primary" id="btn-topup-pay" onclick="sendTopup()">Оплатить в TG</button>
-      </div>
-    </div>
-  </div>
-  <div class="modal-bg" id="modal-withdraw">
-    <div class="modal-card">
-      <div style="font-size:17px; font-weight:800;" id="lbl-wmodal-title">💸 Вывод звёзд</div>
-      <div style="font-size:12px; color:var(--muted); margin-top:4px;" id="lbl-wmodal-desc">Введи сумму звёзд для вывода (минимум 100 ★)</div>
-      <input type="number" class="modal-input" id="withdraw-amount" value="100" min="100" />
-      <div class="btn-row">
-        <button class="btn-sec" id="btn-wmodal-close" onclick="closeModal('modal-withdraw')">Закрыть</button>
-        <button class="btn-primary" id="btn-wmodal-send" onclick="submitWithdraw()">Отправить заявку</button>
-      </div>
-    </div>
-  </div>
-  <div class="modal-bg" id="modal-win">
-    <div class="modal-card">
-      <div style="font-size:18px; font-weight:900;" id="lbl-win-title">🎉 ВЫ ВЫИГРАЛИ!</div>
-      <div id="win-preview" style="margin:16px 0; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"></div>
-      <div class="btn-row" id="win-actions"></div>
-    </div>
-  </div>
+  <div class="modal-bg" id="modal-topup"><div class="modal-card"><div style="font-size:17px; font-weight:800;" id="lbl-topup-title">Пополнение ★</div><div style="font-size:12px; color:var(--muted); margin-top:4px;" id="lbl-topup-desc">Оплата через официальные Telegram Stars (мин. 10 ★)</div><input type="number" class="modal-input" id="topup-amount" value="50" min="10"/><div class="btn-row"><button class="btn-sec" id="btn-topup-close" onclick="closeModal('modal-topup')">Закрыть</button><button class="btn-primary" id="btn-topup-pay" onclick="sendTopup()">Оплатить в TG</button></div></div></div>
+  <div class="modal-bg" id="modal-withdraw"><div class="modal-card"><div style="font-size:17px; font-weight:800;" id="lbl-wmodal-title">💸 Вывод звёзд</div><div style="font-size:12px; color:var(--muted); margin-top:4px;" id="lbl-wmodal-desc">Введи сумму звёзд для вывода (минимум 100 ★)</div><input type="number" class="modal-input" id="withdraw-amount" value="100" min="100"/><div class="btn-row"><button class="btn-sec" id="btn-wmodal-close" onclick="closeModal('modal-withdraw')">Закрыть</button><button class="btn-primary" id="btn-wmodal-send" onclick="submitWithdraw()">Отправить заявку</button></div></div></div>
+  <div class="modal-bg" id="modal-win"><div class="modal-card"><div style="font-size:18px; font-weight:900;" id="lbl-win-title">🎉 ВЫ ВЫИГРАЛИ!</div><div id="win-preview" style="margin:16px 0; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"></div><div class="btn-row" id="win-actions"></div></div></div>
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
-    const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
+    const TG_CDN = 'https://changes.tg';
     const STAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>';
 
     function onImgErr(el) {
       if (!el.dataset.triedOrig && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
-        el.dataset.triedOrig = '1';
-        el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png');
-        return;
+        el.dataset.triedOrig = '1'; el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png'); return;
       }
       if (!el.dataset.triedBase) {
-        el.dataset.triedBase = '1';
-        el.src = TG_CDN + '/originals/5170250947678437525/Original.png';
+        el.dataset.triedBase = '1'; el.src = TG_CDN + '/originals/5170250947678437525/Original.png';
       }
     }
-
     function giftImg(url, cls = '', alt = '') {
-      if (url === 'STAR') return STAR_SVG;
-      return '<img src="' + url + '" alt="' + alt + '" class="' + cls + '" loading="lazy" onerror="onImgErr(this)">';
+      return url === 'STAR' ? STAR_SVG : '<img src="' + url + '" alt="' + alt + '" class="' + cls + '" loading="lazy" onerror="onImgErr(this)">';
     }
 
     const GIFTS = [
@@ -319,8 +250,8 @@
       { id: 'nft_valentine', nameRu: 'Валентинка • Рубин', nameEn: 'Valentine Box • Ruby', img: TG_CDN + '/models/Valentine%20Box/png/Ruby.png', price: 1068, rarity: 'purple' },
       { id: 'nft_trapped', nameRu: 'Сердце в клетке', nameEn: 'Trapped Heart • Crystal', img: TG_CDN + '/models/Trapped%20Heart/png/Crystal.png', price: 1621, rarity: 'purple' },
       { id: 'nft_candle', nameRu: 'Свеча • Золото', nameEn: 'B-Day Candle • Gold', img: TG_CDN + '/models/B-Day%20Candle/png/Gold.png', price: 538, rarity: 'blue' },
-      { id: 'nft_candycane', nameRu: 'Трость • Мята', nameEn: 'Candy Cane • Peppermint', img: TG_CDN + '/models/Candy%20Cane/png/Peppermint.png', price: 598, rarity: 'blue' },
-      { id: 'nft_snake', nameRu: 'Змея • Изумруд', nameEn: 'Snake Box • Emerald', img: TG_CDN + '/models/Snake%20Box/png/Emerald.png', price: 494, rarity: 'blue' },
+      { id: 'nft_candycane', nameRu: 'Трость • Мята', nameEn: 'Candy Cane • Peppermint', img: TG_CDN + '/models/Candy%20Cane/png/Peppermint.png', price: 598, rarity: 'blue' }
+      ,{ id: 'nft_snake', nameRu: 'Змея • Изумруд', nameEn: 'Snake Box • Emerald', img: TG_CDN + '/models/Snake%20Box/png/Emerald.png', price: 494, rarity: 'blue' },
       { id: 'nft_jester', nameRu: 'Шут • Арлекин', nameEn: 'Jester Hat • Harlequin', img: TG_CDN + '/models/Jester%20Hat/png/Harlequin.png', price: 549, rarity: 'blue' },
       { id: 'nft_berry', nameRu: 'Ягоды • Полночь', nameEn: 'Berry Box • Midnight', img: TG_CDN + '/models/Berry%20Box/png/Midnight.png', price: 1081, rarity: 'purple' },
       { id: 'nft_heels', nameRu: 'Туфли • Звёздный свет', nameEn: 'Sky Stilettos • Starlight', img: TG_CDN + '/models/Sky%20Stilettos/png/Starlight.png', price: 3897, rarity: 'purple' },
@@ -357,12 +288,7 @@
 
     const RARITY_ORDER = { purple: 1, blue: 2, gray: 3 };
     function sortByColorAndPrice(list) {
-      return list.slice().sort(function(a, b) {
-        var rA = RARITY_ORDER[a.rarity] || 3;
-        var rB = RARITY_ORDER[b.rarity] || 3;
-        if (rA !== rB) return rA - rB;
-        return b.price - a.price;
-      });
+      return list.slice().sort((a, b) => ((RARITY_ORDER[a.rarity] || 3) - (RARITY_ORDER[b.rarity] || 3)) || (b.price - a.price));
     }
 
     const CASES = [
@@ -377,12 +303,10 @@
       { id: 'c9', badgeRu: 'ДРАЙВ', badgeEn: 'DRIVE', nameRu: 'Ночной драйв', nameEn: 'Night Drive', price: 110, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'] },
       { id: 'c10', badgeRu: 'ВИП', badgeEn: 'VIP', nameRu: 'Чёрный бархат', nameEn: 'Black Velvet', price: 100, drops: ['rocket', 'cake', 'trophy', 'diamond', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'] }
     ];
-
     const I18N = {
       ru: {
         casesHead: '🎁 Подарки и кейсы', back: '← Назад', fast: '⚡ Фаст', fastOn: '⚡ Фаст-режим включён', fastOff: '🐢 Обычная прокрутка',
-        demo: '🎮 Демо', demoOn: '🎮 Демо-режим включён (бесплатно)', demoOff: '💎 Обычный режим', demoSpin: 'Демо-открытие (0 ★)',
-        demoWonTag: 'Демо-выигрыш не сохраняется в инвентарь',
+        demo: '🎮 Демо', demoOn: '🎮 Демо-режим включён (бесплатно)', demoOff: '💎 Обычный режим', demoSpin: 'Демо-открытие (0 ★)', demoWonTag: 'Демо-выигрыш не сохраняется в инвентарь',
         openFor: 'Открыть за ★', canDrop: 'ЧТО МОЖЕТ ВЫПАСТЬ', upgHead: '⚡ Апгрейд подарков', fromInv: '🎒 Из инвентаря', fromBal: '★ Звёздами с баланса',
         chance: 'ШАНС', slotGift: '1. Подарок', slotBet: '1. Ставка', slotTarget: '2. Цель', betPlaceholder: 'Введи свою ставку в ★',
         pickBet: 'Выбери ставку', pickTarget: 'Выбери цель или ×2/×4/×8', upgFor: 'Апгрейд за', step1Inv: '1. Выбери подарок из инвентаря:',
@@ -400,8 +324,7 @@
       },
       en: {
         casesHead: '🎁 Gifts & Cases', back: '← Back', fast: '⚡ Fast', fastOn: '⚡ Fast mode enabled', fastOff: '🐢 Normal spin',
-        demo: '🎮 Demo', demoOn: '🎮 Demo mode enabled (free)', demoOff: '💎 Normal mode', demoSpin: 'Demo Spin (0 ★)',
-        demoWonTag: 'Demo drop is not saved to inventory',
+        demo: '🎮 Demo', demoOn: '🎮 Demo mode enabled (free)', demoOff: '💎 Normal mode', demoSpin: 'Demo Spin (0 ★)', demoWonTag: 'Demo drop is not saved to inventory',
         openFor: 'Open for ★', canDrop: 'POSSIBLE DROPS', upgHead: '⚡ Gift Upgrader', fromInv: '🎒 From Inventory', fromBal: '★ Balance Stars',
         chance: 'CHANCE', slotGift: '1. Gift', slotBet: '1. Bet', slotTarget: '2. Target', betPlaceholder: 'Enter your bet in ★',
         pickBet: 'Select a bet', pickTarget: 'Select target or ×2/×4/×8', upgFor: 'Upgrade for', step1Inv: '1. Pick a gift from inventory:',
@@ -418,647 +341,213 @@
         withdrawSentToast: 'Withdrawal request created and sent, please wait!'
       }
     };
-    let state = JSON.parse(localStorage.getItem('vexis_v43')) || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
-    function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
-    function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
-    function caseBadge(c) { return state.lang === 'en' ? (c.badgeEn || c.badgeRu) : (c.badgeRu || c.badgeEn); }
-    function giftName(g) { return state.lang === 'en' ? (g.nameEn || g.nameRu || g.name) : (g.nameRu || g.nameEn || g.name); }
-    function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
 
+    let state = JSON.parse(localStorage.getItem('vexis_v43')) || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
+    const t = k => (I18N[state.lang] || I18N.ru)[k] || k;
+    const caseTitle = c => state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn);
+    const caseBadge = c => state.lang === 'en' ? (c.badgeEn || c.badgeRu) : (c.badgeRu || c.badgeEn);
+    const giftName = g => state.lang === 'en' ? (g.nameEn || g.nameRu || g.name) : (g.nameRu || g.nameEn || g.name);
+    function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
+    function save() { localStorage.setItem('vexis_v43', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function toast(msg) { const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = 'none', 2800); }
     function applyLang() {
-      const langBtn = document.getElementById('lang-btn');
-      if (langBtn) langBtn.innerText = '🌐 ' + state.lang.toUpperCase();
-      const map = {
-        'lbl-cases-head': 'casesHead', 'btn-back-room': 'back', 'btn-fast': 'fast', 'btn-demo': 'demo', 'lbl-can-drop': 'canDrop',
-        'lbl-upg-head': 'upgHead', 'utab-inv': 'fromInv', 'utab-bal': 'fromBal', 'lbl-chance-tag': 'chance',
-        'lbl-step1-inv': 'step1Inv', 'lbl-step2-targets': 'step2Targets', 'lbl-inv-head': 'invHead', 'btn-sell-all': 'sellAll',
-        'lbl-withdraw-title': 'withdrawTitle', 'lbl-withdraw-desc': 'withdrawDesc', 'btn-withdraw': 'withdrawBtn',
-        'nav-lbl-cases': 'navCases', 'nav-lbl-upg': 'navUpg', 'nav-lbl-inv': 'navInv', 'lbl-topup-title': 'topupTitle',
-        'lbl-topup-desc': 'topupDesc', 'btn-topup-close': 'close', 'btn-topup-pay': 'payTg', 'lbl-win-title': 'winTitle',
-        'lbl-wmodal-title': 'wModalTitle', 'lbl-wmodal-desc': 'wModalDesc', 'btn-wmodal-close': 'close', 'btn-wmodal-send': 'wModalSend'
-      };
+      document.getElementById('lang-btn').innerText = '🌐 ' + state.lang.toUpperCase();
+      const map = { 'lbl-cases-head': 'casesHead', 'btn-back-room': 'back', 'btn-fast': 'fast', 'btn-demo': 'demo', 'lbl-can-drop': 'canDrop', 'lbl-upg-head': 'upgHead', 'utab-inv': 'fromInv', 'utab-bal': 'fromBal', 'lbl-chance-tag': 'chance', 'lbl-step1-inv': 'step1Inv', 'lbl-step2-targets': 'step2Targets', 'lbl-inv-head': 'invHead', 'btn-sell-all': 'sellAll', 'lbl-withdraw-title': 'withdrawTitle', 'lbl-withdraw-desc': 'withdrawDesc', 'btn-withdraw': 'withdrawBtn', 'nav-lbl-cases': 'navCases', 'nav-lbl-upg': 'navUpg', 'nav-lbl-inv': 'navInv', 'lbl-topup-title': 'topupTitle', 'lbl-topup-desc': 'topupDesc', 'btn-topup-close': 'close', 'btn-topup-pay': 'payTg', 'lbl-win-title': 'winTitle', 'lbl-wmodal-title': 'wModalTitle', 'lbl-wmodal-desc': 'wModalDesc', 'btn-wmodal-close': 'close', 'btn-wmodal-send': 'wModalSend' };
       for (const [id, key] of Object.entries(map)) { const el = document.getElementById(id); if (el) el.innerText = t(key); }
-      const betInp = document.getElementById('custom-bal-bet'); if (betInp) betInp.placeholder = t('betPlaceholder');
-      renderCases();
-      if (activeCase) {
-        document.getElementById('room-title').innerText = caseTitle(activeCase);
-        renderRoomDrops();
-        updateSpinBtn();
-      }
+      document.getElementById('custom-bal-bet').placeholder = t('betPlaceholder');
+      renderCases(); if (activeCase) { document.getElementById('room-title').innerText = caseTitle(activeCase); renderRoomDrops(); updateSpinBtn(); }
       renderUpgrade(); renderInv();
     }
-
     (function checkUrlStars() {
-      const params = new URLSearchParams(window.location.search);
-      const add = parseInt(params.get('add'), 10);
-      const addId = params.get('add_id');
+      const params = new URLSearchParams(window.location.search), add = parseInt(params.get('add'), 10), addId = params.get('add_id');
       if (add > 0 && addId && !state.claimedIds.includes(addId)) {
         state.balance += add; state.claimedIds.push(addId); save();
-        setTimeout(function() { toast(t('addedStars').replace('{n}', add)); }, 300);
+        setTimeout(() => toast(t('addedStars').replace('{n}', add)), 300);
         window.history.replaceState({}, document.title, window.location.pathname);
       }
     })();
-
-    function save() { localStorage.setItem('vexis_v43', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
-    function toast(msg) {
-      const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
-      clearTimeout(el._t); el._t = setTimeout(function() { el.style.display = 'none'; }, 2800);
-    }
     function goTab(name, btn) {
       if (spinning || upgSpinning) return;
-      document.querySelectorAll('.tab').forEach(function(tab) { tab.classList.remove('active'); });
-      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active'); btn.classList.add('active');
       if (name === 'upgrade') renderUpgrade(); if (name === 'inv') renderInv();
     }
 
     let activeCase = null, mult = 1, fastMode = false, demoMode = false, spinning = false, lastWon = [];
-
-    function caseCoverImg(c) {
-      const covers = {
-        c1: TG_CDN + '/models/Top%20Hat/png/Velvet.png',
-        c3: TG_CDN + '/models/Trapped%20Heart/png/Crystal.png',
-        c4: TG_CDN + '/models/B-Day%20Candle/png/Gold.png',
-        c2: TG_CDN + '/models/Input%20Key/png/Cyber.png',
-        c7: TG_CDN + '/models/Spring%20Basket/png/Meadow.png',
-        c5: TG_CDN + '/models/Sky%20Stilettos/png/Starlight.png',
-        c6: TG_CDN + '/models/Swiss%20Watch/png/Matrix.png',
-        c8: TG_CDN + '/models/Mad%20Pumpkin/png/Ghost.png',
-        c9: TG_CDN + '/models/Low%20Rider/png/Midnight.png',
-        c10: TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png'
-      };
-      const url = covers[c.id] || (TG_CDN + '/models/Top%20Hat/png/Velvet.png');
-      return '<div class="case-img"><img src="' + url + '" alt="' + caseTitle(c) + '" style="width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.65));" onerror="onImgErr(this)"></div>';
-    }
+    const COVERS = { c1: 'Top%20Hat/png/Velvet.png', c3: 'Trapped%20Heart/png/Crystal.png', c4: 'B-Day%20Candle/png/Gold.png', c2: 'Input%20Key/png/Cyber.png', c7: 'Spring%20Basket/png/Meadow.png', c5: 'Sky%20Stilettos/png/Starlight.png', c6: 'Swiss%20Watch/png/Matrix.png', c8: 'Mad%20Pumpkin/png/Ghost.png', c9: 'Low%20Rider/png/Midnight.png', c10: "Durov's%20Cap/png/Monochrome.png" };
     function renderCases() {
-      const sortedCases = CASES.slice().sort(function(a, b) { return a.price - b.price; });
-      document.getElementById('cases-grid').innerHTML = sortedCases.map(function(c) {
-        return '<div class="case-card" onclick="openCaseRoom(\'' + c.id + '\')">' +
-          '<div class="case-badge">' + caseBadge(c) + '</div>' +
-          caseCoverImg(c) +
-          '<div class="case-title">' + caseTitle(c) + '</div>' +
-          '<div class="price-pill">★ ' + c.price + '</div>' +
-        '</div>';
-      }).join('');
+      document.getElementById('cases-grid').innerHTML = CASES.slice().sort((a, b) => a.price - b.price).map(c =>
+        '<div class="case-card" onclick="openCaseRoom(\'' + c.id + '\')"><div class="case-badge">' + caseBadge(c) + '</div><div class="case-img"><img src="' + TG_CDN + '/models/' + COVERS[c.id] + '" style="width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.65));" onerror="onImgErr(this)"></div><div class="case-title">' + caseTitle(c) + '</div><div class="price-pill">★ ' + c.price + '</div></div>'
+      ).join('');
     }
-
     function renderRoomDrops() {
       if (!activeCase) return;
-      const sortedDrops = sortByColorAndPrice(activeCase.drops.map(function(gid) { return GIFTS.find(function(x) { return x.id === gid; }); }).filter(Boolean));
-      document.getElementById('room-drops').innerHTML = sortedDrops.map(function(g) {
-        const pTxt = g.label ? g.label : g.price;
-        return '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' + giftImg(g.img, '', giftName(g)) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + pTxt + '</div></div>';
-      }).join('');
+      const drops = sortByColorAndPrice(activeCase.drops.map(id => GIFTS.find(x => x.id === id)).filter(Boolean));
+      document.getElementById('room-drops').innerHTML = drops.map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' + giftImg(g.img, '', giftName(g)) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + (g.label || g.price) + '</div></div>').join('');
     }
-
     function openCaseRoom(id) {
-      activeCase = CASES.find(function(c) { return c.id === id; }); mult = 1; demoMode = false; spinning = false;
-      const demoBtn = document.getElementById('btn-demo');
-      if (demoBtn) demoBtn.classList.remove('active');
-      document.querySelectorAll('.mult-btn').forEach(function(b, i) { b.classList.toggle('active', i === 0); });
-      document.getElementById('cases-home').style.display = 'none';
-      document.getElementById('case-room').style.display = 'block';
-      document.getElementById('room-title').innerText = caseTitle(activeCase);
-      renderRoomDrops();
-      buildRoulettes(); updateSpinBtn();
+      activeCase = CASES.find(c => c.id === id); mult = 1; demoMode = false; spinning = false;
+      document.getElementById('btn-demo').classList.remove('active');
+      document.querySelectorAll('.mult-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      document.getElementById('cases-home').style.display = 'none'; document.getElementById('case-room').style.display = 'block';
+      document.getElementById('room-title').innerText = caseTitle(activeCase); renderRoomDrops(); buildRoulettes(); updateSpinBtn();
     }
-
-    function closeCaseRoom() {
-      if (spinning) return;
-      document.getElementById('cases-home').style.display = 'block';
-      document.getElementById('case-room').style.display = 'none';
-      activeCase = null;
-    }
-
-    function toggleFast() {
-      if (spinning) return;
-      fastMode = !fastMode;
-      document.getElementById('btn-fast').classList.toggle('active', fastMode);
-      toast(fastMode ? t('fastOn') : t('fastOff'));
-    }
-
-    function toggleDemo() {
-      if (spinning) return;
-      demoMode = !demoMode;
-      document.getElementById('btn-demo').classList.toggle('active', demoMode);
-      updateSpinBtn();
-      toast(demoMode ? t('demoOn') : t('demoOff'));
-    }
-
-    function setMult(m, btn) {
-      if (spinning) return;
-      mult = m;
-      document.querySelectorAll('.mult-btn').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      buildRoulettes(); updateSpinBtn();
-    }
-
-    function updateSpinBtn() {
-      if (!activeCase) return;
-      document.getElementById('btn-spin').innerText = demoMode ? t('demoSpin') : (t('openFor') + ' ' + (activeCase.price * mult));
-    }
-
-    function pickDemoDrop(c) {
-      const maxDemoPrice = c.price * 4;
-      const allPool = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean);
-      const eligible = allPool.filter(function(g) { return g.price <= maxDemoPrice; });
-      const pool = eligible.length ? eligible : [allPool.slice().sort(function(a, b) { return a.price - b.price; })[0]];
-      const cheapOrEqual = pool.filter(function(g) { return g.price <= c.price; });
-      const rareBucket = pool.filter(function(g) { return g.price > c.price; });
-      let bucket = pool;
-      if (cheapOrEqual.length && rareBucket.length) {
-        bucket = (Math.random() < 0.72) ? cheapOrEqual : rareBucket;
-      }
-      const weights = bucket.map(function(g) {
-        const eff = g.isStars ? Math.max(12, c.price * 0.8) : g.price;
-        return 100 / Math.max(5, eff);
-      });
-      const sum = weights.reduce(function(a, b) { return a + b; }, 0);
-      let r = Math.random() * sum;
-      let chosen = bucket[0];
-      for (let i = 0; i < bucket.length; i++) {
-        if (r < weights[i]) { chosen = bucket[i]; break; }
-        r -= weights[i];
-      }
+    function closeCaseRoom() { if (!spinning) { document.getElementById('cases-home').style.display = 'block'; document.getElementById('case-room').style.display = 'none'; activeCase = null; } }
+    function toggleFast() { if (!spinning) { fastMode = !fastMode; document.getElementById('btn-fast').classList.toggle('active', fastMode); toast(fastMode ? t('fastOn') : t('fastOff')); } }
+    function toggleDemo() { if (!spinning) { demoMode = !demoMode; document.getElementById('btn-demo').classList.toggle('active', demoMode); updateSpinBtn(); toast(demoMode ? t('demoOn') : t('demoOff')); } }
+    function setMult(m, btn) { if (!spinning) { mult = m; document.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); buildRoulettes(); updateSpinBtn(); } }
+    function updateSpinBtn() { if (activeCase) document.getElementById('btn-spin').innerText = demoMode ? t('demoSpin') : (t('openFor') + ' ' + (activeCase.price * mult)); }
+    function pickDrop(c) {
+      const all = c.drops.map(id => GIFTS.find(g => g.id === id)).filter(Boolean);
+      const elig = all.filter(g => g.price <= c.price * (demoMode ? 4 : 2));
+      const pool = elig.length ? elig : [all.slice().sort((a, b) => a.price - b.price)[0]];
+      const cheap = pool.filter(g => g.price <= c.price), rare = pool.filter(g => g.price > c.price);
+      const bucket = (cheap.length && rare.length) ? (Math.random() < (demoMode ? 0.72 : 0.80) ? cheap : rare) : pool;
+      const weights = bucket.map(g => 100 / Math.max(5, g.isStars ? Math.max(12, c.price * 0.8) : g.price));
+      let r = Math.random() * weights.reduce((a, b) => a + b, 0), chosen = bucket[0];
+      for (let i = 0; i < bucket.length; i++) { if (r < weights[i]) { chosen = bucket[i]; break; } r -= weights[i]; }
       if (chosen && chosen.isStars) {
         const amt = Math.floor(Math.random() * ((chosen.maxStars || 5) - (chosen.minStars || 1) + 1)) + (chosen.minStars || 1);
         return Object.assign({}, chosen, { price: amt, nameRu: 'На баланс (+' + amt + ' ★)', nameEn: 'Balance (+' + amt + ' ★)' });
       }
       return Object.assign({}, chosen);
     }
-
-    function pickRealDrop(c) {
-      if (demoMode) return pickDemoDrop(c);
-      const maxAllowedPrice = c.price * 2;
-      const allPool = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean);
-      const eligible = allPool.filter(function(g) { return g.price <= maxAllowedPrice; });
-      const pool = eligible.length ? eligible : [allPool.slice().sort(function(a, b) { return a.price - b.price; })[0]];
-      const cheapOrEqual = pool.filter(function(g) { return g.price <= c.price; });
-      const slightlyMoreExpensive = pool.filter(function(g) { return g.price > c.price; });
-      let targetBucket = pool;
-      if (cheapOrEqual.length && slightlyMoreExpensive.length) {
-        targetBucket = (Math.random() < 0.80) ? cheapOrEqual : slightlyMoreExpensive;
-      }
-      const weights = targetBucket.map(function(g) {
-        const effectivePrice = g.isStars ? Math.max(12, c.price * 0.8) : g.price;
-        return 100 / Math.max(5, effectivePrice);
-      });
-      const sum = weights.reduce(function(a, b) { return a + b; }, 0);
-      let r = Math.random() * sum;
-      let chosen = targetBucket[0];
-      for (let i = 0; i < targetBucket.length; i++) {
-        if (r < weights[i]) { chosen = targetBucket[i]; break; }
-        r -= weights[i];
-      }
-      if (chosen && chosen.isStars) {
-        const amt = Math.floor(Math.random() * ((chosen.maxStars || 5) - (chosen.minStars || 1) + 1)) + (chosen.minStars || 1);
-        return Object.assign({}, chosen, { price: amt, nameRu: 'На баланс (+' + amt + ' ★)', nameEn: 'Balance (+' + amt + ' ★)' });
-      }
-      return Object.assign({}, chosen);
-    }
-
-    function getTop4Expensive(c) {
-      return c.drops
-        .map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); })
-        .filter(Boolean)
-        .sort(function(a, b) { return b.price - a.price; })
-        .slice(0, 4);
-    }
-
-    function pickVisualSlot(c) {
-      const validDrops = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean);
-      return validDrops[Math.floor(Math.random() * validDrops.length)] || validDrops[0];
-    }
-
+    const pickVisualSlot = c => { const d = c.drops.map(id => GIFTS.find(g => g.id === id)).filter(Boolean); return d[Math.floor(Math.random() * d.length)] || d[0]; };
     function buildRoulettes() {
-      const wrap = document.getElementById('roulettes-container');
-      const top4 = getTop4Expensive(activeCase);
+      const top4 = activeCase.drops.map(id => GIFTS.find(g => g.id === id)).filter(Boolean).sort((a, b) => b.price - a.price).slice(0, 4);
       let html = '';
       for (let r = 0; r < mult; r++) {
         let items = '';
-        for (let i = 0; i < 65; i++) {
-          const g = (i >= 2 && i < 6 && top4[i - 2]) ? top4[i - 2] : pickVisualSlot(activeCase);
-          const pTxt = g.label ? g.label : g.price;
-          items += '<div class="r-item rarity-' + (g.rarity || 'gray') + '">' + giftImg(g.img, '', giftName(g)) + '<span>★ ' + pTxt + '</span></div>';
-        }
-        html += '<div class="roulette-wrapper"><div class="roulette-pointer"></div><div class="roulette-track" id="track-' + r + '" style="transform: translateX(-250px);">' + items + '</div></div>';
+        for (let i = 0; i < 65; i++) { const g = (i >= 2 && i < 6 && top4[i - 2]) ? top4[i - 2] : pickVisualSlot(activeCase); items += '<div class="r-item rarity-' + (g.rarity || 'gray') + '">' + giftImg(g.img, '', giftName(g)) + '<span>★ ' + (g.label || g.price) + '</span></div>'; }
+        html += '<div class="roulette-wrapper"><div class="roulette-pointer"></div><div class="roulette-track" id="track-' + r + '" style="transform:translateX(-250px);">' + items + '</div></div>';
       }
-      wrap.innerHTML = html;
+      document.getElementById('roulettes-container').innerHTML = html;
     }
-
     function startSpin() {
       if (spinning || !activeCase) return;
       const cost = activeCase.price * mult;
-      if (!demoMode) {
-        if (state.balance < cost) return toast(t('noStars'));
-        state.balance -= cost;
-        save();
+      if (!demoMode) { if (state.balance < cost) return toast(t('noStars')); state.balance -= cost; save(); }
+      spinning = true; document.getElementById('btn-spin').disabled = true; lastWon = [];
+      const winIndex = 54, baseSec = fastMode ? 0.65 : 4.2, top4 = activeCase.drops.map(id => GIFTS.find(g => g.id === id)).filter(Boolean).sort((a, b) => b.price - a.price).slice(0, 4);
+      for (let r = 0; r < mult; r++) {
+        const wonGift = pickDrop(activeCase); lastWon.push(wonGift);
+        const track = document.getElementById('track-' + r);
+        let strip = [];
+        for (let i = 0; i < 65; i++) { const g = (i >= 2 && i < 6 && top4[i - 2]) ? top4[i - 2] : (i === winIndex ? wonGift : pickVisualSlot(activeCase)); strip.push('<div class="r-item rarity-' + (g.rarity || 'gray') + '">' + giftImg(g.img, '', giftName(g)) + '<span id="slot-txt-' + r + '-' + i + '">★ ' + (g.label || g.price) + '</span></div>'); }
+        track.style.transition = 'none'; track.style.transform = 'translateX(-250px)'; track.innerHTML = strip.join(''); void track.offsetWidth;
+        const tx = -(winIndex * 102 + 46 + (Math.random() * 84 - 42)), dur = baseSec + (fastMode ? r * 0.08 : r * 0.3), ease = fastMode ? 'cubic-bezier(0.15,0.85,0.25,1)' : 'cubic-bezier(0.05,0.90,0.12,1)';
+        setTimeout(() => { track.style.transition = 'transform ' + dur + 's ' + ease; track.style.transform = 'translateX(' + tx + 'px)'; }, 30);
       }
-      spinning = true;
-      document.getElementById('btn-spin').disabled = true;
-
-      try {
-        lastWon = [];
-        const winIndex = 54, itemStep = 102, baseSec = fastMode ? 0.65 : 4.2;
-        const top4 = getTop4Expensive(activeCase);
-
-        for (let r = 0; r < mult; r++) {
-          const wonGift = pickRealDrop(activeCase);
-          lastWon.push(wonGift);
-          const track = document.getElementById('track-' + r);
-          if (!track) continue;
-          let strip = [];
-          for (let i = 0; i < 65; i++) {
-            const g = (i >= 2 && i < 6 && top4[i - 2]) ? top4[i - 2] : ((i === winIndex) ? wonGift : pickVisualSlot(activeCase));
-            const pTxt = g.label ? g.label : g.price;
-            strip.push('<div class="r-item rarity-' + (g.rarity || 'gray') + '" id="slot-' + r + '-' + i + '">' + giftImg(g.img, '', giftName(g)) + '<span id="slot-txt-' + r + '-' + i + '">★ ' + pTxt + '</span></div>');
-          }
-          track.style.transition = 'none';
-          track.style.transform = 'translateX(-250px)';
-          track.innerHTML = strip.join('');
-          void track.offsetWidth;
-
-          const randomEdgeOffset = (Math.random() * 84) - 42;
-          const targetX = -(winIndex * itemStep + 46 + randomEdgeOffset);
-          const durSec = baseSec + (fastMode ? r * 0.08 : r * 0.3);
-          const ease = fastMode ? 'cubic-bezier(0.15, 0.85, 0.25, 1)' : 'cubic-bezier(0.05, 0.90, 0.12, 1)';
-
-          (function(tr, d, e, tx) {
-            setTimeout(function() {
-              tr.style.transition = 'transform ' + d + 's ' + e;
-              tr.style.transform = 'translateX(' + tx + 'px)';
-            }, 30);
-          })(track, durSec, ease, targetX);
-        }
-
-        const waitMs = fastMode ? (780 + (mult - 1) * 80) : (4450 + (mult - 1) * 300);
-        setTimeout(function() {
-          for (let r = 0; r < mult; r++) {
-            const won = lastWon[r];
-            if (won && won.isStars) {
-              const txtEl = document.getElementById('slot-txt-' + r + '-' + winIndex);
-              if (txtEl) txtEl.innerText = '+' + won.price + ' ★';
-            }
-          }
-          spinning = false;
-          document.getElementById('btn-spin').disabled = false;
-          showWinModal();
-        }, waitMs);
-      } catch (err) {
-        spinning = false;
-        document.getElementById('btn-spin').disabled = false;
-        if (!demoMode) { state.balance += cost; save(); }
-      }
+      setTimeout(() => {
+        for (let r = 0; r < mult; r++) if (lastWon[r] && lastWon[r].isStars) { const el = document.getElementById('slot-txt-' + r + '-' + winIndex); if (el) el.innerText = '+' + lastWon[r].price + ' ★'; }
+        spinning = false; document.getElementById('btn-spin').disabled = false; showWinModal();
+      }, fastMode ? (780 + (mult - 1) * 80) : (4450 + (mult - 1) * 300));
     }
-
     function showWinModal() {
-      const giftsOnly = lastWon.filter(function(g) { return !g.isStars; }), starsOnly = lastWon.filter(function(g) { return g.isStars; });
-      const autoStars = starsOnly.reduce(function(s, g) { return s + g.price; }, 0), giftsSellTotal = giftsOnly.reduce(function(s, g) { return s + g.price; }, 0);
-
-      document.getElementById('win-preview').innerHTML = lastWon.map(function(g, idx) {
-        const titleTxt = g.isStars
-          ? (state.lang === 'en' ? 'You won ' + g.price + ' ★' : 'Ты выиграл ' + g.price + ' ★')
-          : giftName(g);
-        const subTxt = g.isStars ? ('+' + g.price + ' ★') : ('★ ' + g.price);
-        return '<div class="win-box" style="animation-delay: ' + (idx * 0.08) + 's;">' +
-          giftImg(g.img, 'win-card-img', titleTxt) +
-          '<div style="font-size:12px; font-weight:800;">' + titleTxt + '</div>' +
-          '<div style="font-size:12px; color:var(--gold); font-weight:900; margin-top:2px;">' + subTxt + '</div>' +
-        '</div>';
-      }).join('');
-
-      const actionsEl = document.getElementById('win-actions');
-      if (demoMode) {
-        lastWon = [];
-        actionsEl.innerHTML = '<div style="width:100%;"><div style="font-size:11px; color:var(--muted); margin-bottom:10px;">' + t('demoWonTag') + '</div><button class="btn-primary" style="width:100%;" onclick="closeModal(\'modal-win\')">' + t('great') + '</button></div>';
-        openModal('modal-win');
-        return;
-      }
-
-      // Публикация выигрышей в общую Live-ленту Firebase для всех игроков
-      lastWon.forEach(function(item) {
-        if (typeof pushLiveFeed === 'function') pushLiveFeed(item);
-      });
-
+      const giftsOnly = lastWon.filter(g => !g.isStars), autoStars = lastWon.filter(g => g.isStars).reduce((s, g) => s + g.price, 0), sellTot = giftsOnly.reduce((s, g) => s + g.price, 0);
+      document.getElementById('win-preview').innerHTML = lastWon.map((g, i) => '<div class="win-box" style="animation-delay:' + (i * 0.08) + 's;">' + giftImg(g.img, 'win-card-img') + '<div style="font-size:12px;font-weight:800;">' + (g.isStars ? ('+' + g.price + ' ★') : giftName(g)) + '</div><div style="font-size:12px;color:var(--gold);font-weight:900;">★ ' + g.price + '</div></div>').join('');
+      const act = document.getElementById('win-actions');
+      if (demoMode) { lastWon = []; act.innerHTML = '<div style="width:100%;"><div style="font-size:11px;color:var(--muted);margin-bottom:10px;">' + t('demoWonTag') + '</div><button class="btn-primary" style="width:100%;" onclick="closeModal(\'modal-win\')">' + t('great') + '</button></div>'; return openModal('modal-win'); }
+      lastWon.forEach(item => pushLiveFeed(item));
       if (autoStars > 0) { state.balance += autoStars; save(); }
-      if (giftsOnly.length === 0) {
-        lastWon = [];
-        actionsEl.innerHTML = '<button class="btn-primary" onclick="closeModal(\'modal-win\')">' + t('great') + ' (+' + autoStars + ' ★)</button>';
-      } else {
-        lastWon = giftsOnly;
-        actionsEl.innerHTML = '<button class="btn-sec" onclick="claimWin()">' + t('claim') + '</button><button class="btn-primary" onclick="sellWin()">' + t('sellFor') + ' ' + giftsSellTotal + '</button>';
-      }
+      if (!giftsOnly.length) { lastWon = []; act.innerHTML = '<button class="btn-primary" onclick="closeModal(\'modal-win\')">' + t('great') + ' (+' + autoStars + ' ★)</button>'; }
+      else { lastWon = giftsOnly; act.innerHTML = '<button class="btn-sec" onclick="claimWin()">' + t('claim') + '</button><button class="btn-primary" onclick="sellWin()">' + t('sellFor') + ' ' + sellTot + '</button>'; }
       openModal('modal-win');
     }
-    function claimWin() {
-      state.inventory.push.apply(state.inventory, lastWon);
-      lastWon = [];
-      save();
-      closeModal('modal-win');
-      toast(t('claimedToast'));
-    }
-
-    function sellWin() {
-      const total = lastWon.reduce(function(s, g) { return s + g.price; }, 0);
-      state.balance += total;
-      lastWon = [];
-      save();
-      closeModal('modal-win');
-      toast(t('soldFor') + ' ' + total);
-    }
-
+    function claimWin() { state.inventory.push(...lastWon); lastWon = []; save(); closeModal('modal-win'); toast(t('claimedToast')); }
+    function sellWin() { const tot = lastWon.reduce((s, g) => s + g.price, 0); state.balance += tot; lastWon = []; save(); closeModal('modal-win'); toast(t('soldFor') + ' ' + tot); }
     let upgMode = 'inv', selInvIdx = null, selBalBet = 0, selTarget = null, upgMult = null, upgSpinning = false, currentWheelDeg = 0;
-
-    function updateXBtns() {
-      [2, 4, 8].forEach(function(m) {
-        const b = document.getElementById('xbtn-' + m);
-        if (b) b.classList.toggle('active', upgMult === m);
-      });
-    }
-
+    const updateXBtns = () => [2, 4, 8].forEach(m => document.getElementById('xbtn-' + m).classList.toggle('active', upgMult === m));
     function setUpgMode(m) {
-      if (upgSpinning) return;
-      upgMode = m; selInvIdx = null; selBalBet = 0; selTarget = null; upgMult = null;
-      const inp = document.getElementById('custom-bal-bet'); if (inp) inp.value = '';
-      document.getElementById('utab-inv').classList.toggle('active', m === 'inv');
-      document.getElementById('utab-bal').classList.toggle('active', m === 'bal');
-      document.getElementById('upg-inv-block').style.display = m === 'inv' ? 'block' : 'none';
-      document.getElementById('bal-quick-wrap').style.display = m === 'bal' ? 'block' : 'none';
-      updateXBtns();
-      renderUpgrade();
+      if (upgSpinning) return; upgMode = m; selInvIdx = null; selBalBet = 0; selTarget = null; upgMult = null;
+      document.getElementById('custom-bal-bet').value = ''; document.getElementById('utab-inv').classList.toggle('active', m === 'inv'); document.getElementById('utab-bal').classList.toggle('active', m === 'bal');
+      document.getElementById('upg-inv-block').style.display = m === 'inv' ? 'block' : 'none'; document.getElementById('bal-quick-wrap').style.display = m === 'bal' ? 'block' : 'none';
+      updateXBtns(); renderUpgrade();
     }
-
     function onCustomBetInput(val) {
-      if (upgSpinning) return;
-      let num = parseInt(val, 10);
-      if (isNaN(num) || num <= 0) selBalBet = 0;
-      else {
-        if (num > state.balance) {
-          num = state.balance;
-          document.getElementById('custom-bal-bet').value = num || '';
-          toast(t('maxBal'));
-        }
-        selBalBet = num;
-      }
-      if (selTarget && selTarget.price <= selBalBet) selTarget = null;
-      renderUpgrade();
+      if (upgSpinning) return; let n = parseInt(val, 10);
+      if (isNaN(n) || n <= 0) selBalBet = 0; else { if (n > state.balance) { n = state.balance; document.getElementById('custom-bal-bet').value = n || ''; toast(t('maxBal')); } selBalBet = n; }
+      if (selTarget && selTarget.price <= selBalBet) selTarget = null; renderUpgrade();
     }
-
     function setBalBet(v) {
       if (upgSpinning) return;
-      if (v === 'max') selBalBet = state.balance;
-      else {
-        if (state.balance < v) return toast(t('noStars'));
-        selBalBet = v;
-      }
-      document.getElementById('custom-bal-bet').value = selBalBet || '';
-      if (selTarget && selTarget.price <= selBalBet) selTarget = null;
-      renderUpgrade();
+      if (v === 'max') selBalBet = state.balance; else { if (state.balance < v) return toast(t('noStars')); selBalBet = v; }
+      document.getElementById('custom-bal-bet').value = selBalBet || ''; if (selTarget && selTarget.price <= selBalBet) selTarget = null; renderUpgrade();
     }
-    function toggleUpgMult(m) {
-      if (upgSpinning) return;
-      upgMult = (upgMult === m) ? null : m;
-      if (upgMult) selTarget = null;
-      updateXBtns();
-      renderUpgrade();
-    }
-
+    function toggleUpgMult(m) { if (!upgSpinning) { upgMult = (upgMult === m) ? null : m; if (upgMult) selTarget = null; updateXBtns(); renderUpgrade(); } }
     function pickUpgInv(idx) { if (!upgSpinning) { selInvIdx = idx; selTarget = null; renderUpgrade(); } }
-    function pickUpgTarget(id) { if (!upgSpinning) { upgMult = null; updateXBtns(); selTarget = GIFTS.find(function(g) { return g.id === id; }); renderUpgrade(); } }
-    function getBetAmount() { return (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx].price : (upgMode === 'bal' ? selBalBet : 0); }
-
+    function pickUpgTarget(id) { if (!upgSpinning) { upgMult = null; updateXBtns(); selTarget = GIFTS.find(g => g.id === id); renderUpgrade(); } }
+    const getBetAmount = () => (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx].price : (upgMode === 'bal' ? selBalBet : 0);
     function getUniqueTargets(bet) {
-      const lowToHighOrder = { gray: 1, blue: 2, purple: 3 };
-      const sorted = GIFTS.filter(function(g) { return !g.isStars && g.price > bet; }).sort(function(a, b) {
-        var rA = lowToHighOrder[a.rarity] || 1;
-        var rB = lowToHighOrder[b.rarity] || 1;
-        if (rA !== rB) return rA - rB;
-        return a.price - b.price;
+      const ord = { gray: 1, blue: 2, purple: 3 }, seen = new Set();
+      return GIFTS.filter(g => !g.isStars && g.price > bet).sort((a, b) => ((ord[a.rarity] || 1) - (ord[b.rarity] || 1)) || (a.price - b.price)).filter(g => {
+        const k = (g.nameEn || g.nameRu || '').split('•')[0].trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true;
       });
-      const seenModels = new Set();
-      const unique = [];
-      for (let i = 0; i < sorted.length; i++) {
-        const g = sorted[i];
-        const baseModel = (g.nameEn || g.nameRu || '').split('•')[0].trim().toLowerCase();
-        if (!seenModels.has(baseModel)) {
-          seenModels.add(baseModel);
-          unique.push(g);
-        }
-      }
-      return unique;
     }
-
     function renderUpgrade() {
-      const bet = getBetAmount(), left = document.getElementById('slot-left'), right = document.getElementById('slot-right');
-      const curItem = (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx] : null;
-
-      if (curItem) {
-        left.className = 'upg-slot filled';
-        left.innerHTML = giftImg(curItem.img, '', giftName(curItem)) + '<span>★ ' + curItem.price + '</span>';
-      } else if (upgMode === 'bal' && selBalBet > 0) {
-        left.className = 'upg-slot filled';
-        left.innerHTML = '<div style="font-size:26px; color:var(--gold);">★</div><span>' + selBalBet + ' ' + t('starsWord') + '</span>';
-      } else {
-        left.className = 'upg-slot';
-        left.innerText = upgMode === 'inv' ? t('slotGift') : t('slotBet');
-      }
-
-      if (bet > 0 && upgMult) {
-        right.className = 'upg-slot filled';
-        right.innerHTML = '<div class="slot-badge">×' + upgMult + '</div><div style="font-size:26px; color:var(--gold);">★</div><span>' + (bet * upgMult) + ' ' + t('starsWord') + '</span>';
-      } else if (selTarget) {
-        right.className = 'upg-slot filled';
-        right.innerHTML = giftImg(selTarget.img, '', giftName(selTarget)) + '<span>★ ' + selTarget.price + '</span>';
-      } else {
-        right.className = 'upg-slot';
-        right.innerText = t('slotTarget');
-      }
+      const bet = getBetAmount(), left = document.getElementById('slot-left'), right = document.getElementById('slot-right'), cur = (upgMode === 'inv' && selInvIdx !== null) ? state.inventory[selInvIdx] : null;
+      left.className = (cur || (upgMode === 'bal' && selBalBet > 0)) ? 'upg-slot filled' : 'upg-slot';
+      left.innerHTML = cur ? (giftImg(cur.img) + '<span>★ ' + cur.price + '</span>') : ((upgMode === 'bal' && selBalBet > 0) ? ('<div style="font-size:26px;color:var(--gold);">★</div><span>' + selBalBet + ' ' + t('starsWord') + '</span>') : (upgMode === 'inv' ? t('slotGift') : t('slotBet')));
+      right.className = ((bet > 0 && upgMult) || selTarget) ? 'upg-slot filled' : 'upg-slot';
+      right.innerHTML = (bet > 0 && upgMult) ? ('<div class="slot-badge">×' + upgMult + '</div><div style="font-size:26px;color:var(--gold);">★</div><span>' + (bet * upgMult) + ' ' + t('starsWord') + '</span>') : (selTarget ? (giftImg(selTarget.img) + '<span>★ ' + selTarget.price + '</span>') : t('slotTarget'));
       const btn = document.getElementById('btn-upgrade'), prog = document.getElementById('wheel-progress'), circ = 515.22;
-      if (bet > 0 && upgMult) {
-        const chance = 100 / upgMult;
-        document.getElementById('upg-chance').innerText = chance.toFixed(1) + '%';
-        document.getElementById('upg-mult').innerText = '×' + upgMult.toFixed(2);
-        prog.style.strokeDashoffset = circ - (chance / 100) * circ;
-        btn.disabled = false;
-        btn.innerText = t('upgFor') + ' ' + bet + ' ★';
-      } else if (bet > 0 && selTarget && selTarget.price > bet) {
-        const multVal = (selTarget.price / bet).toFixed(2), chance = Math.min(85, (bet / selTarget.price) * 94);
-        document.getElementById('upg-chance').innerText = chance.toFixed(1) + '%';
-        document.getElementById('upg-mult').innerText = '×' + multVal;
-        prog.style.strokeDashoffset = circ - (chance / 100) * circ;
-        btn.disabled = false;
-        btn.innerText = t('upgFor') + ' ' + bet + ' ★';
+      if ((bet > 0 && upgMult) || (bet > 0 && selTarget && selTarget.price > bet)) {
+        const chance = upgMult ? (100 / upgMult) : Math.min(85, (bet / selTarget.price) * 94), mv = upgMult ? upgMult.toFixed(2) : (selTarget.price / bet).toFixed(2);
+        document.getElementById('upg-chance').innerText = chance.toFixed(1) + '%'; document.getElementById('upg-mult').innerText = '×' + mv;
+        prog.style.strokeDashoffset = circ - (chance / 100) * circ; btn.disabled = false; btn.innerText = t('upgFor') + ' ' + bet + ' ★';
       } else {
-        document.getElementById('upg-chance').innerText = '0.0%';
-        document.getElementById('upg-mult').innerText = '×0.00';
-        prog.style.strokeDashoffset = circ;
-        btn.disabled = true;
-        btn.innerText = bet > 0 ? t('pickTarget') : t('pickBet');
+        document.getElementById('upg-chance').innerText = '0.0%'; document.getElementById('upg-mult').innerText = '×0.00'; prog.style.strokeDashoffset = circ; btn.disabled = true; btn.innerText = bet > 0 ? t('pickTarget') : t('pickBet');
       }
-
       if (upgMode === 'inv') {
-        const invEl = document.getElementById('upg-inv-list');
-        if (!state.inventory.length) {
-          invEl.innerHTML = '<div class="empty-banner">' + t('emptyInv') + '</div>';
-        } else {
-          const indexedInv = state.inventory.map(function(g, idx) { return Object.assign({}, g, { _idx: idx }); });
-          const sortedInv = sortByColorAndPrice(indexedInv);
-          invEl.innerHTML = '<div class="items-grid">' + sortedInv.map(function(g) {
-            return '<div class="item-card rarity-' + (g.rarity || 'gray') + (selInvIdx === g._idx ? ' selected' : '') + '" onclick="pickUpgInv(' + g._idx + ')">' +
-              giftImg(g.img, '', giftName(g)) +
-              '<div class="item-name">' + giftName(g) + '</div>' +
-              '<div class="price-pill">★ ' + g.price + '</div>' +
-            '</div>';
-          }).join('') + '</div>';
-        }
+        const el = document.getElementById('upg-inv-list');
+        el.innerHTML = !state.inventory.length ? ('<div class="empty-banner">' + t('emptyInv') + '</div>') : ('<div class="items-grid">' + sortByColorAndPrice(state.inventory.map((g, i) => Object.assign({}, g, { _idx: i }))).map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + (selInvIdx === g._idx ? ' selected' : '') + '" onclick="pickUpgInv(' + g._idx + ')">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div></div>').join('') + '</div>');
       }
-
-      const targetsEl = document.getElementById('upg-targets-list');
-      if (!bet) {
-        targetsEl.innerHTML = '<div class="empty-banner">' + t('pickBetFirst') + '</div>';
-      } else {
-        const list = getUniqueTargets(bet);
-        if (!list.length) {
-          targetsEl.innerHTML = '<div class="empty-banner">' + t('noTargets') + '</div>';
-        } else {
-          targetsEl.innerHTML = '<div class="items-grid">' + list.map(function(g) {
-            return '<div class="item-card rarity-' + (g.rarity || 'gray') + (selTarget && selTarget.id === g.id ? ' selected' : '') + '" onclick="pickUpgTarget(\'' + g.id + '\')">' +
-              giftImg(g.img, '', giftName(g)) +
-              '<div class="item-name">' + giftName(g) + '</div>' +
-              '<div class="price-pill">★ ' + g.price + '</div>' +
-            '</div>';
-          }).join('') + '</div>';
-        }
-      }
+      const tEl = document.getElementById('upg-targets-list');
+      if (!bet) tEl.innerHTML = '<div class="empty-banner">' + t('pickBetFirst') + '</div>';
+      else { const list = getUniqueTargets(bet); tEl.innerHTML = !list.length ? ('<div class="empty-banner">' + t('noTargets') + '</div>') : ('<div class="items-grid">' + list.map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + (selTarget && selTarget.id === g.id ? ' selected' : '') + '" onclick="pickUpgTarget(\'' + g.id + '\')">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div></div>').join('') + '</div>'); }
     }
     function spinUpgrade() {
-      if (upgMode === 'inv' && (selInvIdx === null || !state.inventory[selInvIdx])) return;
-      const bet = getBetAmount();
-      if (!bet || (!upgMult && !selTarget) || upgSpinning) return;
-
-      const isMultMode = Boolean(upgMult);
-      const chance = isMultMode ? (100 / upgMult) : Math.min(85, (bet / selTarget.price) * 94);
-      const winZoneDeg = (chance / 100) * 360;
-      const multCopy = upgMult;
-      const wonItem = selTarget;
-      const savedBalBet = selBalBet;
-
-      if (upgMode === 'inv') {
-        state.inventory.splice(selInvIdx, 1);
-        selInvIdx = null;
-      } else {
-        if (state.balance < savedBalBet) return toast(t('noStars'));
-        state.balance -= savedBalBet;
-      }
-      save();
-
-      upgSpinning = true;
-      document.getElementById('btn-upgrade').disabled = true;
-      const rollDeg = Math.random() * 360;
-      const isWin = (rollDeg >= 0 && rollDeg < winZoneDeg);
-      const baseSpins = Math.ceil(currentWheelDeg / 360) * 360 + 1800;
-      currentWheelDeg = baseSpins + rollDeg;
+      if ((upgMode === 'inv' && (selInvIdx === null || !state.inventory[selInvIdx])) || upgSpinning) return;
+      const bet = getBetAmount(); if (!bet || (!upgMult && !selTarget)) return;
+      const isM = Boolean(upgMult), chance = isM ? (100 / upgMult) : Math.min(85, (bet / selTarget.price) * 94), mC = upgMult, wItem = selTarget, sBet = selBalBet;
+      if (upgMode === 'inv') { state.inventory.splice(selInvIdx, 1); selInvIdx = null; } else { if (state.balance < sBet) return toast(t('noStars')); state.balance -= sBet; }
+      save(); upgSpinning = true; document.getElementById('btn-upgrade').disabled = true;
+      const roll = Math.random() * 360, isWin = roll < (chance / 100) * 360;
+      currentWheelDeg = Math.ceil(currentWheelDeg / 360) * 360 + 1800 + roll;
       document.getElementById('wheel-spinner').style.transform = 'rotate(' + currentWheelDeg + 'deg)';
       const arena = document.getElementById('upg-arena-box');
-
-      setTimeout(function() {
+      setTimeout(() => {
         upgSpinning = false;
         if (isWin) {
           arena.classList.add('win-flash');
-          if (isMultMode) {
-            const winStars = bet * multCopy;
-            state.balance += winStars;
-            toast(t('upgWin') + ' ' + winStars + ' ★');
-            pushLiveFeed({ img: 'STAR', nameRu: 'Апгрейд ×' + multCopy, nameEn: 'Upgrade ×' + multCopy, price: winStars });
-          } else {
-            state.inventory.push(wonItem);
-            toast(t('upgWin') + ' ' + giftName(wonItem));
-            pushLiveFeed(wonItem);
-          }
-        } else {
-          arena.classList.add('lose-flash');
-          toast(t('upgLose'));
-        }
-        setTimeout(function() { arena.classList.remove('win-flash', 'lose-flash'); }, 1200);
-
-        if (upgMode === 'bal') {
-          if (state.balance >= savedBalBet) selBalBet = savedBalBet;
-          else {
-            selBalBet = state.balance > 0 ? state.balance : 0;
-            const inp = document.getElementById('custom-bal-bet');
-            if (inp) inp.value = selBalBet || '';
-          }
-          if (selTarget && selTarget.price <= selBalBet) selTarget = null;
-        } else {
-          selTarget = null;
-        }
-        save();
-        renderUpgrade();
+          if (isM) { const w = bet * mC; state.balance += w; toast(t('upgWin') + ' ' + w + ' ★'); pushLiveFeed({ img: 'STAR', nameRu: 'Апгрейд ×' + mC, nameEn: 'Upgrade ×' + mC, price: w }); }
+          else { state.inventory.push(wItem); toast(t('upgWin') + ' ' + giftName(wItem)); pushLiveFeed(wItem); }
+        } else { arena.classList.add('lose-flash'); toast(t('upgLose')); }
+        setTimeout(() => arena.classList.remove('win-flash', 'lose-flash'), 1200);
+        if (upgMode === 'bal') { selBalBet = state.balance >= sBet ? sBet : state.balance; document.getElementById('custom-bal-bet').value = selBalBet || ''; if (selTarget && selTarget.price <= selBalBet) selTarget = null; } else selTarget = null;
+        save(); renderUpgrade();
       }, 3350);
     }
-
     function renderInv() {
       const box = document.getElementById('inv-grid');
-      if (!state.inventory.length) {
-        box.innerHTML = '<div class="empty-banner">' + t('invEmptyBig') + '</div>';
-      } else {
-        const indexedInv = state.inventory.map(function(g, idx) { return Object.assign({}, g, { _idx: idx }); });
-        const sortedInv = sortByColorAndPrice(indexedInv);
-        box.innerHTML = '<div class="items-grid">' + sortedInv.map(function(g) {
-          return '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' +
-            giftImg(g.img, '', giftName(g)) +
-            '<div class="item-name">' + giftName(g) + '</div>' +
-            '<div class="price-pill">★ ' + g.price + '</div>' +
-            '<button class="btn-sec" style="width:100%; padding:6px; font-size:11px; margin-top:8px;" onclick="sellOne(' + g._idx + ')">' + t('sellBtn') + '</button>' +
-          '</div>';
-        }).join('') + '</div>';
-      }
+      box.innerHTML = !state.inventory.length ? ('<div class="empty-banner">' + t('invEmptyBig') + '</div>') : ('<div class="items-grid">' + sortByColorAndPrice(state.inventory.map((g, i) => Object.assign({}, g, { _idx: i }))).map(g => '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' + giftImg(g.img) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div><button class="btn-sec" style="width:100%;padding:6px;font-size:11px;margin-top:8px;" onclick="sellOne(' + g._idx + ')">' + t('sellBtn') + '</button></div>').join('') + '</div>');
     }
-
     function sellOne(i) { const it = state.inventory[i]; state.balance += it.price; state.inventory.splice(i, 1); save(); renderInv(); toast(t('soldFor') + ' ' + it.price); }
-    function sellAll() { if (!state.inventory.length) return toast(t('invEmptyToast')); const total = state.inventory.reduce(function(s, g) { return s + g.price; }, 0); state.balance += total; state.inventory = []; save(); renderInv(); toast(t('soldAllFor') + ' ' + total); }
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
+    function sellAll() { if (!state.inventory.length) return toast(t('invEmptyToast')); const tot = state.inventory.reduce((s, g) => s + g.price, 0); state.balance += tot; state.inventory = []; save(); renderInv(); toast(t('soldAllFor') + ' ' + tot); }
+    const openModal = id => document.getElementById(id).classList.add('open');
+    const closeModal = id => document.getElementById(id).classList.remove('open');
     function sendTopup() {
-      const amt = parseInt(document.getElementById('topup-amount').value, 10);
-      if (!amt || amt < 10) return toast(t('minTopup'));
-      const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-      closeModal('modal-topup');
-      if (tgApp && typeof tgApp.openTelegramLink === 'function') {
-        tgApp.openTelegramLink('https://t.me_' + amt);
-        tgApp.close();
-      } else if (tgApp && tgApp.initData) {
-        tgApp.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance }));
-      } else {
-        toast(state.lang === 'en' ? 'Open via @vexiscasesbot!' : 'Открой через @vexiscasesbot!');
-      }
+      const amt = parseInt(document.getElementById('topup-amount').value, 10); if (!amt || amt < 10) return toast(t('minTopup')); closeModal('modal-topup');
+      if (tg && typeof tg.openTelegramLink === 'function') { tg.openTelegramLink('https://t.me_' + amt); tg.close(); }
+      else if (tg && tg.initData) tg.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance }));
     }
-
-    function openWithdrawModal() {
-      if (state.balance < 100) return toast(t('minWithdraw'));
-      const inp = document.getElementById('withdraw-amount');
-      if (inp) { inp.max = state.balance; inp.value = state.balance; }
-      openModal('modal-withdraw');
-    }
-
+    function openWithdrawModal() { if (state.balance < 100) return toast(t('minWithdraw')); const inp = document.getElementById('withdraw-amount'); inp.max = state.balance; inp.value = state.balance; openModal('modal-withdraw'); }
     function submitWithdraw() {
-      const amt = parseInt(document.getElementById('withdraw-amount').value, 10);
-      if (!amt || amt < 100) return toast(t('minWithdraw'));
-      if (amt > state.balance) return toast(t('maxBal'));
-      const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-      state.balance -= amt;
-      save();
-      closeModal('modal-withdraw');
-      toast(t('withdrawSentToast'));
-      if (tgApp && typeof tgApp.openTelegramLink === 'function') {
-        setTimeout(function() {
-          tgApp.openTelegramLink('https://t.me_' + amt);
-          tgApp.close();
-        }, 400);
-      } else if (tgApp && tgApp.initData) {
-        tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance }));
-      }
+      const amt = parseInt(document.getElementById('withdraw-amount').value, 10); if (!amt || amt < 100) return toast(t('minWithdraw')); if (amt > state.balance) return toast(t('maxBal'));
+      state.balance -= amt; save(); closeModal('modal-withdraw'); toast(t('withdrawSentToast'));
+      if (tg && typeof tg.openTelegramLink === 'function') setTimeout(() => { tg.openTelegramLink('https://t.me_' + amt); tg.close(); }, 400);
+      else if (tg && tg.initData) tg.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance }));
     }
 
     const FB_URL = 'https://firebaseio.com';
@@ -1079,50 +568,43 @@
             balance: state.balance,
             inventory: state.inventory
           })
-        }).catch(function() {});
+        }).catch(() => {});
       }
     };
 
     function pushLiveFeed(item) {
       if (!item) return;
-      const entry = {
-        user: uName,
-        nameRu: item.nameRu || item.name || 'Gift',
-        nameEn: item.nameEn || item.name || 'Gift',
-        img: item.img || 'STAR',
-        price: item.price || 0,
-        ts: Date.now()
-      };
       fetch(FB_URL + '/live_feed.json', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry)
-      }).then(loadLiveFeed).catch(function() {});
+        body: JSON.stringify({
+          user: uName,
+          nameRu: item.nameRu || item.name || 'Gift',
+          nameEn: item.nameEn || item.name || 'Gift',
+          img: item.img || 'STAR',
+          price: item.price || 0,
+          ts: Date.now()
+        })
+      }).then(loadLiveFeed).catch(() => {});
     }
 
     function loadLiveFeed() {
       fetch(FB_URL + '/live_feed.json?orderBy="$key"&limitToLast=12')
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
+        .then(r => r.json())
+        .then(data => {
           const bar = document.getElementById('live-feed-list');
           if (!bar || !data) return;
-          const items = Object.values(data).reverse();
-          bar.innerHTML = items.map(function(it) {
+          bar.innerHTML = Object.values(data).reverse().map(it => {
             const title = state.lang === 'en' ? (it.nameEn || it.nameRu) : (it.nameRu || it.nameEn);
-            return '<div class="live-chip">' +
-              giftImg(it.img, '', title) +
-              '<div><div style="font-weight:800;color:#f8fafc;">' + (it.user || 'Player') + '</div>' +
-              '<div style="font-size:10px;color:var(--gold);">' + title + ' (★ ' + it.price + ')</div></div>' +
-            '</div>';
+            return '<div class="live-chip">' + giftImg(it.img, '', title) + '<div><div style="font-weight:800;color:#f8fafc;">' + (it.user || 'Player') + '</div><div style="font-size:10px;color:var(--gold);">' + title + ' (★ ' + it.price + ')</div></div></div>';
           }).join('');
-        }).catch(function() {});
+        }).catch(() => {});
     }
 
-    async function syncFromFirebase() {
+    (async function syncFromFirebase() {
       if (uid !== 'guest_local') {
         try {
-          const r = await fetch(FB_URL + '/users/' + uid + '.json');
-          const d = await r.json();
+          const d = await (await fetch(FB_URL + '/users/' + uid + '.json')).json();
           if (d && typeof d.balance === 'number') {
             state.balance = d.balance;
             state.inventory = Array.isArray(d.inventory) ? d.inventory : [];
@@ -1134,10 +616,8 @@
       }
       applyLang();
       loadLiveFeed();
-    }
-
-    setInterval(loadLiveFeed, 6000);
-    syncFromFirebase();
+      setInterval(loadLiveFeed, 6000);
+    })();
   </script>
 </body>
 </html>
