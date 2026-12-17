@@ -134,7 +134,7 @@
     <div class="header-right">
       <button class="lang-btn" id="lang-btn" onclick="toggleLang()">🌐 RU</button>
       <div class="balance-pill">
-        <span>★ <span id="bal-val">150</span></span>
+        <span>★ <span id="bal-val">0</span></span>
         <button class="btn-topup" onclick="openModal('modal-topup')">+</button>
       </div>
     </div>
@@ -407,7 +407,8 @@
         upgWin: '🎉 Успех! Получен', upgLose: '💥 Не повезло! Ставка сгорела', soldFor: 'Продано за ★', soldAllFor: 'Продано всё за ★',
         invEmptyToast: 'Инвентарь пуст', minTopup: 'Минимум 10 ★', minWithdraw: 'Вывод доступен от 100 ★!', starsWord: 'звёзд',
         addedStars: '🎉 Зачислено +{n} ★ от бота!', claimedToast: 'Подарки добавлены в инвентарь!',
-        wModalTitle: '💸 Вывод звёзд', wModalDesc: 'Введи сумму звёзд для вывода (минимум 100 ★)', wModalSend: 'Отправить заявку'
+        wModalTitle: '💸 Вывод звёзд', wModalDesc: 'Введи сумму звёзд для вывода (минимум 100 ★)', wModalSend: 'Отправить заявку',
+        withdrawSentToast: 'Заявка на вывод создана и отправлена, ожидайте!'
       },
       en: {
         casesHead: '🎁 Gifts & Cases', back: '← Back', fast: '⚡ Fast', fastOn: '⚡ Fast mode enabled', fastOff: '🐢 Normal spin',
@@ -425,10 +426,11 @@
         upgWin: '🎉 Success! You got', upgLose: '💥 Bad luck! Bet burned', soldFor: 'Sold for ★', soldAllFor: 'Sold all for ★',
         invEmptyToast: 'Inventory is empty', minTopup: 'Minimum 10 ★', minWithdraw: 'Withdrawal available from 100 ★!', starsWord: 'stars',
         addedStars: '🎉 Credited +{n} ★ from bot!', claimedToast: 'Gifts added to inventory!',
-        wModalTitle: '💸 Withdraw Stars', wModalDesc: 'Enter amount to withdraw (minimum 100 ★)', wModalSend: 'Send Request'
+        wModalTitle: '💸 Withdraw Stars', wModalDesc: 'Enter amount to withdraw (minimum 100 ★)', wModalSend: 'Send Request',
+        withdrawSentToast: 'Withdrawal request created and sent, please wait!'
       }
     };
-    let state = JSON.parse(localStorage.getItem('vexis_v32')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v33')) || { balance: 0, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
@@ -463,12 +465,13 @@
       }
     })();
 
-    function save() { localStorage.setItem('vexis_v32', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() { localStorage.setItem('vexis_v33', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) {
       const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
       clearTimeout(el._t); el._t = setTimeout(function() { el.style.display = 'none'; }, 2800);
     }
     function goTab(name, btn) {
+      if (spinning || upgSpinning) return;
       document.querySelectorAll('.tab').forEach(function(tab) { tab.classList.remove('active'); });
       document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
       document.getElementById('tab-' + name).classList.add('active'); btn.classList.add('active');
@@ -490,7 +493,7 @@
     }
 
     function openCaseRoom(id) {
-      activeCase = CASES.find(function(c) { return c.id === id; }); mult = 1; demoMode = false;
+      activeCase = CASES.find(function(c) { return c.id === id; }); mult = 1; demoMode = false; spinning = false;
       const demoBtn = document.getElementById('btn-demo');
       if (demoBtn) demoBtn.classList.remove('active');
       document.querySelectorAll('.mult-btn').forEach(function(b, i) { b.classList.toggle('active', i === 0); });
@@ -541,6 +544,7 @@
       if (!activeCase) return;
       document.getElementById('btn-spin').innerText = demoMode ? t('demoSpin') : (t('openFor') + ' ' + (activeCase.price * mult));
     }
+
     function pickDemoDrop(c) {
       const pool = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean);
       const weights = pool.map(function(g) {
@@ -575,14 +579,14 @@
         }
         if (!chosen) chosen = GIFTS.find(function(g) { return g.id === c.realPool[0].id; });
       } else {
-        const pool = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); });
+        const pool = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean);
         const weights = pool.map(function(g) { return Math.pow(1000 / g.price, 1.15); });
         const sum = weights.reduce(function(a, b) { return a + b; }, 0);
         let r = Math.random() * sum;
         for (let i = 0; i < pool.length; i++) { if (r < weights[i]) { chosen = pool[i]; break; } r -= weights[i]; }
         if (!chosen) chosen = pool[0];
       }
-      if (chosen.isStars) {
+      if (chosen && chosen.isStars) {
         const amt = Math.floor(Math.random() * ((chosen.maxStars || 5) - (chosen.minStars || 1) + 1)) + (chosen.minStars || 1);
         const labelName = state.lang === 'en' ? 'Balance (+' + amt + ' ★)' : 'На баланс (+' + amt + ' ★)';
         return Object.assign({}, chosen, { price: amt, name: labelName });
@@ -590,7 +594,7 @@
       return Object.assign({}, chosen);
     }
 
-    function pickVisualSlot(c) { return GIFTS.find(function(g) { return g.id === c.drops[Math.floor(Math.random() * c.drops.length)]; }); }
+    function pickVisualSlot(c) { return GIFTS.find(function(g) { return g.id === c.drops[Math.floor(Math.random() * c.drops.length)]; }) || GIFTS[0]; }
 
     function buildRoulettes() {
       const wrap = document.getElementById('roulettes-container');
@@ -598,7 +602,7 @@
       for (let r = 0; r < mult; r++) {
         let items = '';
         for (let i = 0; i < 65; i++) {
-          const g = GIFTS.find(function(x) { return x.id === activeCase.drops[i % activeCase.drops.length]; });
+          const g = GIFTS.find(function(x) { return x.id === activeCase.drops[i % activeCase.drops.length]; }) || GIFTS[0];
           const pTxt = g.label ? g.label : g.price;
           items += '<div class="r-item rarity-' + (g.rarity || 'gray') + '">' + giftImg(g.img) + '<span>★ ' + pTxt + '</span></div>';
         }
@@ -618,36 +622,50 @@
       spinning = true;
       document.getElementById('btn-spin').disabled = true;
 
-      lastWon = new Array();
-      const winIndex = 54, itemStep = 102, baseSec = fastMode ? 0.65 : 4.2;
+      try {
+        lastWon = new Array();
+        const winIndex = 54, itemStep = 102, baseSec = fastMode ? 0.65 : 4.2;
 
-      for (let r = 0; r < mult; r++) {
-        const wonGift = pickRealDrop(activeCase);
-        lastWon.push(wonGift);
-        const track = document.getElementById('track-' + r);
-        let strip = new Array();
-        for (let i = 0; i < 65; i++) {
-          const g = (i === winIndex) ? wonGift : pickVisualSlot(activeCase);
-          const pTxt = (i === winIndex && g.isStars) ? g.price : (g.label ? g.label : g.price);
-          strip.push('<div class="r-item rarity-' + (g.rarity || 'gray') + '">' + giftImg(g.img) + '<span>★ ' + pTxt + '</span></div>');
+        for (let r = 0; r < mult; r++) {
+          const wonGift = pickRealDrop(activeCase);
+          lastWon.push(wonGift);
+          const track = document.getElementById('track-' + r);
+          if (!track) continue;
+          let strip = new Array();
+          for (let i = 0; i < 65; i++) {
+            const g = (i === winIndex) ? wonGift : pickVisualSlot(activeCase);
+            const pTxt = (i === winIndex && g.isStars) ? g.price : (g.label ? g.label : g.price);
+            strip.push('<div class="r-item rarity-' + (g.rarity || 'gray') + '">' + giftImg(g.img) + '<span>★ ' + pTxt + '</span></div>');
+          }
+          track.style.transition = 'none';
+          track.style.transform = 'translateX(-46px)';
+          track.innerHTML = strip.join('');
+          void track.offsetWidth;
+
+          const randomEdgeOffset = (Math.random() * 84) - 42;
+          const targetX = -(winIndex * itemStep + 46 + randomEdgeOffset);
+          const durSec = baseSec + (fastMode ? r * 0.08 : r * 0.3);
+          const ease = fastMode ? 'cubic-bezier(0.15, 0.85, 0.25, 1)' : 'cubic-bezier(0.05, 0.90, 0.12, 1)';
+
+          (function(tr, d, e, tx) {
+            setTimeout(function() {
+              tr.style.transition = 'transform ' + d + 's ' + e;
+              tr.style.transform = 'translateX(' + tx + 'px)';
+            }, 30);
+          })(track, durSec, ease, targetX);
         }
-        track.style.transition = 'none';
-        track.style.transform = 'translateX(-46px)';
-        track.innerHTML = strip.join('');
 
-        const randomEdgeOffset = (Math.random() * 84) - 42;
-        const targetX = -(winIndex * itemStep + 46 + randomEdgeOffset);
-        const durSec = baseSec + (fastMode ? r * 0.08 : r * 0.3);
-        const ease = fastMode ? 'cubic-bezier(0.15, 0.85, 0.25, 1)' : 'cubic-bezier(0.05, 0.90, 0.12, 1)';
-
+        const waitMs = fastMode ? (780 + (mult - 1) * 80) : (4450 + (mult - 1) * 300);
         setTimeout(function() {
-          track.style.transition = 'transform ' + durSec + 's ' + ease;
-          track.style.transform = 'translateX(' + targetX + 'px)';
-        }, 30);
+          spinning = false;
+          document.getElementById('btn-spin').disabled = false;
+          showWinModal();
+        }, waitMs);
+      } catch (err) {
+        spinning = false;
+        document.getElementById('btn-spin').disabled = false;
+        if (!demoMode) { state.balance += cost; save(); }
       }
-
-      const waitMs = fastMode ? (780 + (mult - 1) * 80) : (4450 + (mult - 1) * 300);
-      setTimeout(function() { spinning = false; document.getElementById('btn-spin').disabled = false; showWinModal(); }, waitMs);
     }
 
     function showWinModal() {
@@ -939,11 +957,12 @@
       if (!amt || amt < 100) return toast(t('minWithdraw'));
       if (amt > state.balance) return toast(t('maxBal'));
       const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      state.balance -= amt;
+      save();
+      closeModal('modal-withdraw');
+      toast(t('withdrawSentToast'));
       if (tgApp) {
-        state.balance -= amt; save(); closeModal('modal-withdraw');
         tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance }));
-      } else {
-        toast('Withdraw request: ' + amt + ' ★');
       }
     }
 
