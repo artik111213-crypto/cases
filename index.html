@@ -1,4 +1,4 @@
-=<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -35,17 +35,17 @@
     .tab { display: none; }
     .tab.active { display: block; animation: fadeIn 0.22s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes floatModel { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+    @keyframes floatModel { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
     @keyframes popWin { 0% { opacity: 0; transform: scale(0.5) translateY(14px); } 70% { transform: scale(1.08) translateY(-2px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
     @keyframes pulseAura { 0%, 100% { opacity: 0.55; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
     .section-head { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; margin-bottom: 16px; }
     .sub-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin: 18px 0 10px; }
     .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .case-card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 12px 16px; text-align: center; cursor: pointer; transition: transform 0.2s, border-color 0.2s, background 0.2s; }
-    .case-card:hover { background: var(--card-hover); border-color: #3b82f6; transform: translateY(-3px); }
+    .case-card { position: relative; background: linear-gradient(180deg, #161f30 0%, #101622 100%); border: 1px solid var(--border-light); border-radius: 18px; padding: 22px 12px 16px; text-align: center; cursor: pointer; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+    .case-card:hover { border-color: #3b82f6; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
     .case-card:active { transform: scale(0.97); }
     .case-badge { position: absolute; top: 10px; left: 10px; font-size: 9px; font-weight: 800; padding: 3px 7px; border-radius: 6px; background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
-    .case-img { width: 76px; height: 76px; object-fit: contain; margin: 2px auto 10px; display: block; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.55)); animation: floatModel 3.4s ease-in-out infinite; }
+    .case-img { width: 94px; height: 86px; object-fit: contain; margin: 2px auto 10px; display: block; animation: floatModel 3.4s ease-in-out infinite; }
     .case-card:nth-child(even) .case-img { animation-delay: 0.7s; }
     .case-title { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
     .price-pill { display: inline-flex; align-items: center; gap: 4px; background: var(--gold-bg); color: var(--gold); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; }
@@ -158,7 +158,7 @@
           </div>
           <button class="fast-btn" id="btn-fast" onclick="toggleFast()">⚡ Фаст</button>
           <button class="fast-btn" id="btn-demo" onclick="toggleDemo()">🎮 Демо</button>
-          <button class="btn-primary" id="btn-spin" onclick="startSpin()">Открыть за ★ 20</button>
+          <button class="btn-primary" id="btn-spin" onclick="startSpin()">Открыть за ★ 15</button>
         </div>
         <div class="sub-label" id="lbl-can-drop">ЧТО МОЖЕТ ВЫПАСТЬ</div>
         <div class="items-grid" id="room-drops"></div>
@@ -287,13 +287,14 @@
     if (tg) { tg.ready(); tg.expand(); }
     const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
     const STAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>';
+    const GIFT_BOX_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><rect x="12" y="26" width="40" height="28" rx="6" fill="#3b82f6" stroke="#93c5fd" stroke-width="2"/><rect x="9" y="18" width="46" height="10" rx="4" fill="#60a5fa" stroke="#bfdbfe" stroke-width="2"/><rect x="29" y="18" width="6" height="36" fill="#fbbf24"/><path d="M32 18 C24 8, 16 14, 24 18 Z M32 18 C40 8, 48 14, 40 18 Z" fill="#fbbf24"/></svg>';
     function onImgErr(el) {
       if (!el.dataset.triedOrig && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
         el.dataset.triedOrig = '1';
         el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png');
         return;
       }
-      el.outerHTML = STAR_SVG;
+      el.outerHTML = GIFT_BOX_SVG;
     }
     function giftImg(url, cls = '') {
       if (url === 'STAR') return STAR_SVG;
@@ -381,16 +382,16 @@
     }
 
     const CASES = [
-      { id: 'c1', badge: 'START', nameRu: 'Стартовый бокс', nameEn: 'Starter Box', price: 20, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_vice', 'nft_ramen', 'nft_swag', 'nft_key', 'nft_chimp', 'nft_hat'], realPool: [{ id: 'stars1_5', weight: 38 }, { id: 'bear', weight: 35 }, { id: 'rose', weight: 20 }, { id: 'cake', weight: 7 }] },
-      { id: 'c2', badge: 'PARTY', nameRu: 'Праздничный микс', nameEn: 'Festive Mix', price: 50, drops: ['heart', 'bear', 'rose', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_pop', 'nft_mood', 'nft_tie', 'nft_key2'], realPool: [{ id: 'heart', weight: 30 }, { id: 'bear', weight: 30 }, { id: 'rose', weight: 17 }, { id: 'gift', weight: 17 }, { id: 'cake', weight: 3 }, { id: 'bouquet', weight: 3 }] },
-      { id: 'c3', badge: 'LOVE', nameRu: 'Романтик Сет', nameEn: 'Romantic Set', price: 35, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_socks', 'nft_srocket', 'nft_hypno', 'nft_valentine', 'nft_trapped'], realPool: [{ id: 'heart', weight: 28 }, { id: 'bear', weight: 28 }, { id: 'rose', weight: 17 }, { id: 'gift', weight: 17 }, { id: 'rocket', weight: 5 }, { id: 'champagne', weight: 5 }] },
-      { id: 'c4', badge: 'SWEET', nameRu: 'Сладкий вечер', nameEn: 'Sweet Evening', price: 45, drops: ['heart', 'bear', 'gift', 'champagne', 'cake', 'bouquet', 'diamond', 'nft_sock', 'nft_ramen', 'nft_candle', 'nft_socks2', 'nft_dryer'], realPool: [{ id: 'heart', weight: 28 }, { id: 'bear', weight: 28 }, { id: 'gift', weight: 23 }, { id: 'champagne', weight: 7 }, { id: 'cake', weight: 7 }, { id: 'bouquet', weight: 7 }] },
-      { id: 'c5', badge: 'GOLD', nameRu: 'Золотой трофей', nameEn: 'Golden Trophy', price: 75, drops: ['heart', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'ring', 'diamond', 'nft_snake', 'nft_jester', 'nft_berry', 'nft_heels'], realPool: [{ id: 'heart', weight: 22 }, { id: 'rose', weight: 20 }, { id: 'gift', weight: 20 }, { id: 'rocket', weight: 12 }, { id: 'cake', weight: 12 }, { id: 'trophy', weight: 5 }, { id: 'ring', weight: 5 }, { id: 'diamond', weight: 4 }] },
-      { id: 'c6', badge: 'LUX', nameRu: 'Винтажный люкс', nameEn: 'Vintage Luxury', price: 80, drops: ['bear', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'nft_cupcake', 'nft_year', 'nft_mood', 'nft_erose', 'nft_watch', 'nft_cigar'], realPool: [{ id: 'bear', weight: 26 }, { id: 'rose', weight: 22 }, { id: 'gift', weight: 22 }, { id: 'rocket', weight: 11 }, { id: 'cake', weight: 11 }, { id: 'trophy', weight: 8 }] },
-      { id: 'c7', badge: 'MAGIC', nameRu: 'Сказочный карнавал', nameEn: 'Wonder Carnival', price: 70, drops: ['heart', 'bear', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_jack', 'nft_mcake', 'nft_year2', 'nft_basket', 'nft_hat2'], realPool: [{ id: 'heart', weight: 26 }, { id: 'bear', weight: 26 }, { id: 'gift', weight: 22 }, { id: 'cake', weight: 10 }, { id: 'bouquet', weight: 10 }, { id: 'trophy', weight: 6 }] },
-      { id: 'c8', badge: 'MYTH', nameRu: 'Тайна масок', nameEn: 'Myth Masks', price: 85, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_candycane', 'nft_drink', 'nft_medal', 'nft_board', 'nft_jester2', 'nft_mask1', 'nft_mask2'], realPool: [{ id: 'heart', weight: 28 }, { id: 'gift', weight: 26 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 10 }] },
-      { id: 'c9', badge: 'DRIVE', nameRu: 'Ночной драйв', nameEn: 'Night Drive', price: 90, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'], realPool: [{ id: 'heart', weight: 26 }, { id: 'gift', weight: 25 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 13 }] },
-      { id: 'c10', badge: 'VIP', nameRu: 'Чёрный бархат', nameEn: 'Black Velvet', price: 95, drops: ['gift', 'rocket', 'cake', 'trophy', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'], realPool: [{ id: 'gift', weight: 32 }, { id: 'rocket', weight: 26 }, { id: 'cake', weight: 26 }, { id: 'trophy', weight: 16 }] }
+      { id: 'c1', badge: 'START', nameRu: 'Стартовый бокс', nameEn: 'Starter Box', price: 15, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_vice', 'nft_ramen', 'nft_swag', 'nft_key', 'nft_chimp', 'nft_hat'], realPool: [{ id: 'stars1_5', weight: 38 }, { id: 'bear', weight: 35 }, { id: 'rose', weight: 20 }, { id: 'cake', weight: 7 }] },
+      { id: 'c3', badge: 'LOVE', nameRu: 'Романтик Сет', nameEn: 'Romantic Set', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_socks', 'nft_srocket', 'nft_hypno', 'nft_valentine', 'nft_trapped'], realPool: [{ id: 'heart', weight: 28 }, { id: 'bear', weight: 28 }, { id: 'rose', weight: 17 }, { id: 'gift', weight: 17 }, { id: 'rocket', weight: 5 }, { id: 'champagne', weight: 5 }] },
+      { id: 'c4', badge: 'SWEET', nameRu: 'Сладкий вечер', nameEn: 'Sweet Evening', price: 40, drops: ['heart', 'bear', 'gift', 'champagne', 'cake', 'bouquet', 'diamond', 'nft_sock', 'nft_ramen', 'nft_candle', 'nft_socks2', 'nft_dryer'], realPool: [{ id: 'heart', weight: 28 }, { id: 'bear', weight: 28 }, { id: 'gift', weight: 23 }, { id: 'champagne', weight: 7 }, { id: 'cake', weight: 7 }, { id: 'bouquet', weight: 7 }] },
+      { id: 'c2', badge: 'PARTY', nameRu: 'Праздничный микс', nameEn: 'Festive Mix', price: 55, drops: ['heart', 'bear', 'rose', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_pop', 'nft_mood', 'nft_tie', 'nft_key2'], realPool: [{ id: 'heart', weight: 30 }, { id: 'bear', weight: 30 }, { id: 'rose', weight: 17 }, { id: 'gift', weight: 17 }, { id: 'cake', weight: 3 }, { id: 'bouquet', weight: 3 }] },
+      { id: 'c7', badge: 'MAGIC', nameRu: 'Сказочный карнавал', nameEn: 'Wonder Carnival', price: 65, drops: ['heart', 'bear', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_jack', 'nft_mcake', 'nft_year2', 'nft_basket', 'nft_hat2'], realPool: [{ id: 'heart', weight: 26 }, { id: 'bear', weight: 26 }, { id: 'gift', weight: 22 }, { id: 'cake', weight: 10 }, { id: 'bouquet', weight: 10 }, { id: 'trophy', weight: 6 }] },
+      { id: 'c5', badge: 'GOLD', nameRu: 'Золотой трофей', nameEn: 'Golden Trophy', price: 85, drops: ['heart', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'ring', 'diamond', 'nft_snake', 'nft_jester', 'nft_berry', 'nft_heels'], realPool: [{ id: 'heart', weight: 22 }, { id: 'rose', weight: 20 }, { id: 'gift', weight: 20 }, { id: 'rocket', weight: 12 }, { id: 'cake', weight: 12 }, { id: 'trophy', weight: 5 }, { id: 'ring', weight: 5 }, { id: 'diamond', weight: 4 }] },
+      { id: 'c6', badge: 'LUX', nameRu: 'Винтажный люкс', nameEn: 'Vintage Luxury', price: 95, drops: ['bear', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'nft_cupcake', 'nft_year', 'nft_mood', 'nft_erose', 'nft_watch', 'nft_cigar'], realPool: [{ id: 'bear', weight: 26 }, { id: 'rose', weight: 22 }, { id: 'gift', weight: 22 }, { id: 'rocket', weight: 11 }, { id: 'cake', weight: 11 }, { id: 'trophy', weight: 8 }] },
+      { id: 'c8', badge: 'MYTH', nameRu: 'Тайна масок', nameEn: 'Myth Masks', price: 100, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_candycane', 'nft_drink', 'nft_medal', 'nft_board', 'nft_jester2', 'nft_mask1', 'nft_mask2'], realPool: [{ id: 'heart', weight: 28 }, { id: 'gift', weight: 26 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 10 }] },
+      { id: 'c9', badge: 'DRIVE', nameRu: 'Ночной драйв', nameEn: 'Night Drive', price: 110, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'], realPool: [{ id: 'heart', weight: 26 }, { id: 'gift', weight: 25 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 13 }] },
+      { id: 'c10', badge: 'VIP', nameRu: 'Чёрный бархат', nameEn: 'Black Velvet', price: 115, drops: ['gift', 'rocket', 'cake', 'trophy', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'], realPool: [{ id: 'gift', weight: 32 }, { id: 'rocket', weight: 26 }, { id: 'cake', weight: 26 }, { id: 'trophy', weight: 16 }] }
     ];
 
     const I18N = {
@@ -434,7 +435,7 @@
       }
     };
 
-    let state = JSON.parse(localStorage.getItem('vexis_v34')) || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v35')) || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
@@ -469,7 +470,7 @@
       }
     })();
 
-    function save() { localStorage.setItem('vexis_v34', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() { localStorage.setItem('vexis_v35', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) {
       const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
       clearTimeout(el._t); el._t = setTimeout(function() { el.style.display = 'none'; }, 2800);
@@ -486,29 +487,36 @@
 
     function caseModelSvg(c) {
       const themes = {
-        c1: { top: '#60a5fa', body: '#1d4ed8', dark: '#1e3a8a', rim: '#93c5fd', icon: '🚀' },
-        c2: { top: '#f472b6', body: '#db2777', dark: '#831843', rim: '#fbcfe8', icon: '🎉' },
-        c3: { top: '#fb7185', body: '#e11d48', dark: '#881337', rim: '#fecdd3', icon: '💖' },
-        c4: { top: '#c084fc', body: '#9333ea', dark: '#581c87', rim: '#e9d5ff', icon: '🍰' },
-        c5: { top: '#fbbf24', body: '#d97706', dark: '#78350f', rim: '#fef08a', icon: '🏆' },
-        c6: { top: '#f59e0b', body: '#b45309', dark: '#451a03', rim: '#fde68a', icon: '💎' },
-        c7: { top: '#34d399', body: '#059669', dark: '#064e3b', rim: '#a7f3d0', icon: '✨' },
-        c8: { top: '#a78bfa', body: '#6d28d9', dark: '#2e1065', rim: '#ddd6fe', icon: '🎭' },
-        c9: { top: '#38bdf8', body: '#0284c7', dark: '#0c4a6e', rim: '#bae6fd', icon: '🏎️' },
-        c10: { top: '#94a3b8', body: '#334155', dark: '#0f172a', rim: '#fbbf24', icon: '👑' }
+        c1: { c1: '#38bdf8', c2: '#1d4ed8', glow: 'rgba(56,189,248,0.45)', emblem: '🚀', label: 'STARTER' },
+        c2: { c1: '#f472b6', c2: '#db2777', glow: 'rgba(244,114,182,0.45)', emblem: '🎊', label: 'PARTY' },
+        c3: { c1: '#fb7185', c2: '#be123c', glow: 'rgba(251,113,133,0.45)', emblem: '💘', label: 'LOVE' },
+        c4: { c1: '#c084fc', c2: '#7e22ce', glow: 'rgba(192,132,252,0.45)', emblem: '🧁', label: 'SWEET' },
+        c5: { c1: '#fbbf24', c2: '#b45309', glow: 'rgba(251,191,36,0.5)', emblem: '🏆', label: 'GOLD' },
+        c6: { c1: '#f59e0b', c2: '#78350f', glow: 'rgba(245,158,11,0.5)', emblem: '💎', label: 'LUXURY' },
+        c7: { c1: '#34d399', c2: '#047857', glow: 'rgba(52,211,153,0.45)', emblem: '🪄', label: 'MAGIC' },
+        c8: { c1: '#a78bfa', c2: '#4c1d95', glow: 'rgba(167,139,250,0.5)', emblem: '🎭', label: 'MYTHIC' },
+        c9: { c1: '#22d3ee', c2: '#0e7490', glow: 'rgba(34,211,238,0.5)', emblem: '🏎️', label: 'DRIVE' },
+        c10: { c1: '#fde047', c2: '#1e293b', glow: 'rgba(253,224,71,0.55)', emblem: '👑', label: 'ROYAL' }
       };
       const th = themes[c.id] || themes.c1;
-      return '<div class="case-img" style="display:flex;align-items:center;justify-content:center;">' +
-        '<svg viewBox="0 0 100 100" width="76" height="76">' +
-          '<defs><linearGradient id="g_' + c.id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + th.top + '"/><stop offset="100%" stop-color="' + th.body + '"/></linearGradient></defs>' +
-          '<ellipse cx="50" cy="88" rx="34" ry="7" fill="rgba(0,0,0,0.55)"/>' +
-          '<path d="M16 42 L50 56 L84 42 L84 74 L50 88 L16 74 Z" fill="' + th.dark + '" stroke="' + th.rim + '" stroke-width="1.5"/>' +
-          '<path d="M16 42 L50 56 L50 88 L16 74 Z" fill="url(#g_' + c.id + ')" opacity="0.92"/>' +
-          '<path d="M14 34 L50 20 L86 34 L86 44 L50 58 L14 44 Z" fill="url(#g_' + c.id + ')" stroke="' + th.rim + '" stroke-width="1.8"/>' +
-          '<path d="M14 34 L50 48 L86 34" fill="none" stroke="' + th.rim + '" stroke-width="2"/>' +
-          '<rect x="43" y="45" width="14" height="16" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>' +
-          '<circle cx="50" cy="53" r="3" fill="#fbbf24"/>' +
-          '<text x="50" y="37" font-size="16" text-anchor="middle">' + th.icon + '</text>' +
+      return '<div class="case-img" style="width:94px;height:86px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 10px 16px ' + th.glow + ');">' +
+        '<svg viewBox="0 0 120 105" width="94" height="86">' +
+          '<defs>' +
+            '<linearGradient id="boxGrad_' + c.id + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="' + th.c1 + '"/><stop offset="100%" stop-color="' + th.c2 + '"/></linearGradient>' +
+            '<linearGradient id="lidGrad_' + c.id + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="100%" stop-color="' + th.c2 + '" stop-opacity="0.95"/></linearGradient>' +
+            '<linearGradient id="metalRim" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#475569"/><stop offset="50%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#334155"/></linearGradient>' +
+          '</defs>' +
+          '<ellipse cx="60" cy="96" rx="44" ry="7" fill="rgba(0,0,0,0.65)"/>' +
+          '<rect x="14" y="42" width="92" height="48" rx="11" fill="url(#boxGrad_' + c.id + ')" stroke="url(#metalRim)" stroke-width="2.5"/>' +
+          '<path d="M14 48 L106 48 L106 55 L14 55 Z" fill="rgba(0,0,0,0.45)"/>' +
+          '<rect x="11" y="22" width="98" height="26" rx="9" fill="url(#boxGrad_' + c.id + ')" stroke="url(#metalRim)" stroke-width="2.5"/>' +
+          '<rect x="11" y="22" width="98" height="26" rx="9" fill="url(#lidGrad_' + c.id + ')"/>' +
+          '<rect x="24" y="22" width="10" height="68" fill="rgba(15,23,42,0.55)" stroke="#64748b" stroke-width="1"/>' +
+          '<rect x="86" y="22" width="10" height="68" fill="rgba(15,23,42,0.55)" stroke="#64748b" stroke-width="1"/>' +
+          '<rect x="46" y="38" width="28" height="24" rx="7" fill="#0f172a" stroke="#fbbf24" stroke-width="2.2"/>' +
+          '<circle cx="60" cy="50" r="9" fill="rgba(251,191,36,0.18)"/>' +
+          '<text x="60" y="55" font-size="14" text-anchor="middle">' + th.emblem + '</text>' +
+          '<text x="60" y="79" font-size="8" font-weight="900" fill="rgba(255,255,255,0.85)" letter-spacing="1.2" text-anchor="middle">' + th.label + '</text>' +
         '</svg>' +
       '</div>';
     }
@@ -524,7 +532,6 @@
         '</div>';
       }).join('');
     }
-
     function openCaseRoom(id) {
       activeCase = CASES.find(function(c) { return c.id === id; }); mult = 1; demoMode = false; spinning = false;
       const demoBtn = document.getElementById('btn-demo');
@@ -533,6 +540,7 @@
       document.getElementById('cases-home').style.display = 'none';
       document.getElementById('case-room').style.display = 'block';
       document.getElementById('room-title').innerText = caseTitle(activeCase);
+
       const sortedDrops = sortByColorAndPrice(activeCase.drops.map(function(gid) { return GIFTS.find(function(x) { return x.id === gid; }); }).filter(Boolean));
       document.getElementById('room-drops').innerHTML = sortedDrops.map(function(g) {
         const pTxt = g.label ? g.label : g.price;
@@ -598,7 +606,6 @@
       }
       return Object.assign({}, chosen);
     }
-
     function pickRealDrop(c) {
       if (demoMode) return pickDemoDrop(c);
       let chosen = null;
@@ -894,12 +901,18 @@
       const winZoneDeg = (chance / 100) * 360;
       const multCopy = upgMult;
       const wonItem = selTarget;
-
-      if (upgMode === 'inv') { state.inventory.splice(selInvIdx, 1); selInvIdx = null; }
-      else { if (state.balance < selBalBet) return toast(t('noStars')); state.balance -= selBalBet; selBalBet = 0; document.getElementById('custom-bal-bet').value = ''; }
+      const savedBalBet = selBalBet;
+      if (upgMode === 'inv') {
+        state.inventory.splice(selInvIdx, 1);
+        selInvIdx = null;
+      } else {
+        if (state.balance < savedBalBet) return toast(t('noStars'));
+        state.balance -= savedBalBet;
+      }
       save();
 
-      upgSpinning = true; document.getElementById('btn-upgrade').disabled = true;
+      upgSpinning = true;
+      document.getElementById('btn-upgrade').disabled = true;
       const rollDeg = Math.random() * 360, isWin = rollDeg <= winZoneDeg;
       currentWheelDeg = Math.ceil(currentWheelDeg / 360) * 360 + 1800 + rollDeg;
       document.getElementById('wheel-spinner').style.transform = 'rotate(' + currentWheelDeg + 'deg)';
@@ -922,7 +935,20 @@
           toast(t('upgLose'));
         }
         setTimeout(function() { arena.classList.remove('win-flash', 'lose-flash'); }, 1200);
-        selTarget = null;
+
+        if (upgMode === 'bal') {
+          if (state.balance >= savedBalBet) {
+            selBalBet = savedBalBet;
+          } else {
+            selBalBet = state.balance > 0 ? state.balance : 0;
+            const inp = document.getElementById('custom-bal-bet');
+            if (inp) inp.value = selBalBet || '';
+          }
+          if (selTarget && selTarget.price <= selBalBet) selTarget = null;
+        } else {
+          selTarget = null;
+        }
+
         save();
         renderUpgrade();
       }, 3350);
@@ -978,8 +1004,15 @@
       save();
       closeModal('modal-withdraw');
       toast(t('withdrawSentToast'));
-      if (tgApp) {
-        tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance }));
+      if (tgApp && tgApp.initData) {
+        try {
+          tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance }));
+        } catch (e) {}
+      }
+      if (tgApp && typeof tgApp.openTelegramLink === 'function') {
+        setTimeout(function() {
+          tgApp.openTelegramLink('https://t.me_' + amt);
+        }, 400);
       }
     }
 
