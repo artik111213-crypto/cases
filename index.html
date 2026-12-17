@@ -362,11 +362,15 @@
     }, 100);
 
     const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
-    const SVG_NS = ['http:/', 'www.w3.org', '2000', 'svg'].join('/');
-    const STAR_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="' + SVG_NS + '" viewBox="0 0 64 64"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>');
-    const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="' + SVG_NS + '" viewBox="0 0 64 64"><rect x="12" y="24" width="40" height="30" rx="6" fill="#3b82f6"/><rect x="8" y="18" width="48" height="8" rx="3" fill="#60a5fa"/><rect x="29" y="18" width="6" height="36" fill="#fbbf24"/></svg>');
+    const STAR_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 64 64"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>');
+    const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 64 64"><rect x="12" y="24" width="40" height="30" rx="6" fill="#3b82f6"/><rect x="8" y="18" width="48" height="8" rx="3" fill="#60a5fa"/><rect x="29" y="18" width="6" height="36" fill="#fbbf24"/></svg>');
 
     function onImgErr(el) {
+      if (!el.dataset.triedOrig && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
+        el.dataset.triedOrig = '1';
+        el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png');
+        return;
+      }
       el.onerror = null;
       el.src = FALLBACK_SVG;
     }
@@ -385,89 +389,48 @@
       { id: 'bouquet', name: 'Bouquet', img: `${TG_CDN}/originals/5170314324215857265/Original.png`, price: 50, rarity: 'gray' },
       { id: 'rocket', name: 'Star Rocket', img: `${TG_CDN}/originals/5170564780938756245/Original.png`, price: 50, rarity: 'gray' },
       { id: 'champagne', name: 'Champagne', img: `${TG_CDN}/originals/6028601630662853006/Original.png`, price: 50, rarity: 'gray' },
+
       { id: 'diamond', name: 'Blue Diamond', img: `${TG_CDN}/originals/5170521118301225164/Original.png`, price: 100, rarity: 'blue' },
       { id: 'ring', name: 'Diamond Ring', img: `${TG_CDN}/originals/5170690322832818290/Original.png`, price: 100, rarity: 'blue' },
       { id: 'trophy', name: 'Golden Trophy', img: `${TG_CDN}/originals/5168043875654172773/Original.png`, price: 100, rarity: 'blue' },
-      { id: 'nft_flame', name: 'Light Sword', img: `${TG_CDN}/models/Light%20Sword/png/Original.png`, price: 446, rarity: 'blue' },
-      { id: 'nft_vice', name: 'Whip Cupcake', img: `${TG_CDN}/models/Whip%20Cupcake/png/Original.png`, price: 487, rarity: 'blue' },
-      { id: 'nft_ramen', name: 'Spiced Wine', img: `${TG_CDN}/models/Spiced%20Wine/png/Original.png`, price: 521, rarity: 'blue' },
-      { id: 'nft_swag', name: 'Loot Bag', img: `${TG_CDN}/models/Loot%20Bag/png/Original.png`, price: 564, rarity: 'blue' },
-      { id: 'nft_key', name: 'Electric Skull', img: `${TG_CDN}/models/Electric%20Skull/png/Original.png`, price: 615, rarity: 'purple' },
-      { id: 'nft_chimp', name: 'Toy Bear', img: `${TG_CDN}/models/Toy%20Bear/png/Original.png`, price: 761, rarity: 'purple' },
+      { id: 'nft_flame', name: 'Chill Flame', img: `${TG_CDN}/models/Chill%20Flame/png/Original.png`, price: 446, rarity: 'blue' },
+      { id: 'nft_vice', name: 'Vice Cream', img: `${TG_CDN}/models/Vice%20Cream/png/Original.png`, price: 487, rarity: 'blue' },
+      { id: 'nft_sock', name: 'Xmas Stocking', img: `${TG_CDN}/models/Xmas%20Stocking/png/Original.png`, price: 503, rarity: 'blue' },
+      { id: 'nft_ramen', name: 'Instant Ramen', img: `${TG_CDN}/models/Instant%20Ramen/png/Original.png`, price: 521, rarity: 'blue' },
+      { id: 'nft_pop', name: 'Lol Pop', img: `${TG_CDN}/models/Lol%20Pop/png/Original.png`, price: 538, rarity: 'blue' },
+      { id: 'nft_swag', name: 'Swag Bag', img: `${TG_CDN}/models/Swag%20Bag/png/Original.png`, price: 564, rarity: 'blue' },
+      { id: 'nft_board', name: 'Surge Board', img: `${TG_CDN}/models/Surge%20Board/png/Original.png`, price: 617, rarity: 'blue' },
+
+      { id: 'nft_key', name: 'Input Key', img: `${TG_CDN}/models/Input%20Key/png/Original.png`, price: 685, rarity: 'purple' },
+      { id: 'nft_chimp', name: 'Jolly Chimp', img: `${TG_CDN}/models/Jolly%20Chimp/png/Original.png`, price: 761, rarity: 'purple' },
+      { id: 'nft_snoop', name: 'Snoop Dogg', img: `${TG_CDN}/models/Snoop%20Dogg/png/Original.png`, price: 871, rarity: 'purple' },
       { id: 'nft_hat', name: 'Top Hat', img: `${TG_CDN}/models/Top%20Hat/png/Original.png`, price: 1009, rarity: 'purple' },
-      { id: 'nft_sock', name: 'Xmas Stocking', img: `${TG_CDN}/models/Xmas%20Stocking/png/Original.png`, price: 493, rarity: 'blue' },
-      { id: 'nft_pop', name: 'Lol Pop', img: `${TG_CDN}/models/Lol%20Pop/png/Original.png`, price: 521, rarity: 'blue' },
-      { id: 'nft_mood', name: 'Desk Calendar', img: `${TG_CDN}/models/Desk%20Calendar/png/Original.png`, price: 517, rarity: 'blue' },
-      { id: 'nft_tie', name: 'Bow Tie', img: `${TG_CDN}/models/Bow%20Tie/png/Original.png`, price: 1038, rarity: 'purple' },
-      { id: 'nft_key2', name: 'Magic Potion', img: `${TG_CDN}/models/Magic%20Potion/png/Original.png`, price: 2304, rarity: 'purple' },
-      { id: 'nft_socks', name: 'Witch Hat', img: `${TG_CDN}/models/Witch%20Hat/png/Original.png`, price: 548, rarity: 'blue' },
-      { id: 'nft_srocket', name: 'Stellar Rocket', img: `${TG_CDN}/models/Stellar%20Rocket/png/Original.png`, price: 617, rarity: 'blue' },
-      { id: 'nft_hypno', name: 'Hypno Lollipop', img: `${TG_CDN}/models/Hypno%20Lollipop/png/Original.png`, price: 921, rarity: 'purple' },
-      { id: 'nft_valentine', name: 'Valentine Box', img: `${TG_CDN}/models/Valentine%20Box/png/Original.png`, price: 1579, rarity: 'purple' },
-      { id: 'nft_trapped', name: 'Trapped Heart', img: `${TG_CDN}/models/Trapped%20Heart/png/Original.png`, price: 2408, rarity: 'purple' },
-      { id: 'nft_candle', name: 'Eternal Candle', img: `${TG_CDN}/models/Eternal%20Candle/png/Original.png`, price: 976, rarity: 'purple' },
-      { id: 'nft_socks2', name: 'Love Candle', img: `${TG_CDN}/models/Love%20Candle/png/Original.png`, price: 1166, rarity: 'purple' },
-      { id: 'nft_dryer', name: 'Crystal Ball', img: `${TG_CDN}/models/Crystal%20Ball/png/Original.png`, price: 2684, rarity: 'purple' },
-      { id: 'nft_snake', name: 'Snake Box • Emerald', img: `${TG_CDN}/models/Snake%20Box/png/Emerald.png`, price: 494, rarity: 'blue' },
-      { id: 'nft_jester', name: 'Jester Hat • Harlequin', img: `${TG_CDN}/models/Jester%20Hat/png/Harlequin.png`, price: 549, rarity: 'blue' },
-      { id: 'nft_berry', name: 'Berry Box • Midnight', img: `${TG_CDN}/models/Berry%20Box/png/Midnight.png`, price: 1081, rarity: 'purple' },
-      { id: 'nft_heels', name: 'Sky Stilettos • Starlight', img: `${TG_CDN}/models/Sky%20Stilettos/png/Starlight.png`, price: 3897, rarity: 'purple' },
-      { id: 'nft_cupcake', name: 'Whip Cupcake • Cherry', img: `${TG_CDN}/models/Whip%20Cupcake/png/Cherry.png`, price: 490, rarity: 'blue' },
-      { id: 'nft_year', name: 'Big Year • Golden', img: `${TG_CDN}/models/Big%20Year/png/Golden.png`, price: 506, rarity: 'blue' },
-      { id: 'nft_erose', name: 'Eternal Rose • Emerald', img: `${TG_CDN}/models/Eternal%20Rose/png/Emerald.png`, price: 2832, rarity: 'purple' },
-      { id: 'nft_watch', name: 'Swiss Watch • Matrix', img: `${TG_CDN}/models/Swiss%20Watch/png/Matrix.png`, price: 4901, rarity: 'purple' },
-      { id: 'nft_cigar', name: 'Vintage Cigar • Havana', img: `${TG_CDN}/models/Vintage%20Cigar/png/Havana.png`, price: 5276, rarity: 'purple' },
-      { id: 'nft_jack', name: 'Jack-in-the-Box • Circus', img: `${TG_CDN}/models/Jack-in-the-Box/png/Circus.png`, price: 521, rarity: 'blue' },
-      { id: 'nft_mcake', name: 'Mousse Cake • Velvet', img: `${TG_CDN}/models/Mousse%20Cake/png/Velvet.png`, price: 638, rarity: 'blue' },
-      { id: 'nft_year2', name: 'Big Year • Neon', img: `${TG_CDN}/models/Big%20Year/png/Neon.png`, price: 754, rarity: 'blue' },
-      { id: 'nft_basket', name: 'Spring Basket • Meadow', img: `${TG_CDN}/models/Spring%20Basket/png/Meadow.png`, price: 980, rarity: 'purple' },
-      { id: 'nft_hat2', name: 'Top Hat • Magician', img: `${TG_CDN}/models/Top%20Hat/png/Magician.png`, price: 1515, rarity: 'purple' },
-      { id: 'nft_candy', name: 'Candy Cane • Peppermint', img: `${TG_CDN}/models/Candy%20Cane/png/Peppermint.png`, price: 506, rarity: 'blue' },
-      { id: 'nft_drink', name: 'Holiday Drink • Cocoa', img: `${TG_CDN}/models/Holiday%20Drink/png/Cocoa.png`, price: 596, rarity: 'blue' },
-      { id: 'nft_medal', name: 'Victory Medal • Champion', img: `${TG_CDN}/models/Victory%20Medal/png/Champion.png`, price: 627, rarity: 'blue' },
-      { id: 'nft_board', name: 'Surge Board • Wave', img: `${TG_CDN}/models/Surge%20Board/png/Wave.png`, price: 713, rarity: 'blue' },
-      { id: 'nft_jester2', name: 'Jester Hat • Royal', img: `${TG_CDN}/models/Jester%20Hat/png/Royal.png`, price: 745, rarity: 'purple' },
-      { id: 'nft_mask1', name: 'Myth Mask • Phantom', img: `${TG_CDN}/models/Myth%20Mask/png/Phantom.png`, price: 1579, rarity: 'purple' },
-      { id: 'nft_mask2', name: 'Myth Mask • Obsidian', img: `${TG_CDN}/models/Myth%20Mask/png/Obsidian.png`, price: 3860, rarity: 'purple' },
-      { id: 'nft_vice2', name: 'Vice Cream • Berry', img: `${TG_CDN}/models/Vice%20Cream/png/Berry.png`, price: 498, rarity: 'blue' },
-      { id: 'nft_pop2', name: 'Lol Pop • Caramel', img: `${TG_CDN}/models/Lol%20Pop/png/Caramel.png`, price: 511, rarity: 'blue' },
-      { id: 'nft_tama', name: 'Tama Gadget • Cyber', img: `${TG_CDN}/models/Tama%20Gadget/png/Cyber.png`, price: 520, rarity: 'blue' },
-      { id: 'nft_float', name: 'Pool Float • Flamingo', img: `${TG_CDN}/models/Pool%20Float/png/Flamingo.png`, price: 559, rarity: 'blue' },
-      { id: 'nft_snoop', name: 'Snoop Dogg • Gold', img: `${TG_CDN}/models/Snoop%20Dogg/png/Gold.png`, price: 871, rarity: 'purple' },
-      { id: 'nft_toybear', name: 'Toy Bear • Plush', img: `${TG_CDN}/models/Toy%20Bear/png/Plush.png`, price: 2979, rarity: 'purple' },
-      { id: 'nft_car', name: 'Low Rider • Midnight', img: `${TG_CDN}/models/Low%20Rider/png/Midnight.png`, price: 9921, rarity: 'purple' },
-      { id: 'nft_candy2', name: 'Candy Cane • Frost', img: `${TG_CDN}/models/Candy%20Cane/png/Frost.png`, price: 559, rarity: 'blue' },
-      { id: 'nft_hypno2', name: 'Hypno Lollipop • Vortex', img: `${TG_CDN}/models/Hypno%20Lollipop/png/Vortex.png`, price: 648, rarity: 'blue' },
-      { id: 'nft_mcake2', name: 'Mousse Cake • Noir', img: `${TG_CDN}/models/Mousse%20Cake/png/Noir.png`, price: 662, rarity: 'blue' },
-      { id: 'nft_cookie', name: 'Ginger Cookie • Glaze', img: `${TG_CDN}/models/Ginger%20Cookie/png/Glaze.png`, price: 705, rarity: 'blue' },
-      { id: 'nft_year3', name: 'Big Year • Chrome', img: `${TG_CDN}/models/Big%20Year/png/Chrome.png`, price: 790, rarity: 'blue' },
-      { id: 'nft_santa', name: 'Santa Hat • Velvet', img: `${TG_CDN}/models/Santa%20Hat/png/Velvet.png`, price: 932, rarity: 'purple' },
-      { id: 'nft_berry2', name: 'Berry Box • Dark', img: `${TG_CDN}/models/Berry%20Box/png/Dark.png`, price: 1674, rarity: 'purple' },
-      { id: 'nft_cap', name: "Durov's Cap • Monochrome", img: `${TG_CDN}/models/Durov%27s%20Cap/png/Monochrome.png`, price: 85273, rarity: 'purple' }
+      { id: 'nft_mask', name: 'Myth Mask', img: `${TG_CDN}/models/Myth%20Mask/png/Original.png`, price: 1579, rarity: 'purple' },
+      { id: 'nft_watch', name: 'Swiss Watch', img: `${TG_CDN}/models/Swiss%20Watch/png/Original.png`, price: 4901, rarity: 'purple' },
+      { id: 'nft_cap', name: "Durov's Cap", img: `${TG_CDN}/models/Durov%27s%20Cap/png/Original.png`, price: 85273, rarity: 'purple' }
     ];
 
-    // Умный фоллбэк: если конкретный цвет NFT не найден, грузит базовый Original.png модели, а затем SVG
-    function onImgErr(el) {
-      if (!el.dataset.triedOrig && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
-        el.dataset.triedOrig = '1';
-        el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png');
-        return;
-      }
-      el.onerror = null;
-      el.src = FALLBACK_SVG;
+    const RARITY_ORDER = { gray: 1, blue: 2, purple: 3 };
+    function sortByColorAndPrice(list) {
+      return list.slice().sort((a, b) => {
+        const rA = RARITY_ORDER[a.rarity] || 1;
+        const rB = RARITY_ORDER[b.rarity] || 1;
+        if (rA !== rB) return rA - rB;
+        return a.price - b.price;
+      });
     }
 
     const CASES = [
       { id: 'c1', badge: 'START', nameRu: 'Стартовый бокс', nameEn: 'Starter Box', img: `${TG_CDN}/models/Toy%20Bear/png/Original.png`, price: 20, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_vice', 'nft_ramen', 'nft_swag', 'nft_key', 'nft_chimp', 'nft_hat'], realPool: [{ id: 'stars1_5', weight: 38 }, { id: 'bear', weight: 35 }, { id: 'rose', weight: 20 }, { id: 'cake', weight: 7 }] },
-      { id: 'c2', badge: 'PARTY', nameRu: 'Праздничный микс', nameEn: 'Festive Mix', img: `${TG_CDN}/models/Homemade%20Cake/png/Original.png`, price: 50, drops: ['heart', 'bear', 'rose', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_pop', 'nft_mood', 'nft_tie', 'nft_key2'], realPool: [{ id: 'heart', weight: 30 }, { id: 'bear', weight: 30 }, { id: 'rose', weight: 17 }, { id: 'gift', weight: 17 }, { id: 'cake', weight: 3 }, { id: 'bouquet', weight: 3 }] },
-      { id: 'c3', badge: 'LOVE', nameRu: 'Романтик Сет', nameEn: 'Romantic Set', img: `${TG_CDN}/models/Valentine%20Box/png/Original.png`, price: 35, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_socks', 'nft_srocket', 'nft_hypno', 'nft_valentine', 'nft_trapped'], realPool: [{ id: 'heart', weight: 28 }, { id: 'bear', weight: 28 }, { id: 'rose', weight: 17 }, { id: 'gift', weight: 17 }, { id: 'rocket', weight: 5 }, { id: 'champagne', weight: 5 }] },
-      { id: 'c4', badge: 'SWEET', nameRu: 'Сладкий вечер', nameEn: 'Sweet Evening', img: `${TG_CDN}/models/Mousse%20Cake/png/Original.png`, price: 45, drops: ['heart', 'bear', 'gift', 'champagne', 'cake', 'bouquet', 'diamond', 'nft_sock', 'nft_ramen', 'nft_candle', 'nft_socks2', 'nft_dryer'], realPool: [{ id: 'heart', weight: 28 }, { id: 'bear', weight: 28 }, { id: 'gift', weight: 23 }, { id: 'champagne', weight: 7 }, { id: 'cake', weight: 7 }, { id: 'bouquet', weight: 7 }] },
-      { id: 'c5', badge: 'GOLD', nameRu: 'Золотой трофей', nameEn: 'Golden Trophy', img: `${TG_CDN}/models/Cupid%20Charm/png/Original.png`, price: 75, drops: ['heart', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'ring', 'diamond', 'nft_snake', 'nft_jester', 'nft_berry', 'nft_heels'], realPool: [{ id: 'heart', weight: 22 }, { id: 'rose', weight: 20 }, { id: 'gift', weight: 20 }, { id: 'rocket', weight: 12 }, { id: 'cake', weight: 12 }, { id: 'trophy', weight: 5 }, { id: 'ring', weight: 5 }, { id: 'diamond', weight: 4 }] },
-      { id: 'c6', badge: 'LUX', nameRu: 'Винтажный люкс', nameEn: 'Vintage Luxury', img: `${TG_CDN}/models/Vintage%20Cigar/png/Original.png`, price: 80, drops: ['bear', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'nft_cupcake', 'nft_year', 'nft_mood', 'nft_erose', 'nft_watch', 'nft_cigar'], realPool: [{ id: 'bear', weight: 26 }, { id: 'rose', weight: 22 }, { id: 'gift', weight: 22 }, { id: 'rocket', weight: 11 }, { id: 'cake', weight: 11 }, { id: 'trophy', weight: 8 }] },
-      { id: 'c7', badge: 'MAGIC', nameRu: 'Сказочный карнавал', nameEn: 'Wonder Carnival', img: `${TG_CDN}/models/Spring%20Basket/png/Original.png`, price: 70, drops: ['heart', 'bear', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_jack', 'nft_mcake', 'nft_year2', 'nft_basket', 'nft_hat2'], realPool: [{ id: 'heart', weight: 26 }, { id: 'bear', weight: 26 }, { id: 'gift', weight: 22 }, { id: 'cake', weight: 10 }, { id: 'bouquet', weight: 10 }, { id: 'trophy', weight: 6 }] },
-      { id: 'c8', badge: 'MYTH', nameRu: 'Тайна масок', nameEn: 'Myth Masks', img: `${TG_CDN}/models/Myth%20Mask/png/Original.png`, price: 85, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_candy', 'nft_drink', 'nft_medal', 'nft_board', 'nft_jester2', 'nft_mask1', 'nft_mask2'], realPool: [{ id: 'heart', weight: 28 }, { id: 'gift', weight: 26 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 10 }] },
-      { id: 'c9', badge: 'DRIVE', nameRu: 'Ночной драйв', nameEn: 'Night Drive', img: `${TG_CDN}/models/Low%20Rider/png/Original.png`, price: 90, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'], realPool: [{ id: 'heart', weight: 26 }, { id: 'gift', weight: 25 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 13 }] },
-      { id: 'c10', badge: 'VIP', nameRu: 'Чёрный бархат', nameEn: 'Black Velvet', img: `${TG_CDN}/models/Durov%27s%20Cap/png/Original.png`, price: 95, drops: ['gift', 'rocket', 'cake', 'trophy', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'], realPool: [{ id: 'gift', weight: 32 }, { id: 'rocket', weight: 26 }, { id: 'cake', weight: 26 }, { id: 'trophy', weight: 16 }] }
+      { id: 'c2', badge: 'PARTY', nameRu: 'Праздничный микс', nameEn: 'Festive Mix', img: `${TG_CDN}/models/Homemade%20Cake/png/Original.png`, price: 50, drops: ['heart', 'bear', 'rose', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_pop', 'nft_swag', 'nft_key', 'nft_hat'], realPool: [{ id: 'heart', weight: 30 }, { id: 'bear', weight: 30 }, { id: 'rose', weight: 17 }, { id: 'gift', weight: 17 }, { id: 'cake', weight: 3 }, { id: 'bouquet', weight: 3 }] },
+      { id: 'c3', badge: 'LOVE', nameRu: 'Романтик Сет', nameEn: 'Romantic Set', img: `${TG_CDN}/models/Valentine%20Box/png/Original.png`, price: 35, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_vice', 'nft_pop', 'nft_board', 'nft_chimp', 'nft_mask'], realPool: [{ id: 'heart', weight: 28 }, { id: 'bear', weight: 28 }, { id: 'rose', weight: 17 }, { id: 'gift', weight: 17 }, { id: 'rocket', weight: 5 }, { id: 'champagne', weight: 5 }] },
+      { id: 'c4', badge: 'SWEET', nameRu: 'Сладкий вечер', nameEn: 'Sweet Evening', img: `${TG_CDN}/models/Mousse%20Cake/png/Original.png`, price: 45, drops: ['heart', 'bear', 'gift', 'champagne', 'cake', 'bouquet', 'diamond', 'nft_sock', 'nft_ramen', 'nft_pop', 'nft_snoop', 'nft_hat'], realPool: [{ id: 'heart', weight: 28 }, { id: 'bear', weight: 28 }, { id: 'gift', weight: 23 }, { id: 'champagne', weight: 7 }, { id: 'cake', weight: 7 }, { id: 'bouquet', weight: 7 }] },
+      { id: 'c5', badge: 'GOLD', nameRu: 'Золотой трофей', nameEn: 'Golden Trophy', img: `${TG_CDN}/models/Cupid%20Charm/png/Original.png`, price: 75, drops: ['heart', 'rose', 'gift', 'rocket', 'cake', 'diamond', 'ring', 'trophy', 'nft_flame', 'nft_board', 'nft_chimp', 'nft_mask'], realPool: [{ id: 'heart', weight: 22 }, { id: 'rose', weight: 20 }, { id: 'gift', weight: 20 }, { id: 'rocket', weight: 12 }, { id: 'cake', weight: 12 }, { id: 'trophy', weight: 5 }, { id: 'ring', weight: 5 }, { id: 'diamond', weight: 4 }] },
+      { id: 'c6', badge: 'LUX', nameRu: 'Винтажный люкс', nameEn: 'Vintage Luxury', img: `${TG_CDN}/models/Vintage%20Cigar/png/Original.png`, price: 80, drops: ['bear', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'nft_vice', 'nft_swag', 'nft_board', 'nft_snoop', 'nft_mask', 'nft_watch'], realPool: [{ id: 'bear', weight: 26 }, { id: 'rose', weight: 22 }, { id: 'gift', weight: 22 }, { id: 'rocket', weight: 11 }, { id: 'cake', weight: 11 }, { id: 'trophy', weight: 8 }] },
+      { id: 'c7', badge: 'MAGIC', nameRu: 'Сказочный карнавал', nameEn: 'Wonder Carnival', img: `${TG_CDN}/models/Spring%20Basket/png/Original.png`, price: 70, drops: ['heart', 'bear', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_ramen', 'nft_pop', 'nft_key', 'nft_chimp', 'nft_hat'], realPool: [{ id: 'heart', weight: 26 }, { id: 'bear', weight: 26 }, { id: 'gift', weight: 22 }, { id: 'cake', weight: 10 }, { id: 'bouquet', weight: 10 }, { id: 'trophy', weight: 6 }] },
+      { id: 'c8', badge: 'MYTH', nameRu: 'Тайна масок', nameEn: 'Myth Masks', img: `${TG_CDN}/models/Myth%20Mask/png/Original.png`, price: 85, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_flame', 'nft_sock', 'nft_swag', 'nft_board', 'nft_snoop', 'nft_mask', 'nft_watch'], realPool: [{ id: 'heart', weight: 28 }, { id: 'gift', weight: 26 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 10 }] },
+      { id: 'c9', badge: 'DRIVE', nameRu: 'Ночной драйв', nameEn: 'Night Drive', img: `${TG_CDN}/models/Low%20Rider/png/Original.png`, price: 90, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice', 'nft_pop', 'nft_swag', 'nft_board', 'nft_snoop', 'nft_hat', 'nft_watch'], realPool: [{ id: 'heart', weight: 26 }, { id: 'gift', weight: 25 }, { id: 'champagne', weight: 18 }, { id: 'cake', weight: 18 }, { id: 'diamond', weight: 13 }] },
+      { id: 'c10', badge: 'VIP', nameRu: 'Чёрный бархат', nameEn: 'Black Velvet', img: `${TG_CDN}/models/Durov%27s%20Cap/png/Original.png`, price: 95, drops: ['gift', 'rocket', 'cake', 'trophy', 'nft_flame', 'nft_sock', 'nft_ramen', 'nft_swag', 'nft_board', 'nft_mask', 'nft_watch', 'nft_cap'], realPool: [{ id: 'gift', weight: 32 }, { id: 'rocket', weight: 26 }, { id: 'cake', weight: 26 }, { id: 'trophy', weight: 16 }] }
     ];
     const I18N = {
       ru: {
@@ -502,7 +465,7 @@
       }
     };
 
-    let state = JSON.parse(localStorage.getItem('vexis_v16')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v20')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
@@ -536,7 +499,7 @@
       }
     })();
 
-    function save() { localStorage.setItem('vexis_v16', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() { localStorage.setItem('vexis_v20', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) {
       const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
       clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
@@ -566,11 +529,13 @@
       document.getElementById('cases-home').style.display = 'none';
       document.getElementById('case-room').style.display = 'block';
       document.getElementById('room-title').innerText = caseTitle(activeCase);
-      document.getElementById('room-drops').innerHTML = activeCase.drops.map(gid => {
-        const g = GIFTS.find(x => x.id === gid);
+
+      const sortedDrops = sortByColorAndPrice(activeCase.drops.map(gid => GIFTS.find(x => x.id === gid)).filter(Boolean));
+      document.getElementById('room-drops').innerHTML = sortedDrops.map(g => {
         const pTxt = g.label ? g.label : g.price;
         return `<div class="item-card rarity-${g.rarity || 'gray'}" style="cursor:default;">${giftImg(g.img)}<div class="item-name">${g.name}</div><div class="price-pill">★ ${pTxt}</div></div>`;
       }).join('');
+
       buildRoulettes(); updateSpinBtn();
     }
 
@@ -649,7 +614,7 @@
       document.getElementById('btn-spin').disabled = true;
 
       lastWon = new Array();
-      const winIndex = 54, itemStep = 102, baseTime = fastMode ? 0.65 : 4.2;
+      const winIndex = 54, itemStep = 102, baseMs = fastMode ? 650 : 4200;
 
       for (let r = 0; r < mult; r++) {
         const wonGift = pickRealDrop(activeCase);
@@ -661,20 +626,23 @@
           const pTxt = (i === winIndex && g.isStars) ? g.price : (g.label ? g.label : g.price);
           strip.push(`<div class="r-item rarity-${g.rarity || 'gray'}">${giftImg(g.img)}<span>★ ${pTxt}</span></div>`);
         }
-        track.style.transition = 'none';
-        track.style.transform = 'translateX(-46px)';
         track.innerHTML = strip.join('');
-        void track.offsetWidth;
 
         const randomEdgeOffset = (Math.random() * 84) - 42;
-        const offset = -(winIndex * itemStep + 46 + randomEdgeOffset);
-        const dur = baseTime + (fastMode ? r * 0.08 : r * 0.3);
+        const targetX = -(winIndex * itemStep + 46 + randomEdgeOffset);
+        const durMs = baseMs + (fastMode ? r * 80 : r * 300);
         const ease = fastMode ? 'cubic-bezier(0.15, 0.85, 0.25, 1)' : 'cubic-bezier(0.05, 0.90, 0.12, 1)';
-        track.style.transition = `transform ${dur}s ${ease}`;
-        track.style.transform = `translateX(${offset}px)`;
+
+        track.style.transform = `translateX(${targetX}px)`;
+        if (track.animate) {
+          track.animate([
+            { transform: 'translateX(-46px)' },
+            { transform: `translateX(${targetX}px)` }
+          ], { duration: durMs, easing: ease, fill: 'forwards' });
+        }
       }
 
-      const waitMs = fastMode ? (750 + (mult - 1) * 80) : (4400 + (mult - 1) * 300);
+      const waitMs = baseMs + (fastMode ? (mult - 1) * 80 + 120 : (mult - 1) * 300 + 200);
       setTimeout(() => { spinning = false; document.getElementById('btn-spin').disabled = false; showWinModal(); }, waitMs);
     }
 
@@ -726,36 +694,84 @@
     function pickUpgTarget(id) { if (!upgSpinning) { selTarget = GIFTS.find(g => g.id === id); renderUpgrade(); } }
     function getBetAmount() { return (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx].price : (upgMode === 'bal' ? selBalBet : 0); }
 
+    function getUniqueTargets(bet) {
+      const sorted = sortByColorAndPrice(GIFTS.filter(g => !g.isStars && g.price > bet));
+      const seenModels = new Set();
+      const unique = new Array();
+      for (const g of sorted) {
+        const baseModel = g.name.split('•').at(0).trim().toLowerCase();
+        const key = `${g.img}|${baseModel}`;
+        if (!seenModels.has(key)) {
+          seenModels.add(key);
+          unique.push(g);
+        }
+      }
+      return unique;
+    }
+
     function renderUpgrade() {
       const bet = getBetAmount(), left = document.getElementById('slot-left'), right = document.getElementById('slot-right');
-      if (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) { const it = state.inventory[selInvIdx]; left.className = 'upg-slot filled'; left.innerHTML = `${giftImg(it.img)}<span>★ ${it.price}</span>`; }
-      else if (upgMode === 'bal' && selBalBet > 0) { left.className = 'upg-slot filled'; left.innerHTML = `<div style="font-size:26px; color:var(--gold);">★</div><span>${selBalBet} ${t('starsWord')}</span>`; }
-      else { left.className = 'upg-slot'; left.innerText = upgMode === 'inv' ? t('slotGift') : t('slotBet'); }
+      if (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) {
+        const it = state.inventory[selInvIdx];
+        left.className = 'upg-slot filled';
+        left.innerHTML = `${giftImg(it.img)}<span>★ ${it.price}</span>`;
+      } else if (upgMode === 'bal' && selBalBet > 0) {
+        left.className = 'upg-slot filled';
+        left.innerHTML = `<div style="font-size:26px; color:var(--gold);">★</div><span>${selBalBet} ${t('starsWord')}</span>`;
+      } else {
+        left.className = 'upg-slot';
+        left.innerText = upgMode === 'inv' ? t('slotGift') : t('slotBet');
+      }
 
-      if (selTarget) { right.className = 'upg-slot filled'; right.innerHTML = `${giftImg(selTarget.img)}<span>★ ${selTarget.price}</span>`; }
-      else { right.className = 'upg-slot'; right.innerText = t('slotTarget'); }
+      if (selTarget) {
+        right.className = 'upg-slot filled';
+        right.innerHTML = `${giftImg(selTarget.img)}<span>★ ${selTarget.price}</span>`;
+      } else {
+        right.className = 'upg-slot';
+        right.innerText = t('slotTarget');
+      }
 
       const btn = document.getElementById('btn-upgrade'), prog = document.getElementById('wheel-progress'), circ = 527.8;
       if (bet > 0 && selTarget && selTarget.price > bet) {
         const multVal = (selTarget.price / bet).toFixed(2), chance = Math.min(85, (bet / selTarget.price) * 94);
-        document.getElementById('upg-chance').innerText = `${chance.toFixed(1)}%`; document.getElementById('upg-mult').innerText = `×${multVal}`;
-        prog.style.strokeDashoffset = circ - (chance / 100) * circ; btn.disabled = false; btn.innerText = `${t('upgFor')} ${bet} ★`;
+        document.getElementById('upg-chance').innerText = `${chance.toFixed(1)}%`;
+        document.getElementById('upg-mult').innerText = `×${multVal}`;
+        prog.style.strokeDashoffset = circ - (chance / 100) * circ;
+        btn.disabled = false;
+        btn.innerText = `${t('upgFor')} ${bet} ★`;
       } else {
-        document.getElementById('upg-chance').innerText = '0.0%'; document.getElementById('upg-mult').innerText = '×0.00';
-        prog.style.strokeDashoffset = circ; btn.disabled = true; btn.innerText = bet > 0 ? t('pickTarget') : t('pickBet');
+        document.getElementById('upg-chance').innerText = '0.0%';
+        document.getElementById('upg-mult').innerText = '×0.00';
+        prog.style.strokeDashoffset = circ;
+        btn.disabled = true;
+        btn.innerText = bet > 0 ? t('pickTarget') : t('pickBet');
       }
 
       if (upgMode === 'inv') {
         const invEl = document.getElementById('upg-inv-list');
-        invEl.innerHTML = !state.inventory.length ? `<div class="empty-banner">${t('emptyInv')}</div>` :
-          `<div class="items-grid">${state.inventory.map((g, i) => `<div class="item-card rarity-${g.rarity || 'gray'} ${selInvIdx === i ? 'selected' : ''}" onclick="pickUpgInv(${i})">${giftImg(g.img)}<div class="item-name">${g.name}</div><div class="price-pill">★ ${g.price}</div></div>`).join('')}</div>`;
+        invEl.innerHTML = !state.inventory.length
+          ? `<div class="empty-banner">${t('emptyInv')}</div>`
+          : `<div class="items-grid">${state.inventory.map((g, i) => `
+              <div class="item-card rarity-${g.rarity || 'gray'} ${selInvIdx === i ? 'selected' : ''}" onclick="pickUpgInv(${i})">
+                ${giftImg(g.img)}
+                <div class="item-name">${g.name}</div>
+                <div class="price-pill">★ ${g.price}</div>
+              </div>`).join('')}</div>`;
       }
+
       const targetsEl = document.getElementById('upg-targets-list');
-      if (!bet) targetsEl.innerHTML = `<div class="empty-banner">${t('pickBetFirst')}</div>`;
-      else {
-        const list = GIFTS.filter(g => !g.isStars && g.price > bet);
-        targetsEl.innerHTML = !list.length ? `<div class="empty-banner">${t('noTargets')}</div>` :
-          `<div class="items-grid">${list.map(g => `<div class="item-card rarity-${g.rarity || 'gray'} ${selTarget && selTarget.id === g.id ? 'selected' : ''}" onclick="pickUpgTarget('${g.id}')">${giftImg(g.img)}<div class="item-name">${g.name}</div><div class="price-pill">★ ${g.price}</div></div>`).join('')}</div>`;
+      if (!bet) {
+        targetsEl.innerHTML = `<div class="empty-banner">${t('pickBetFirst')}</div>`;
+      } else {
+        const list = getUniqueTargets(bet);
+        targetsEl.innerHTML = !list.length
+          ? `<div class="empty-banner">${t('noTargets')}</div>`
+          : `<div class="items-grid">${list.map(g => `
+              <div class="item-card rarity-${g.rarity || 'gray'} ${selTarget && selTarget.id === g.id ? 'selected' : ''}" onclick="pickUpgTarget('${g.id}')">
+                ${giftImg(g.img)}
+                <div class="item-name">${g.name}</div>
+                <div class="price-pill">★ ${g.price}</div>
+              </div>`).join('')}</div>`;
       }
     }
 
@@ -783,14 +799,15 @@
 
     function renderInv() {
       const box = document.getElementById('inv-grid');
-      box.innerHTML = !state.inventory.length ? `<div class="empty-banner">${t('invEmptyBig')}</div>` :
-        `<div class="items-grid">${state.inventory.map((g, i) => `
-          <div class="item-card rarity-${g.rarity || 'gray'}" style="cursor:default;">
-            ${giftImg(g.img)}
-            <div class="item-name">${g.name}</div>
-            <div class="price-pill">★ ${g.price}</div>
-            <button class="btn-sec" style="width:100%; padding:6px; font-size:11px; margin-top:8px;" onclick="sellOne(${i})">${t('sellBtn')}</button>
-          </div>`).join('')}</div>`;
+      box.innerHTML = !state.inventory.length
+        ? `<div class="empty-banner">${t('invEmptyBig')}</div>`
+        : `<div class="items-grid">${state.inventory.map((g, i) => `
+            <div class="item-card rarity-${g.rarity || 'gray'}" style="cursor:default;">
+              ${giftImg(g.img)}
+              <div class="item-name">${g.name}</div>
+              <div class="price-pill">★ ${g.price}</div>
+              <button class="btn-sec" style="width:100%; padding:6px; font-size:11px; margin-top:8px;" onclick="sellOne(${i})">${t('sellBtn')}</button>
+            </div>`).join('')}</div>`;
     }
 
     function sellOne(i) { const it = state.inventory[i]; state.balance += it.price; state.inventory.splice(i, 1); save(); renderInv(); toast(`${t('soldFor')} ${it.price}`); }
@@ -802,7 +819,7 @@
       const amt = parseInt(document.getElementById('topup-amount').value, 10);
       if (!amt || amt < 10) return toast(t('minTopup'));
       const tgApp = getTg();
-      if (tgApp) tgApp.sendData(JSON.stringify({ action: 'topup', amount: amt }));
+      if (tgApp) tgApp.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance }));
       else { state.balance += amt; save(); closeModal('modal-topup'); toast(`Test: +${amt} ★`); }
     }
 
