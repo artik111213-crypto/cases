@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Vexis Cases</title>
-  <script src="https://telegram.org"></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://telegram.org' + '/js/telegram-web-app.js';
+      document.head.appendChild(s);
+    })();
+  </script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -107,8 +113,9 @@
     .upg-arrow-mid { width: 28px; height: 28px; border-radius: 50%; background: var(--card-inner); border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center; color: #60a5fa; font-size: 13px; font-weight: 900; }
     .bet-input-row { display: flex; gap: 8px; margin-bottom: 8px; }
     .bet-input { flex: 1; background: var(--card-inner); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 12px; color: var(--gold); font-size: 14px; font-weight: 800; outline: none; text-align: center; }
-    .quick-bets { display: flex; gap: 6px; margin-bottom: 12px; }
+    .quick-bets { display: flex; gap: 6px; margin-bottom: 10px; }
     .q-btn { flex: 1; padding: 8px 4px; background: var(--card-inner); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .q-btn.x-btn { border-color: rgba(59, 130, 246, 0.45); color: #60a5fa; font-weight: 800; }
     .empty-banner { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); }
     nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(11, 15, 23, 0.94); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 12px; z-index: 20; }
     .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; flex: 1; }
@@ -188,6 +195,11 @@
           <div class="upg-arrow-mid">➔</div>
           <div class="upg-slot" id="slot-right">2. Цель</div>
         </div>
+        <div class="quick-bets">
+          <button class="q-btn x-btn" onclick="pickMultiplierTarget(2)">×2</button>
+          <button class="q-btn x-btn" onclick="pickMultiplierTarget(4)">×4</button>
+          <button class="q-btn x-btn" onclick="pickMultiplierTarget(8)">×8</button>
+        </div>
         <div id="bal-quick-wrap" style="display:none;">
           <div class="bet-input-row"><input type="number" id="custom-bal-bet" class="bet-input" min="1" placeholder="Введи свою ставку в ★" oninput="onCustomBetInput(this.value)" /></div>
           <div class="quick-bets">
@@ -216,9 +228,9 @@
       <div class="upg-box" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
         <div>
           <div style="font-size:13px; font-weight:800;" id="lbl-withdraw-title">💸 Вывод звёзд (от 100 ★)</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:2px;" id="lbl-withdraw-desc">Заявка отправится напрямую администратору в Telegram.</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:2px;" id="lbl-withdraw-desc">Укажи сумму вывода — заявка уйдёт админу в Telegram.</div>
         </div>
-        <button class="btn-primary" style="flex:0 0 auto; padding:10px 14px; font-size:12px;" id="btn-withdraw" onclick="requestWithdraw()">Вывести</button>
+        <button class="btn-primary" style="flex:0 0 auto; padding:10px 14px; font-size:12px;" id="btn-withdraw" onclick="openWithdrawModal()">Вывести</button>
       </div>
       <div id="inv-grid"></div>
     </div>
@@ -251,6 +263,18 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="modal-withdraw">
+    <div class="modal-card">
+      <div style="font-size:17px; font-weight:800;" id="lbl-wmodal-title">💸 Вывод звёзд</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;" id="lbl-wmodal-desc">Введи сумму звёзд для вывода (минимум 100 ★)</div>
+      <input type="number" class="modal-input" id="withdraw-amount" value="100" min="100" />
+      <div class="btn-row">
+        <button class="btn-sec" id="btn-wmodal-close" onclick="closeModal('modal-withdraw')">Закрыть</button>
+        <button class="btn-primary" id="btn-wmodal-send" onclick="submitWithdraw()">Отправить заявку</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-bg" id="modal-win">
     <div class="modal-card">
       <div style="font-size:18px; font-weight:900;" id="lbl-win-title">🎉 ВЫ ВЫИГРАЛИ!</div>
@@ -259,8 +283,13 @@
     </div>
   </div>
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) { tg.ready(); tg.expand(); }
+    function getTg() {
+      return (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    }
+    setTimeout(function() {
+      var t = getTg();
+      if (t) { t.ready(); t.expand(); }
+    }, 80);
 
     const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
     const STAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -349,13 +378,13 @@
       { id: 'nft_berry2', name: 'Berry Box • Dark', img: TG_CDN + '/models/Berry%20Box/png/Dark.png', price: 1674, rarity: 'purple' },
       { id: 'nft_cap', name: "Durov's Cap • Monochrome", img: TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png', price: 85273, rarity: 'purple' }
     ];
-    const RARITY_ORDER = { gray: 1, blue: 2, purple: 3 };
+    const RARITY_ORDER = { purple: 1, blue: 2, gray: 3 };
     function sortByColorAndPrice(list) {
       return list.slice().sort(function(a, b) {
-        var rA = RARITY_ORDER[a.rarity] || 1;
-        var rB = RARITY_ORDER[b.rarity] || 1;
+        var rA = RARITY_ORDER[a.rarity] || 3;
+        var rB = RARITY_ORDER[b.rarity] || 3;
         if (rA !== rB) return rA - rB;
-        return a.price - b.price;
+        return b.price - a.price;
       });
     }
 
@@ -380,13 +409,14 @@
         pickBet: 'Выбери ставку', pickTarget: 'Выбери цель', upgFor: 'Апгрейд за', step1Inv: '1. Выбери подарок из инвентаря:',
         step2Targets: '2. Доступные цели (дороже ставки):', emptyInv: 'В инвентаре нет подарков', pickBetFirst: 'Сначала выбери ставку выше ☝️',
         noTargets: 'Нет целей дороже вашей ставки', invHead: '🎒 Мои подарки', sellAll: 'Продать всё', withdrawTitle: '💸 Вывод звёзд (от 100 ★)',
-        withdrawDesc: 'Заявка отправится напрямую администратору в Telegram.', withdrawBtn: 'Вывести', invEmptyBig: 'Инвентарь пуст. Откройте кейс!',
+        withdrawDesc: 'Укажи сумму вывода — заявка уйдёт админу в Telegram.', withdrawBtn: 'Вывести', invEmptyBig: 'Инвентарь пуст. Откройте кейс!',
         sellBtn: 'Продать', navCases: 'Кейсы', navUpg: 'Апгрейд', navInv: 'Инвентарь', topupTitle: 'Пополнение ★',
         topupDesc: 'Оплата через официальные Telegram Stars (мин. 10 ★)', close: 'Закрыть', payTg: 'Оплатить в TG', winTitle: '🎉 ВЫ ВЫИГРАЛИ!',
         claim: 'Забрать', sellFor: 'Продать за ★', great: 'Отлично', noStars: 'Недостаточно звёзд!', maxBal: 'Максимум равен вашему балансу!',
         upgWin: '🎉 Успех! Получен', upgLose: '💥 Не повезло! Ставка сгорела', soldFor: 'Продано за ★', soldAllFor: 'Продано всё за ★',
         invEmptyToast: 'Инвентарь пуст', minTopup: 'Минимум 10 ★', minWithdraw: 'Вывод доступен от 100 ★!', starsWord: 'звёзд',
-        addedStars: '🎉 Зачислено +{n} ★ от бота!', claimedToast: 'Подарки добавлены в инвентарь!'
+        addedStars: '🎉 Зачислено +{n} ★ от бота!', claimedToast: 'Подарки добавлены в инвентарь!',
+        wModalTitle: '💸 Вывод звёзд', wModalDesc: 'Введи сумму звёзд для вывода (минимум 100 ★)', wModalSend: 'Отправить заявку'
       },
       en: {
         casesHead: '🎁 Gifts & Cases', back: '← Back', fast: '⚡ Fast', fastOn: '⚡ Fast mode enabled', fastOff: '🐢 Normal spin',
@@ -395,16 +425,17 @@
         pickBet: 'Select a bet', pickTarget: 'Select target', upgFor: 'Upgrade for', step1Inv: '1. Pick a gift from inventory:',
         step2Targets: '2. Available targets (higher value):', emptyInv: 'No gifts in inventory', pickBetFirst: 'Select your bet above first ☝️',
         noTargets: 'No targets more expensive than your bet', invHead: '🎒 My Gifts', sellAll: 'Sell all', withdrawTitle: '💸 Withdraw Stars (from 100 ★)',
-        withdrawDesc: 'Request will be sent directly to the admin in Telegram.', withdrawBtn: 'Withdraw', invEmptyBig: 'Inventory is empty. Open a case!',
+        withdrawDesc: 'Enter amount — request will be sent to admin in Telegram.', withdrawBtn: 'Withdraw', invEmptyBig: 'Inventory is empty. Open a case!',
         sellBtn: 'Sell', navCases: 'Cases', navUpg: 'Upgrade', navInv: 'Inventory', topupTitle: 'Top Up ★',
         topupDesc: 'Pay via official Telegram Stars (min. 10 ★)', close: 'Close', payTg: 'Pay in TG', winTitle: '🎉 YOU WON!',
         claim: 'Claim', sellFor: 'Sell for ★', great: 'Awesome', noStars: 'Not enough stars!', maxBal: 'Maximum equals your balance!',
         upgWin: '🎉 Success! You got', upgLose: '💥 Bad luck! Bet burned', soldFor: 'Sold for ★', soldAllFor: 'Sold all for ★',
         invEmptyToast: 'Inventory is empty', minTopup: 'Minimum 10 ★', minWithdraw: 'Withdrawal available from 100 ★!', starsWord: 'stars',
-        addedStars: '🎉 Credited +{n} ★ from bot!', claimedToast: 'Gifts added to inventory!'
+        addedStars: '🎉 Credited +{n} ★ from bot!', claimedToast: 'Gifts added to inventory!',
+        wModalTitle: '💸 Withdraw Stars', wModalDesc: 'Enter amount to withdraw (minimum 100 ★)', wModalSend: 'Send Request'
       }
     };
-    let state = JSON.parse(localStorage.getItem('vexis_v29')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v30')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
@@ -418,7 +449,8 @@
         'lbl-step1-inv': 'step1Inv', 'lbl-step2-targets': 'step2Targets', 'lbl-inv-head': 'invHead', 'btn-sell-all': 'sellAll',
         'lbl-withdraw-title': 'withdrawTitle', 'lbl-withdraw-desc': 'withdrawDesc', 'btn-withdraw': 'withdrawBtn',
         'nav-lbl-cases': 'navCases', 'nav-lbl-upg': 'navUpg', 'nav-lbl-inv': 'navInv', 'lbl-topup-title': 'topupTitle',
-        'lbl-topup-desc': 'topupDesc', 'btn-topup-close': 'close', 'btn-topup-pay': 'payTg', 'lbl-win-title': 'winTitle'
+        'lbl-topup-desc': 'topupDesc', 'btn-topup-close': 'close', 'btn-topup-pay': 'payTg', 'lbl-win-title': 'winTitle',
+        'lbl-wmodal-title': 'wModalTitle', 'lbl-wmodal-desc': 'wModalDesc', 'btn-wmodal-close': 'close', 'btn-wmodal-send': 'wModalSend'
       };
       for (const [id, key] of Object.entries(map)) { const el = document.getElementById(id); if (el) el.innerText = t(key); }
       const betInp = document.getElementById('custom-bal-bet'); if (betInp) betInp.placeholder = t('betPlaceholder');
@@ -438,7 +470,7 @@
       }
     })();
 
-    function save() { localStorage.setItem('vexis_v29', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() { localStorage.setItem('vexis_v30', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) {
       const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
       clearTimeout(el._t); el._t = setTimeout(function() { el.style.display = 'none'; }, 2800);
@@ -638,6 +670,23 @@
     function pickUpgTarget(id) { if (!upgSpinning) { selTarget = GIFTS.find(function(g) { return g.id === id; }); renderUpgrade(); } }
     function getBetAmount() { return (upgMode === 'inv' && selInvIdx !== null && state.inventory[selInvIdx]) ? state.inventory[selInvIdx].price : (upgMode === 'bal' ? selBalBet : 0); }
 
+    function pickMultiplierTarget(multX) {
+      if (upgSpinning) return;
+      const bet = getBetAmount();
+      if (!bet) return toast(t('pickBetFirst'));
+      const list = getUniqueTargets(bet);
+      if (!list.length) return toast(t('noTargets'));
+      const desired = bet * multX;
+      let best = list[0];
+      let minDiff = Math.abs(best.price - desired);
+      for (let i = 1; i < list.length; i++) {
+        const diff = Math.abs(list[i].price - desired);
+        if (diff < minDiff) { minDiff = diff; best = list[i]; }
+      }
+      selTarget = best;
+      renderUpgrade();
+    }
+
     function getUniqueTargets(bet) {
       const sorted = sortByColorAndPrice(GIFTS.filter(function(g) { return !g.isStars && g.price > bet; }));
       const seenModels = new Set();
@@ -696,8 +745,10 @@
         if (!state.inventory.length) {
           invEl.innerHTML = '<div class="empty-banner">' + t('emptyInv') + '</div>';
         } else {
-          invEl.innerHTML = '<div class="items-grid">' + state.inventory.map(function(g, i) {
-            return '<div class="item-card rarity-' + (g.rarity || 'gray') + (selInvIdx === i ? ' selected' : '') + '" onclick="pickUpgInv(' + i + ')">' +
+          const indexedInv = state.inventory.map(function(g, idx) { return Object.assign({}, g, { _idx: idx }); });
+          const sortedInv = sortByColorAndPrice(indexedInv);
+          invEl.innerHTML = '<div class="items-grid">' + sortedInv.map(function(g) {
+            return '<div class="item-card rarity-' + (g.rarity || 'gray') + (selInvIdx === g._idx ? ' selected' : '') + '" onclick="pickUpgInv(' + g._idx + ')">' +
               giftImg(g.img) +
               '<div class="item-name">' + g.name + '</div>' +
               '<div class="price-pill">★ ' + g.price + '</div>' +
@@ -752,12 +803,14 @@
       if (!state.inventory.length) {
         box.innerHTML = '<div class="empty-banner">' + t('invEmptyBig') + '</div>';
       } else {
-        box.innerHTML = '<div class="items-grid">' + state.inventory.map(function(g, i) {
+        const indexedInv = state.inventory.map(function(g, idx) { return Object.assign({}, g, { _idx: idx }); });
+        const sortedInv = sortByColorAndPrice(indexedInv);
+        box.innerHTML = '<div class="items-grid">' + sortedInv.map(function(g) {
           return '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' +
             giftImg(g.img) +
             '<div class="item-name">' + g.name + '</div>' +
             '<div class="price-pill">★ ' + g.price + '</div>' +
-            '<button class="btn-sec" style="width:100%; padding:6px; font-size:11px; margin-top:8px;" onclick="sellOne(' + i + ')">' + t('sellBtn') + '</button>' +
+            '<button class="btn-sec" style="width:100%; padding:6px; font-size:11px; margin-top:8px;" onclick="sellOne(' + g._idx + ')">' + t('sellBtn') + '</button>' +
           '</div>';
         }).join('') + '</div>';
       }
@@ -771,19 +824,29 @@
     function sendTopup() {
       const amt = parseInt(document.getElementById('topup-amount').value, 10);
       if (!amt || amt < 10) return toast(t('minTopup'));
-      if (tg) {
-        tg.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance }));
+      const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      if (tgApp) {
+        tgApp.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance }));
       } else {
         state.balance += amt; save(); closeModal('modal-topup'); toast('Test: +' + amt + ' ★');
       }
     }
 
-    function requestWithdraw() {
+    function openWithdrawModal() {
       if (state.balance < 100) return toast(t('minWithdraw'));
-      const amt = state.balance;
-      if (tg) {
-        state.balance = 0; save();
-        tg.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt }));
+      const inp = document.getElementById('withdraw-amount');
+      if (inp) { inp.max = state.balance; inp.value = state.balance; }
+      openModal('modal-withdraw');
+    }
+
+    function submitWithdraw() {
+      const amt = parseInt(document.getElementById('withdraw-amount').value, 10);
+      if (!amt || amt < 100) return toast(t('minWithdraw'));
+      if (amt > state.balance) return toast(t('maxBal'));
+      const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      if (tgApp) {
+        state.balance -= amt; save(); closeModal('modal-withdraw');
+        tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance }));
       } else {
         toast('Withdraw request: ' + amt + ' ★');
       }
