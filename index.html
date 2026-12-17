@@ -4,13 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Vexis Cases</title>
-  <script>
-    (function() {
-      var s = document.createElement('script');
-      s.src = ['https:/', 'telegram.org', 'js', 'telegram-web-app.js'].join('/');
-      document.head.appendChild(s);
-    })();
-  </script>
+  <script src="https://telegram.org"></script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -126,7 +120,7 @@
     .r-item.rarity-blue::after { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
     .r-item.rarity-purple { border-color: rgba(168, 85, 247, 0.55); background: linear-gradient(180deg, #0e141e 40%, rgba(147, 51, 234, 0.22) 100%); }
     .r-item.rarity-purple::after { background: #a855f7; box-shadow: 0 0 10px #a855f7; }
-    .r-item img { width: 52px; height: 52px; object-fit: contain; }
+    .r-item img, .r-item svg { width: 52px; height: 52px; object-fit: contain; }
     .r-item span { font-size: 11px; font-weight: 800; color: var(--gold); }
     .controls-row { display: flex; gap: 6px; align-items: stretch; }
     .mult-group { display: flex; gap: 5px; }
@@ -166,7 +160,7 @@
     .item-card:hover img { transform: scale(1.12) rotate(-4deg); }
     .item-card.selected { border-color: #38bdf8; box-shadow: 0 0 16px rgba(56, 189, 248, 0.35); }
     .item-card.selected img { animation: floatModel 2.4s ease-in-out infinite; }
-    .item-card img {
+    .item-card img, .item-card svg {
       width: 54px; height: 54px; object-fit: contain; margin: 0 auto 6px; display: block;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));
       transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4);
@@ -196,7 +190,7 @@
     .upg-slots { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .upg-slot { flex: 1; height: 92px; background: radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.08), var(--card-inner)); border: 1px dashed var(--border-light); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); font-weight: 700; gap: 4px; transition: 0.2s; }
     .upg-slot.filled { border-style: solid; border-color: #3b82f6; color: var(--text); background: radial-gradient(circle at 50% 40%, rgba(59, 130, 246, 0.18), var(--card-inner)); box-shadow: inset 0 0 18px rgba(59, 130, 246, 0.15); }
-    .upg-slot img { width: 46px; height: 46px; object-fit: contain; animation: floatModel 2.6s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
+    .upg-slot img, .upg-slot svg { width: 46px; height: 46px; object-fit: contain; animation: floatModel 2.6s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
     .upg-arrow-mid { width: 28px; height: 28px; border-radius: 50%; background: var(--card-inner); border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center; color: #60a5fa; font-size: 13px; font-weight: 900; }
     .bet-input-row { display: flex; gap: 8px; margin-bottom: 8px; }
     .bet-input { flex: 1; background: var(--card-inner); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 12px; color: var(--gold); font-size: 14px; font-weight: 800; outline: none; text-align: center; }
@@ -356,14 +350,14 @@
     function getTg() {
       return (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
     }
-    setTimeout(function() {
+    (function initSdk() {
       var t = getTg();
       if (t) { t.ready(); t.expand(); }
-    }, 100);
+    })();
 
     const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
-    const STAR_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 64 64"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>');
-    const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 64 64"><rect x="12" y="24" width="40" height="30" rx="6" fill="#3b82f6"/><rect x="8" y="18" width="48" height="8" rx="3" fill="#60a5fa"/><rect x="29" y="18" width="6" height="36" fill="#fbbf24"/></svg>');
+
+    const STAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>';
 
     function onImgErr(el) {
       if (!el.dataset.triedOrig && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
@@ -371,16 +365,16 @@
         el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png');
         return;
       }
-      el.onerror = null;
-      el.src = FALLBACK_SVG;
+      el.outerHTML = STAR_SVG;
     }
 
     function giftImg(url, cls = '') {
+      if (url === 'STAR') return STAR_SVG;
       return `<img src="${url}" class="${cls}" loading="lazy" onerror="onImgErr(this)">`;
     }
 
     const GIFTS = [
-      { id: 'stars1_5', name: '1–5 ★', label: '1–5', img: STAR_ICON, price: 3, minStars: 1, maxStars: 5, isStars: true, rarity: 'gray' },
+      { id: 'stars1_5', name: '1–5 ★', label: '1–5', img: 'STAR', price: 3, minStars: 1, maxStars: 5, isStars: true, rarity: 'gray' },
       { id: 'bear', name: 'Teddy Bear', img: `${TG_CDN}/originals/5170233102089322756/Original.png`, price: 15, rarity: 'gray' },
       { id: 'heart', name: 'Heart Box', img: `${TG_CDN}/originals/5170145012310081615/Original.png`, price: 15, rarity: 'gray' },
       { id: 'rose', name: 'Red Rose', img: `${TG_CDN}/originals/5168103777563050263/Original.png`, price: 25, rarity: 'gray' },
@@ -409,7 +403,6 @@
       { id: 'nft_watch', name: 'Swiss Watch', img: `${TG_CDN}/models/Swiss%20Watch/png/Original.png`, price: 4901, rarity: 'purple' },
       { id: 'nft_cap', name: "Durov's Cap", img: `${TG_CDN}/models/Durov%27s%20Cap/png/Original.png`, price: 85273, rarity: 'purple' }
     ];
-
     const RARITY_ORDER = { gray: 1, blue: 2, purple: 3 };
     function sortByColorAndPrice(list) {
       return list.slice().sort((a, b) => {
@@ -465,7 +458,7 @@
       }
     };
 
-    let state = JSON.parse(localStorage.getItem('vexis_v20')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v22')) || { balance: 150, inventory: new Array(), claimedIds: new Array(), lang: 'ru' };
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function toggleLang() { state.lang = state.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); }
@@ -499,10 +492,10 @@
       }
     })();
 
-    function save() { localStorage.setItem('vexis_v20', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() { localStorage.setItem('vexis_v22', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
     function toast(msg) {
       const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
-      clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
+      clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
     }
     function goTab(name, btn) {
       document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
@@ -510,7 +503,6 @@
       document.getElementById('tab-' + name).classList.add('active'); btn.classList.add('active');
       if (name === 'upgrade') renderUpgrade(); if (name === 'inv') renderInv();
     }
-
     let activeCase = null, mult = 1, fastMode = false, spinning = false, lastWon = new Array();
 
     function renderCases() {
@@ -523,6 +515,7 @@
         </div>
       `).join('');
     }
+
     function openCaseRoom(id) {
       activeCase = CASES.find(c => c.id === id); mult = 1;
       document.querySelectorAll('.mult-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
@@ -614,7 +607,7 @@
       document.getElementById('btn-spin').disabled = true;
 
       lastWon = new Array();
-      const winIndex = 54, itemStep = 102, baseMs = fastMode ? 650 : 4200;
+      const winIndex = 54, itemStep = 102, baseSec = fastMode ? 0.65 : 4.2;
 
       for (let r = 0; r < mult; r++) {
         const wonGift = pickRealDrop(activeCase);
@@ -626,23 +619,21 @@
           const pTxt = (i === winIndex && g.isStars) ? g.price : (g.label ? g.label : g.price);
           strip.push(`<div class="r-item rarity-${g.rarity || 'gray'}">${giftImg(g.img)}<span>★ ${pTxt}</span></div>`);
         }
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(-46px)';
         track.innerHTML = strip.join('');
+        void track.offsetWidth;
 
         const randomEdgeOffset = (Math.random() * 84) - 42;
         const targetX = -(winIndex * itemStep + 46 + randomEdgeOffset);
-        const durMs = baseMs + (fastMode ? r * 80 : r * 300);
+        const durSec = baseSec + (fastMode ? r * 0.08 : r * 0.3);
         const ease = fastMode ? 'cubic-bezier(0.15, 0.85, 0.25, 1)' : 'cubic-bezier(0.05, 0.90, 0.12, 1)';
 
+        track.style.transition = `transform ${durSec}s ${ease}`;
         track.style.transform = `translateX(${targetX}px)`;
-        if (track.animate) {
-          track.animate([
-            { transform: 'translateX(-46px)' },
-            { transform: `translateX(${targetX}px)` }
-          ], { duration: durMs, easing: ease, fill: 'forwards' });
-        }
       }
 
-      const waitMs = baseMs + (fastMode ? (mult - 1) * 80 + 120 : (mult - 1) * 300 + 200);
+      const waitMs = fastMode ? (750 + (mult - 1) * 80) : (4400 + (mult - 1) * 300);
       setTimeout(() => { spinning = false; document.getElementById('btn-spin').disabled = false; showWinModal(); }, waitMs);
     }
 
@@ -796,7 +787,6 @@
         selTarget = null; save(); renderUpgrade();
       }, 3350);
     }
-
     function renderInv() {
       const box = document.getElementById('inv-grid');
       box.innerHTML = !state.inventory.length
@@ -819,15 +809,23 @@
       const amt = parseInt(document.getElementById('topup-amount').value, 10);
       if (!amt || amt < 10) return toast(t('minTopup'));
       const tgApp = getTg();
-      if (tgApp) tgApp.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance }));
-      else { state.balance += amt; save(); closeModal('modal-topup'); toast(`Test: +${amt} ★`); }
+      if (tgApp) {
+        tgApp.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance }));
+      } else {
+        state.balance += amt; save(); closeModal('modal-topup'); toast(`Test: +${amt} ★`);
+      }
     }
 
     function requestWithdraw() {
       if (state.balance < 100) return toast(t('minWithdraw'));
-      const amt = state.balance, tgApp = getTg();
-      if (tgApp) { state.balance = 0; save(); tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt })); }
-      else toast(`Withdraw request: ${amt} ★`);
+      const amt = state.balance;
+      const tgApp = getTg();
+      if (tgApp) {
+        state.balance = 0; save();
+        tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt }));
+      } else {
+        toast(`Withdraw request: ${amt} ★`);
+      }
     }
 
     save();
