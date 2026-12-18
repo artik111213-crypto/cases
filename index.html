@@ -93,7 +93,7 @@
     .wheel-svg {position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg);}
     .wheel-progress {transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);}
     .wheel-inner {position: relative; width: 148px; height: 148px; border-radius: 50%; background: radial-gradient(circle at 50% 25%,  #1e2d4a 0%, #090e18 100%); border: 2px solid rgba(96, 165, 250, 0.28); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
-    .wheel-spinner {position: absolute; inset: -9px; pointer-events: none; z-index: 5; transition: transform 3.3s cubic-bezier(0.1, 0.88, 0.18, 1);}
+    .wheel-spinner {position: absolute; inset: -9px; pointer-events: none; z-index: 5; transition: transform 1.05s cubic-bezier(0.1, 0.88, 0.18, 1);}
     .wheel-arrow {width: 0; height: 0; margin: 0 auto; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 19px solid  #fbbf24; filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.95)); }
     .chance-big {font-size: 30px; font-weight: 900; line-height: 1.05; background: linear-gradient(180deg,  #ffffff 0%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .chance-lbl {font-size: 9px; font-weight: 800; color: var(--muted); letter-spacing: 1px; margin: 3px 0;}
@@ -324,17 +324,16 @@
       <div class="btn-row" id="win-actions"> </div>
     </div>
   </div>
-  <script>
-window.onerror = function(msg, src, line, col) { var g = document.getElementById('cases-grid'); if (g) g.innerHTML='<div style="color:#f87171;padding:12px;font-size:12px;grid-column:1/-1;">' + msg + ' (?????? ' + line + ':' + col + ')</div>'; };
-
-    const tg = window.Telegram & & window.Telegram.WebApp ? window.Telegram.WebApp: null;
+  <script id="err-trap">window.addEventListener("error",function(e){var g=document.getElementById("cases-grid");if(g)g.innerHTML="<div style=color:#f87171;padding:12px;font-size:12px;grid-column:1/-1>"+e.message+" @ "+e.lineno+":"+e.colno+"</div>";});</script>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: null;
     if (tg) {tg.ready(); tg.expand();}
     const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
     const STAR_SVG='<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a" /><stop offset="50%" stop-color="#fbbf24" /><stop offset="100%" stop-color="#d97706" /></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round" /></svg>';
     const FALLBACK_SVG_URI='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 64 64"><rect x="10" y="24" width="44" height="32" rx="6" fill="#2563eb" /><rect x="6" y="16" width="52" height="12" rx="4" fill="#3b82f6" /><rect x="28" y="16" width="8" height="40" fill="#fbbf24" /></svg>');
     function onImgErr(el) {
-      const step= parseInt(el.dataset.errStep | | '0', 10);
-      if (step === 0 & & el.src.includes('/models/') & & !el.src.endsWith('/Original.png')) {
+      const step= parseInt(el.dataset.errStep || '0', 10);
+      if (step === 0 && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
         el.dataset.errStep='1';
         el.src = el.src.replace(/\/png\/[^/]+\.png$/, '/png/Original.png');
         return;
@@ -519,7 +518,7 @@ window.onerror = function(msg, src, line, col) { var g = document.getElementById
         state.balance += add;
         state.claimedIds.push(addId);
         save();
-        setTimeout(function() { toast(t('addedStars').replace('{n}', add)); }, 300);
+        setTimeout(function() { toast(t('addedStars').replace('{n}', add)); }, 0);
         window.history.replaceState({}, document.title, window.location.pathname);
       }
     })();
@@ -685,7 +684,7 @@ window.onerror = function(msg, src, line, col) { var g = document.getElementById
       document.getElementById('btn-spin').disabled = true;
       try {
         lastWon = [];
-        const winIndex = 54, itemStep = 102, baseSec = fastMode ? 0.65 : 4.2, top4 = getTop4Expensive(activeCase);
+        const winIndex = 54, itemStep = 102, baseSec = fastMode ? 0.25 : 1.6, top4 = getTop4Expensive(activeCase);
         for (let r = 0; r <mult; r++) {
           const wonGift = pickRealDrop(activeCase);
           lastWon.push(wonGift);
@@ -707,7 +706,7 @@ window.onerror = function(msg, src, line, col) { var g = document.getElementById
             setTimeout(function() {
               tr.style.transition='transform ' + d + 's ' + e;
               tr.style.transform='translateX(' + tx + 'px)';
-            }, 30);
+            }, 0);
           })(track, durSec, ease, targetX);
         }
         setTimeout(function() {
@@ -721,7 +720,7 @@ window.onerror = function(msg, src, line, col) { var g = document.getElementById
           spinning = false;
           document.getElementById('btn-spin').disabled = false;
           showWinModal();
-        }, fastMode ? (780 + (mult - 1) * 80) : (4450 + (mult - 1) * 300));
+        }, fastMode ? 280 : (1680 + (mult - 1) * 120));
       } catch (err) {
         spinning = false;
         document.getElementById('btn-spin').disabled = false;
@@ -870,14 +869,14 @@ window.onerror = function(msg, src, line, col) { var g = document.getElementById
           if (isMultMode) { const winStars = bet * multCopy; state.balance += winStars; toast(t('upgWin') + ' ' + winStars + ' ★'); }
           else { state.inventory.push(wonItem); toast(t('upgWin') + ' ' + giftName(wonItem)); }
         } else { arena.classList.add('lose-flash'); toast(t('upgLose')); }
-        setTimeout(function() { arena.classList.remove('win-flash', 'lose-flash'); }, 1200);
+        setTimeout(function() { arena.classList.remove('win-flash', 'lose-flash'); }, 400);
         if (upgMode ==='bal') {
           selBalBet = state.balance>= savedBalBet ? savedBalBet : Math.max(0, state.balance);
           const inp = document.getElementById('custom-bal-bet'); if (inp) inp.value = selBalBet || '';
           if (selTarget && selTarget.price <= selBalBet) selTarget = null;
         } else { selTarget = null; }
         save(); renderUpgrade();
-      }, 3350);
+      }, 1100);
     }
     const PVP_COLORS = ['#2563eb', '#7c3aed', '#0d9488', '#d97706', '#db2777', '#4f46e5', '#059669', '#dc2626'];
     const PVP_BOTS = [
@@ -956,7 +955,7 @@ window.onerror = function(msg, src, line, col) { var g = document.getElementById
           else if (winner) toast('Победил ' + winner.name + ' · банк ' + bank + ' ★');
           pvpHistory.unshift({ round: pvpRound, tag: winner ? winner.tag : '?', name: winner ? winner.name : '—', color: winner ? winner.color : '#334155', bank: bank });
           pvpHistory = pvpHistory.slice(0, 12); localStorage.setItem('vexis_pvp_hist_v1', JSON.stringify(pvpHistory));
-          pvpRound += 1; pvpRenderUI(); pvpDraw(); setTimeout(pvpSeedRound, 3200);
+          pvpRound += 1; pvpRenderUI(); pvpDraw(); setTimeout(pvpSeedRound, 800);
         })(performance.now());
       })(performance.now());
     }
@@ -1043,9 +1042,9 @@ window.onerror = function(msg, src, line, col) { var g = document.getElementById
         } catch (e) {}
       }
       if (tgApp && typeof tgApp.openTelegramLink ==='function') {
-        setTimeout(function() {
+        (function() {
           tgApp.openTelegramLink('https://t.me/vexiscasesbot?start=topup_' + amt);
-        }, 300);
+        })();
       } else {
         toast(state.lang ==='en' ? 'Open via @vexiscasesbot!' : 'Открой через @vexiscasesbot!');
       }
@@ -1076,9 +1075,9 @@ window.onerror = function(msg, src, line, col) { var g = document.getElementById
         } catch (e) {}
       }
       if (tgApp && typeof tgApp.openTelegramLink ==='function') {
-        setTimeout(function() {
+        (function() {
           tgApp.openTelegramLink('https://t.me/vexiscasesbot?start=withdraw_' + amt);
-        }, 400);
+        })();
       }
     }
 
