@@ -906,7 +906,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
     };
     let pvpHistory = JSON.parse(localStorage.getItem('vexis_pvp_hist_v4') || '[]');
     if (!Array.isArray(pvpHistory)) pvpHistory = [];
-    let pvpPhase = 'betting', pvpTimeLeft = 30;
+    let pvpPhase='betting', pvpTimeLeft = 30;
     let pvpPlayers = [], pvpArrowAngle = -Math.PI / 2, pvpBall = { x: 240, y: 180 }, pvpTrail = [];
     let pvpWinnerIdx = -1, pvpPollTimer = null, pvpCellsCache = { key: '', cells: [] };
     function pvpMakeTag(nick) {
@@ -926,7 +926,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         window.location.hash ? window.location.hash.slice(1) : '',
         window.location.search ? window.location.search.slice(1) : ''
       ];
-      for (let i = 0; i < sources.length; i++) {
+      for (let i = 0; i <sources.length; i++) {
         if (!sources[i]) continue;
         try {
           const params = new URLSearchParams(sources[i]);
@@ -951,19 +951,21 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         localStorage.removeItem('vexis_guest_uid');
         return { id: 'tg_' + u.id, tag: pvpMakeTag(nick), name: nick };
       }
-      let guestId = localStorage.getItem('vexis_guest_uid');
-      if (!guestId || /^u_/.test(guestId)) {
-        guestId = 'player_' + Math.floor(1000 + Math.random() * 8999);
-        localStorage.setItem('vexis_guest_uid', guestId);
+      let guestId = sessionStorage.getItem('vexis_tab_uid');
+      if (!guestId) {
+        const num = String(Math.floor(10 + Math.random() * 89));
+        guestId='p_' + num + '_' + Math.random().toString(36).slice(2, 6);
+        sessionStorage.setItem('vexis_tab_uid', guestId);
       }
-      return { id: guestId, tag: 'ВЫ', name: 'Вы' };
+      const code = guestId.split('_')[1] || '01';
+      return { id: guestId, tag: 'P' + code[0], name: 'Игрок #' + code };
     }
     function pvpNormalizePlayers(list) {
       const me = pvpCurrentUser(), map = new Map();
       (Array.isArray(list) ? list : []).forEach(function(item) {
         if (!item || !item.id || !(item.amount > 0)) return;
         const idStr = String(item.id), isMe = idStr === me.id;
-        const rawName = isMe ? me.name : String(item.name || PVP_TXT.playerFallback).replace(/^@+/, '');
+        const rawName = String(item.name || (isMe ? me.name : PVP_TXT.playerFallback)).replace(/^@+/, '');
         const cleanName = /^u_[a-z0-9]{4,}$/i.test(rawName) ? me.name : rawName;
         const prev = map.get(idStr);
         if (prev) prev.amount += Number(item.amount);
@@ -979,7 +981,10 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       return Array.from(map.values());
     }
     function pvpSaveLocalState() {
-      const payload = { players: pvpPlayers, history: pvpHistory, roundEndsAt: pvpPlayers.length ? (Date.now() + pvpTimeLeft * 1000) : 0 };
+      const playersMap = {};
+      pvpPlayers.forEach(function(pl) { playersMap[pl.id] = pl; });
+      const endsAt = pvpPlayers.length ? (Date.now() + pvpTimeLeft * 1000) : 0;
+      const payload = { players: pvpPlayers, playersMap: playersMap, history: pvpHistory, roundEndsAt: endsAt };
       localStorage.setItem('vexis_pvp_live_v4', JSON.stringify(payload));
       if (PVP_SYNC_URL) {
         fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json', {
@@ -994,13 +999,14 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function(r) { return r.json(); })
           .then(function(data) {
-            if (!data) return;
+            if (!data || typeof data !== 'object') return;
             if (Array.isArray(data.history)) {
               pvpHistory = data.history.slice(0, 12);
               localStorage.setItem('vexis_pvp_hist_v4', JSON.stringify(pvpHistory));
             }
-            if (pvpPhase === 'betting' && Array.isArray(data.players)) {
-              pvpPlayers = pvpNormalizePlayers(data.players);
+            const incomingPlayers = data.playersMap ? Object.values(data.playersMap) : (Array.isArray(data.players) ? data.players : []);
+            if (pvpPhase === 'betting') {
+              pvpPlayers = pvpNormalizePlayers(incomingPlayers);
               if (typeof data.roundEndsAt === 'number' && data.roundEndsAt > 0) {
                 pvpTimeLeft = Math.max(0, Math.ceil((data.roundEndsAt - Date.now()) / 1000));
               }
@@ -1019,7 +1025,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       }
     }
     function pvpSeedRound(keepBall) {
-      pvpPhase = 'betting'; pvpTimeLeft = 30; pvpWinnerIdx = -1; pvpPlayers = [];
+      pvpPhase='betting'; pvpTimeLeft = 30; pvpWinnerIdx = -1; pvpPlayers = [];
       if (!keepBall) pvpBall = { x: 240, y: 180 };
       pvpTrail = []; pvpCellsCache = { key: '', cells: [] };
       pvpSaveLocalState(); pvpRenderUI(); pvpDraw();
@@ -1035,15 +1041,49 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const amt = parseInt((document.getElementById('pvp-bet-input') || {}).value || '0', 10);
       if (!amt || amt <= 0) return toast(PVP_TXT.enterAmt);
       if (state.balance < amt) return toast(t('noStars'));
-      state.balance -= amt; save();
-      const me = pvpCurrentUser(), existing = pvpPlayers.find(function(x) { return x.id === me.id; });
-      if (existing) { existing.amount += amt; existing.name = me.name; existing.tag = me.tag; existing.isMe = true; }
-      else pvpPlayers.push({ id: me.id, tag: me.tag, name: me.name, amount: amt, color: PVP_COLORS[pvpPlayers.length % PVP_COLORS.length], isMe: true });
-      pvpSaveLocalState(); toast(PVP_TXT.accepted + amt + PVP_TXT.acceptedEnd); pvpRenderUI(); pvpDraw();
+      state.balance -= amt;
+      save();
+      const me = pvpCurrentUser();
+      let myEntry = pvpPlayers.find(function(x) { return x.id === me.id; });
+      if (myEntry) {
+        myEntry.amount += amt;
+        myEntry.name = me.name;
+        myEntry.tag = me.tag;
+        myEntry.isMe = true;
+      } else {
+        myEntry = {
+          id: me.id,
+          tag: me.tag,
+          name: me.name,
+          amount: amt,
+          color: PVP_COLORS[pvpPlayers.length % PVP_COLORS.length],
+          isMe: true
+        };
+        pvpPlayers.push(myEntry);
+      }
+      if (PVP_SYNC_URL) {
+        const base = PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state';
+        fetch(base + '/playersMap/' + encodeURIComponent(me.id) + '.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(myEntry)
+        }).catch(function() {});
+        if (pvpPlayers.length === 1) {
+          fetch(base + '/roundEndsAt.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Date.now() + 30000)
+          }).catch(function() {});
+        }
+      }
+      pvpSaveLocalState();
+      toast(PVP_TXT.accepted + amt + PVP_TXT.acceptedEnd);
+      pvpRenderUI();
+      pvpDraw();
     }
     function pvpClipHalfPlane(poly, a, b, c) {
       const out = [];
-      for (let i = 0; i < poly.length; i++) {
+      for (let i = 0; i <poly.length; i++) {
         const p1 = poly[i], p2 = poly[(i + 1) % poly.length];
         const v1 = a * p1.x + b * p1.y - c, v2 = a * p2.x + b * p2.y - c;
         if (v1 <= 0) out.push(p1);
@@ -1057,7 +1097,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
     function pvpPolyCentroid(poly) {
       if (!poly || !poly.length) return { x: 240, y: 180, area: 0 };
       let twice = 0, cx = 0, cy = 0;
-      for (let i = 0; i < poly.length; i++) {
+      for (let i = 0; i <poly.length; i++) {
         const p1 = poly[i], p2 = poly[(i + 1) % poly.length];
         const cross = p1.x * p2.y - p2.x * p1.y;
         twice += cross; cx += (p1.x + p2.x) * cross; cy += (p1.y + p2.y) * cross;
@@ -1072,20 +1112,20 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
     }
     function pvpPointInPoly(x, y, poly) {
       let inside = false;
-      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      for (let i = 0, j = poly.length - 1; i <poly.length; j = i++) {
         const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
         if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
       }
       return inside;
     }
     function pvpFindCellAt(x, y, cells) {
-      for (let i = 0; i < cells.length; i++) {
+      for (let i = 0; i <cells.length; i++) {
         if (cells[i].poly.length && pvpPointInPoly(x, y, cells[i].poly)) return i;
       }
       let best = 0, bestDist = Infinity;
-      for (let i = 0; i < cells.length; i++) {
+      for (let i = 0; i <cells.length; i++) {
         const d = Math.hypot(x - cells[i].cx, y - cells[i].cy);
-        if (d < bestDist) { bestDist = d; best = i; }
+        if (d <bestDist) { bestDist = d; best = i; }
       }
       return best;
     }
@@ -1103,16 +1143,16 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       }
       const sites = pvpPlayers.map(function(pl, idx) {
         let h = 2166136261;
-        for (let k = 0; k < pl.id.length; k++) { h ^= pl.id.charCodeAt(k); h = Math.imul(h, 16777619); }
+        for (let k = 0; k <pl.id.length; k++) { h ^= pl.id.charCodeAt(k); h = Math.imul(h, 16777619); }
         const ang = ((h >>> 0) % 628) / 100 + idx * 2.39996;
         const rad = Math.min(W, H) * (0.18 + (((h >>> 8) % 24) / 100));
         return { x: W / 2 + Math.cos(ang) * rad, y: H / 2 + Math.sin(ang) * rad, w: 0 };
       });
       const totalArea = W * H;
       for (let iter = 0; iter < 36; iter++) {
-        for (let i = 0; i < n; i++) {
+        for (let i = 0; i <n; i++) {
           let poly = box.slice();
-          for (let j = 0; j < n; j++) {
+          for (let j = 0; j <n; j++) {
             if (i === j) continue;
             const dx = sites[j].x - sites[i].x, dy = sites[j].y - sites[i].y;
             const rhs = (sites[j].x * sites[j].x + sites[j].y * sites[j].y - sites[j].w) - (sites[i].x * sites[i].x + sites[i].y * sites[i].y - sites[i].w);
@@ -1128,9 +1168,9 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         }
       }
       const cells = [];
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i <n; i++) {
         let poly = box.slice();
-        for (let j = 0; j < n; j++) {
+        for (let j = 0; j <n; j++) {
           if (i === j) continue;
           const dx = sites[j].x - sites[i].x, dy = sites[j].y - sites[i].y;
           const rhs = (sites[j].x * sites[j].x + sites[j].y * sites[j].y - sites[j].w) - (sites[i].x * sites[i].x + sites[i].y * sites[i].y - sites[i].w);
@@ -1150,22 +1190,22 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 16, W * 0.5, H * 0.5, W * 0.75);
       bg.addColorStop(0, '#172a4f'); bg.addColorStop(0.6, '#0b1427'); bg.addColorStop(1, '#050811');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)'; ctx.lineWidth = 1;
-      for (let gx = 32; gx < W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
-      for (let gy = 32; gy < H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+      ctx.strokeStyle='rgba(148, 163, 184, 0.06)'; ctx.lineWidth = 1;
+      for (let gx = 32; gx <W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = 32; gy <H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
       const cells = pvpBuildCells(W, H);
       if (!cells.length) {
-        ctx.strokeStyle = 'rgba(96, 165, 250, 0.26)'; ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
+        ctx.strokeStyle='rgba(96, 165, 250, 0.26)'; ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
         ctx.strokeRect(14, 14, W - 28, H - 28); ctx.setLineDash([]);
-        ctx.fillStyle = '#cbd5e1'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle='#cbd5e1'; ctx.font='800 13px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
         ctx.fillText(PVP_TXT.emptyField, W / 2, H / 2 + 54);
       } else {
-        for (let i = 0; i < cells.length; i++) {
+        for (let i = 0; i <cells.length; i++) {
           const cell = cells[i], pl = pvpPlayers[i];
           if (!cell.poly.length) continue;
           ctx.save();
           ctx.beginPath(); ctx.moveTo(cell.poly[0].x, cell.poly[0].y);
-          for (let k = 1; k < cell.poly.length; k++) ctx.lineTo(cell.poly[k].x, cell.poly[k].y);
+          for (let k = 1; k <cell.poly.length; k++) ctx.lineTo(cell.poly[k].x, cell.poly[k].y);
           ctx.closePath();
           const grad = ctx.createRadialGradient(cell.cx, cell.cy, 6, cell.cx, cell.cy, Math.max(70, Math.sqrt(cell.area) * 0.92));
           grad.addColorStop(0, pl.color); grad.addColorStop(1, '#080e1c');
@@ -1173,37 +1213,37 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
           ctx.lineWidth = (pvpPhase === 'result' && i === pvpWinnerIdx) ? 4 : 2.5;
           ctx.strokeStyle = (pvpPhase === 'result' && i === pvpWinnerIdx) ? '#fbbf24' : 'rgba(147, 197, 253, 0.28)'; ctx.stroke();
           const rBadge = Math.max(14, Math.min(25, Math.sqrt(cell.area) * 0.14));
-          ctx.shadowColor = 'rgba(0, 0, 0, 0.65)'; ctx.shadowBlur = 10;
+          ctx.shadowColor='rgba(0, 0, 0, 0.65)'; ctx.shadowBlur = 10;
           ctx.beginPath(); ctx.arc(cell.cx, cell.cy, rBadge, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(7, 10, 17, 0.88)'; ctx.fill(); ctx.shadowBlur = 0;
+          ctx.fillStyle='rgba(7, 10, 17, 0.88)'; ctx.fill(); ctx.shadowBlur = 0;
           ctx.lineWidth = 2.2; ctx.strokeStyle = pl.isMe ? '#38bdf8' : 'rgba(255, 255, 255, 0.72)'; ctx.stroke();
-          ctx.fillStyle = '#f8fafc'; ctx.font = '900 ' + Math.round(rBadge * 0.76) + 'px sans-serif';
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pl.tag, cell.cx, cell.cy);
+          ctx.fillStyle='#f8fafc'; ctx.font='900 ' + Math.round(rBadge * 0.76) + 'px sans-serif';
+          ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(pl.tag, cell.cx, cell.cy);
           if (cell.area > 3400) {
-            ctx.fillStyle = '#fde68a'; ctx.font = '800 11px sans-serif';
+            ctx.fillStyle='#fde68a'; ctx.font='800 11px sans-serif';
             ctx.fillText(pl.amount + ' ★', cell.cx, cell.cy + rBadge + 14);
           }
           ctx.restore();
         }
       }
       if (pvpPhase === 'arrow' || pvpPhase === 'ball') {
-        for (let t = 0; t < pvpTrail.length; t++) {
+        for (let t = 0; t <pvpTrail.length; t++) {
           const pt = pvpTrail[t], alpha = (t + 1) / pvpTrail.length;
           ctx.beginPath(); ctx.arc(pt.x, pt.y, 3 + alpha * 7.5, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(251, 191, 36, ' + (alpha * 0.44).toFixed(3) + ')'; ctx.fill();
+          ctx.fillStyle='rgba(251, 191, 36, ' + (alpha * 0.44).toFixed(3) + ')'; ctx.fill();
         }
         if (pvpPhase === 'arrow') {
           ctx.save(); ctx.translate(pvpBall.x, pvpBall.y); ctx.rotate(pvpArrowAngle);
-          ctx.shadowColor = 'rgba(56, 189, 248, 0.9)'; ctx.shadowBlur = 12;
+          ctx.shadowColor='rgba(56, 189, 248, 0.9)'; ctx.shadowBlur = 12;
           ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(44, -4); ctx.lineTo(44, -10);
           ctx.lineTo(64, 0); ctx.lineTo(44, 10); ctx.lineTo(44, 4); ctx.lineTo(0, 4); ctx.closePath();
-          ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+          ctx.fillStyle='#ffffff'; ctx.fill(); ctx.restore();
         }
-        ctx.save(); ctx.shadowColor = 'rgba(251, 191, 36, 0.98)'; ctx.shadowBlur = 16;
+        ctx.save(); ctx.shadowColor='rgba(251, 191, 36, 0.98)'; ctx.shadowBlur = 16;
         const ballGrad = ctx.createRadialGradient(pvpBall.x - 3, pvpBall.y - 3, 2, pvpBall.x, pvpBall.y, 12);
         ballGrad.addColorStop(0, '#fef9c3'); ballGrad.addColorStop(0.55, '#fbbf24'); ballGrad.addColorStop(1, '#d97706');
         ctx.beginPath(); ctx.arc(pvpBall.x, pvpBall.y, 11.5, 0, Math.PI * 2);
-        ctx.fillStyle = ballGrad; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore();
+        ctx.fillStyle = ballGrad; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle='#ffffff'; ctx.stroke(); ctx.restore();
       }
     }
     function pvpReflect(val, maxV) {
@@ -1215,7 +1255,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
     function pvpStartSpin() {
       const total = pvpTotalBank();
       if (!pvpPlayers.length || total <= 0) { pvpTimeLeft = 30; pvpRenderUI(); pvpDraw(); return; }
-      pvpPhase = 'arrow';
+      pvpPhase='arrow';
       const launchAngle = Math.random() * Math.PI * 2;
       const launchDist = 1950 + Math.random() * 1350;
       pvpBall = { x: 240, y: 180 }; const startX = 240, startY = 180, startAngle = pvpArrowAngle, finalAngle = launchAngle + Math.PI * 2 * 4;
@@ -1226,7 +1266,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         pvpArrowAngle = startAngle + (finalAngle - startAngle) * (1 - Math.pow(1 - k, 3));
         pvpDraw();
         if (k < 1) return requestAnimationFrame(stepArrow);
-        pvpPhase = 'ball'; pvpRenderUI();
+        pvpPhase='ball'; pvpRenderUI();
         const tb = performance.now(), ballDuration = 7200, pad = 16;
         const dx = Math.cos(launchAngle) * launchDist, dy = Math.sin(launchAngle) * launchDist;
         (function stepBall(nb) {
@@ -1239,9 +1279,9 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
           if (kb < 1) return requestAnimationFrame(stepBall);
           const cells = pvpBuildCells(480, 360);
           pvpWinnerIdx = pvpFindCellAt(pvpBall.x, pvpBall.y, cells);
-          pvpPhase = 'result';
+          pvpPhase='result';
           const winner = pvpPlayers[pvpWinnerIdx], bank = pvpTotalBank();
-          const sharePct = ((winner.amount / bank) * 100).toFixed(1);
+          const sharePct = (winner && bank > 0) ? ((winner.amount / bank) * 100).toFixed(1) : '0.0';
           if (winner && winner.isMe) { state.balance += bank; save(); toast(PVP_TXT.youWon + bank + ' ★ (' + sharePct + '%)!'); }
           else if (winner) toast(PVP_TXT.wonOther + winner.name + ' · +' + bank + ' ★');
           pvpHistory.unshift({ tag: winner ? winner.tag : 'TG', name: winner ? winner.name : '-', color: winner ? winner.color : '#334155', bank: bank, share: sharePct });
@@ -1255,7 +1295,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const sEl = document.getElementById('pvp-status');
       const betBtn = document.getElementById('pvp-bet-btn');
       const bank = pvpTotalBank();
-      if (bEl) bEl.innerText = 'Банк: ' + bank + ' ★';
+      if (bEl) bEl.innerText='Банк: ' + bank + ' ★';
       if (sEl) {
         if (!pvpPlayers.length) sEl.innerText = PVP_TXT.wait;
         else if (pvpPhase === 'betting') sEl.innerText = PVP_TXT.betsTimer + pvpTimeLeft + PVP_TXT.sec;
