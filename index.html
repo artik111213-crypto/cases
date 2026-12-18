@@ -138,7 +138,7 @@
     .btn-sec {flex: 1; background: var(--card-inner); border: 1px solid var(--border-light); color: var(--text); border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 800; cursor: pointer;}
     .toast {position: fixed; top: 68px; left: 50% ; transform: translateX(-50%); background:  #1e293b; border: 1px solid #3b82f6; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 12px; font-weight: 800; z-index: 100; display: none; max-width: 92vw; text-align: center; }
   </style>
-< / head>
+</head>
 <body>
   <header>
     <div class="brand"> VEXIS CASES </div>
@@ -147,16 +147,16 @@
       <div class="balance-pill">
         <span> ★ <span id="bal-val"> 0 </span> </span>
         <button class="btn-topup" onclick="openModal('modal-topup')"> + </button>
-      < / div>
-    < / div>
-  < / header>
+      </div>
+    </div>
+  </header>
   <div id="toast" class="toast"> </div>
   <div class="container">
     <div id="tab-cases" class="tab active">
       <div id="cases-home">
         <div class="section-head" id="lbl-cases-head"> 🎁 Подарки и кейсы </div>
         <div class="cases-grid" id="cases-grid"> </div>
-      < / div>
+      </div>
       <div id="case-room" style="display:none;">
         <button class="btn-back" id="btn-back-room" onclick="closeCaseRoom()"> ← Назад </button>
         <div class="section-head" id="room-title"> Кейс </div>
@@ -166,22 +166,22 @@
             <button class="mult-btn active" onclick="setMult(1, this)"> ×1 </button>
             <button class="mult-btn" onclick="setMult(2, this)"> ×2 </button>
             <button class="mult-btn" onclick="setMult(3, this)"> ×3 </button>
-          < / div>
+          </div>
           <button class="fast-btn" id="btn-fast" onclick="toggleFast()"> ⚡ Фаст </button>
           <button class="fast-btn" id="btn-demo" onclick="toggleDemo()"> 🎮 Демо </button>
           <button class="btn-primary" id="btn-spin" onclick="startSpin()"> Открыть за ★ 15 </button>
-        < / div>
+        </div>
         <div class="sub-label" id="lbl-can-drop"> ЧТО МОЖЕТ ВЫПАСТЬ </div>
         <div class="items-grid" id="room-drops"> </div>
-      < / div>
-    < / div>
+      </div>
+    </div>
     <div id="tab-upgrade" class="tab">
       <div class="section-head" id="lbl-upg-head"> ⚡ Апгрейд подарков </div>
       <div class="upg-box" id="upg-arena-box">
         <div class="upg-tabs">
           <button class="upg-tab active" id="utab-inv" onclick="setUpgMode('inv')"> 🎒 Из инвентаря </button>
           <button class="upg-tab" id="utab-bal" onclick="setUpgMode('bal')"> ★ Звёздами с баланса </button>
-        < / div>
+        </div>
         <div class="wheel-stage">
           <div class="wheel-aura"> </div>
           <svg class="wheel-svg" viewBox="0 0 200 200">
@@ -191,7 +191,7 @@
                 <stop offset="50%" stop-color="#3b82f6" />
                 <stop offset="100%" stop-color="#a855f7" />
               </linearGradient>
-            < / defs>
+            </defs>
             <circle cx="100" cy="100" r="92" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="3 6" />
             <circle cx="100" cy="100" r="82" fill="none" stroke="#162032" stroke-width="14" />
             <circle cx="100" cy="100" r="82" fill="none" stroke="#334155" stroke-width="14" stroke-dasharray="2 10.88" opacity="0.65" />
@@ -201,19 +201,19 @@
             <div class="chance-big" id="upg-chance"> 0.0 % </div>
             <div class="chance-lbl" id="lbl-chance-tag"> ШАНС </div>
             <div class="chance-mult" id="upg-mult"> ×0.00 </div>
-          < / div>
+          </div>
           <div class="wheel-spinner" id="wheel-spinner"> <div class="wheel-arrow"> </div> </div>
-        < / div>
+        </div>
         <div class="upg-slots">
           <div class="upg-slot" id="slot-left"> 1. Подарок </div>
           <div class="upg-arrow-mid"> ➔ </div>
           <div class="upg-slot" id="slot-right"> 2. Цель </div>
-        < / div>
+        </div>
         <div class="quick-bets">
           <button class="q-btn x-btn" id="xbtn-2" onclick="toggleUpgMult(2)"> ×2 (50 % ) </button>
           <button class="q-btn x-btn" id="xbtn-4" onclick="toggleUpgMult(4)"> ×4 (25 % ) </button>
           <button class="q-btn x-btn" id="xbtn-8" onclick="toggleUpgMult(8)"> ×8 (12.5 % ) </button>
-        < / div>
+        </div>
         <div id="bal-quick-wrap" style="display:none;">
           <div class="bet-input-row"> <input type="number" id="custom-bal-bet" class="bet-input" min="1" placeholder="Введи свою ставку в ★" oninput="onCustomBetInput(this.value)" /> </div>
           <div class="quick-bets">
@@ -222,24 +222,24 @@
             <button class="q-btn" onclick="setBalBet(50)"> 50 ★ </button>
             <button class="q-btn" onclick="setBalBet(100)"> 100 ★ </button>
             <button class="q-btn" onclick="setBalBet('max')"> MAX </button>
-          < / div>
-        < / div>
+          </div>
+        </div>
         <button class="btn-primary" id="btn-upgrade" style="width:100%;" disabled onclick="spinUpgrade()"> Выбери ставку </button>
-      < / div>
+      </div>
       <div id="upg-inv-block">
         <div class="sub-label" id="lbl-step1-inv"> 1. Выбери подарок из инвентаря: </div>
         <div id="upg-inv-list"> </div>
-      < / div>
+      </div>
       <div class="sub-label" id="lbl-step2-targets"> 2. Или выбери конкретный подарок-цель: </div>
       <div id="upg-targets-list"> </div>
-    < / div>
+    </div>
     <div id="tab-arena" class="tab">
       <div class="section-head"> 🎯 Арена </div>
       <div class="pvp-card">
         <div class="pvp-top">
           <div> Банк <span id="pvp-round" style="color:var(--muted);">  # 1001</span> · <span id="pvp-bank" style="color:var(--gold);">0 ★</span></div>
           <div class="pvp-status" id="pvp-status"> Ставки: 30с </div>
-        < / div>
+        </div>
         <div class="pvp-stage"> <canvas id="pvp-canvas" class="pvp-canvas" width="480" height="360"> </canvas> </div>
         <div class="pvp-players" id="pvp-players"> </div>
         <div class="bet-input-row">
@@ -247,54 +247,54 @@
           <button class="q-btn" style="flex:0 0 46px;" onclick="pvpScaleBet(0.5)"> 1/2 </button>
           <button class="q-btn" style="flex:0 0 46px;" onclick="pvpScaleBet(2)"> 2× </button>
           <button class="q-btn" style="flex:0 0 54px;" onclick="pvpScaleBet('max')"> MAX </button>
-        < / div>
+        </div>
         <div class="quick-bets">
           <button class="q-btn" onclick="pvpSetBet(10)"> 10 ★ </button>
           <button class="q-btn" onclick="pvpSetBet(50)"> 50 ★ </button>
           <button class="q-btn" onclick="pvpSetBet(100)"> 100 ★ </button>
           <button class="q-btn" onclick="pvpSetBet(500)"> 500 ★ </button>
-        < / div>
+        </div>
         <div class="btn-row" style="margin-top:0;">
           <button class="btn-sec" id="pvp-allin-btn" onclick="pvpPlaceBet(true)"> Ва-банк </button>
           <button class="btn-primary" id="pvp-bet-btn" onclick="pvpPlaceBet(false)"> Поставить ★ </button>
-        < / div>
-      < / div>
+        </div>
+      </div>
       <div class="sub-label"> ПОСЛЕДНИЕ БАНКИ </div>
       <div id="pvp-history"> </div>
-    < / div>
+    </div>
     <div id="tab-inv" class="tab">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <div class="section-head" style="margin:0;" id="lbl-inv-head"> 🎒 Мои подарки </div>
         <button class="btn-back" style="margin:0;" id="btn-sell-all" onclick="sellAll()"> Продать всё </button>
-      < / div>
+      </div>
       <div class="upg-box" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
         <div>
           <div style="font-size:13px; font-weight:800;" id="lbl-withdraw-title"> 💸 Вывод звёзд (от 100 ★) </div>
           <div style="font-size:11px; color:var(--muted); margin-top:2px;" id="lbl-withdraw-desc"> Укажи сумму вывода — заявка уйдёт админу в Telegram. </div>
-        < / div>
+        </div>
         <button class="btn-primary" style="flex:0 0 auto; padding:10px 14px; font-size:12px;" id="btn-withdraw" onclick="openWithdrawModal()"> Вывести </button>
-      < / div>
+      </div>
       <div id="inv-grid"> </div>
-    < / div>
-  < / div>
+    </div>
+  </div>
   <nav>
     <button class="nav-btn active" onclick="goTab('cases', this)">
       <svg viewBox="0 0 24 24" fill="currentColor"> <path d="M20 7h-2.18A3 3 0 0 0 15 3c-1.3 0-2.4.84-2.82 2h-.36A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 1-1zm-6 0a1 1 0 0 1 1 1v1H8a1 1 0 1 1 0-2h1zm-5 4h7v2H4V9zm2 4h5v6H6v-6zm12 6h-5v-6h5v6zm2-8h-7V9h7v2z" /> </svg>
       <span id="nav-lbl-cases"> Кейсы </span>
-    < / button>
+    </button>
     <button class="nav-btn" onclick="goTab('upgrade', this)">
       <svg viewBox="0 0 24 24" fill="currentColor"> <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" /> </svg>
       <span id="nav-lbl-upg"> Апгрейд </span>
-    < / button>
+    </button>
     <button class="nav-btn" onclick="goTab('arena', this)">
       <svg viewBox="0 0 24 24" fill="currentColor"> <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 16a6 6 0 1 1 6-6 6 6 0 0 1-6 6zm0-9a3 3 0 1 0 3 3 3 3 0 0 0-3-3z" /> </svg>
       <span> Арена </span>
-    < / button>
+    </button>
     <button class="nav-btn" onclick="goTab('inv', this)">
       <svg viewBox="0 0 24 24" fill="currentColor"> <path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z" /> </svg>
       <span id="nav-lbl-inv"> Инвентарь </span>
-    < / button>
-  < / nav>
+    </button>
+  </nav>
   <div class="modal-bg" id="modal-topup">
     <div class="modal-card">
       <div style="font-size:17px; font-weight:800;" id="lbl-topup-title"> Пополнение ★ </div>
@@ -303,9 +303,9 @@
       <div class="btn-row">
         <button class="btn-sec" id="btn-topup-close" onclick="closeModal('modal-topup')"> Закрыть </button>
         <button class="btn-primary" id="btn-topup-pay" onclick="sendTopup()"> Оплатить в TG </button>
-      < / div>
-    < / div>
-  < / div>
+      </div>
+    </div>
+  </div>
   <div class="modal-bg" id="modal-withdraw">
     <div class="modal-card">
       <div style="font-size:17px; font-weight:800;" id="lbl-wmodal-title"> 💸 Вывод звёзд </div>
@@ -314,18 +314,18 @@
       <div class="btn-row">
         <button class="btn-sec" id="btn-wmodal-close" onclick="closeModal('modal-withdraw')"> Закрыть </button>
         <button class="btn-primary" id="btn-wmodal-send" onclick="submitWithdraw()"> Отправить заявку </button>
-      < / div>
-    < / div>
-  < / div>
+      </div>
+    </div>
+  </div>
   <div class="modal-bg" id="modal-win">
     <div class="modal-card">
       <div style="font-size:18px; font-weight:900;" id="lbl-win-title"> 🎉 ВЫ ВЫИГРАЛИ! </div>
       <div id="win-preview" style="margin:16px 0; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"> </div>
       <div class="btn-row" id="win-actions"> </div>
-    < / div>
-  < / div>
+    </div>
+  </div>
   <script>
-window.onerror = function(msg, src, line, col) { var g = document.getElementById('cases-grid'); if (g) g.innerHTML = '<div style="color:#f87171;padding:12px;font-size:12px;grid-column:1/-1;">' + msg + ' (?????? ' + line + ':' + col + ')</div>'; };
+window.onerror = function(msg, src, line, col) { var g = document.getElementById('cases-grid'); if (g) g.innerHTML='<div style="color:#f87171;padding:12px;font-size:12px;grid-column:1/-1;">' + msg + ' (?????? ' + line + ':' + col + ')</div>'; };
 
     const tg = window.Telegram & & window.Telegram.WebApp ? window.Telegram.WebApp: null;
     if (tg) {tg.ready(); tg.expand();}
