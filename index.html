@@ -325,6 +325,8 @@
     < / div>
   < / div>
   <script>
+window.onerror = function(msg, src, line, col) { var g = document.getElementById('cases-grid'); if (g) g.innerHTML = '<div style="color:#f87171;padding:12px;font-size:12px;grid-column:1/-1;">' + msg + ' (?????? ' + line + ':' + col + ')</div>'; };
+
     const tg = window.Telegram & & window.Telegram.WebApp ? window.Telegram.WebApp: null;
     if (tg) {tg.ready(); tg.expand();}
     const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
