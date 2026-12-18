@@ -882,7 +882,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       }, 1100);
     }
     const PVP_COLORS = ['#2563eb', '#0d9488', '#7c3aed', '#d97706', '#db2777', '#4f46e5', '#059669', '#dc2626'];
-    const PVP_SYNC_URL = 'https://firebaseio.com';
+    const PVP_SYNC_URL = 'https://' + 'appka-50032-default-rtdb' + '.' + 'firebaseio.com';
     const PVP_TXT = {
       wait: 'Ждём игроков',
       emptyField: 'Поставь первым, чтобы открыть раунд',
@@ -987,11 +987,22 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const payload = { players: pvpPlayers, playersMap: playersMap, history: pvpHistory, roundEndsAt: endsAt };
       localStorage.setItem('vexis_pvp_live_v4', JSON.stringify(payload));
       if (PVP_SYNC_URL) {
-        fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json', {
+        const base = PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state';
+        fetch(base + '/history.json', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(pvpHistory)
         }).catch(function() {});
+        if (!pvpPlayers.length) {
+          fetch(base + '/playersMap.json', { method: 'DELETE' }).catch(function() {});
+          fetch(base + '/roundEndsAt.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: '0'
+          }).catch(function() {});
+        }
+      }
+    }).catch(function() {});
       }
     }
     function pvpPullState() {
@@ -1068,7 +1079,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(myEntry)
         }).catch(function() {});
-        if (pvpPlayers.length === 1) {
+        if (pvpPlayers.length === 1 && pvpTimeLeft >= 29) {
           fetch(base + '/roundEndsAt.json', {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
