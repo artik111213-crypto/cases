@@ -143,6 +143,12 @@
     .pvp-chip { background: linear-gradient(180deg, rgba(15,23,42,0.95), rgba(9,14,24,0.95)); box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
     .pvp-hist-item { background: linear-gradient(90deg, rgba(15,23,42,0.92), rgba(11,16,26,0.95)); border-color: rgba(96,165,250,0.2); }
     .case-card:hover { border-color: rgba(96,165,250,0.6); box-shadow: 0 12px 30px rgba(37,99,235,0.24); }
+  
+    .pvp-card { background: radial-gradient(circle at 50% 0%, rgba(37,99,235,0.22), rgba(11,17,30,0.98) 62%); border: 1px solid rgba(96,165,250,0.34); box-shadow: 0 22px 52px rgba(0,0,0,0.68), inset 0 1px 0 rgba(191,219,254,0.24); }
+    .pvp-stage { border: 1px solid rgba(96,165,250,0.42); border-radius: 20px; box-shadow: inset 0 0 42px rgba(2,6,23,0.92), 0 10px 30px rgba(37,99,235,0.22); }
+    .pvp-chip { background: linear-gradient(135deg, rgba(23,37,68,0.95), rgba(10,16,30,0.96)); border: 1px solid rgba(96,165,250,0.3); box-shadow: 0 6px 16px rgba(0,0,0,0.38); }
+    .pvp-hist-item { background: linear-gradient(135deg, rgba(20,32,58,0.92), rgba(9,14,26,0.96)); border: 1px solid rgba(96,165,250,0.24); box-shadow: 0 6px 18px rgba(0,0,0,0.32); }
+    .pvp-avatar { box-shadow: 0 0 0 2px rgba(255,255,255,0.18), 0 4px 10px rgba(0,0,0,0.45); }
   </style>
 </head>
 <body>
@@ -242,7 +248,7 @@
     <div id="tab-arena" class="tab">
       <div class="section-head"> 🎯 Арена </div>
       <div class="pvp-card">
-        <div class="pvp-top"><div>Банк <span id="pvp-round" style="color:var(--muted);">#1001</span> · <span id="pvp-bank" style="color:var(--gold);">0 ★</span></div><div class="pvp-status" id="pvp-status">Ждём игроков</div></div>
+        <div class="pvp-top"><div><span id="pvp-bank" style="color:var(--gold);font-size:15px;">0 ★</span></div><div class="pvp-status" id="pvp-status">Ждём игроков</div></div>
         <div class="pvp-stage"> <canvas id="pvp-canvas" class="pvp-canvas" width="480" height="360"> </canvas> </div>
         <div class="pvp-players" id="pvp-players"> </div>
         <div class="bet-input-row" style="align-items:stretch;"><input type="number" id="pvp-bet-input" class="bet-input" style="min-width:0;flex:1;" min="1" value="10" placeholder="Ставка в ★" /><button class="q-btn" style="flex:0 0 42px;padding:0;" onclick="pvpScaleBet(0.5)">1/2</button><button class="q-btn" style="flex:0 0 42px;padding:0;" onclick="pvpScaleBet(2)">2×</button><button class="q-btn" style="flex:0 0 48px;padding:0;" onclick="pvpScaleBet('max')">MAX</button></div>
@@ -253,7 +259,6 @@
           <button class="q-btn" onclick="pvpSetBet(500)"> 500 ★ </button>
         </div>
         <div class="btn-row" style="margin-top:0;">
-          <button class="btn-sec" id="pvp-allin-btn" onclick="pvpPlaceBet(true)"> Ва-банк </button>
           <button class="btn-primary" id="pvp-bet-btn" onclick="pvpPlaceBet(false)"> Поставить ★ </button>
         </div>
       </div>
@@ -876,33 +881,32 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         save(); renderUpgrade();
       }, 1100);
     }
-    const PVP_COLORS = ['#1d4ed8', '#0f766e', '#6d28d9', '#b45309', '#be185d', '#4338ca', '#047857', '#b91c1c'];
+    const PVP_COLORS = ['#2563eb', '#0d9488', '#7c3aed', '#d97706', '#db2777', '#4f46e5', '#059669', '#dc2626'];
     const PVP_SYNC_URL = window.PVP_SYNC_URL || '';
     const PVP_TXT = {
       wait: 'Ждём игроков',
-      emptyField: 'Поставь первым, чтобы открыть банк',
+      emptyField: 'Поставь первым, чтобы открыть раунд',
       emptyPlayers: 'Пока никто не поставил',
-      emptyHist: 'Сыгранные банки появятся здесь',
+      emptyHist: 'Сыгранные раунды появятся здесь',
       betsTimer: 'Ставки: ',
       sec: 'с',
       arrowPhase: 'Выбор направления...',
-      ballPhase: 'Идёт бросок...',
+      ballPhase: 'Мяч в движении...',
       donePhase: 'Победитель определён',
       betBtn: 'Поставить ★',
       lockedBtn: 'Идёт бросок...',
-      nextBank: 'Ставки — в следующем банке',
+      nextBank: 'Ставки — в следующем раунде',
       enterAmt: 'Укажи сумму ставки',
       accepted: 'Ставка ',
       acceptedEnd: ' ★ принята!',
-      bankWord: 'банк #',
       chanceWord: 'шанс ',
-      youWon: 'Вы забрали банк: +',
+      youWon: 'Вы выиграли: +',
       wonOther: 'Победил ',
       playerFallback: 'Игрок'
     };
-    let pvpHistory = JSON.parse(localStorage.getItem('vexis_pvp_hist_v3') || '[]');
+    let pvpHistory = JSON.parse(localStorage.getItem('vexis_pvp_hist_v4') || '[]');
     if (!Array.isArray(pvpHistory)) pvpHistory = [];
-    let pvpRound = 1001 + pvpHistory.length, pvpPhase = 'betting', pvpTimeLeft = 30;
+    let pvpPhase = 'betting', pvpTimeLeft = 30;
     let pvpPlayers = [], pvpArrowAngle = -Math.PI / 2, pvpBall = { x: 240, y: 180 }, pvpTrail = [];
     let pvpWinnerIdx = -1, pvpPollTimer = null, pvpCellsCache = { key: '', cells: [] };
     function pvpMakeTag(nick) {
@@ -912,42 +916,71 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       if (chars.length === 1) return (chars[0] + chars[0]).toUpperCase();
       return 'TG';
     }
+    function pvpReadTgUser() {
+      const wa = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      if (wa && wa.initDataUnsafe && wa.initDataUnsafe.user && wa.initDataUnsafe.user.id) {
+        return wa.initDataUnsafe.user;
+      }
+      const sources = [
+        (wa && wa.initData) ? wa.initData : '',
+        window.location.hash ? window.location.hash.slice(1) : '',
+        window.location.search ? window.location.search.slice(1) : ''
+      ];
+      for (let i = 0; i < sources.length; i++) {
+        if (!sources[i]) continue;
+        try {
+          const params = new URLSearchParams(sources[i]);
+          let rawUser = params.get('user');
+          if (!rawUser && params.get('tgWebAppData')) {
+            rawUser = new URLSearchParams(params.get('tgWebAppData')).get('user');
+          }
+          if (rawUser) {
+            const parsed = JSON.parse(rawUser);
+            if (parsed && parsed.id) return parsed;
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
     function pvpCurrentUser() {
-      const u = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || null;
+      const u = pvpReadTgUser();
       if (u && u.id) {
         const nick = (u.username && String(u.username).trim())
           ? String(u.username).trim()
-          : ([u.first_name || '', u.last_name || ''].join(' ').trim() || ('user' + u.id));
+          : ([u.first_name || '', u.last_name || ''].join(' ').trim() || 'Игрок');
+        localStorage.removeItem('vexis_guest_uid');
         return { id: 'tg_' + u.id, tag: pvpMakeTag(nick), name: nick };
       }
       let guestId = localStorage.getItem('vexis_guest_uid');
-      if (!guestId) {
-        guestId = 'tg_' + Math.floor(100000 + Math.random() * 899999);
+      if (!guestId || /^u_/.test(guestId)) {
+        guestId = 'player_' + Math.floor(1000 + Math.random() * 8999);
         localStorage.setItem('vexis_guest_uid', guestId);
       }
-      return { id: guestId, tag: 'TG', name: guestId };
+      return { id: guestId, tag: 'ВЫ', name: 'Вы' };
     }
     function pvpNormalizePlayers(list) {
       const me = pvpCurrentUser(), map = new Map();
       (Array.isArray(list) ? list : []).forEach(function(item) {
         if (!item || !item.id || !(item.amount > 0)) return;
-        const cleanName = String(item.name || PVP_TXT.playerFallback).replace(/^@+/, '');
-        const prev = map.get(String(item.id));
+        const idStr = String(item.id), isMe = idStr === me.id;
+        const rawName = isMe ? me.name : String(item.name || PVP_TXT.playerFallback).replace(/^@+/, '');
+        const cleanName = /^u_[a-z0-9]{4,}$/i.test(rawName) ? me.name : rawName;
+        const prev = map.get(idStr);
         if (prev) prev.amount += Number(item.amount);
-        else map.set(String(item.id), {
-          id: String(item.id),
-          tag: pvpMakeTag(item.tag || cleanName),
+        else map.set(idStr, {
+          id: idStr,
+          tag: pvpMakeTag(cleanName),
           name: cleanName,
           amount: Number(item.amount),
           color: item.color || PVP_COLORS[map.size % PVP_COLORS.length],
-          isMe: String(item.id) === me.id
+          isMe: isMe
         });
       });
       return Array.from(map.values());
     }
     function pvpSaveLocalState() {
-      const payload = { round: pvpRound, players: pvpPlayers, history: pvpHistory };
-      localStorage.setItem('vexis_pvp_live_v3', JSON.stringify(payload));
+      const payload = { players: pvpPlayers, history: pvpHistory };
+      localStorage.setItem('vexis_pvp_live_v4', JSON.stringify(payload));
       if (PVP_SYNC_URL) {
         fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json', {
           method: 'PUT',
@@ -965,19 +998,19 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
             if (!data || pvpPhase !== 'betting') return;
             if (Array.isArray(data.players)) pvpPlayers = pvpNormalizePlayers(data.players);
             if (Array.isArray(data.history)) pvpHistory = data.history.slice(0, 12);
-            if (typeof data.round === 'number' && data.round > pvpRound) pvpRound = data.round;
             pvpRenderUI(); pvpDraw();
           }).catch(function() {});
       } else {
         try {
-          const raw = JSON.parse(localStorage.getItem('vexis_pvp_live_v3') || 'null');
+          const raw = JSON.parse(localStorage.getItem('vexis_pvp_live_v4') || 'null');
           if (raw && Array.isArray(raw.players)) { pvpPlayers = pvpNormalizePlayers(raw.players); pvpRenderUI(); pvpDraw(); }
         } catch (e) {}
       }
     }
-    function pvpSeedRound() {
+    function pvpSeedRound(keepBall) {
       pvpPhase = 'betting'; pvpTimeLeft = 30; pvpWinnerIdx = -1; pvpPlayers = [];
-      pvpBall = { x: 240, y: 180 }; pvpTrail = []; pvpCellsCache = { key: '', cells: [] };
+      if (!keepBall) pvpBall = { x: 240, y: 180 };
+      pvpTrail = []; pvpCellsCache = { key: '', cells: [] };
       pvpSaveLocalState(); pvpRenderUI(); pvpDraw();
     }
     function pvpTotalBank() { return pvpPlayers.reduce(function(sum, x) { return sum + x.amount; }, 0); }
@@ -986,9 +1019,9 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const inp = document.getElementById('pvp-bet-input');
       if (inp) inp.value = f === 'max' ? Math.max(1, state.balance) : Math.max(1, Math.floor((parseInt(inp.value, 10) || 10) * f));
     }
-    function pvpPlaceBet(allIn) {
+    function pvpPlaceBet() {
       if (pvpPhase !== 'betting') return toast(PVP_TXT.nextBank);
-      const amt = allIn ? state.balance : parseInt((document.getElementById('pvp-bet-input') || {}).value || '0', 10);
+      const amt = parseInt((document.getElementById('pvp-bet-input') || {}).value || '0', 10);
       if (!amt || amt <= 0) return toast(PVP_TXT.enterAmt);
       if (state.balance < amt) return toast(t('noStars'));
       state.balance -= amt; save();
@@ -1025,6 +1058,25 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         return { x: sx / poly.length, y: sy / poly.length, area: 0 };
       }
       return { x: cx / (3 * twice), y: cy / (3 * twice), area: area };
+    }
+    function pvpPointInPoly(x, y, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+    function pvpFindCellAt(x, y, cells) {
+      for (let i = 0; i < cells.length; i++) {
+        if (cells[i].poly.length && pvpPointInPoly(x, y, cells[i].poly)) return i;
+      }
+      let best = 0, bestDist = Infinity;
+      for (let i = 0; i < cells.length; i++) {
+        const d = Math.hypot(x - cells[i].cx, y - cells[i].cy);
+        if (d < bestDist) { bestDist = d; best = i; }
+      }
+      return best;
     }
     function pvpBuildCells(W, H) {
       const key = W + 'x' + H + ':' + pvpPlayers.map(function(x) { return x.id + '=' + x.amount; }).join('|');
@@ -1084,15 +1136,18 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const canvas = document.getElementById('pvp-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
-      const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.5, W * 0.7);
-      bg.addColorStop(0, '#13223e'); bg.addColorStop(1, '#070b14');
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 16, W * 0.5, H * 0.5, W * 0.75);
+      bg.addColorStop(0, '#172a4f'); bg.addColorStop(0.6, '#0b1427'); bg.addColorStop(1, '#050811');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)'; ctx.lineWidth = 1;
+      for (let gx = 32; gx < W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = 32; gy < H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
       const cells = pvpBuildCells(W, H);
       if (!cells.length) {
-        ctx.strokeStyle = 'rgba(96, 165, 250, 0.22)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = 'rgba(96, 165, 250, 0.26)'; ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
         ctx.strokeRect(14, 14, W - 28, H - 28); ctx.setLineDash([]);
-        ctx.fillStyle = '#94a3b8'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(PVP_TXT.emptyField, W / 2, H / 2 + 52);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(PVP_TXT.emptyField, W / 2, H / 2 + 54);
       } else {
         for (let i = 0; i < cells.length; i++) {
           const cell = cells[i], pl = pvpPlayers[i];
@@ -1101,38 +1156,42 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
           ctx.beginPath(); ctx.moveTo(cell.poly[0].x, cell.poly[0].y);
           for (let k = 1; k < cell.poly.length; k++) ctx.lineTo(cell.poly[k].x, cell.poly[k].y);
           ctx.closePath();
-          const grad = ctx.createRadialGradient(cell.cx, cell.cy, 8, cell.cx, cell.cy, Math.max(60, Math.sqrt(cell.area) * 0.9));
-          grad.addColorStop(0, pl.color); grad.addColorStop(1, '#090f1d');
-          ctx.fillStyle = grad; ctx.globalAlpha = (pvpPhase === 'result' && i !== pvpWinnerIdx) ? 0.36 : 0.92; ctx.fill(); ctx.globalAlpha = 1;
+          const grad = ctx.createRadialGradient(cell.cx, cell.cy, 6, cell.cx, cell.cy, Math.max(70, Math.sqrt(cell.area) * 0.92));
+          grad.addColorStop(0, pl.color); grad.addColorStop(1, '#080e1c');
+          ctx.fillStyle = grad; ctx.globalAlpha = (pvpPhase === 'result' && i !== pvpWinnerIdx) ? 0.34 : 0.94; ctx.fill(); ctx.globalAlpha = 1;
           ctx.lineWidth = (pvpPhase === 'result' && i === pvpWinnerIdx) ? 4 : 2.5;
-          ctx.strokeStyle = (pvpPhase === 'result' && i === pvpWinnerIdx) ? '#fbbf24' : 'rgba(7, 11, 20, 0.95)'; ctx.stroke();
-          const rBadge = Math.max(13, Math.min(24, Math.sqrt(cell.area) * 0.14));
+          ctx.strokeStyle = (pvpPhase === 'result' && i === pvpWinnerIdx) ? '#fbbf24' : 'rgba(147, 197, 253, 0.28)'; ctx.stroke();
+          const rBadge = Math.max(14, Math.min(25, Math.sqrt(cell.area) * 0.14));
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.65)'; ctx.shadowBlur = 10;
           ctx.beginPath(); ctx.arc(cell.cx, cell.cy, rBadge, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(7, 10, 17, 0.85)'; ctx.fill();
-          ctx.lineWidth = 2; ctx.strokeStyle = pl.isMe ? '#38bdf8' : 'rgba(255, 255, 255, 0.68)'; ctx.stroke();
-          ctx.fillStyle = '#f8fafc'; ctx.font = '900 ' + Math.round(rBadge * 0.78) + 'px sans-serif';
+          ctx.fillStyle = 'rgba(7, 10, 17, 0.88)'; ctx.fill(); ctx.shadowBlur = 0;
+          ctx.lineWidth = 2.2; ctx.strokeStyle = pl.isMe ? '#38bdf8' : 'rgba(255, 255, 255, 0.72)'; ctx.stroke();
+          ctx.fillStyle = '#f8fafc'; ctx.font = '900 ' + Math.round(rBadge * 0.76) + 'px sans-serif';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pl.tag, cell.cx, cell.cy);
           if (cell.area > 3400) {
-            ctx.fillStyle = '#fbbf24'; ctx.font = '800 11px sans-serif';
-            ctx.fillText(pl.amount + ' ★', cell.cx, cell.cy + rBadge + 13);
+            ctx.fillStyle = '#fde68a'; ctx.font = '800 11px sans-serif';
+            ctx.fillText(pl.amount + ' ★', cell.cx, cell.cy + rBadge + 14);
           }
           ctx.restore();
         }
       }
       for (let t = 0; t < pvpTrail.length; t++) {
         const pt = pvpTrail[t], alpha = (t + 1) / pvpTrail.length;
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, 4 + alpha * 7, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(251, 191, 36, ' + (alpha * 0.42).toFixed(3) + ')'; ctx.fill();
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 3 + alpha * 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(251, 191, 36, ' + (alpha * 0.44).toFixed(3) + ')'; ctx.fill();
       }
-      if (pvpPhase === 'betting' || pvpPhase === 'arrow') {
-        ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(pvpArrowAngle);
-        ctx.shadowColor = 'rgba(56, 189, 248, 0.8)'; ctx.shadowBlur = 10;
-        ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(44, -4); ctx.lineTo(44, -10); ctx.lineTo(64, 0); ctx.lineTo(44, 10); ctx.lineTo(44, 4); ctx.lineTo(0, 4); ctx.closePath();
+      if (pvpPhase === 'arrow') {
+        ctx.save(); ctx.translate(pvpBall.x, pvpBall.y); ctx.rotate(pvpArrowAngle);
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.9)'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(44, -4); ctx.lineTo(44, -10);
+        ctx.lineTo(64, 0); ctx.lineTo(44, 10); ctx.lineTo(44, 4); ctx.lineTo(0, 4); ctx.closePath();
         ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
       }
-      ctx.save(); ctx.shadowColor = 'rgba(251, 191, 36, 0.95)'; ctx.shadowBlur = 14;
-      ctx.beginPath(); ctx.arc(pvpBall.x, pvpBall.y, 11, 0, Math.PI * 2);
-      ctx.fillStyle = '#fbbf24'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.shadowColor = 'rgba(251, 191, 36, 0.98)'; ctx.shadowBlur = 16;
+      const ballGrad = ctx.createRadialGradient(pvpBall.x - 3, pvpBall.y - 3, 2, pvpBall.x, pvpBall.y, 12);
+      ballGrad.addColorStop(0, '#fef9c3'); ballGrad.addColorStop(0.55, '#fbbf24'); ballGrad.addColorStop(1, '#d97706');
+      ctx.beginPath(); ctx.arc(pvpBall.x, pvpBall.y, 11.5, 0, Math.PI * 2);
+      ctx.fillStyle = ballGrad; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore();
     }
     function pvpReflect(val, maxV) {
       const span = maxV * 2;
@@ -1144,43 +1203,45 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const total = pvpTotalBank();
       if (!pvpPlayers.length || total <= 0) { pvpTimeLeft = 30; pvpRenderUI(); pvpDraw(); return; }
       pvpPhase = 'arrow';
-      const ticket = Math.random() * total;
-      let acc = 0; pvpWinnerIdx = pvpPlayers.length - 1;
-      for (let i = 0; i < pvpPlayers.length; i++) { acc += pvpPlayers[i].amount; if (ticket <= acc) { pvpWinnerIdx = i; break; } }
-      const cells = pvpBuildCells(480, 360), targetCell = cells[pvpWinnerIdx] || { cx: 240, cy: 180 };
-      const targetAngle = Math.atan2(targetCell.cy - 180, targetCell.cx - 240);
-      const startAngle = pvpArrowAngle, finalAngle = targetAngle + Math.PI * 2 * 4, t0 = performance.now();
+      const launchAngle = Math.random() * Math.PI * 2;
+      const launchDist = 1950 + Math.random() * 1350;
+      const startX = pvpBall.x, startY = pvpBall.y, startAngle = pvpArrowAngle, finalAngle = launchAngle + Math.PI * 2 * 4;
+      const t0 = performance.now();
       pvpTrail = []; pvpRenderUI();
       (function stepArrow(now) {
-        const k = Math.min(1, (now - t0) / 1400);
-        pvpArrowAngle = startAngle + (finalAngle - startAngle) * (1 - Math.pow(1 - k, 3)); pvpDraw();
+        const k = Math.min(1, (now - t0) / 1300);
+        pvpArrowAngle = startAngle + (finalAngle - startAngle) * (1 - Math.pow(1 - k, 3));
+        pvpDraw();
         if (k < 1) return requestAnimationFrame(stepArrow);
         pvpPhase = 'ball'; pvpRenderUI();
-        const tb = performance.now(), ballDuration = 4600, pad = 16;
-        const vx = Math.cos(targetAngle) * 1450, vy = Math.sin(targetAngle) * 1450;
+        const tb = performance.now(), ballDuration = 7200, pad = 16;
+        const dx = Math.cos(launchAngle) * launchDist, dy = Math.sin(launchAngle) * launchDist;
         (function stepBall(nb) {
-          const kb = Math.min(1, (nb - tb) / ballDuration), travel = 1 - Math.pow(1 - kb, 2.6);
-          const rx = pad + pvpReflect(240 - pad + vx * travel, 480 - pad * 2);
-          const ry = pad + pvpReflect(180 - pad + vy * travel, 360 - pad * 2);
-          const lock = kb > 0.72 ? (kb - 0.72) / 0.28 : 0;
-          pvpBall.x = rx + (targetCell.cx - rx) * lock; pvpBall.y = ry + (targetCell.cy - ry) * lock;
-          pvpTrail.push({ x: pvpBall.x, y: pvpBall.y }); if (pvpTrail.length > 26) pvpTrail.shift();
+          const kb = Math.min(1, (nb - tb) / ballDuration), travel = 1 - Math.pow(1 - kb, 3.2);
+          pvpBall.x = pad + pvpReflect(startX - pad + dx * travel, 480 - pad * 2);
+          pvpBall.y = pad + pvpReflect(startY - pad + dy * travel, 360 - pad * 2);
+          pvpTrail.push({ x: pvpBall.x, y: pvpBall.y });
+          if (pvpTrail.length > 30) pvpTrail.shift();
           pvpDraw();
           if (kb < 1) return requestAnimationFrame(stepBall);
+          const cells = pvpBuildCells(480, 360);
+          pvpWinnerIdx = pvpFindCellAt(pvpBall.x, pvpBall.y, cells);
           pvpPhase = 'result';
-          const winner = pvpPlayers[pvpWinnerIdx], bank = pvpTotalBank(), sharePct = ((winner.amount / bank) * 100).toFixed(1);
+          const winner = pvpPlayers[pvpWinnerIdx], bank = pvpTotalBank();
+          const sharePct = ((winner.amount / bank) * 100).toFixed(1);
           if (winner && winner.isMe) { state.balance += bank; save(); toast(PVP_TXT.youWon + bank + ' ★ (' + sharePct + '%)!'); }
           else if (winner) toast(PVP_TXT.wonOther + winner.name + ' · +' + bank + ' ★');
-          pvpHistory.unshift({ round: pvpRound, tag: winner ? winner.tag : 'TG', name: winner ? winner.name : '-', color: winner ? winner.color : '#334155', bank: bank, share: sharePct });
-          pvpHistory = pvpHistory.slice(0, 12); localStorage.setItem('vexis_pvp_hist_v3', JSON.stringify(pvpHistory));
-          pvpRound += 1; pvpSeedRound();
+          pvpHistory.unshift({ tag: winner ? winner.tag : 'TG', name: winner ? winner.name : '-', color: winner ? winner.color : '#334155', bank: bank, share: sharePct });
+          pvpHistory = pvpHistory.slice(0, 12); localStorage.setItem('vexis_pvp_hist_v4', JSON.stringify(pvpHistory));
+          pvpSeedRound(true);
         })(performance.now());
       })(performance.now());
     }
     function pvpRenderUI() {
-      const rEl = document.getElementById('pvp-round'), bEl = document.getElementById('pvp-bank'), sEl = document.getElementById('pvp-status');
-      const betBtn = document.getElementById('pvp-bet-btn'), allBtn = document.getElementById('pvp-allin-btn'), bank = pvpTotalBank();
-      if (rEl) rEl.innerText = '#' + pvpRound;
+      const bEl = document.getElementById('pvp-bank');
+      const sEl = document.getElementById('pvp-status');
+      const betBtn = document.getElementById('pvp-bet-btn');
+      const bank = pvpTotalBank();
       if (bEl) bEl.innerText = bank + ' ★';
       if (sEl) {
         if (!pvpPlayers.length) sEl.innerText = PVP_TXT.wait;
@@ -1191,7 +1252,6 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       }
       const locked = pvpPhase !== 'betting';
       if (betBtn) { betBtn.disabled = locked; betBtn.innerText = locked ? PVP_TXT.lockedBtn : PVP_TXT.betBtn; }
-      if (allBtn) allBtn.disabled = locked;
       const pList = document.getElementById('pvp-players');
       if (pList) {
         pList.innerHTML = pvpPlayers.length ? pvpPlayers.map(function(pl) {
@@ -1209,15 +1269,16 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
             '<div class="pvp-hist-left">' +
               '<span class="pvp-avatar" style="background:' + h.color + ';">' + h.tag + '</span>' +
               '<div><div class="pvp-hist-name">' + h.name + '</div>' +
-              '<div class="pvp-hist-sub">' + PVP_TXT.bankWord + h.round + (h.share ? ' · ' + PVP_TXT.chanceWord + h.share + '%' : '') + '</div></div>' +
+              '<div class="pvp-hist-sub">' + (h.share ? (PVP_TXT.chanceWord + h.share + '%') : '') + '</div></div>' +
             '</div>' +
             '<div style="color:var(--gold); font-weight:900;">' + h.bank + ' ★</div>' +
           '</div>';
         }).join('') : '<div class="empty-banner">' + PVP_TXT.emptyHist + '</div>';
       }
     }
-    window.addEventListener('storage', function(ev) { if (ev.key === 'vexis_pvp_live_v3') pvpPullState(); });
+    window.addEventListener('storage', function(ev) { if (ev.key === 'vexis_pvp_live_v4') pvpPullState(); });
     if (!pvpPollTimer) pvpPollTimer = setInterval(pvpPullState, 800);
+
 
 
 
