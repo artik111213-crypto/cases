@@ -329,10 +329,7 @@
     if (tg) { tg.ready(); tg.expand(); }
     const TG_CDN = ['https:/', 'cdn.changes.tg', 'gifts'].join('/');
     const STAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" style="display:block;margin:0 auto;"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="url(#sg)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>';
-    const FALLBACK_SVG_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-      '<svg xmlns="http://w3.org" viewBox="0 0 64 64"><rect x="10" y="24" width="44" height="32" rx="6" fill="#2563eb"/><rect x="6" y="16" width="52" height="12" rx="4" fill="#3b82f6"/><rect x="28" y="16" width="8" height="40" fill="#fbbf24"/></svg>'
-    );
-
+    const FALLBACK_SVG_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 64 64"><rect x="10" y="24" width="44" height="32" rx="6" fill="#2563eb"/><rect x="6" y="16" width="52" height="12" rx="4" fill="#3b82f6"/><rect x="28" y="16" width="8" height="40" fill="#fbbf24"/></svg>');
     function onImgErr(el) {
       const step = parseInt(el.dataset.errStep || '0', 10);
       if (step === 0 && el.src.includes('/models/') && !el.src.endsWith('/Original.png')) {
@@ -349,13 +346,11 @@
       el.onerror = null;
       el.src = FALLBACK_SVG_URI;
     }
-
     function giftImg(url, cls = '', alt = '') {
       if (!url || url === 'STAR') return STAR_SVG;
       const safeAlt = String(alt || '').replace(/"/g, '&quot;');
       return '<img src="' + url + '" alt="' + safeAlt + '" class="' + cls + '" loading="lazy" onerror="onImgErr(this)">';
     }
-
     const GIFTS = [
       { id: 'stars1_5', nameRu: '1–5 ★', nameEn: '1–5 ★', label: '1–5', img: 'STAR', price: 3, minStars: 1, maxStars: 5, isStars: true, rarity: 'gray' },
       { id: 'bear', nameRu: 'Плюшевый мишка', nameEn: 'Teddy Bear', img: TG_CDN + '/originals/5170233102089322756/Original.png', price: 15, rarity: 'gray' },
@@ -420,17 +415,13 @@
       { id: 'nft_berry2', nameRu: 'Ягоды • Тьма', nameEn: 'Berry Box • Dark', img: TG_CDN + '/models/Berry%20Box/png/Dark.png', price: 1674, rarity: 'purple' },
       { id: 'nft_cap', nameRu: 'Кепка Дурова', nameEn: "Durov's Cap", img: TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png', price: 85273, rarity: 'purple' }
     ];
-
     const RARITY_ORDER = { purple: 1, blue: 2, gray: 3 };
     function sortByColorAndPrice(list) {
       return list.slice().sort(function(a, b) {
-        const rA = RARITY_ORDER[a.rarity] || 3;
-        const rB = RARITY_ORDER[b.rarity] || 3;
-        if (rA !== rB) return rA - rB;
-        return b.price - a.price;
+        const rA = RARITY_ORDER[a.rarity] || 3, rB = RARITY_ORDER[b.rarity] || 3;
+        return rA !== rB ? rA - rB : b.price - a.price;
       });
     }
-
     const CASES = [
       { id: 'c1', badgeRu: 'СТАРТ', badgeEn: 'START', nameRu: 'Стартовый бокс', nameEn: 'Starter Box', price: 15, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_vice', 'nft_ramen', 'nft_swag', 'nft_key', 'nft_chimp', 'nft_hat'] },
       { id: 'c3', badgeRu: 'ЛЮБОВЬ', badgeEn: 'LOVE', nameRu: 'Романтик Сет', nameEn: 'Romantic Set', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_hypno', 'nft_valentine', 'nft_trapped'] },
@@ -483,7 +474,9 @@
         withdrawSentToast: 'Withdrawal request created and sent, please wait!'
       }
     };
-    let state = JSON.parse(localStorage.getItem('vexis_v43')) || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
+    let state = JSON.parse(localStorage.getItem('vexis_v43') || 'null') || { balance: 0, inventory: [], claimedIds: [], lang: 'ru' };
+    if (!Array.isArray(state.inventory)) state.inventory = [];
+    if (!Array.isArray(state.claimedIds)) state.claimedIds = [];
     function t(key) { return (I18N[state.lang] || I18N.ru)[key] || key; }
     function caseTitle(c) { return state.lang === 'en' ? (c.nameEn || c.nameRu) : (c.nameRu || c.nameEn); }
     function caseBadge(c) { return state.lang === 'en' ? (c.badgeEn || c.badgeRu) : (c.badgeRu || c.badgeEn); }
@@ -501,31 +494,50 @@
         'lbl-topup-desc': 'topupDesc', 'btn-topup-close': 'close', 'btn-topup-pay': 'payTg', 'lbl-win-title': 'winTitle',
         'lbl-wmodal-title': 'wModalTitle', 'lbl-wmodal-desc': 'wModalDesc', 'btn-wmodal-close': 'close', 'btn-wmodal-send': 'wModalSend'
       };
-      for (const [id, key] of Object.entries(map)) { const el = document.getElementById(id); if (el) el.innerText = t(key); }
-      const betInp = document.getElementById('custom-bal-bet'); if (betInp) betInp.placeholder = t('betPlaceholder');
+      for (const [id, key] of Object.entries(map)) {
+        const el = document.getElementById(id);
+        if (el) el.innerText = t(key);
+      }
+      const betInp = document.getElementById('custom-bal-bet');
+      if (betInp) betInp.placeholder = t('betPlaceholder');
       renderCases();
-      if (activeCase) { document.getElementById('room-title').innerText = caseTitle(activeCase); renderRoomDrops(); updateSpinBtn(); }
-      renderUpgrade(); renderInv();
+      if (activeCase) {
+        document.getElementById('room-title').innerText = caseTitle(activeCase);
+        renderRoomDrops();
+        updateSpinBtn();
+      }
+      renderUpgrade();
+      renderInv();
     }
     (function checkUrlStars() {
       const params = new URLSearchParams(window.location.search);
-      const add = parseInt(params.get('add'), 10), addId = params.get('add_id');
+      const add = parseInt(params.get('add'), 10);
+      const addId = params.get('add_id');
       if (add > 0 && addId && !state.claimedIds.includes(addId)) {
-        state.balance += add; state.claimedIds.push(addId); save();
+        state.balance += add;
+        state.claimedIds.push(addId);
+        save();
         setTimeout(function() { toast(t('addedStars').replace('{n}', add)); }, 300);
         window.history.replaceState({}, document.title, window.location.pathname);
       }
     })();
-    function save() { localStorage.setItem('vexis_v43', JSON.stringify(state)); document.getElementById('bal-val').innerText = state.balance; }
+    function save() {
+      localStorage.setItem('vexis_v43', JSON.stringify(state));
+      document.getElementById('bal-val').innerText = state.balance;
+    }
     function toast(msg) {
-      const el = document.getElementById('toast'); el.innerText = msg; el.style.display = 'block';
-      clearTimeout(el._t); el._t = setTimeout(function() { el.style.display = 'none'; }, 2800);
+      const el = document.getElementById('toast');
+      el.innerText = msg;
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(function() { el.style.display = 'none'; }, 2800);
     }
     function goTab(name, btn) {
       if (spinning || upgSpinning) return;
       document.querySelectorAll('.tab').forEach(function(tab) { tab.classList.remove('active'); });
       document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
-      document.getElementById('tab-' + name).classList.add('active'); btn.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
       if (name === 'upgrade') renderUpgrade();
       if (name === 'arena') { pvpRenderUI(); pvpDraw(); }
       if (name === 'inv') renderInv();
@@ -533,11 +545,16 @@
     let activeCase = null, mult = 1, fastMode = false, demoMode = false, spinning = false, lastWon = [];
     function caseCoverImg(c) {
       const covers = {
-        c1: TG_CDN + '/models/Top%20Hat/png/Velvet.png', c3: TG_CDN + '/models/Trapped%20Heart/png/Crystal.png',
-        c4: TG_CDN + '/models/B-Day%20Candle/png/Gold.png', c2: TG_CDN + '/models/Input%20Key/png/Cyber.png',
-        c7: TG_CDN + '/models/Spring%20Basket/png/Meadow.png', c5: TG_CDN + '/models/Sky%20Stilettos/png/Starlight.png',
-        c6: TG_CDN + '/models/Swiss%20Watch/png/Matrix.png', c8: TG_CDN + '/models/Mad%20Pumpkin/png/Ghost.png',
-        c9: TG_CDN + '/models/Low%20Rider/png/Midnight.png', c10: TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png'
+        c1: TG_CDN + '/models/Top%20Hat/png/Velvet.png',
+        c3: TG_CDN + '/models/Trapped%20Heart/png/Crystal.png',
+        c4: TG_CDN + '/models/B-Day%20Candle/png/Gold.png',
+        c2: TG_CDN + '/models/Input%20Key/png/Cyber.png',
+        c7: TG_CDN + '/models/Spring%20Basket/png/Meadow.png',
+        c5: TG_CDN + '/models/Sky%20Stilettos/png/Starlight.png',
+        c6: TG_CDN + '/models/Swiss%20Watch/png/Matrix.png',
+        c8: TG_CDN + '/models/Mad%20Pumpkin/png/Ghost.png',
+        c9: TG_CDN + '/models/Low%20Rider/png/Midnight.png',
+        c10: TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png'
       };
       const url = covers[c.id] || (TG_CDN + '/models/Top%20Hat/png/Velvet.png');
       return '<div class="case-img"><img src="' + url + '" alt="' + caseTitle(c) + '" style="width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.65));" onerror="onImgErr(this)"></div>';
@@ -545,24 +562,41 @@
     function renderCases() {
       const sortedCases = CASES.slice().sort(function(a, b) { return a.price - b.price; });
       document.getElementById('cases-grid').innerHTML = sortedCases.map(function(c) {
-        return '<div class="case-card" onclick="openCaseRoom(\'' + c.id + '\')"><div class="case-badge">' + caseBadge(c) + '</div>' + caseCoverImg(c) + '<div class="case-title">' + caseTitle(c) + '</div><div class="price-pill">★ ' + c.price + '</div></div>';
+        return '<div class="case-card" onclick="openCaseRoom(\'' + c.id + '\')">' +
+          '<div class="case-badge">' + caseBadge(c) + '</div>' +
+          caseCoverImg(c) +
+          '<div class="case-title">' + caseTitle(c) + '</div>' +
+          '<div class="price-pill">★ ' + c.price + '</div>' +
+        '</div>';
       }).join('');
     }
     function renderRoomDrops() {
       if (!activeCase) return;
-      const sortedDrops = sortByColorAndPrice(activeCase.drops.map(function(gid) { return GIFTS.find(function(x) { return x.id === gid; }); }).filter(Boolean));
+      const sortedDrops = sortByColorAndPrice(
+        activeCase.drops.map(function(gid) { return GIFTS.find(function(x) { return x.id === gid; }); }).filter(Boolean)
+      );
       document.getElementById('room-drops').innerHTML = sortedDrops.map(function(g) {
-        return '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' + giftImg(g.img, '', giftName(g)) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + (g.label || g.price) + '</div></div>';
+        return '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' +
+          giftImg(g.img, '', giftName(g)) +
+          '<div class="item-name">' + giftName(g) + '</div>' +
+          '<div class="price-pill">★ ' + (g.label || g.price) + '</div>' +
+        '</div>';
       }).join('');
     }
     function openCaseRoom(id) {
-      activeCase = CASES.find(function(c) { return c.id === id; }); mult = 1; demoMode = false; spinning = false;
-      const demoBtn = document.getElementById('btn-demo'); if (demoBtn) demoBtn.classList.remove('active');
+      activeCase = CASES.find(function(c) { return c.id === id; });
+      mult = 1;
+      demoMode = false;
+      spinning = false;
+      const demoBtn = document.getElementById('btn-demo');
+      if (demoBtn) demoBtn.classList.remove('active');
       document.querySelectorAll('.mult-btn').forEach(function(b, i) { b.classList.toggle('active', i === 0); });
       document.getElementById('cases-home').style.display = 'none';
       document.getElementById('case-room').style.display = 'block';
       document.getElementById('room-title').innerText = caseTitle(activeCase);
-      renderRoomDrops(); buildRoulettes(); updateSpinBtn();
+      renderRoomDrops();
+      buildRoulettes();
+      updateSpinBtn();
     }
     function closeCaseRoom() {
       if (spinning) return;
@@ -570,10 +604,30 @@
       document.getElementById('case-room').style.display = 'none';
       activeCase = null;
     }
-    function toggleFast() { if (!spinning) { fastMode = !fastMode; document.getElementById('btn-fast').classList.toggle('active', fastMode); toast(fastMode ? t('fastOn') : t('fastOff')); } }
-    function toggleDemo() { if (!spinning) { demoMode = !demoMode; document.getElementById('btn-demo').classList.toggle('active', demoMode); updateSpinBtn(); toast(demoMode ? t('demoOn') : t('demoOff')); } }
-    function setMult(m, btn) { if (!spinning) { mult = m; document.querySelectorAll('.mult-btn').forEach(function(b) { b.classList.remove('active'); }); btn.classList.add('active'); buildRoulettes(); updateSpinBtn(); } }
-    function updateSpinBtn() { if (activeCase) document.getElementById('btn-spin').innerText = demoMode ? t('demoSpin') : (t('openFor') + ' ' + (activeCase.price * mult)); }
+    function toggleFast() {
+      if (spinning) return;
+      fastMode = !fastMode;
+      document.getElementById('btn-fast').classList.toggle('active', fastMode);
+      toast(fastMode ? t('fastOn') : t('fastOff'));
+    }
+    function toggleDemo() {
+      if (spinning) return;
+      demoMode = !demoMode;
+      document.getElementById('btn-demo').classList.toggle('active', demoMode);
+      updateSpinBtn();
+      toast(demoMode ? t('demoOn') : t('demoOff'));
+    }
+    function setMult(m, btn) {
+      if (spinning) return;
+      mult = m;
+      document.querySelectorAll('.mult-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      buildRoulettes();
+      updateSpinBtn();
+    }
+    function updateSpinBtn() {
+      if (activeCase) document.getElementById('btn-spin').innerText = demoMode ? t('demoSpin') : (t('openFor') + ' ' + (activeCase.price * mult));
+    }
     function pickDrop(c, isDemo) {
       const maxPrice = isDemo ? c.price * 4 : c.price * 2;
       const allPool = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean);
@@ -583,8 +637,12 @@
       const rareBucket = pool.filter(function(g) { return g.price > c.price; });
       const bucket = (cheapOrEqual.length && rareBucket.length) ? ((Math.random() < (isDemo ? 0.72 : 0.80)) ? cheapOrEqual : rareBucket) : pool;
       const weights = bucket.map(function(g) { return 100 / Math.max(5, g.isStars ? Math.max(12, c.price * 0.8) : g.price); });
-      let r = Math.random() * weights.reduce(function(a, b) { return a + b; }, 0), chosen = bucket[0];
-      for (let i = 0; i < bucket.length; i++) { if (r < weights[i]) { chosen = bucket[i]; break; } r -= weights[i]; }
+      let r = Math.random() * weights.reduce(function(a, b) { return a + b; }, 0);
+      let chosen = bucket[0];
+      for (let i = 0; i < bucket.length; i++) {
+        if (r < weights[i]) { chosen = bucket[i]; break; }
+        r -= weights[i];
+      }
       if (chosen && chosen.isStars) {
         const amt = Math.floor(Math.random() * ((chosen.maxStars || 5) - (chosen.minStars || 1) + 1)) + (chosen.minStars || 1);
         return Object.assign({}, chosen, { price: amt, nameRu: 'На баланс (+' + amt + ' ★)', nameEn: 'Balance (+' + amt + ' ★)' });
@@ -592,10 +650,16 @@
       return Object.assign({}, chosen);
     }
     function pickRealDrop(c) { return pickDrop(c, demoMode); }
-    function getTop4Expensive(c) { return c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean).sort(function(a, b) { return b.price - a.price; }).slice(0, 4); }
-    function pickVisualSlot(c) { const v = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean); return v[Math.floor(Math.random() * v.length)] || v[0]; }
+    function getTop4Expensive(c) {
+      return c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean).sort(function(a, b) { return b.price - a.price; }).slice(0, 4);
+    }
+    function pickVisualSlot(c) {
+      const v = c.drops.map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); }).filter(Boolean);
+      return v[Math.floor(Math.random() * v.length)] || v[0];
+    }
     function buildRoulettes() {
-      const wrap = document.getElementById('roulettes-container'), top4 = getTop4Expensive(activeCase);
+      const wrap = document.getElementById('roulettes-container');
+      const top4 = getTop4Expensive(activeCase);
       let html = '';
       for (let r = 0; r < mult; r++) {
         let items = '';
@@ -610,47 +674,87 @@
     function startSpin() {
       if (spinning || !activeCase) return;
       const cost = activeCase.price * mult;
-      if (!demoMode) { if (state.balance < cost) return toast(t('noStars')); state.balance -= cost; save(); }
-      spinning = true; document.getElementById('btn-spin').disabled = true;
+      if (!demoMode) {
+        if (state.balance < cost) return toast(t('noStars'));
+        state.balance -= cost;
+        save();
+      }
+      spinning = true;
+      document.getElementById('btn-spin').disabled = true;
       try {
         lastWon = [];
         const winIndex = 54, itemStep = 102, baseSec = fastMode ? 0.65 : 4.2, top4 = getTop4Expensive(activeCase);
         for (let r = 0; r < mult; r++) {
-          const wonGift = pickRealDrop(activeCase); lastWon.push(wonGift);
-          const track = document.getElementById('track-' + r); if (!track) continue;
+          const wonGift = pickRealDrop(activeCase);
+          lastWon.push(wonGift);
+          const track = document.getElementById('track-' + r);
+          if (!track) continue;
           const strip = [];
           for (let i = 0; i < 65; i++) {
             const g = (i >= 2 && i < 6 && top4[i - 2]) ? top4[i - 2] : ((i === winIndex) ? wonGift : pickVisualSlot(activeCase));
             strip.push('<div class="r-item rarity-' + (g.rarity || 'gray') + '" id="slot-' + r + '-' + i + '">' + giftImg(g.img, '', giftName(g)) + '<span id="slot-txt-' + r + '-' + i + '">★ ' + (g.label || g.price) + '</span></div>');
           }
-          track.style.transition = 'none'; track.style.transform = 'translateX(-250px)'; track.innerHTML = strip.join('');
+          track.style.transition = 'none';
+          track.style.transform = 'translateX(-250px)';
+          track.innerHTML = strip.join('');
           void track.offsetWidth;
           const targetX = -(winIndex * itemStep + 46 + ((Math.random() * 84) - 42));
           const durSec = baseSec + (fastMode ? r * 0.08 : r * 0.3);
           const ease = fastMode ? 'cubic-bezier(0.15, 0.85, 0.25, 1)' : 'cubic-bezier(0.05, 0.90, 0.12, 1)';
-          (function(tr, d, e, tx) { setTimeout(function() { tr.style.transition = 'transform ' + d + 's ' + e; tr.style.transform = 'translateX(' + tx + 'px)'; }, 30); })(track, durSec, ease, targetX);
+          (function(tr, d, e, tx) {
+            setTimeout(function() {
+              tr.style.transition = 'transform ' + d + 's ' + e;
+              tr.style.transform = 'translateX(' + tx + 'px)';
+            }, 30);
+          })(track, durSec, ease, targetX);
         }
         setTimeout(function() {
           for (let r = 0; r < mult; r++) {
             const won = lastWon[r];
-            if (won && won.isStars) { const txtEl = document.getElementById('slot-txt-' + r + '-' + winIndex); if (txtEl) txtEl.innerText = '+' + won.price + ' ★'; }
+            if (won && won.isStars) {
+              const txtEl = document.getElementById('slot-txt-' + r + '-' + winIndex);
+              if (txtEl) txtEl.innerText = '+' + won.price + ' ★';
+            }
           }
-          spinning = false; document.getElementById('btn-spin').disabled = false; showWinModal();
+          spinning = false;
+          document.getElementById('btn-spin').disabled = false;
+          showWinModal();
         }, fastMode ? (780 + (mult - 1) * 80) : (4450 + (mult - 1) * 300));
-      } catch (err) { spinning = false; document.getElementById('btn-spin').disabled = false; if (!demoMode) { state.balance += cost; save(); } }
+      } catch (err) {
+        spinning = false;
+        document.getElementById('btn-spin').disabled = false;
+        if (!demoMode) { state.balance += cost; save(); }
+      }
     }
     function showWinModal() {
-      const giftsOnly = lastWon.filter(function(g) { return !g.isStars; }), starsOnly = lastWon.filter(function(g) { return g.isStars; });
-      const autoStars = starsOnly.reduce(function(s, g) { return s + g.price; }, 0), giftsSellTotal = giftsOnly.reduce(function(s, g) { return s + g.price; }, 0);
+      const giftsOnly = lastWon.filter(function(g) { return !g.isStars; });
+      const starsOnly = lastWon.filter(function(g) { return g.isStars; });
+      const autoStars = starsOnly.reduce(function(s, g) { return s + g.price; }, 0);
+      const giftsSellTotal = giftsOnly.reduce(function(s, g) { return s + g.price; }, 0);
       document.getElementById('win-preview').innerHTML = lastWon.map(function(g, idx) {
         const titleTxt = g.isStars ? (state.lang === 'en' ? 'You won ' + g.price + ' ★' : 'Ты выиграл ' + g.price + ' ★') : giftName(g);
-        return '<div class="win-box" style="animation-delay:' + (idx * 0.08) + 's;">' + giftImg(g.img, 'win-card-img', titleTxt) + '<div style="font-size:12px; font-weight:800;">' + titleTxt + '</div><div style="font-size:12px; color:var(--gold); font-weight:900; margin-top:2px;">' + (g.isStars ? ('+' + g.price + ' ★') : ('★ ' + g.price)) + '</div></div>';
+        return '<div class="win-box" style="animation-delay:' + (idx * 0.08) + 's;">' +
+          giftImg(g.img, 'win-card-img', titleTxt) +
+          '<div style="font-size:12px; font-weight:800;">' + titleTxt + '</div>' +
+          '<div style="font-size:12px; color:var(--gold); font-weight:900; margin-top:2px;">' + (g.isStars ? ('+' + g.price + ' ★') : ('★ ' + g.price)) + '</div>' +
+        '</div>';
       }).join('');
       const actionsEl = document.getElementById('win-actions');
-      if (demoMode) { lastWon = []; actionsEl.innerHTML = '<div style="width:100%;"><div style="font-size:11px; color:var(--muted); margin-bottom:10px;">' + t('demoWonTag') + '</div><button class="btn-primary" style="width:100%;" onclick="closeModal(\'modal-win\')">' + t('great') + '</button></div>'; return openModal('modal-win'); }
+      if (demoMode) {
+        lastWon = [];
+        actionsEl.innerHTML = '<div style="width:100%;"><div style="font-size:11px; color:var(--muted); margin-bottom:10px;">' + t('demoWonTag') + '</div>' +
+          '<button class="btn-primary" style="width:100%;" onclick="closeModal(\'modal-win\')">' + t('great') + '</button></div>';
+        return openModal('modal-win');
+      }
       if (autoStars > 0) { state.balance += autoStars; save(); }
-      if (!giftsOnly.length) { lastWon = []; actionsEl.innerHTML = '<button class="btn-primary" onclick="closeModal(\'modal-win\')">' + t('great') + ' (+' + autoStars + ' ★)</button>'; }
-      else { lastWon = giftsOnly; actionsEl.innerHTML = '<button class="btn-sec" onclick="claimWin()">' + t('claim') + '</button><button class="btn-primary" onclick="sellWin()">' + t('sellFor') + ' ' + giftsSellTotal + '</button>'; }
+      if (!giftsOnly.length) {
+        lastWon = [];
+        actionsEl.innerHTML = '<button class="btn-primary" onclick="closeModal(\'modal-win\')">' + t('great') + ' (+' + autoStars + ' ★)</button>';
+      } else {
+        lastWon = giftsOnly;
+        actionsEl.innerHTML = '<button class="btn-sec" onclick="claimWin()">' + t('claim') + '</button>' +
+          '<button class="btn-primary" onclick="sellWin()">' + t('sellFor') + ' ' + giftsSellTotal + '</button>';
+      }
       openModal('modal-win');
     }
     function claimWin() { state.inventory.push.apply(state.inventory, lastWon); lastWon = []; save(); closeModal('modal-win'); toast(t('claimedToast')); }
@@ -660,18 +764,23 @@
     function setUpgMode(m) {
       if (upgSpinning) return;
       upgMode = m; selInvIdx = null; selBalBet = 0; selTarget = null; upgMult = null;
-      const inp = document.getElementById('custom-bal-bet'); if (inp) inp.value = '';
+      const inp = document.getElementById('custom-bal-bet');
+      if (inp) inp.value = '';
       document.getElementById('utab-inv').classList.toggle('active', m === 'inv');
       document.getElementById('utab-bal').classList.toggle('active', m === 'bal');
       document.getElementById('upg-inv-block').style.display = m === 'inv' ? 'block' : 'none';
       document.getElementById('bal-quick-wrap').style.display = m === 'bal' ? 'block' : 'none';
-      updateXBtns(); renderUpgrade();
+      updateXBtns();
+      renderUpgrade();
     }
     function onCustomBetInput(val) {
       if (upgSpinning) return;
       let num = parseInt(val, 10);
       if (isNaN(num) || num <= 0) selBalBet = 0;
-      else { if (num > state.balance) { num = state.balance; document.getElementById('custom-bal-bet').value = num || ''; toast(t('maxBal')); } selBalBet = num; }
+      else {
+        if (num > state.balance) { num = state.balance; document.getElementById('custom-bal-bet').value = num || ''; toast(t('maxBal')); }
+        selBalBet = num;
+      }
       if (selTarget && selTarget.price <= selBalBet) selTarget = null;
       renderUpgrade();
     }
@@ -775,6 +884,7 @@
       { id: 'b5', tag: 'CX', name: 'codex' }, { id: 'b6', tag: 'WE', name: 'west' }
     ];
     let pvpHistory = JSON.parse(localStorage.getItem('vexis_pvp_hist_v1') || '[]');
+    if (!Array.isArray(pvpHistory)) pvpHistory = [];
     let pvpRound = 1001 + pvpHistory.length, pvpPhase = 'betting', pvpTimeLeft = 30, pvpPlayers = [];
     let pvpArrowAngle = -Math.PI / 2, pvpBall = { x: 240, y: 180 }, pvpWinnerIdx = -1;
     function pvpSeedRound() {
@@ -787,10 +897,7 @@
     }
     function pvpTotalBank() { return pvpPlayers.reduce(function(sum, p) { return sum + p.amount; }, 0); }
     function pvpSetBet(v) { const inp = document.getElementById('pvp-bet-input'); if (inp) inp.value = v; }
-    function pvpScaleBet(f) {
-      const inp = document.getElementById('pvp-bet-input'); if (!inp) return;
-      inp.value = f === 'max' ? Math.max(1, state.balance) : Math.max(1, Math.floor((parseInt(inp.value, 10) || 10) * f));
-    }
+    function pvpScaleBet(f) { const inp = document.getElementById('pvp-bet-input'); if (inp) inp.value = f === 'max' ? Math.max(1, state.balance) : Math.max(1, Math.floor((parseInt(inp.value, 10) || 10) * f)); }
     function pvpPlaceBet(allIn) {
       if (pvpPhase !== 'betting') return toast('Ставки в следующем банке');
       const amt = allIn ? state.balance : parseInt((document.getElementById('pvp-bet-input') || {}).value || '0', 10);
@@ -798,14 +905,10 @@
       if (state.balance < amt) return toast(t('noStars'));
       state.balance -= amt; save();
       const me = pvpPlayers.find(function(p) { return p.isMe; });
-      if (me) me.amount += amt;
-      else pvpPlayers.unshift({ id: 'me', tag: 'ВЫ', name: 'Вы', amount: amt, color: '#0284c7', isMe: true });
+      if (me) me.amount += amt; else pvpPlayers.unshift({ id: 'me', tag: 'ВЫ', name: 'Вы', amount: amt, color: '#0284c7', isMe: true });
       toast('Ставка ' + amt + ' ★ принята!'); pvpRenderUI(); pvpDraw();
     }
-    function pvpSectorBounds(idx, count) {
-      const step = (Math.PI * 2) / count, start = -Math.PI / 2 + idx * step;
-      return { start: start, end: start + step, mid: start + step / 2 };
-    }
+    function pvpSectorBounds(idx, count) { const step = (Math.PI * 2) / count, start = -Math.PI / 2 + idx * step; return { start: start, end: start + step, mid: start + step / 2 }; }
     function pvpDraw() {
       const canvas = document.getElementById('pvp-canvas'); if (!canvas) return;
       const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, R = 290;
@@ -815,8 +918,7 @@
         const p = pvpPlayers[i], b = pvpSectorBounds(i, count);
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, b.start, b.end); ctx.closePath();
         ctx.fillStyle = p.color; ctx.globalAlpha = (pvpPhase === 'result' && i !== pvpWinnerIdx) ? 0.35 : 0.78; ctx.fill(); ctx.globalAlpha = 1;
-        ctx.lineWidth = (pvpPhase === 'result' && i === pvpWinnerIdx) ? 4 : 2;
-        ctx.strokeStyle = (pvpPhase === 'result' && i === pvpWinnerIdx) ? '#fbbf24' : '#0b101a'; ctx.stroke();
+        ctx.lineWidth = (pvpPhase === 'result' && i === pvpWinnerIdx) ? 4 : 2; ctx.strokeStyle = (pvpPhase === 'result' && i === pvpWinnerIdx) ? '#fbbf24' : '#0b101a'; ctx.stroke();
         const lx = cx + Math.cos(b.mid) * 116, ly = cy + Math.sin(b.mid) * 116;
         ctx.beginPath(); ctx.arc(lx, ly, 20, 0, Math.PI * 2); ctx.fillStyle = 'rgba(7,10,17,0.85)'; ctx.fill();
         ctx.lineWidth = 2; ctx.strokeStyle = p.isMe ? '#38bdf8' : 'rgba(255,255,255,0.45)'; ctx.stroke();
@@ -833,8 +935,7 @@
     function pvpStartSpin() {
       if (!pvpPlayers.length) return pvpSeedRound();
       pvpPhase = 'arrow'; pvpWinnerIdx = Math.floor(Math.random() * pvpPlayers.length);
-      const b = pvpSectorBounds(pvpWinnerIdx, pvpPlayers.length);
-      const targetAngle = b.mid + (Math.random() - 0.5) * (b.end - b.start) * 0.55;
+      const b = pvpSectorBounds(pvpWinnerIdx, pvpPlayers.length), targetAngle = b.mid + (Math.random() - 0.5) * (b.end - b.start) * 0.55;
       const startAngle = pvpArrowAngle, finalAngle = targetAngle + Math.PI * 2 * (5 + Math.floor(Math.random() * 2)), t0 = performance.now();
       pvpRenderUI();
       (function stepArrow(now) {
@@ -858,8 +959,7 @@
       })(performance.now());
     }
     function pvpRenderUI() {
-      const rEl = document.getElementById('pvp-round'), bEl = document.getElementById('pvp-bank'), sEl = document.getElementById('pvp-status');
-      const betBtn = document.getElementById('pvp-bet-btn'), allBtn = document.getElementById('pvp-allin-btn');
+      const rEl = document.getElementById('pvp-round'), bEl = document.getElementById('pvp-bank'), sEl = document.getElementById('pvp-status'), betBtn = document.getElementById('pvp-bet-btn'), allBtn = document.getElementById('pvp-allin-btn');
       if (rEl) rEl.innerText = '#' + pvpRound; if (bEl) bEl.innerText = pvpTotalBank() + ' ★';
       if (sEl) sEl.innerText = pvpPhase === 'betting' ? ('Ставки: ' + pvpTimeLeft + 'с') : (pvpPhase === 'arrow' ? 'Крутится стрелка...' : (pvpPhase === 'ball' ? 'Идёт бросок...' : 'Победитель определён'));
       const locked = pvpPhase !== 'betting';
@@ -868,41 +968,132 @@
       const pList = document.getElementById('pvp-players');
       if (pList) pList.innerHTML = pvpPlayers.map(function(p) { return '<div class="pvp-chip' + (p.isMe ? ' me' : '') + '"><span class="pvp-avatar" style="background:' + p.color + ';">' + p.tag + '</span><span>' + p.amount + ' ★</span></div>'; }).join('');
       const hList = document.getElementById('pvp-history');
-      if (hList) hList.innerHTML = pvpHistory.length ? pvpHistory.map(function(h) { return '<div class="pvp-hist-item"><div class="pvp-hist-left"><span class="pvp-avatar" style="background:' + h.color + ';">' + h.tag + '</span><div><div class="pvp-hist-name">' + h.name + '</div><div class="pvp-hist-sub">банк #' + h.round + '</div></div></div><div style="color:var(--gold); font-weight:900;">' + h.bank + ' ★</div></div>'; }).join('') : '<div class="empty-banner">Сыгранные банки появятся здесь</div>';
+      if (hList) {
+        hList.innerHTML = pvpHistory.length ? pvpHistory.map(function(h) {
+          return '<div class="pvp-hist-item">' +
+            '<div class="pvp-hist-left">' +
+              '<span class="pvp-avatar" style="background:' + h.color + ';">' + h.tag + '</span>' +
+              '<div>' +
+                '<div class="pvp-hist-name">' + h.name + '</div>' +
+                '<div class="pvp-hist-sub">банк #' + h.round + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="color:var(--gold); font-weight:900;">' + h.bank + ' ★</div>' +
+          '</div>';
+        }).join('') : '<div class="empty-banner">Сыгранные банки появятся здесь</div>';
+      }
     }
+
     function renderInv() {
       const box = document.getElementById('inv-grid');
-      if (!state.inventory.length) { box.innerHTML = '<div class="empty-banner">' + t('invEmptyBig') + '</div>'; return; }
-      const sortedInv = sortByColorAndPrice(state.inventory.map(function(g, idx) { return Object.assign({}, g, { _idx: idx }); }));
-      box.innerHTML = '<div class="items-grid">' + sortedInv.map(function(g) { return '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' + giftImg(g.img, '', giftName(g)) + '<div class="item-name">' + giftName(g) + '</div><div class="price-pill">★ ' + g.price + '</div><button class="btn-sec" style="width:100%; padding:6px; font-size:11px; margin-top:8px;" onclick="sellOne(' + g._idx + ')">' + t('sellBtn') + '</button></div>'; }).join('') + '</div>';
+      if (!state.inventory.length) {
+        box.innerHTML = '<div class="empty-banner">' + t('invEmptyBig') + '</div>';
+        return;
+      }
+      const sortedInv = sortByColorAndPrice(state.inventory.map(function(g, idx) {
+        return Object.assign({}, g, { _idx: idx });
+      }));
+      box.innerHTML = '<div class="items-grid">' + sortedInv.map(function(g) {
+        return '<div class="item-card rarity-' + (g.rarity || 'gray') + '" style="cursor:default;">' +
+          giftImg(g.img, '', giftName(g)) +
+          '<div class="item-name">' + giftName(g) + '</div>' +
+          '<div class="price-pill">★ ' + g.price + '</div>' +
+          '<button class="btn-sec" style="width:100%; padding:6px; font-size:11px; margin-top:8px;" onclick="sellOne(' + g._idx + ')">' + t('sellBtn') + '</button>' +
+        '</div>';
+      }).join('') + '</div>';
     }
-    function sellOne(i) { const it = state.inventory[i]; state.balance += it.price; state.inventory.splice(i, 1); save(); renderInv(); toast(t('soldFor') + ' ' + it.price); }
-    function sellAll() { if (!state.inventory.length) return toast(t('invEmptyToast')); const total = state.inventory.reduce(function(s, g) { return s + g.price; }, 0); state.balance += total; state.inventory = []; save(); renderInv(); toast(t('soldAllFor') + ' ' + total); }
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function sellOne(i) {
+      const it = state.inventory[i];
+      state.balance += it.price;
+      state.inventory.splice(i, 1);
+      save();
+      renderInv();
+      toast(t('soldFor') + ' ' + it.price);
+    }
+
+    function sellAll() {
+      if (!state.inventory.length) return toast(t('invEmptyToast'));
+      const total = state.inventory.reduce(function(s, g) { return s + g.price; }, 0);
+      state.balance += total;
+      state.inventory = [];
+      save();
+      renderInv();
+      toast(t('soldAllFor') + ' ' + total);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
     function sendTopup() {
-      const amt = parseInt(document.getElementById('topup-amount').value, 10); if (!amt || amt < 10) return toast(t('minTopup'));
-      const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null; closeModal('modal-topup');
-      if (tgApp && tgApp.initData) { try { tgApp.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance })); } catch (e) {} }
-      if (tgApp && typeof tgApp.openTelegramLink === 'function') setTimeout(function() { tgApp.openTelegramLink('https://t.me_' + amt); }, 300);
-      else toast(state.lang === 'en' ? 'Open via @vexiscasesbot!' : 'Открой через @vexiscasesbot!');
+      const amt = parseInt(document.getElementById('topup-amount').value, 10);
+      if (!amt || amt < 10) return toast(t('minTopup'));
+      const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      closeModal('modal-topup');
+      if (tgApp && tgApp.initData) {
+        try {
+          tgApp.sendData(JSON.stringify({ action: 'topup', amount: amt, balance: state.balance }));
+        } catch (e) {}
+      }
+      if (tgApp && typeof tgApp.openTelegramLink === 'function') {
+        setTimeout(function() {
+          tgApp.openTelegramLink('https://t.me_' + amt);
+        }, 300);
+      } else {
+        toast(state.lang === 'en' ? 'Open via @vexiscasesbot!' : 'Открой через @vexiscasesbot!');
+      }
     }
+
     function openWithdrawModal() {
       if (state.balance < 100) return toast(t('minWithdraw'));
-      const inp = document.getElementById('withdraw-amount'); if (inp) { inp.max = state.balance; inp.value = state.balance; }
+      const inp = document.getElementById('withdraw-amount');
+      if (inp) {
+        inp.max = state.balance;
+        inp.value = state.balance;
+      }
       openModal('modal-withdraw');
     }
+
     function submitWithdraw() {
       const amt = parseInt(document.getElementById('withdraw-amount').value, 10);
       if (!amt || amt < 100) return toast(t('minWithdraw'));
       if (amt > state.balance) return toast(t('maxBal'));
       const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-      state.balance -= amt; save(); closeModal('modal-withdraw'); toast(t('withdrawSentToast'));
-      if (tgApp && tgApp.initData) { try { tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance })); } catch (e) {} }
-      if (tgApp && typeof tgApp.openTelegramLink === 'function') setTimeout(function() { tgApp.openTelegramLink('https://t.me_' + amt); }, 400);
+      state.balance -= amt;
+      save();
+      closeModal('modal-withdraw');
+      toast(t('withdrawSentToast'));
+      if (tgApp && tgApp.initData) {
+        try {
+          tgApp.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance }));
+        } catch (e) {}
+      }
+      if (tgApp && typeof tgApp.openTelegramLink === 'function') {
+        setTimeout(function() {
+          tgApp.openTelegramLink('https://t.me_' + amt);
+        }, 400);
+      }
     }
-    save(); applyLang(); pvpSeedRound();
-    setInterval(function() { if (pvpPhase === 'betting') { pvpTimeLeft -= 1; if (pvpTimeLeft <= 0) { pvpTimeLeft = 0; pvpStartSpin(); } else pvpRenderUI(); } }, 1000);
+
+    save();
+    applyLang();
+    pvpSeedRound();
+    setInterval(function() {
+      if (pvpPhase === 'betting') {
+        pvpTimeLeft -= 1;
+        if (pvpTimeLeft <= 0) {
+          pvpTimeLeft = 0;
+          pvpStartSpin();
+        } else {
+          pvpRenderUI();
+        }
+      }
+    }, 1000);
   </script>
 </body>
 </html>
