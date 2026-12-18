@@ -882,7 +882,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       }, 1100);
     }
     const PVP_COLORS = ['#2563eb', '#0d9488', '#7c3aed', '#d97706', '#db2777', '#4f46e5', '#059669', '#dc2626'];
-    const PVP_SYNC_URL = window.PVP_SYNC_URL || '';
+    const PVP_SYNC_URL = 'https://firebaseio.com';
     const PVP_TXT = {
       wait: 'Ждём игроков',
       emptyField: 'Поставь первым, чтобы открыть раунд',
@@ -979,7 +979,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       return Array.from(map.values());
     }
     function pvpSaveLocalState() {
-      const payload = { players: pvpPlayers, history: pvpHistory };
+      const payload = { players: pvpPlayers, history: pvpHistory, roundEndsAt: pvpPlayers.length ? (Date.now() + pvpTimeLeft * 1000) : 0 };
       localStorage.setItem('vexis_pvp_live_v4', JSON.stringify(payload));
       if (PVP_SYNC_URL) {
         fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json', {
@@ -990,20 +990,31 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       }
     }
     function pvpPullState() {
-      if (pvpPhase !== 'betting') return;
       if (PVP_SYNC_URL) {
-        fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json')
+        fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function(r) { return r.json(); })
           .then(function(data) {
-            if (!data || pvpPhase !== 'betting') return;
-            if (Array.isArray(data.players)) pvpPlayers = pvpNormalizePlayers(data.players);
-            if (Array.isArray(data.history)) pvpHistory = data.history.slice(0, 12);
+            if (!data) return;
+            if (Array.isArray(data.history)) {
+              pvpHistory = data.history.slice(0, 12);
+              localStorage.setItem('vexis_pvp_hist_v4', JSON.stringify(pvpHistory));
+            }
+            if (pvpPhase === 'betting' && Array.isArray(data.players)) {
+              pvpPlayers = pvpNormalizePlayers(data.players);
+              if (typeof data.roundEndsAt === 'number' && data.roundEndsAt > 0) {
+                pvpTimeLeft = Math.max(0, Math.ceil((data.roundEndsAt - Date.now()) / 1000));
+              }
+            }
             pvpRenderUI(); pvpDraw();
           }).catch(function() {});
       } else {
         try {
           const raw = JSON.parse(localStorage.getItem('vexis_pvp_live_v4') || 'null');
-          if (raw && Array.isArray(raw.players)) { pvpPlayers = pvpNormalizePlayers(raw.players); pvpRenderUI(); pvpDraw(); }
+          if (raw && Array.isArray(raw.history)) pvpHistory = raw.history.slice(0, 12);
+          if (pvpPhase === 'betting' && raw && Array.isArray(raw.players)) {
+            pvpPlayers = pvpNormalizePlayers(raw.players);
+          }
+          pvpRenderUI(); pvpDraw();
         } catch (e) {}
       }
     }
@@ -1382,7 +1393,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
 
     save();
     applyLang();
-    pvpSeedRound();
+    pvpRenderUI(); pvpDraw(); pvpPullState();
     setInterval(function() {
       if (pvpPhase ==='betting') {
         pvpTimeLeft -= 1;
