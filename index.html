@@ -1002,9 +1002,8 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
           }).catch(function() {});
         }
       }
-    }).catch(function() {});
-      }
     }
+
     function pvpPullState() {
       if (PVP_SYNC_URL) {
         fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json?t=' + Date.now(), { cache: 'no-store' })
