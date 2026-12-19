@@ -1065,6 +1065,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const launchDist = Number(spin.launchDist);
       const startX = Number(spin.startX || 240);
       const startY = Number(spin.startY || 180);
+      if (typeof spin.startedAt === 'number' && Math.abs(spin.startedAt - Date.now()) < 600000) { pvpClockOffset = spin.startedAt - Date.now(); }
       const startedAt = Number(spin.startedAt || pvpNow());
       const pad = 16;
       const dx = Math.cos(launchAngle) * launchDist;
@@ -1252,6 +1253,8 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       } catch (e) {}
     }
 
+    let pvpSpinPending = false;
+
     function pvpStartSpin() {
       if (!pvpPlayers.length || pvpTotalBank() <= 0) {
         pvpRoundEndsAt = 0;
@@ -1260,7 +1263,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         pvpDraw();
         return;
       }
-      if (pvpPhase === 'arrow' || pvpPhase === 'ball' || pvpPhase === 'result') return;
+      if (pvpPhase === 'arrow' || pvpPhase === 'ball' || pvpPhase === 'result' || pvpSpinPending) return;
       pvpPlayers = pvpNormalizePlayers(pvpPlayers);
       const meId = pvpCurrentUser().id;
       const leaderId = pvpPlayers[0].id;
@@ -1268,6 +1271,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         pvpPullState();
         return;
       }
+      pvpSpinPending = true;
       const launchAngle = Math.random() * Math.PI * 2;
       const launchDist = 1950 + Math.random() * 1350;
       const pad = 16;
@@ -1276,11 +1280,11 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       pvpCellsCache = { key: '', cells: [] };
       const winIdx = pvpFindCellAt(finalX, finalY, pvpBuildCells(480, 360));
       const winner = pvpPlayers[winIdx] || pvpPlayers[0];
-      const nowMs = pvpNow();
-      const spin = {
-        id: 'sp_' + Math.floor(nowMs) + '_' + leaderId,
-        ts: nowMs,
-        startedAt: nowMs + 120,
+      const spinId = 'sp_' + Date.now() + '_' + leaderId;
+      const spinPayload = {
+        id: spinId,
+        ts: { '.sv': 'timestamp' },
+        startedAt: { '.sv': 'timestamp' },
         hostId: leaderId,
         launchAngle: launchAngle,
         launchDist: launchDist,
@@ -1292,13 +1296,29 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         players: pvpPlayers.slice()
       };
       if (PVP_SYNC_URL) {
-        fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state/activeSpin.json', {
+        const spinUrl = PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state/activeSpin.json';
+        fetch(spinUrl, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(spin)
-        }).catch(function() {});
+          body: JSON.stringify(spinPayload)
+        })
+          .then(function(r) { return r.json(); })
+          .then(function(saved) {
+            pvpSpinPending = false;
+            if (saved && typeof saved.startedAt === 'number') {
+              pvpClockOffset = saved.startedAt - Date.now();
+              pvpRunSpinFromData(saved);
+            } else {
+              pvpPullState();
+            }
+          })
+          .catch(function() { pvpSpinPending = false; });
+      } else {
+        pvpSpinPending = false;
+        spinPayload.ts = Date.now();
+        spinPayload.startedAt = Date.now();
+        pvpRunSpinFromData(spinPayload);
       }
-      pvpRunSpinFromData(spin);
     }
 
     function pvpSeedRound(keepBall) {
@@ -1711,17 +1731,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
     save();
     applyLang();
     pvpRenderUI(); pvpDraw(); pvpPullState();
-    setInterval(function() {
-      if (pvpPhase ==='betting') {
-        pvpTimeLeft -= 1;
-        if (pvpTimeLeft <= 0) {
-          pvpTimeLeft = 0;
-          pvpStartSpin();
-        } else {
-          pvpRenderUI();
-        }
-      }
-    }, 1000);
+    setInterval(function() { if (pvpPhase === 'betting' && pvpPlayers.length > 0) { if (pvpRoundEndsAt > 0) { pvpTimeLeft = Math.max(0, Math.ceil((pvpRoundEndsAt - pvpNow()) / 1000)); } if (pvpRoundEndsAt > 0 && pvpTimeLeft <= 0) { pvpStartSpin(); } else { pvpRenderUI(); } } }, 200);
   </script>
 </body>
 </html>
