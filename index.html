@@ -1017,6 +1017,21 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
 
     let pvpHandledSpinId = '';
     let pvpEventSource = null;
+    let pvpClockOffset = 0;
+    let pvpRoundEndsAt = 0;
+
+    function pvpNow() {
+      return Date.now() + pvpClockOffset;
+    }
+
+    function pvpSyncClockFromResponse(res) {
+      try {
+        const hdr = res && res.headers ? res.headers.get('Date') : '';
+        if (!hdr) return;
+        const serverMs = Date.parse(hdr);
+        if (!isNaN(serverMs)) pvpClockOffset = serverMs - Date.now();
+      } catch (e) {}
+    }
 
     function pvpDedupHistory(raw) {
       const list = Array.isArray(raw)
@@ -1025,10 +1040,10 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const seen = new Set();
       const out = [];
       list
-        .filter(function(h) { return h && typeof h === 'object' && h.bank > 0; })
+        .filter(function(h) { return h && typeof h === 'object' && Number(h.bank) > 0; })
         .sort(function(a, b) { return Number(b.ts || 0) - Number(a.ts || 0); })
         .forEach(function(h) {
-          const key = String(h.id || (h.name + '_' + h.bank + '_' + h.share));
+          const key = String(h.id || (String(h.name || '') + '_' + String(h.bank)));
           if (seen.has(key)) return;
           seen.add(key);
           out.push(h);
@@ -1038,7 +1053,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
 
     function pvpRunSpinFromData(spin) {
       if (!spin || !spin.id || spin.id === pvpHandledSpinId) return;
-      if (pvpPhase === 'arrow' || pvpPhase === 'ball') return;
+      if (pvpPhase === 'arrow' || pvpPhase === 'ball' || pvpPhase === 'result') return;
       pvpHandledSpinId = spin.id;
 
       if (Array.isArray(spin.players) && spin.players.length) {
@@ -1050,6 +1065,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       const launchDist = Number(spin.launchDist);
       const startX = Number(spin.startX || 240);
       const startY = Number(spin.startY || 180);
+      const startedAt = Number(spin.startedAt || pvpNow());
       const pad = 16;
       const dx = Math.cos(launchAngle) * launchDist;
       const dy = Math.sin(launchAngle) * launchDist;
@@ -1062,16 +1078,18 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
 
       const arrowDur = 1300;
       const ballDur = 7200;
+      const holdDur = 1600;
       const startAngle = -Math.PI / 2;
       const finalAngle = launchAngle + Math.PI * 2 * 4;
-      const localStart = performance.now();
+      let settled = false;
 
       pvpCellsCache = { key: '', cells: [] };
       pvpTrail = [];
       pvpPhase = 'arrow';
       pvpRenderUI();
-      (function tick(now) {
-        const elapsed = Math.max(0, (now || performance.now()) - localStart);
+
+      (function tick() {
+        const elapsed = Math.max(0, pvpNow() - startedAt);
         if (elapsed < arrowDur) {
           pvpPhase = 'arrow';
           const k = elapsed / arrowDur;
@@ -1080,9 +1098,13 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
           pvpDraw();
           return requestAnimationFrame(tick);
         }
+
         const ballElapsed = elapsed - arrowDur;
         if (ballElapsed < ballDur) {
-          if (pvpPhase !== 'ball') { pvpPhase = 'ball'; pvpRenderUI(); }
+          if (pvpPhase !== 'ball') {
+            pvpPhase = 'ball';
+            pvpRenderUI();
+          }
           const kb = ballElapsed / ballDur;
           const travel = 1 - Math.pow(1 - kb, 3.2);
           pvpBall.x = pad + pvpReflect(startX - pad + dx * travel, 480 - pad * 2);
@@ -1092,32 +1114,80 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
           pvpDraw();
           return requestAnimationFrame(tick);
         }
-        pvpBall.x = finalX;
-        pvpBall.y = finalY;
-        const cells = pvpBuildCells(480, 360);
-        const foundIdx = pvpPlayers.findIndex(function(pl) { return spin.winnerId && pl.id === spin.winnerId; });
-        pvpWinnerIdx = foundIdx >= 0 ? foundIdx : pvpFindCellAt(finalX, finalY, cells);
-        pvpPhase = 'result';
-        const winner = pvpPlayers[pvpWinnerIdx];
-        const bank = pvpTotalBank();
-        const sharePct = (winner && bank > 0) ? ((winner.amount / bank) * 100).toFixed(1) : '0.0';
-        if (winner && winner.isMe) { state.balance += bank; save(); toast(PVP_TXT.youWon + bank + ' ★ (' + sharePct + '%)!'); }
-        else if (winner) { toast(PVP_TXT.wonOther + winner.name + ' · +' + bank + ' ★'); }
-        const histEntry = { id: spin.id, ts: Number(spin.ts || Date.now()), tag: winner ? winner.tag : 'TG', name: winner ? winner.name : '-', color: winner ? winner.color : '#334155', bank: bank, share: sharePct };
-        pvpHistory = pvpDedupHistory([histEntry].concat(pvpHistory));
-        localStorage.setItem('vexis_pvp_hist_v4', JSON.stringify(pvpHistory));
+        if (!settled) {
+          settled = true;
+          pvpBall.x = finalX;
+          pvpBall.y = finalY;
+          pvpTrail = [];
+          const cells = pvpBuildCells(480, 360);
+          const foundIdx = pvpPlayers.findIndex(function(pl) {
+            return spin.winnerId && pl.id === spin.winnerId;
+          });
+          pvpWinnerIdx = foundIdx >= 0 ? foundIdx : pvpFindCellAt(finalX, finalY, cells);
+          pvpPhase = 'result';
+
+          const winner = pvpPlayers[pvpWinnerIdx];
+          const bank = pvpTotalBank();
+          const sharePct = (winner && bank > 0) ? ((winner.amount / bank) * 100).toFixed(1) : '0.0';
+          if (winner && winner.isMe) {
+            state.balance += bank;
+            save();
+            toast(PVP_TXT.youWon + bank + ' ★ (' + sharePct + '%)!');
+          } else if (winner) {
+            toast(PVP_TXT.wonOther + winner.name + ' · +' + bank + ' ★');
+          }
+
+          const histEntry = {
+            id: spin.id,
+            ts: Number(spin.ts || startedAt),
+            tag: winner ? winner.tag : 'TG',
+            name: winner ? winner.name : '-',
+            color: winner ? winner.color : '#334155',
+            bank: bank,
+            share: sharePct
+          };
+          pvpHistory = pvpDedupHistory([histEntry].concat(pvpHistory));
+          localStorage.setItem('vexis_pvp_hist_v4', JSON.stringify(pvpHistory));
+
+          if (PVP_SYNC_URL && spin.hostId === pvpCurrentUser().id) {
+            const base = PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state';
+            fetch(base + '/historyMap/' + encodeURIComponent(spin.id) + '.json', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(histEntry)
+            }).catch(function() {});
+            fetch(base + '/history.json', { method: 'DELETE' }).catch(function() {});
+          }
+          pvpRenderUI();
+          pvpDraw();
+        }
+
+        if (elapsed < arrowDur + ballDur + holdDur) {
+          return requestAnimationFrame(tick);
+        }
+
         if (PVP_SYNC_URL && spin.hostId === pvpCurrentUser().id) {
           const base = PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state';
-          fetch(base + '/historyMap/' + encodeURIComponent(spin.id) + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(histEntry) }).catch(function() {});
-          fetch(base + '/history.json', { method: 'DELETE' }).catch(function() {});
           fetch(base + '/playersMap.json', { method: 'DELETE' }).catch(function() {});
-          fetch(base + '/roundEndsAt.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '0' }).catch(function() {});
+          fetch(base + '/roundEndsAt.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: '0'
+          }).catch(function() {});
           fetch(base + '/activeSpin.json', { method: 'DELETE' }).catch(function() {});
         }
-        pvpPhase = 'betting'; pvpTimeLeft = 30; pvpWinnerIdx = -1; pvpPlayers = [];
-        pvpBall = { x: 240, y: 180 }; pvpTrail = []; pvpCellsCache = { key: '', cells: [] };
-        pvpRenderUI(); pvpDraw();
-      })(localStart);
+
+        pvpPhase = 'betting';
+        pvpRoundEndsAt = 0;
+        pvpTimeLeft = 30;
+        pvpWinnerIdx = -1;
+        pvpPlayers = [];
+        pvpBall = { x: 240, y: 180 };
+        pvpTrail = [];
+        pvpCellsCache = { key: '', cells: [] };
+        pvpRenderUI();
+        pvpDraw();
+      })();
     }
 
     function pvpApplyRemoteState(data) {
@@ -1127,20 +1197,35 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         localStorage.setItem('vexis_pvp_hist_v4', JSON.stringify(pvpHistory));
       }
       if (data.activeSpin && data.activeSpin.id && data.activeSpin.id !== pvpHandledSpinId) {
-        pvpRunSpinFromData(data.activeSpin); return;
+        pvpRunSpinFromData(data.activeSpin);
+        return;
       }
       if (pvpPhase === 'betting') {
-        const incoming = data.playersMap ? Object.values(data.playersMap) : (Array.isArray(data.players) ? data.players : []);
+        const incoming = data.playersMap
+          ? Object.values(data.playersMap)
+          : (Array.isArray(data.players) ? data.players : []);
         pvpPlayers = pvpNormalizePlayers(incoming);
-        if (typeof data.roundEndsAt === 'number' && data.roundEndsAt > 0) pvpTimeLeft = Math.max(0, Math.ceil((data.roundEndsAt - Date.now()) / 1000));
-        else if (!pvpPlayers.length) pvpTimeLeft = 30;
-        pvpRenderUI(); pvpDraw();
+        if (typeof data.roundEndsAt === 'number' && data.roundEndsAt > 0) {
+          pvpRoundEndsAt = data.roundEndsAt;
+          pvpTimeLeft = Math.max(0, Math.ceil((pvpRoundEndsAt - pvpNow()) / 1000));
+        } else {
+          pvpRoundEndsAt = 0;
+          pvpTimeLeft = 30;
+        }
+        pvpRenderUI();
+        pvpDraw();
       }
     }
 
     function pvpPullState() {
       if (!PVP_SYNC_URL) return;
-      fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.json(); }).then(pvpApplyRemoteState).catch(function() {});
+      fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function(r) {
+          pvpSyncClockFromResponse(r);
+          return r.json();
+        })
+        .then(pvpApplyRemoteState)
+        .catch(function() {});
     }
 
     function pvpConnectStream() {
@@ -1151,30 +1236,68 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
           if (!ev || !ev.data || ev.data === 'null') return;
           try {
             const msg = JSON.parse(ev.data);
-            if (msg && msg.path === '/' && msg.data && typeof msg.data === 'object') pvpApplyRemoteState(msg.data);
-            else pvpPullState();
+            if (msg && msg.path === '/' && msg.data && typeof msg.data === 'object') {
+              pvpApplyRemoteState(msg.data);
+            } else {
+              pvpPullState();
+            }
           } catch (e) {}
         };
         pvpEventSource.addEventListener('put', onPacket);
         pvpEventSource.addEventListener('patch', onPacket);
-        pvpEventSource.onerror = function() { if (pvpEventSource) { pvpEventSource.close(); pvpEventSource = null; } setTimeout(pvpConnectStream, 1500); };
+        pvpEventSource.onerror = function() {
+          if (pvpEventSource) { pvpEventSource.close(); pvpEventSource = null; }
+          setTimeout(pvpConnectStream, 400);
+        };
       } catch (e) {}
     }
 
     function pvpStartSpin() {
-      if (!pvpPlayers.length || pvpTotalBank() <= 0) { pvpTimeLeft = 30; pvpRenderUI(); pvpDraw(); return; }
-      if (pvpPhase === 'arrow' || pvpPhase === 'ball') return;
+      if (!pvpPlayers.length || pvpTotalBank() <= 0) {
+        pvpRoundEndsAt = 0;
+        pvpTimeLeft = 30;
+        pvpRenderUI();
+        pvpDraw();
+        return;
+      }
+      if (pvpPhase === 'arrow' || pvpPhase === 'ball' || pvpPhase === 'result') return;
       pvpPlayers = pvpNormalizePlayers(pvpPlayers);
-      const meId = pvpCurrentUser().id, leaderId = pvpPlayers[0].id;
-      if (PVP_SYNC_URL && meId !== leaderId) { pvpPullState(); return; }
-      const launchAngle = Math.random() * Math.PI * 2, launchDist = 1950 + Math.random() * 1350, pad = 16;
+      const meId = pvpCurrentUser().id;
+      const leaderId = pvpPlayers[0].id;
+      if (PVP_SYNC_URL && meId !== leaderId) {
+        pvpPullState();
+        return;
+      }
+      const launchAngle = Math.random() * Math.PI * 2;
+      const launchDist = 1950 + Math.random() * 1350;
+      const pad = 16;
       const finalX = pad + pvpReflect(240 - pad + Math.cos(launchAngle) * launchDist, 480 - pad * 2);
       const finalY = pad + pvpReflect(180 - pad + Math.sin(launchAngle) * launchDist, 360 - pad * 2);
       pvpCellsCache = { key: '', cells: [] };
       const winIdx = pvpFindCellAt(finalX, finalY, pvpBuildCells(480, 360));
       const winner = pvpPlayers[winIdx] || pvpPlayers[0];
-      const spin = { id: 'sp_' + Date.now() + '_' + leaderId, ts: Date.now(), hostId: leaderId, launchAngle: launchAngle, launchDist: launchDist, startX: 240, startY: 180, finalX: finalX, finalY: finalY, winnerId: winner ? winner.id : leaderId, players: pvpPlayers.slice() };
-      if (PVP_SYNC_URL) fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state/activeSpin.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(spin) }).catch(function() {});
+      const nowMs = pvpNow();
+      const spin = {
+        id: 'sp_' + Math.floor(nowMs) + '_' + leaderId,
+        ts: nowMs,
+        startedAt: nowMs + 120,
+        hostId: leaderId,
+        launchAngle: launchAngle,
+        launchDist: launchDist,
+        startX: 240,
+        startY: 180,
+        finalX: finalX,
+        finalY: finalY,
+        winnerId: winner ? winner.id : leaderId,
+        players: pvpPlayers.slice()
+      };
+      if (PVP_SYNC_URL) {
+        fetch(PVP_SYNC_URL.replace(/\/$/, '') + '/arena_state/activeSpin.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(spin)
+        }).catch(function() {});
+      }
       pvpRunSpinFromData(spin);
     }
 
@@ -1222,11 +1345,11 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(myEntry)
         }).catch(function() {});
-        if (pvpPlayers.length === 1 && pvpTimeLeft >= 29) {
+        if (pvpRoundEndsAt <= 0) { pvpRoundEndsAt = pvpNow() + 30000; pvpTimeLeft = 30;
           fetch(base + '/roundEndsAt.json', {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(Date.now() + 30000)
+            body: JSON.stringify(pvpRoundEndsAt)
           }).catch(function() {});
         }
       }
@@ -1484,7 +1607,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       }
     }
     window.addEventListener('storage', function(ev) { if (ev.key === 'vexis_pvp_live_v4') pvpPullState(); });
-    pvpConnectStream(); if (!pvpPollTimer) pvpPollTimer = setInterval(pvpPullState, 2500);
+    pvpConnectStream(); document.addEventListener('visibilitychange', function() { if (!document.hidden) pvpPullState(); }); if (!pvpPollTimer) pvpPollTimer = setInterval(pvpPullState, 2500);
 
 
 
