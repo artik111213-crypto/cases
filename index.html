@@ -439,7 +439,7 @@
       return '<img src="' + url + '" alt="' + (alt || '') + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + fb + '\'">';
     }
     const GIFTS = [
-      { id: 'stars1_5', ru: '1–5 ★', en: '1–5 ★', label: '1–5', img: 'STAR', price: 3, isStars: true, r: 'gray' },
+      { id: 'stars1_5', ru: '1–5 ★', en: '1–5 ★', label: '1–5', img: 'STAR', price: 3, minStars: 1, maxStars: 5, isStars: true, r: 'gray' },
       { id: 'bear', ru: 'Плюшевый мишка', en: 'Teddy Bear', img: CDN + '/originals/5170233102089322756/Original.png', price: 15, r: 'gray' },
       { id: 'heart', ru: 'Коробка-сердце', en: 'Heart Box', img: CDN + '/originals/5170145012310081615/Original.png', price: 15, r: 'gray' },
       { id: 'rose', ru: 'Красная роза', en: 'Red Rose', img: CDN + '/originals/5168103777563050263/Original.png', price: 25, r: 'gray' },
@@ -447,29 +447,72 @@
       { id: 'cake', ru: 'Праздничный торт', en: 'Birthday Cake', img: CDN + '/originals/5170144170496491616/Original.png', price: 50, r: 'gray' },
       { id: 'bouquet', ru: 'Букет цветов', en: 'Bouquet', img: CDN + '/originals/5170314324215857265/Original.png', price: 50, r: 'gray' },
       { id: 'rocket', ru: 'Звёздная ракета', en: 'Star Rocket', img: CDN + '/originals/5170564780938756245/Original.png', price: 50, r: 'gray' },
+      { id: 'champagne', ru: 'Шампанское', en: 'Champagne', img: CDN + '/originals/6028601630662853006/Original.png', price: 50, r: 'gray' },
       { id: 'diamond', ru: 'Синий бриллиант', en: 'Blue Diamond', img: CDN + '/originals/5170521118301225164/Original.png', price: 100, r: 'blue' },
       { id: 'ring', ru: 'Кольцо с бриллиантом', en: 'Diamond Ring', img: CDN + '/originals/5170690322832818290/Original.png', price: 100, r: 'blue' },
       { id: 'trophy', ru: 'Золотой кубок', en: 'Golden Trophy', img: CDN + '/originals/5168043875654172773/Original.png', price: 100, r: 'blue' },
-      { id: 'nft_flame', ru: 'Холодное пламя', en: 'Chill Flame', img: CDN + '/models/Chill%20Flame/png/Ember.png', price: 446, r: 'blue' },
-      { id: 'nft_ramen', ru: 'Рамен Дракон', en: 'Instant Ramen', img: CDN + '/models/Instant%20Ramen/png/Dragon.png', price: 521, r: 'blue' },
-      { id: 'nft_key', ru: 'Ключ Матрица', en: 'Input Key', img: CDN + '/models/Input%20Key/png/Matrix.png', price: 685, r: 'purple' },
-      { id: 'nft_hat', ru: 'Цилиндр Бархат', en: 'Top Hat', img: CDN + '/models/Top%20Hat/png/Velvet.png', price: 1009, r: 'purple' },
-      { id: 'nft_toybear', ru: 'Мишка Плюш', en: 'Toy Bear', img: CDN + '/models/Toy%20Bear/png/Plush.png', price: 2979, r: 'purple' },
-      { id: 'nft_watch', ru: 'Часы Матрица', en: 'Swiss Watch', img: CDN + '/models/Swiss%20Watch/png/Matrix.png', price: 4901, r: 'purple' },
-      { id: 'nft_car', ru: 'Лоурайдер Полночь', en: 'Low Rider', img: CDN + '/models/Low%20Rider/png/Midnight.png', price: 9921, r: 'purple' },
-      { id: 'nft_cap', ru: 'Кепка Дурова', en: "Durov's Cap", img: CDN + '/models/Durov%27s%20Cap/png/Monochrome.png', price: 85273, r: 'purple' }
+      { id: 'nft_flame', ru: 'Холодное пламя • Уголь', en: 'Chill Flame • Ember', img: CDN + '/originals/5170233102089322756/Original.png', price: 446, r: 'blue' },
+      { id: 'nft_vice', ru: 'Мороженое • Мята', en: 'Vice Cream • Mint', img: CDN + '/originals/5170145012310081615/Original.png', price: 487, r: 'blue' },
+      { id: 'nft_ramen', ru: 'Рамен • Дракон', en: 'Instant Ramen • Dragon', img: CDN + '/originals/5168103777563050263/Original.png', price: 521, r: 'blue' },
+      { id: 'nft_swag', ru: 'Свэг-сумка • Неон', en: 'Swag Bag • Neon', img: CDN + '/originals/5170250947678437525/Original.png', price: 564, r: 'blue' },
+      { id: 'nft_key', ru: 'Ключ • Матрица', en: 'Input Key • Matrix', img: CDN + '/originals/5170144170496491616/Original.png', price: 685, r: 'purple' },
+      { id: 'nft_chimp', ru: 'Весёлый шимпанзе', en: 'Jolly Chimp • Jungle', img: CDN + '/originals/5170314324215857265/Original.png', price: 761, r: 'purple' },
+      { id: 'nft_hat', ru: 'Цилиндр • Бархат', en: 'Top Hat • Velvet', img: CDN + '/originals/5170564780938756245/Original.png', price: 1009, r: 'purple' },
+      { id: 'nft_sock', ru: 'Носок • Уют', en: 'Xmas Stocking • Cozy', img: CDN + '/originals/5170521118301225164/Original.png', price: 503, r: 'blue' },
+      { id: 'nft_pop', ru: 'Леденец • Радуга', en: 'Lol Pop • Rainbow', img: CDN + '/originals/5170690322832818290/Original.png', price: 538, r: 'blue' },
+      { id: 'nft_mood', ru: 'Лунный свет • Затмение', en: 'Lunar Mood • Eclipse', img: CDN + '/originals/5168043875654172773/Original.png', price: 551, r: 'blue' },
+      { id: 'nft_tie', ru: 'Шёлковый галстук', en: 'Silk Tie • Crimson', img: CDN + '/originals/5170233102089322756/Original.png', price: 560, r: 'blue' },
+      { id: 'nft_key2', ru: 'Ключ • Кибер', en: 'Input Key • Cyber', img: CDN + '/originals/5170145012310081615/Original.png', price: 617, r: 'purple' },
+      { id: 'nft_hypno', ru: 'Гипно-леденец', en: 'Hypno Lollipop • Swirl', img: CDN + '/originals/5168103777563050263/Original.png', price: 622, r: 'blue' },
+      { id: 'nft_valentine', ru: 'Валентинка • Рубин', en: 'Valentine Box • Ruby', img: CDN + '/originals/5170250947678437525/Original.png', price: 1068, r: 'purple' },
+      { id: 'nft_trapped', ru: 'Сердце в клетке', en: 'Trapped Heart • Crystal', img: CDN + '/originals/5170144170496491616/Original.png', price: 1621, r: 'purple' },
+      { id: 'nft_candle', ru: 'Свеча • Золото', en: 'B-Day Candle • Gold', img: CDN + '/originals/5170314324215857265/Original.png', price: 538, r: 'blue' },
+      { id: 'nft_candycane', ru: 'Трость • Мята', en: 'Candy Cane • Peppermint', img: CDN + '/originals/5170564780938756245/Original.png', price: 598, r: 'blue' },
+      { id: 'nft_snake', ru: 'Змея • Изумруд', en: 'Snake Box • Emerald', img: CDN + '/originals/5170521118301225164/Original.png', price: 494, r: 'blue' },
+      { id: 'nft_jester', ru: 'Шут • Арлекин', en: 'Jester Hat • Harlequin', img: CDN + '/originals/5170690322832818290/Original.png', price: 549, r: 'blue' },
+      { id: 'nft_berry', ru: 'Ягоды • Полночь', en: 'Berry Box • Midnight', img: CDN + '/originals/5168043875654172773/Original.png', price: 1081, r: 'purple' },
+      { id: 'nft_heels', ru: 'Туфли • Звёздный свет', en: 'Sky Stilettos • Starlight', img: CDN + '/originals/5170233102089322756/Original.png', price: 3897, r: 'purple' },
+      { id: 'nft_cupcake', ru: 'Капкейк • Вишня', en: 'Whip Cupcake • Cherry', img: CDN + '/originals/5170145012310081615/Original.png', price: 490, r: 'blue' },
+      { id: 'nft_year', ru: 'Большой год • Золото', en: 'Big Year • Golden', img: CDN + '/originals/5168103777563050263/Original.png', price: 506, r: 'blue' },
+      { id: 'nft_erose', ru: 'Вечная роза • Изумруд', en: 'Eternal Rose • Emerald', img: CDN + '/originals/5170250947678437525/Original.png', price: 2832, r: 'purple' },
+      { id: 'nft_watch', ru: 'Часы • Матрица', en: 'Swiss Watch • Matrix', img: CDN + '/originals/5170144170496491616/Original.png', price: 4901, r: 'purple' },
+      { id: 'nft_cigar', ru: 'Сигара • Гавана', en: 'Vintage Cigar • Havana', img: CDN + '/originals/5170314324215857265/Original.png', price: 5276, r: 'purple' },
+      { id: 'nft_jack', ru: 'Сюрприз • Цирк', en: 'Jack-in-the-Box • Circus', img: CDN + '/originals/5170564780938756245/Original.png', price: 521, r: 'blue' },
+      { id: 'nft_mcake', ru: 'Мусс • Бархат', en: 'Mousse Cake • Velvet', img: CDN + '/originals/5170521118301225164/Original.png', price: 638, r: 'blue' },
+      { id: 'nft_year2', ru: 'Большой год • Неон', en: 'Big Year • Neon', img: CDN + '/originals/5170690322832818290/Original.png', price: 754, r: 'blue' },
+      { id: 'nft_basket', ru: 'Корзина • Луг', en: 'Spring Basket • Meadow', img: CDN + '/originals/5168043875654172773/Original.png', price: 980, r: 'purple' },
+      { id: 'nft_hat2', ru: 'Цилиндр • Маг', en: 'Top Hat • Magician', img: CDN + '/originals/5170233102089322756/Original.png', price: 1515, r: 'purple' },
+      { id: 'nft_drink', ru: 'Напиток • Какао', en: 'Holiday Drink • Cocoa', img: CDN + '/originals/5170145012310081615/Original.png', price: 596, r: 'blue' },
+      { id: 'nft_medal', ru: 'Медаль • Чемпион', en: 'Victory Medal • Champion', img: CDN + '/originals/5168103777563050263/Original.png', price: 627, r: 'blue' },
+      { id: 'nft_cookie', ru: 'Печенье • Глазурь', en: 'Ginger Cookie • Glaze', img: CDN + '/originals/5170250947678437525/Original.png', price: 705, r: 'blue' },
+      { id: 'nft_jester2', ru: 'Шут • Король', en: 'Jester Hat • Royal', img: CDN + '/originals/5170144170496491616/Original.png', price: 745, r: 'purple' },
+      { id: 'nft_mask1', ru: 'Тыква • Призрак', en: 'Mad Pumpkin • Ghost', img: CDN + '/originals/5170314324215857265/Original.png', price: 1579, r: 'purple' },
+      { id: 'nft_vice2', ru: 'Мороженое • Ягода', en: 'Vice Cream • Berry', img: CDN + '/originals/5170564780938756245/Original.png', price: 498, r: 'blue' },
+      { id: 'nft_pop2', ru: 'Леденец • Карамель', en: 'Lol Pop • Caramel', img: CDN + '/originals/5170521118301225164/Original.png', price: 511, r: 'blue' },
+      { id: 'nft_tama', ru: 'Тамагочи • Кибер', en: 'Tama Gadget • Cyber', img: CDN + '/originals/5170690322832818290/Original.png', price: 520, r: 'blue' },
+      { id: 'nft_float', ru: 'Круг • Фламинго', en: 'Pool Float • Flamingo', img: CDN + '/originals/5168043875654172773/Original.png', price: 559, r: 'blue' },
+      { id: 'nft_snoop', ru: 'Снуп Догг • Золото', en: 'Snoop Dogg • Gold', img: CDN + '/originals/5170233102089322756/Original.png', price: 871, r: 'purple' },
+      { id: 'nft_toybear', ru: 'Мишка • Плюш', en: 'Toy Bear • Plush', img: CDN + '/originals/5170145012310081615/Original.png', price: 2979, r: 'purple' },
+      { id: 'nft_car', ru: 'Лоурайдер • Полночь', en: 'Low Rider • Midnight', img: CDN + '/originals/5168103777563050263/Original.png', price: 9921, r: 'purple' },
+      { id: 'nft_candy2', ru: 'Трость • Иней', en: 'Candy Cane • Frost', img: CDN + '/originals/5170250947678437525/Original.png', price: 559, r: 'blue' },
+      { id: 'nft_hypno2', ru: 'Гипно • Вихрь', en: 'Hypno Lollipop • Vortex', img: CDN + '/originals/5170144170496491616/Original.png', price: 648, r: 'blue' },
+      { id: 'nft_mcake2', ru: 'Мусс • Нуар', en: 'Mousse Cake • Noir', img: CDN + '/originals/5170314324215857265/Original.png', price: 662, r: 'blue' },
+      { id: 'nft_year3', ru: 'Большой год • Хром', en: 'Big Year • Chrome', img: CDN + '/originals/5170564780938756245/Original.png', price: 790, r: 'blue' },
+      { id: 'nft_santa', ru: 'Колпак Санты • Бархат', en: 'Santa Hat • Velvet', img: CDN + '/originals/5170521118301225164/Original.png', price: 932, r: 'purple' },
+      { id: 'nft_berry2', ru: 'Ягоды • Тьма', en: 'Berry Box • Dark', img: CDN + '/originals/5170690322832818290/Original.png', price: 1674, r: 'purple' },
+      { id: 'nft_cap', ru: 'Кепка Дурова', en: "Durov's Cap", img: CDN + '/originals/5168043875654172773/Original.png', price: 85273, r: 'purple' }
     ];
     const CASES = [
-      { id: 'c1', bRu: 'СТАРТ', bEn: 'START', ru: 'Стартовый', en: 'Starter', price: 15, drops: ['stars1_5', 'bear', 'heart', 'rose', 'gift', 'cake', 'diamond'] },
-      { id: 'c2', bRu: 'ЛЮБОВЬ', bEn: 'LOVE', ru: 'Сердечный', en: 'Heart Box', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'bouquet', 'ring', 'diamond'] },
-      { id: 'c3', bRu: 'ПРАЗДНИК', bEn: 'PARTY', ru: 'Праздничный', en: 'Birthday', price: 50, drops: ['cake', 'bouquet', 'heart', 'gift', 'rocket', 'trophy', 'diamond'] },
-      { id: 'c4', bRu: 'КОСМОС', bEn: 'SPACE', ru: 'Космический', en: 'Space', price: 75, drops: ['rocket', 'diamond', 'ring', 'trophy', 'nft_flame', 'nft_key'] },
-      { id: 'c5', bRu: 'ЛЮКС', bEn: 'LUX', ru: 'Люкс', en: 'Luxury', price: 100, drops: ['rose', 'cake', 'trophy', 'diamond', 'ring', 'nft_flame', 'nft_ramen', 'nft_key'] },
-      { id: 'c6', bRu: 'ПРЕМИУМ', bEn: 'PREMIUM', ru: 'Премиум', en: 'Premium', price: 150, drops: ['rocket', 'trophy', 'diamond', 'nft_flame', 'nft_ramen', 'nft_key', 'nft_hat'] },
-      { id: 'c7', bRu: 'ОГОНЬ', bEn: 'FIRE', ru: 'Пламя', en: 'Flame', price: 200, drops: ['diamond', 'ring', 'trophy', 'nft_flame', 'nft_ramen', 'nft_hat', 'nft_toybear'] },
-      { id: 'c8', bRu: 'РЕТРО', bEn: 'RETRO', ru: 'Драйв', en: 'Drive', price: 300, drops: ['trophy', 'nft_ramen', 'nft_key', 'nft_hat', 'nft_toybear', 'nft_watch'] },
-      { id: 'c9', bRu: 'ЭЛИТА', bEn: 'ELITE', ru: 'Элитный', en: 'Elite', price: 500, drops: ['nft_key', 'nft_hat', 'nft_toybear', 'nft_watch', 'nft_car'] },
-      { id: 'c10', bRu: 'ЛЕГЕНДА', bEn: 'LEGEND', ru: 'Легенда', en: 'Legend', price: 1000, drops: ['nft_hat', 'nft_toybear', 'nft_watch', 'nft_car', 'nft_cap'] }
+      { id: 'c1', bRu: 'СТАРТ', bEn: 'START', ru: 'Стартовый бокс', en: 'Starter Box', price: 15, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_vice', 'nft_ramen', 'nft_swag', 'nft_key', 'nft_chimp', 'nft_hat'] },
+      { id: 'c3', bRu: 'ЛЮБОВЬ', bEn: 'LOVE', ru: 'Романтик Сет', en: 'Romantic Set', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_hypno', 'nft_valentine', 'nft_trapped'] },
+      { id: 'c4', bRu: 'СЛАДКИЙ', bEn: 'SWEET', ru: 'Сладкий вечер', en: 'Sweet Evening', price: 40, drops: ['heart', 'bear', 'gift', 'champagne', 'cake', 'bouquet', 'diamond', 'nft_sock', 'nft_ramen', 'nft_candle', 'nft_candycane'] },
+      { id: 'c2', bRu: 'ВЕЧЕРИНКА', bEn: 'PARTY', ru: 'Праздничный микс', en: 'Festive Mix', price: 55, drops: ['heart', 'bear', 'rose', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_pop', 'nft_mood', 'nft_tie', 'nft_key2'] },
+      { id: 'c7', bRu: 'МАГИЯ', bEn: 'MAGIC', ru: 'Сказочный карнавал', en: 'Wonder Carnival', price: 65, drops: ['heart', 'bear', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_jack', 'nft_mcake', 'nft_year2', 'nft_basket', 'nft_hat2'] },
+      { id: 'c5', bRu: 'ЗОЛОТО', bEn: 'GOLD', ru: 'Золотой трофей', en: 'Golden Trophy', price: 85, drops: ['heart', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'ring', 'diamond', 'nft_snake', 'nft_jester', 'nft_berry', 'nft_heels'] },
+      { id: 'c6', bRu: 'ЛЮКС', bEn: 'LUX', ru: 'Винтажный люкс', en: 'Vintage Luxury', price: 95, drops: ['bear', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'nft_cupcake', 'nft_year', 'nft_mood', 'nft_erose', 'nft_watch', 'nft_cigar'] },
+      { id: 'c8', bRu: 'МИФ', bEn: 'MYTH', ru: 'Тайна масок', en: 'Myth Masks', price: 100, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_candycane', 'nft_drink', 'nft_medal', 'nft_cookie', 'nft_jester2', 'nft_mask1'] },
+      { id: 'c9', bRu: 'ДРАЙВ', bEn: 'DRIVE', ru: 'Ночной драйв', en: 'Night Drive', price: 110, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'] },
+      { id: 'c10', bRu: 'ВИП', bEn: 'VIP', ru: 'Чёрный бархат', en: 'Black Velvet', price: 100, drops: ['rocket', 'cake', 'trophy', 'diamond', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'] }
     ];
     const I18N = {
       ru: {
@@ -525,8 +568,8 @@
     let upgMode = 'inv', selInv = null, selBal = 0, selTarget = null, upgMult = null, upgSpinning = false, wheelDeg = 0, payCur = 'XTR';
 
     function t(k) { return I18N[state.lang][k] || k; }
-    function gName(g) { return state.lang === 'en' ? g.en : g.ru; }
-    function rLbl(r) { return r === 'purple' ? t('rPurple') : (r === 'blue' ? t('rBlue') : t('rGray')); }
+    function gName(g) { return state.lang === 'en' ? (g.en || g.name || g.ru || '') : (g.ru || g.name || g.en || ''); }
+    function rLbl(r) { const v = r || 'gray'; return v === 'purple' ? t('rPurple') : (v === 'blue' ? t('rBlue') : t('rGray')); }
     function save() {
       localStorage.setItem('vexis_v43', JSON.stringify(state));
       document.getElementById('bal-val').textContent = state.balance;
@@ -621,23 +664,31 @@
       document.getElementById('games-hub').style.display = 'block';
     }
     function renderCases() {
-      const covers = {
-        c1: CDN + '/originals/5170233102089322756/Original.png',
-        c2: CDN + '/originals/5170145012310081615/Original.png',
-        c3: CDN + '/originals/5170144170496491616/Original.png',
-        c4: CDN + '/originals/5170564780938756245/Original.png',
-        c5: CDN + '/originals/5170521118301225164/Original.png',
-        c6: CDN + '/originals/5170690322832818290/Original.png',
-        c7: CDN + '/originals/5168043875654172773/Original.png',
-        c8: CDN + '/models/Top%20Hat/png/Velvet.png',
-        c9: CDN + '/models/Swiss%20Watch/png/Matrix.png',
-        c10: CDN + "/models/Durov's%20Cap/png/Monochrome.png"
-      };
-      document.getElementById('cases-grid').innerHTML = CASES.map(function(c) {
+      const fallbacks = [
+        CDN + '/originals/5170233102089322756/Original.png',
+        CDN + '/originals/5170145012310081615/Original.png',
+        CDN + '/originals/5168103777563050263/Original.png',
+        CDN + '/originals/5170250947678437525/Original.png',
+        CDN + '/originals/5170144170496491616/Original.png',
+        CDN + '/originals/5170314324215857265/Original.png',
+        CDN + '/originals/5170564780938756245/Original.png',
+        CDN + '/originals/5170521118301225164/Original.png',
+        CDN + '/originals/5170690322832818290/Original.png',
+        CDN + '/originals/5168043875654172773/Original.png'
+      ];
+      document.getElementById('cases-grid').innerHTML = CASES.map(function(c, idx) {
+        const title = state.lang === 'en' ? (c.en || c.name || c.ru) : (c.ru || c.name || c.en);
+        const badge = state.lang === 'en' ? (c.bEn || c.badge || 'CASE') : (c.bRu || c.badge || 'КЕЙС');
+        const firstDrop = Array.isArray(c.drops) && c.drops.length
+          ? GIFTS.find(function(g) { return g.id === c.drops[c.drops.length - 1] && g.img && g.img !== 'STAR'; })
+          : null;
+        const cover = (c.img && c.img.indexOf('/models/') === -1)
+          ? c.img
+          : (firstDrop ? firstDrop.img : fallbacks[idx % fallbacks.length]);
         return '<div class="case-card" onclick="openCase(\'' + c.id + '\')">' +
-          '<div class="case-badge">' + (state.lang === 'en' ? c.bEn : c.bRu) + '</div>' +
-          '<img src="' + covers[c.id] + '" alt="" onerror="this.onerror=null;this.src=fallbackSvg(c.bRu)">' +
-          '<div class="case-title">' + (state.lang === 'en' ? c.en : c.ru) + '</div>' +
+          '<div class="case-badge">' + badge + '</div>' +
+          '<img src="' + cover + '" alt="" onerror="this.onerror=null;this.src=fallbackSvg(\'' + String(badge).replace(/'/g, '') + '\')">' +
+          '<div class="case-title">' + title + '</div>' +
           '<div class="price-pill">★ ' + c.price + '</div></div>';
       }).join('');
     }
