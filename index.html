@@ -397,13 +397,19 @@
   <div class="modal-bg" id="modal-withdraw">
     <div class="modal-card">
       <div style="font-size:17px;font-weight:900;" id="lbl-wm-title"></div>
+      <div class="upg-tabs" style="margin:10px 0 8px;">
+        <button class="upg-tab active" id="wd-stars" onclick="setWdCur('XTR')">★ Stars</button>
+        <button class="upg-tab" id="wd-gram" onclick="setWdCur('GRAM')">GRAM</button>
+      </div>
       <div style="font-size:12px;color:var(--muted);margin:6px 0 10px;" id="lbl-wm-desc"></div>
       <input type="number" class="input-box" id="withdraw-amount" value="100" min="100" />
+      <input type="text" class="input-box" id="withdraw-wallet" placeholder="Кошелёк TON / GRAM или @username" />
       <div class="btn-row">
         <button class="btn-sec" id="btn-wm-close" onclick="closeModal('modal-withdraw')"></button>
         <button class="btn-primary" style="flex:1;" id="btn-wm-send" onclick="submitWithdraw()"></button>
       </div>
     </div>
+  </div>
   </div>
   <div class="modal-bg" id="modal-win">
     <div class="modal-card">
@@ -908,18 +914,46 @@
     }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    const DEPOSIT_WALLET = 'UQDZN3EJKCigMEGDCWrcEqDREkm1Ecdk1bVxfFPfDNllJRTT';
+    let wdCur = 'XTR';
+
+    function setWdCur(cur) {
+      wdCur = cur === 'GRAM' ? 'GRAM' : 'XTR';
+      const sBtn = document.getElementById('wd-stars');
+      const gBtn = document.getElementById('wd-gram');
+      const wInp = document.getElementById('withdraw-wallet');
+      const desc = document.getElementById('lbl-wm-desc');
+      if (sBtn) sBtn.classList.toggle('active', wdCur === 'XTR');
+      if (gBtn) gBtn.classList.toggle('active', wdCur === 'GRAM');
+      if (wInp) {
+        wInp.placeholder = wdCur === 'GRAM'
+          ? (state.lang === 'en' ? 'Your TON / GRAM wallet (UQ...)' : 'Твой кошелёк TON / GRAM (UQ...)')
+          : (state.lang === 'en' ? 'Your @username in Telegram' : 'Твой @username в Telegram');
+      }
+      if (desc) {
+        desc.textContent = wdCur === 'GRAM'
+          ? (state.lang === 'en' ? 'Min. 100 ★ (10 ★ = 1 GRAM). Manual admin review.' : 'От 100 ★ (10 ★ = 1 GRAM). Заявка уйдёт админу вручную.')
+          : (state.lang === 'en' ? 'Min. 100 ★. Manual admin review.' : 'От 100 ★. Заявка уйдёт админу вручную.');
+      }
+    }
+
     function sendTopup() {
       const raw = parseFloat(document.getElementById('topup-amount').value);
       const botUrl = 'https://t.me';
       if (payCur === 'GRAM') {
         if (!raw || raw < 1) return toast(t('minGram'));
         const gAmt = Math.round(raw * 100) / 100;
+        const uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) ? tg.initDataUnsafe.user.id : '0';
+        const memo = 'VEXIS_' + uid + '_' + Math.floor(1000 + Math.random() * 9000);
+        const nano = Math.round(gAmt * 1000000000);
+        const tonLink = 'ton://transfer/' + DEPOSIT_WALLET + '?amount=' + nano + '&text=' + encodeURIComponent(memo);
         closeModal('modal-topup');
         if (tg && tg.initData) {
-          try { tg.sendData(JSON.stringify({ action: 'topup', currency: 'GRAM', amount: gAmt, balance: state.balance })); } catch (e) {}
+          try { tg.sendData(JSON.stringify({ action: 'topup', currency: 'GRAM', amount: gAmt, memo: memo, balance: state.balance })); } catch (e) {}
         }
         if (tg && tg.openTelegramLink) tg.openTelegramLink(botUrl + 'topup_gram_' + String(gAmt).replace('.', 'p'));
-        else toast(t('gramSent').replace('{n}', gAmt));
+        else window.open(tonLink, '_blank');
+        toast(state.lang === 'en' ? ('Memo: ' + memo) : ('Комментарий: ' + memo));
         return;
       }
       const amt = parseInt(raw, 10);
@@ -930,22 +964,33 @@
       }
       if (tg && tg.openTelegramLink) tg.openTelegramLink(botUrl + 'topup_' + amt);
     }
+
     function openWithdrawModal() {
       if (state.balance < 100) return toast(t('minWithdraw'));
       document.getElementById('withdraw-amount').value = state.balance;
+      setWdCur(wdCur);
       openModal('modal-withdraw');
     }
+
     function submitWithdraw() {
       const amt = parseInt(document.getElementById('withdraw-amount').value, 10);
+      const target = (document.getElementById('withdraw-wallet').value || '').trim();
       if (!amt || amt < 100 || amt > state.balance) return toast(t('minWithdraw'));
+      if (wdCur === 'GRAM' && target.length < 10) {
+        return toast(state.lang === 'en' ? 'Enter your wallet address!' : 'Укажи адрес кошелька!');
+      }
       state.balance -= amt;
       save();
       closeModal('modal-withdraw');
-      toast(t('wSent'));
+      toast(state.lang === 'en' ? 'Request sent to admin for manual payout!' : 'Заявка отправлена админу — выплата вручную!');
+      const payload = { action: 'withdraw_balance', currency: wdCur, amount: amt, target: target || '-', balance: state.balance };
       if (tg && tg.initData) {
-        try { tg.sendData(JSON.stringify({ action: 'withdraw_balance', amount: amt, balance: state.balance })); } catch (e) {}
+        try { tg.sendData(JSON.stringify(payload)); } catch (e) {}
       }
-      if (tg && tg.openTelegramLink) tg.openTelegramLink('https://t.me_' + amt);
+      if (tg && tg.openTelegramLink) {
+        const safeTarget = encodeURIComponent((target || 'none').replace(/[^a-zA-Z0-9_@.-]/g, '')).slice(0, 48);
+        tg.openTelegramLink('https://t.me_' + wdCur + '_' + amt + '_' + safeTarget);
+      }
     }
     if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
       const u = tg.initDataUnsafe.user;
