@@ -287,9 +287,69 @@
       box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     /* POLISH_V2_END */
+  
+    /* WINTER_VIBE_START */
+    html, body {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body {
+      background:
+        radial-gradient(920px 420px at 18% -8%, rgba(56, 189, 248, 0.34), transparent 62%),
+        radial-gradient(760px 380px at 86% -4%, rgba(45, 212, 191, 0.24), transparent 60%),
+        radial-gradient(680px 420px at 50% 108%, rgba(125, 211, 252, 0.14), transparent 65%),
+        linear-gradient(180deg, #061020 0%, #050b16 58%, #040812 100%) !important;
+    }
+    header, nav {
+      background: rgba(7, 15, 30, 0.94) !important;
+      border-color: rgba(186, 230, 253, 0.28) !important;
+      box-shadow: 0 8px 28px rgba(2, 8, 23, 0.65), inset 0 1px 0 rgba(224, 242, 254, 0.22);
+    }
+    .hero, .hub-card, .case-card, .item-card, .upg-box, .modal-card {
+      border-color: rgba(186, 230, 253, 0.28) !important;
+      box-shadow:
+        0 14px 34px rgba(2, 8, 23, 0.56),
+        inset 0 1px 0 rgba(240, 249, 255, 0.22) !important;
+      contain: layout style;
+    }
+    .hub-cases {
+      background: linear-gradient(130deg, #09182f 0%, #0e335f 55%, #0c2240 100%) !important;
+    }
+    .hub-upg {
+      background: linear-gradient(130deg, #071e26 0%, #0d424a 55%, #092130 100%) !important;
+    }
+    .case-card img, .item-card img, .r-item img, .fan img, .mini-slot img {
+      filter: drop-shadow(0 6px 12px rgba(2, 8, 23, 0.68));
+      transform: translateZ(0);
+    }
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+    .flake {
+      position: absolute;
+      top: -16px;
+      color: rgba(224, 242, 254, 0.72);
+      font-size: 11px;
+      will-change: transform, opacity;
+      animation: snowFall linear infinite;
+    }
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -4vh, 0); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.7; }
+      100% { transform: translate3d(24px, 106vh, 0); opacity: 0; }
+    }
+    /* WINTER_VIBE_END */
   </style>
+  <link rel="preconnect" href="https://changes.tg" crossorigin />
+  <link rel="dns-prefetch" href="https://changes.tg" />
 </head>
 <body>
+  <div class="snow-layer" aria-hidden="true"><span class="flake" style="left:4%;font-size:8px;animation-duration:7s;animation-delay:-0.0s;">❄</span><span class="flake" style="left:11%;font-size:10px;animation-duration:9s;animation-delay:-0.9s;">❄</span><span class="flake" style="left:18%;font-size:12px;animation-duration:11s;animation-delay:-1.8s;">❄</span><span class="flake" style="left:25%;font-size:14px;animation-duration:13s;animation-delay:-2.7s;">❄</span><span class="flake" style="left:32%;font-size:8px;animation-duration:15s;animation-delay:-3.6s;">❄</span><span class="flake" style="left:39%;font-size:10px;animation-duration:7s;animation-delay:-4.5s;">❄</span><span class="flake" style="left:46%;font-size:12px;animation-duration:9s;animation-delay:-5.4s;">❄</span><span class="flake" style="left:53%;font-size:14px;animation-duration:11s;animation-delay:-6.3s;">❄</span><span class="flake" style="left:60%;font-size:8px;animation-duration:13s;animation-delay:-7.2s;">❄</span><span class="flake" style="left:67%;font-size:10px;animation-duration:15s;animation-delay:-8.1s;">❄</span><span class="flake" style="left:74%;font-size:12px;animation-duration:7s;animation-delay:-9.0s;">❄</span><span class="flake" style="left:81%;font-size:14px;animation-duration:9s;animation-delay:-9.9s;">❄</span><span class="flake" style="left:88%;font-size:8px;animation-duration:11s;animation-delay:-10.8s;">❄</span><span class="flake" style="left:95%;font-size:10px;animation-duration:13s;animation-delay:-11.7s;">❄</span></div>
   <header>
     <div class="player-pill">
       <div class="player-ava" id="player-ava">VX</div>
@@ -492,7 +552,7 @@
         ? (url.endsWith('/Original.png') ? url.replace('/Original.png', '/Crimson.png') : url.replace(/\/png\/[^/]+\.png$/, '/png/Original.png'))
         : url;
       const origBox = CDN + '/originals/5170250947678437525/Original.png';
-      return '<img src="' + url + '" alt="' + safeAlt + '" loading="lazy" data-step="0" ' +
+      return '<img src="' + url + '" alt="' + safeAlt + '" decoding="async" data-step="0" ' +
         'onerror="var st=+(this.dataset.step||0);' +
         'if(st===0){this.dataset.step=1;this.src=\'' + altUrl + '\';}' +
         'else if(st===1){this.dataset.step=2;this.src=\'' + origBox + '\';}' +
