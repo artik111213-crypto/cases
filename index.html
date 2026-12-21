@@ -986,40 +986,67 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         })();
       }
     }
+};
 
 
     let topupCurrency = 'XTR';
     let activeHubSection = null;
 
     Object.assign(I18N.ru, {
-      rankPlayer: '?????', navGames: '????', backGames: '? ????',
-      hubChipCases: '????????', hubTitleCases: '?????', hubSubCases: '10 ????????? ????????',
-      hubChipUpg: '??????????', hubTitleUpg: '???????', hubSubUpg: '??????? ??????? ? ??????',
-      demo: '????', canDrop: '????? ? ?????',
-      rarityGray: '???????', rarityBlue: '??????', rarityPurple: '??????',
-      maxWord: '????', topupTitle: '?????????? ???????',
-      payTabStars: '? ??????', payTabGram: 'GRAM',
+      rankPlayer: '?????',
+      navGames: '????',
+      navInv: '?????????',
+      backGames: '? ????',
+      hubHeroTitle: 'VEXIS CASES',
+      hubHeroSub: '?????? ????? ? ??????? ??????? Telegram',
+      hubChipCases: '????????',
+      hubTitleCases: '?????',
+      hubSubCases: '10 ????????? ? ??????? ????????',
+      hubCtaCases: '??????? ????? ?',
+      hubChipUpg: '??????????',
+      hubTitleUpg: '???????',
+      hubSubUpg: '??????? ??????? ? ?????? ?? ?8',
+      hubCtaUpg: '???????? ?',
+      demo: '????',
+      canDrop: '????? ? ?????',
+      rarityGray: '???????',
+      rarityBlue: '??????',
+      rarityPurple: '??????',
+      maxWord: '????',
+      topupTitle: '?????????? ???????',
+      payTabStars: '? ??????',
+      payTabGram: 'GRAM',
       topupDesc: '?????? ????? Telegram Stars (???. 10 ?)',
       topupDescGram: '?????????? ? GRAM (???. 1 GRAM, 1 GRAM = 10 ?)',
-      payTg: '????????', minGram: '??????? 1 GRAM',
-      gramSent: '?????? ?? ?????????? {n} GRAM ?????????? ? ???!'
-    });
-    Object.assign(I18N.en, {
-      rankPlayer: 'Player', navGames: 'Games', backGames: '? Games',
-      hubChipCases: 'Classic', hubTitleCases: 'CASES', hubSubCases: '10 gift collections',
-      hubChipUpg: 'Popular', hubTitleUpg: 'UPGRADE', hubSubUpg: 'Multiply gifts and stars',
-      demo: 'Demo', canDrop: 'PRIZES IN CASE',
-      rarityGray: 'COMMON', rarityBlue: 'UNIQUE', rarityPurple: 'RARE',
-      maxWord: 'MAX', topupTitle: 'Top Up Balance',
-      payTabStars: '? Stars', payTabGram: 'GRAM',
-      topupDesc: 'Pay via Telegram Stars (min. 10 ?)',
-      topupDescGram: 'Top up with GRAM (min. 1 GRAM, 1 GRAM = 10 ?)',
-      payTg: 'Pay Now', minGram: 'Minimum 1 GRAM',
-      gramSent: 'Top-up request for {n} GRAM sent to bot!'
+      payTg: '????????',
+      close: '???????',
+      minGram: '??????? 1 GRAM',
+      gramSent: '?????? ?? {n} GRAM ?????????? ? ???!'
     });
 
+    function buildHubArtwork() {
+      const cBox = document.getElementById('hub-art-cases');
+      if (cBox) {
+        cBox.innerHTML =
+          '<div class="fan-card fan-l"><img src="' + TG_CDN + '/models/Top%20Hat/png/Velvet.png" alt="" onerror="onImgErr(this)"></div>' +
+          '<div class="fan-card fan-c"><img src="' + TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png" alt="" onerror="onImgErr(this)"></div>' +
+          '<div class="fan-card fan-r"><img src="' + TG_CDN + '/models/Low%20Rider/png/Midnight.png" alt="" onerror="onImgErr(this)"></div>';
+      }
+      const uBox = document.getElementById('hub-art-upg');
+      if (uBox) {
+        uBox.innerHTML =
+          '<div class="upg-demo">' +
+            '<div class="upg-mini-box"><img src="' + TG_CDN + '/models/Toy%20Bear/png/Plush.png" alt="" onerror="onImgErr(this)"></div>' +
+            '<div class="upg-ring-badge"><div class="upg-ring-inner">50%</div></div>' +
+            '<div class="upg-mini-box"><img src="' + TG_CDN + '/models/Swiss%20Watch/png/Matrix.png" alt="" onerror="onImgErr(this)"></div>' +
+          '</div>';
+      }
+    }
+
     function rarityLabel(r) {
-      return r === 'purple' ? t('rarityPurple') : (r === 'blue' ? t('rarityBlue') : t('rarityGray'));
+      if (r === 'purple') return t('rarityPurple');
+      if (r === 'blue') return t('rarityBlue');
+      return t('rarityGray');
     }
 
     function hydratePlayerHeader() {
@@ -1069,18 +1096,23 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
 
     function setTopupCurrency(cur) {
       topupCurrency = cur === 'GRAM' ? 'GRAM' : 'XTR';
-      document.getElementById('pay-tab-stars').classList.toggle('active', topupCurrency === 'XTR');
-      document.getElementById('pay-tab-gram').classList.toggle('active', topupCurrency === 'GRAM');
-      document.getElementById('lbl-topup-desc').innerText = topupCurrency === 'GRAM' ? t('topupDescGram') : t('topupDesc');
+      const sBtn = document.getElementById('pay-tab-stars');
+      const gBtn = document.getElementById('pay-tab-gram');
+      const dEl = document.getElementById('lbl-topup-desc');
       const inp = document.getElementById('topup-amount');
-      inp.min = topupCurrency === 'GRAM' ? '1' : '10';
-      inp.value = topupCurrency === 'GRAM' ? '5' : '50';
+      if (sBtn) sBtn.classList.toggle('active', topupCurrency === 'XTR');
+      if (gBtn) gBtn.classList.toggle('active', topupCurrency === 'GRAM');
+      if (dEl) dEl.innerText = topupCurrency === 'GRAM' ? t('topupDescGram') : t('topupDesc');
+      if (inp) {
+        inp.min = topupCurrency === 'GRAM' ? '1' : '10';
+        inp.value = topupCurrency === 'GRAM' ? '5' : '50';
+      }
     }
 
     function sendTopup() {
       const raw = parseFloat(document.getElementById('topup-amount').value);
       const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-      const botLink = 'https://t.me';
+      const botBase = 'https://t.me';
       if (topupCurrency === 'GRAM') {
         if (!raw || raw < 1) return toast(t('minGram'));
         const gramAmt = Math.round(raw * 100) / 100;
@@ -1088,7 +1120,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
         if (tgApp && tgApp.initData) {
           try { tgApp.sendData(JSON.stringify({ action: 'topup', currency: 'GRAM', amount: gramAmt, balance: state.balance })); } catch (e) {}
         }
-        if (tgApp && typeof tgApp.openTelegramLink === 'function') tgApp.openTelegramLink(botLink + 'topup_gram_' + String(gramAmt).replace('.', 'p'));
+        if (tgApp && typeof tgApp.openTelegramLink === 'function') tgApp.openTelegramLink(botBase + 'topup_gram_' + String(gramAmt).replace('.', 'p'));
         else toast(t('gramSent').replace('{n}', gramAmt));
         return;
       }
@@ -1098,7 +1130,7 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       if (tgApp && tgApp.initData) {
         try { tgApp.sendData(JSON.stringify({ action: 'topup', currency: 'XTR', amount: amt, balance: state.balance })); } catch (e) {}
       }
-      if (tgApp && typeof tgApp.openTelegramLink === 'function') tgApp.openTelegramLink(botLink + 'topup_' + amt);
+      if (tgApp && typeof tgApp.openTelegramLink === 'function') tgApp.openTelegramLink(botBase + 'topup_' + amt);
       else toast(state.lang === 'en' ? 'Open via @vexiscasesbot!' : '?????? ????? @vexiscasesbot!');
     }
 
@@ -1117,17 +1149,30 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       }).join('');
     };
 
-    const _origApplyLang = applyLang;
+    const _baseApplyLang = applyLang;
     applyLang = function() {
-      _origApplyLang();
+      _baseApplyLang();
       const langBtn = document.getElementById('lang-btn');
       if (langBtn) langBtn.innerText = state.lang.toUpperCase();
       const extraMap = {
-        'player-rank': 'rankPlayer', 'nav-lbl-games': 'navGames',
-        'btn-back-hub-1': 'backGames', 'btn-back-hub-2': 'backGames',
-        'hub-chip-cases': 'hubChipCases', 'hub-title-cases': 'hubTitleCases', 'hub-sub-cases': 'hubSubCases',
-        'hub-chip-upg': 'hubChipUpg', 'hub-title-upg': 'hubTitleUpg', 'hub-sub-upg': 'hubSubUpg',
-        'pay-tab-stars': 'payTabStars', 'pay-tab-gram': 'payTabGram', 'qbtn-max': 'maxWord'
+        'player-rank': 'rankPlayer',
+        'nav-lbl-games': 'navGames',
+        'nav-lbl-inv': 'navInv',
+        'btn-back-hub-1': 'backGames',
+        'btn-back-hub-2': 'backGames',
+        'hub-hero-title': 'hubHeroTitle',
+        'hub-hero-sub': 'hubHeroSub',
+        'hub-chip-cases': 'hubChipCases',
+        'hub-title-cases': 'hubTitleCases',
+        'hub-sub-cases': 'hubSubCases',
+        'hub-cta-cases': 'hubCtaCases',
+        'hub-chip-upg': 'hubChipUpg',
+        'hub-title-upg': 'hubTitleUpg',
+        'hub-sub-upg': 'hubSubUpg',
+        'hub-cta-upg': 'hubCtaUpg',
+        'pay-tab-stars': 'payTabStars',
+        'pay-tab-gram': 'payTabGram',
+        'qbtn-max': 'maxWord'
       };
       for (const [id, key] of Object.entries(extraMap)) {
         const el = document.getElementById(id);
@@ -1135,10 +1180,13 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
       }
       setTopupCurrency(topupCurrency);
       hydratePlayerHeader();
+      buildHubArtwork();
     };
 
     save();
     applyLang();
+    hydratePlayerHeader();
+    buildHubArtwork();
     hydratePlayerHeader();
     
   </script>
