@@ -558,13 +558,13 @@
       { id: 'c1', bRu: 'СТАРТ', bEn: 'START', ru: 'Стартовый бокс', en: 'Starter Box', price: 15, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_vice', 'nft_ramen', 'nft_swag', 'nft_key', 'nft_chimp', 'nft_hat'] },
       { id: 'c3', bRu: 'ЛЮБОВЬ', bEn: 'LOVE', ru: 'Романтик Сет', en: 'Romantic Set', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'champagne', 'ring', 'nft_hypno', 'nft_valentine', 'nft_trapped'] },
       { id: 'c4', bRu: 'СЛАДКИЙ', bEn: 'SWEET', ru: 'Сладкий вечер', en: 'Sweet Evening', price: 40, drops: ['heart', 'bear', 'gift', 'champagne', 'cake', 'bouquet', 'diamond', 'nft_sock', 'nft_ramen', 'nft_candle', 'nft_candycane'] },
-      { id: 'c2', bRu: 'ВЕЧЕРИНКА', bEn: 'PARTY', ru: 'Праздничный микс', en: 'Festive Mix', price: 55, drops: ['heart', 'bear', 'rose', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_pop', 'nft_mood', 'nft_tie', 'nft_key2'] },
-      { id: 'c7', bRu: 'МАГИЯ', bEn: 'MAGIC', ru: 'Сказочный карнавал', en: 'Wonder Carnival', price: 65, drops: ['heart', 'bear', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_jack', 'nft_mcake', 'nft_year2', 'nft_basket', 'nft_hat2'] },
+      { id: 'c2', bRu: 'ВЕЧЕРИНКА', bEn: 'PARTY', ru: 'Праздничный микс', en: 'Festive Mix', price: 55, drops: ['heart', 'rose', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_pop', 'nft_mood', 'nft_tie', 'nft_key2'] },
+      { id: 'c7', bRu: 'МАГИЯ', bEn: 'MAGIC', ru: 'Сказочный карнавал', en: 'Wonder Carnival', price: 65, drops: ['heart', 'gift', 'cake', 'bouquet', 'trophy', 'nft_sock', 'nft_jack', 'nft_mcake', 'nft_year2', 'nft_basket', 'nft_hat2'] },
       { id: 'c5', bRu: 'ЗОЛОТО', bEn: 'GOLD', ru: 'Золотой трофей', en: 'Golden Trophy', price: 85, drops: ['heart', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'ring', 'diamond', 'nft_snake', 'nft_jester', 'nft_berry', 'nft_heels'] },
-      { id: 'c6', bRu: 'ЛЮКС', bEn: 'LUX', ru: 'Винтажный люкс', en: 'Vintage Luxury', price: 95, drops: ['bear', 'rose', 'gift', 'rocket', 'cake', 'trophy', 'nft_cupcake', 'nft_year', 'nft_mood', 'nft_erose', 'nft_watch', 'nft_cigar'] },
+      { id: 'c6', bRu: 'ЛЮКС', bEn: 'LUX', ru: 'Винтажный люкс', en: 'Vintage Luxury', price: 95, drops: ['rose', 'gift', 'rocket', 'cake', 'trophy', 'nft_cupcake', 'nft_year', 'nft_mood', 'nft_erose', 'nft_watch', 'nft_cigar'] },
       { id: 'c8', bRu: 'МИФ', bEn: 'MYTH', ru: 'Тайна масок', en: 'Myth Masks', price: 100, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_candycane', 'nft_drink', 'nft_medal', 'nft_cookie', 'nft_jester2', 'nft_mask1'] },
       { id: 'c10', bRu: 'ВИП', bEn: 'VIP', ru: 'Чёрный бархат', en: 'Black Velvet', price: 100, drops: ['rocket', 'cake', 'trophy', 'diamond', 'nft_candy2', 'nft_hypno2', 'nft_mcake2', 'nft_cookie', 'nft_year3', 'nft_santa', 'nft_berry2', 'nft_cap'] },
-      { id: 'c9', bRu: 'ДРАЙВ', bEn: 'DRIVE', ru: 'Ночной драйв', en: 'Night Drive', price: 110, drops: ['heart', 'gift', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'] }
+      { id: 'c9', bRu: 'ДРАЙВ', bEn: 'DRIVE', ru: 'Ночной драйв', en: 'Night Drive', price: 110, drops: ['heart', 'champagne', 'cake', 'diamond', 'nft_vice2', 'nft_pop2', 'nft_tama', 'nft_float', 'nft_snoop', 'nft_toybear', 'nft_car'] }
     ];
     const I18N = {
       ru: {
@@ -832,22 +832,28 @@
       }
       return Object.assign({}, chosen);
     }
+    function getShowcaseFour(c) {
+      const top = getTopExpensive(c, 4);
+      if (top.length < 4) return top;
+      // Порядок в 4 видимых слотах: [3-й, 1-й (топ), 2-й, 4-й]
+      return [top[2], top[0], top[1], top[3]];
+    }
     function buildRoulettes() {
       const fullPool = activeCase.drops
         .map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); })
         .filter(Boolean);
-      const topFirst = getTopExpensive(activeCase, 4);
+      const centerFour = getShowcaseFour(activeCase);
       let html = '';
       for (let r = 0; r < mult; r++) {
         let strip = '';
         for (let i = 0; i < 60; i++) {
-          const g = (i >= 2 && i < 2 + topFirst.length)
-            ? topFirst[i - 2]
+          const g = (i >= 1 && i < 1 + centerFour.length)
+            ? centerFour[i - 1]
             : fullPool[Math.floor(Math.random() * fullPool.length)];
           strip += '<div class="r-item r-' + (g.r || 'gray') + '">' + giftImg(g.img, gName(g)) + '<span>★ ' + (g.label || g.price) + '</span></div>';
         }
         html += '<div class="roulette-wrapper"><div class="roulette-pointer"></div>' +
-          '<div class="roulette-track" id="track-' + r + '" style="transform:translateX(-200px);">' + strip + '</div></div>';
+          '<div class="roulette-track" id="track-' + r + '" style="transform:translateX(-306px);">' + strip + '</div></div>';
       }
       document.getElementById('roulettes-container').innerHTML = html;
     }
@@ -866,7 +872,7 @@
       const fullPool = activeCase.drops
         .map(function(id) { return GIFTS.find(function(g) { return g.id === id; }); })
         .filter(Boolean);
-      const topFirst = getTopExpensive(activeCase, 4);
+      const centerFour = getShowcaseFour(activeCase);
       for (let r = 0; r < mult; r++) {
         const won = pickDrop(activeCase);
         lastWon.push(won);
@@ -875,13 +881,13 @@
         for (let i = 0; i < 60; i++) {
           const g = i === winIdx
             ? won
-            : ((i >= 2 && i < 2 + topFirst.length)
-                ? topFirst[i - 2]
+            : ((i >= 1 && i < 1 + centerFour.length)
+                ? centerFour[i - 1]
                 : fullPool[Math.floor(Math.random() * fullPool.length)]);
           strip += '<div class="r-item r-' + (g.r || 'gray') + '">' + giftImg(g.img, gName(g)) + '<span>★ ' + (g.label || g.price) + '</span></div>';
         }
         tr.style.transition = 'none';
-        tr.style.transform = 'translateX(-200px)';
+        tr.style.transform = 'translateX(-306px)';
         tr.innerHTML = strip;
         void tr.offsetWidth;
         const tx = -(winIdx * 102 + 46);
