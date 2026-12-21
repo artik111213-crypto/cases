@@ -176,27 +176,32 @@
   <div class="container">
     <div id="tab-games" class="tab active">
       <div id="games-hub">
+        <div class="hub-hero">
+          <div class="hub-hero-title" id="hub-hero-title">VEXIS CASES</div>
+          <div class="hub-hero-sub" id="hub-hero-sub">Выбери режим и забирай подарки Telegram</div>
+        </div>
         <div class="hub-banner hub-cases" onclick="openHubSection('cases')">
+          <div class="hub-glow glow-blue"></div>
           <div class="hub-left">
-            <span class="hub-chip" id="hub-chip-cases">????????</span>
-            <div class="hub-title" id="hub-title-cases">?????</div>
-            <div class="hub-sub" id="hub-sub-cases">10 ????????? ????????</div>
+            <span class="hub-chip" id="hub-chip-cases">Классика</span>
+            <div class="hub-title" id="hub-title-cases">КЕЙСЫ</div>
+            <div class="hub-sub" id="hub-sub-cases">10 коллекций с редкими моделями</div>
+            <div class="hub-cta" id="hub-cta-cases">Открыть кейсы →</div>
           </div>
-          <div class="hub-art">
-            <img src="https://changes.tg/models/Top%20Hat/png/Velvet.png" alt="" onerror="onImgErr(this)">
-          </div>
+          <div class="hub-showcase" id="hub-art-cases"></div>
         </div>
         <div class="hub-banner hub-upg" onclick="openHubSection('upgrade')">
+          <div class="hub-glow glow-green"></div>
           <div class="hub-left">
-            <span class="hub-chip chip-green" id="hub-chip-upg">??????????</span>
-            <div class="hub-title" id="hub-title-upg">???????</div>
-            <div class="hub-sub" id="hub-sub-upg">??????? ??????? ? ??????</div>
+            <span class="hub-chip chip-green" id="hub-chip-upg">Популярное</span>
+            <div class="hub-title" id="hub-title-upg">АПГРЕЙД</div>
+            <div class="hub-sub" id="hub-sub-upg">Умножай подарки и звёзды до ×8</div>
+            <div class="hub-cta cta-green" id="hub-cta-upg">Улучшить →</div>
           </div>
-          <div class="hub-art">
-            <img src="https://changes.tg/models/Swiss%20Watch/png/Matrix.png" alt="" onerror="onImgErr(this)">
-          </div>
+          <div class="hub-showcase" id="hub-art-upg"></div>
         </div>
       </div>
+
 
       <div id="section-cases" style="display:none;">
         <div id="cases-home">
@@ -989,285 +994,134 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
 };
 
 
-    let topupCurrency = 'XTR';
-    let activeHubSection = null;
-
-    Object.assign(I18N.ru, {
-      rankPlayer: '?????',
-      navGames: '????',
-      navInv: '?????????',
-      backGames: '? ????',
-      hubHeroTitle: 'VEXIS CASES',
-      hubHeroSub: '?????? ????? ? ??????? ??????? Telegram',
-      hubChipCases: '????????',
-      hubTitleCases: '?????',
-      hubSubCases: '10 ????????? ? ??????? ????????',
-      hubCtaCases: '??????? ????? ?',
-      hubChipUpg: '??????????',
-      hubTitleUpg: '???????',
-      hubSubUpg: '??????? ??????? ? ?????? ?? ?8',
-      hubCtaUpg: '???????? ?',
-      demo: '????',
-      canDrop: '????? ? ?????',
-      rarityGray: '???????',
-      rarityBlue: '??????',
-      rarityPurple: '??????',
-      maxWord: '????',
-      topupTitle: '?????????? ???????',
-      payTabStars: '? ??????',
-      payTabGram: 'GRAM',
-      topupDesc: '?????? ????? Telegram Stars (???. 10 ?)',
-      topupDescGram: '?????????? ? GRAM (???. 1 GRAM, 1 GRAM = 10 ?)',
-      payTg: '????????',
-      close: '???????',
-      minGram: '??????? 1 GRAM',
-      gramSent: '?????? ?? {n} GRAM ?????????? ? ???!'
-    });
-
-    function buildHubArtwork() {
-      const cBox = document.getElementById('hub-art-cases');
-      if (cBox) {
-        cBox.innerHTML =
-          '<div class="fan-card fan-l"><img src="' + TG_CDN + '/models/Top%20Hat/png/Velvet.png" alt="" onerror="onImgErr(this)"></div>' +
-          '<div class="fan-card fan-c"><img src="' + TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png" alt="" onerror="onImgErr(this)"></div>' +
-          '<div class="fan-card fan-r"><img src="' + TG_CDN + '/models/Low%20Rider/png/Midnight.png" alt="" onerror="onImgErr(this)"></div>';
-      }
-      const uBox = document.getElementById('hub-art-upg');
-      if (uBox) {
-        uBox.innerHTML =
-          '<div class="upg-demo">' +
-            '<div class="upg-mini-box"><img src="' + TG_CDN + '/models/Toy%20Bear/png/Plush.png" alt="" onerror="onImgErr(this)"></div>' +
-            '<div class="upg-ring-badge"><div class="upg-ring-inner">50%</div></div>' +
-            '<div class="upg-mini-box"><img src="' + TG_CDN + '/models/Swiss%20Watch/png/Matrix.png" alt="" onerror="onImgErr(this)"></div>' +
-          '</div>';
-      }
-    }
-
-    function rarityLabel(r) {
-      if (r === 'purple') return t('rarityPurple');
-      if (r === 'blue') return t('rarityBlue');
-      return t('rarityGray');
-    }
-
-    function hydratePlayerHeader() {
-      const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-      const nameEl = document.getElementById('player-name');
-      const avaEl = document.getElementById('player-ava');
-      if (nameEl) {
-        nameEl.innerText = u ? ([u.first_name || '', u.last_name || ''].join(' ').trim() || u.username || 'VEXIS') : 'VEXIS';
-      }
-      if (avaEl && u) {
-        if (u.photo_url) avaEl.innerHTML = '<img src="' + u.photo_url + '" alt="">';
-        else avaEl.innerText = (u.first_name || u.username || 'VX').slice(0, 2).toUpperCase();
-      }
-    }
-
-    function openHubSection(sec) {
-      if (spinning || upgSpinning) return;
-      activeHubSection = sec;
-      document.getElementById('games-hub').style.display = 'none';
-      document.getElementById('section-cases').style.display = sec === 'cases' ? 'block' : 'none';
-      document.getElementById('section-upgrade').style.display = sec === 'upgrade' ? 'block' : 'none';
-      if (sec === 'cases') renderCases();
-      if (sec === 'upgrade') renderUpgrade();
-    }
-
-    function backToHub() {
-      if (spinning || upgSpinning) return;
-      activeHubSection = null;
-      activeCase = null;
-      document.getElementById('cases-home').style.display = 'block';
-      document.getElementById('case-room').style.display = 'none';
-      document.getElementById('section-cases').style.display = 'none';
-      document.getElementById('section-upgrade').style.display = 'none';
-      document.getElementById('games-hub').style.display = 'block';
-    }
-
-    function goTab(name, btn) {
-      if (spinning || upgSpinning) return;
-      document.querySelectorAll('.tab').forEach(function(tab) { tab.classList.remove('active'); });
-      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
-      const target = document.getElementById('tab-' + name);
-      if (target) target.classList.add('active');
-      if (btn) btn.classList.add('active');
-      if (name === 'games' && !activeHubSection) backToHub();
-      if (name === 'inv') renderInv();
-    }
-
-    function setTopupCurrency(cur) {
-      topupCurrency = cur === 'GRAM' ? 'GRAM' : 'XTR';
-      const sBtn = document.getElementById('pay-tab-stars');
-      const gBtn = document.getElementById('pay-tab-gram');
-      const dEl = document.getElementById('lbl-topup-desc');
-      const inp = document.getElementById('topup-amount');
-      if (sBtn) sBtn.classList.toggle('active', topupCurrency === 'XTR');
-      if (gBtn) gBtn.classList.toggle('active', topupCurrency === 'GRAM');
-      if (dEl) dEl.innerText = topupCurrency === 'GRAM' ? t('topupDescGram') : t('topupDesc');
-      if (inp) {
-        inp.min = topupCurrency === 'GRAM' ? '1' : '10';
-        inp.value = topupCurrency === 'GRAM' ? '5' : '50';
-      }
-    }
-
-    function sendTopup() {
-      const raw = parseFloat(document.getElementById('topup-amount').value);
-      const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-      const botBase = 'https://t.me';
-      if (topupCurrency === 'GRAM') {
-        if (!raw || raw < 1) return toast(t('minGram'));
-        const gramAmt = Math.round(raw * 100) / 100;
-        closeModal('modal-topup');
-        if (tgApp && tgApp.initData) {
-          try { tgApp.sendData(JSON.stringify({ action: 'topup', currency: 'GRAM', amount: gramAmt, balance: state.balance })); } catch (e) {}
-        }
-        if (tgApp && typeof tgApp.openTelegramLink === 'function') tgApp.openTelegramLink(botBase + 'topup_gram_' + String(gramAmt).replace('.', 'p'));
-        else toast(t('gramSent').replace('{n}', gramAmt));
-        return;
-      }
-      const amt = parseInt(raw, 10);
-      if (!amt || amt < 10) return toast(t('minTopup'));
-      closeModal('modal-topup');
-      if (tgApp && tgApp.initData) {
-        try { tgApp.sendData(JSON.stringify({ action: 'topup', currency: 'XTR', amount: amt, balance: state.balance })); } catch (e) {}
-      }
-      if (tgApp && typeof tgApp.openTelegramLink === 'function') tgApp.openTelegramLink(botBase + 'topup_' + amt);
-      else toast(state.lang === 'en' ? 'Open via @vexiscasesbot!' : '?????? ????? @vexiscasesbot!');
-    }
-
-    renderRoomDrops = function() {
-      if (!activeCase) return;
-      const sortedDrops = sortByColorAndPrice(
-        activeCase.drops.map(function(gid) { return GIFTS.find(function(x) { return x.id === gid; }); }).filter(Boolean)
-      );
-      document.getElementById('room-drops').innerHTML = sortedDrops.map(function(g) {
-        const r = g.rarity || 'gray';
-        return '<div class="item-card rarity-' + r + '" style="cursor:default;">' +
-          '<div class="drop-top-price">' + (g.label || g.price) + ' ?</div>' +
-          giftImg(g.img, '', giftName(g)) +
-          '<div class="item-name">' + giftName(g) + '</div>' +
-          '<div class="item-rarity">' + rarityLabel(r) + '</div></div>';
-      }).join('');
-    };
-
-    const _baseApplyLang = applyLang;
-    applyLang = function() {
-      _baseApplyLang();
-      const langBtn = document.getElementById('lang-btn');
-      if (langBtn) langBtn.innerText = state.lang.toUpperCase();
-      const extraMap = {
-        'player-rank': 'rankPlayer',
-        'nav-lbl-games': 'navGames',
-        'nav-lbl-inv': 'navInv',
-        'btn-back-hub-1': 'backGames',
-        'btn-back-hub-2': 'backGames',
-        'hub-hero-title': 'hubHeroTitle',
-        'hub-hero-sub': 'hubHeroSub',
-        'hub-chip-cases': 'hubChipCases',
-        'hub-title-cases': 'hubTitleCases',
-        'hub-sub-cases': 'hubSubCases',
-        'hub-cta-cases': 'hubCtaCases',
-        'hub-chip-upg': 'hubChipUpg',
-        'hub-title-upg': 'hubTitleUpg',
-        'hub-sub-upg': 'hubSubUpg',
-        'hub-cta-upg': 'hubCtaUpg',
-        'pay-tab-stars': 'payTabStars',
-        'pay-tab-gram': 'payTabGram',
-        'qbtn-max': 'maxWord'
-      };
-      for (const [id, key] of Object.entries(extraMap)) {
-        const el = document.getElementById(id);
-        if (el) el.innerText = t(key);
-      }
-      setTopupCurrency(topupCurrency);
-      hydratePlayerHeader();
-      buildHubArtwork();
-    };
-
     save();
     applyLang();
     hydratePlayerHeader();
     buildHubArtwork();
     hydratePlayerHeader();
-    
-  
-    // VEXIS_HUB_V2_START
-    (function() {
-      const RU_TEXT = {
-        'player-rank': 'Игрок',
-        'nav-lbl-games': 'Игры',
-        'nav-lbl-inv': 'Инвентарь',
-        'btn-back-hub-1': '← Игры',
-        'btn-back-hub-2': '← Игры',
+  </script>
+  <script id="vexis-hub-script">
+    // VEXIS_CLEAN_START
+    window.topupCurrency = 'XTR';
+    window.activeHubSection = null;
+    const VEXIS_DICT = {
+      ru: {
+        'player-rank': 'Игрок', 'nav-lbl-games': 'Игры', 'nav-lbl-inv': 'Инвентарь',
+        'btn-back-hub-1': '← Игры', 'btn-back-hub-2': '← Игры',
         'hub-hero-title': 'VEXIS CASES',
         'hub-hero-sub': 'Выбери режим и забирай подарки Telegram',
-        'hub-chip-cases': 'Классика',
-        'hub-title-cases': 'КЕЙСЫ',
-        'hub-sub-cases': '10 коллекций с редкими моделями',
-        'hub-cta-cases': 'Открыть кейсы →',
-        'hub-chip-upg': 'Популярное',
-        'hub-title-upg': 'АПГРЕЙД',
-        'hub-sub-upg': 'Умножай подарки и звёзды до ×8',
-        'hub-cta-upg': 'Улучшить →',
-        'pay-tab-stars': '★ Звёзды',
-        'pay-tab-gram': 'GRAM',
-        'qbtn-max': 'МАКС'
-      };
-      const EN_TEXT = {
-        'player-rank': 'Player',
-        'nav-lbl-games': 'Games',
-        'nav-lbl-inv': 'Inventory',
-        'btn-back-hub-1': '← Games',
-        'btn-back-hub-2': '← Games',
+        'hub-chip-cases': 'Классика', 'hub-title-cases': 'КЕЙСЫ',
+        'hub-sub-cases': '10 коллекций с редкими моделями', 'hub-cta-cases': 'Открыть кейсы →',
+        'hub-chip-upg': 'Популярное', 'hub-title-upg': 'АПГРЕЙД',
+        'hub-sub-upg': 'Умножай подарки и звёзды до ×8', 'hub-cta-upg': 'Улучшить →',
+        'pay-tab-stars': '★ Звёзды', 'pay-tab-gram': 'GRAM', 'qbtn-max': 'МАКС',
+        'lbl-topup-title': 'Пополнение баланса', 'btn-topup-pay': 'Оплатить', 'btn-topup-close': 'Закрыть'
+      },
+      en: {
+        'player-rank': 'Player', 'nav-lbl-games': 'Games', 'nav-lbl-inv': 'Inventory',
+        'btn-back-hub-1': '← Games', 'btn-back-hub-2': '← Games',
         'hub-hero-title': 'VEXIS CASES',
         'hub-hero-sub': 'Pick a mode and win Telegram gifts',
-        'hub-chip-cases': 'Classic',
-        'hub-title-cases': 'CASES',
-        'hub-sub-cases': '10 collections with rare models',
-        'hub-cta-cases': 'Open cases →',
-        'hub-chip-upg': 'Popular',
-        'hub-title-upg': 'UPGRADE',
-        'hub-sub-upg': 'Multiply gifts and stars up to ×8',
-        'hub-cta-upg': 'Upgrade now →',
-        'pay-tab-stars': '★ Stars',
-        'pay-tab-gram': 'GRAM',
-        'qbtn-max': 'MAX'
-      };
-
-      function paintHub() {
-        const isEn = typeof state !== 'undefined' && state.lang === 'en';
-        const dict = isEn ? EN_TEXT : RU_TEXT;
-        Object.keys(dict).forEach(function(id) {
-          const el = document.getElementById(id);
-          if (el) el.textContent = dict[id];
-        });
-        const cBox = document.getElementById('hub-art-cases');
-        if (cBox && typeof TG_CDN !== 'undefined') {
-          cBox.innerHTML =
-            '<div class="fan-card fan-l"><img src="' + TG_CDN + '/models/Top%20Hat/png/Velvet.png" alt="" onerror="onImgErr(this)"></div>' +
-            '<div class="fan-card fan-c"><img src="' + TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png" alt="" onerror="onImgErr(this)"></div>' +
-            '<div class="fan-card fan-r"><img src="' + TG_CDN + '/models/Low%20Rider/png/Midnight.png" alt="" onerror="onImgErr(this)"></div>';
-        }
-        const uBox = document.getElementById('hub-art-upg');
-        if (uBox && typeof TG_CDN !== 'undefined') {
-          uBox.innerHTML =
-            '<div class="upg-demo">' +
-              '<div class="upg-mini-box"><img src="' + TG_CDN + '/models/Toy%20Bear/png/Plush.png" alt="" onerror="onImgErr(this)"></div>' +
-              '<div class="upg-ring-badge"><div class="upg-ring-inner">50%</div></div>' +
-              '<div class="upg-mini-box"><img src="' + TG_CDN + '/models/Swiss%20Watch/png/Matrix.png" alt="" onerror="onImgErr(this)"></div>' +
-            '</div>';
-        }
+        'hub-chip-cases': 'Classic', 'hub-title-cases': 'CASES',
+        'hub-sub-cases': '10 collections with rare models', 'hub-cta-cases': 'Open cases →',
+        'hub-chip-upg': 'Popular', 'hub-title-upg': 'UPGRADE',
+        'hub-sub-upg': 'Multiply gifts and stars up to ×8', 'hub-cta-upg': 'Upgrade now →',
+        'pay-tab-stars': '★ Stars', 'pay-tab-gram': 'GRAM', 'qbtn-max': 'MAX',
+        'lbl-topup-title': 'Top Up Balance', 'btn-topup-pay': 'Pay Now', 'btn-topup-close': 'Close'
       }
-
-      const prevApply = window.applyLang;
-      if (typeof prevApply === 'function') {
-        window.applyLang = function() {
-          prevApply();
-          paintHub();
-        };
+    };
+    window.paintHubUI = function() {
+      const lang = (typeof state !== 'undefined' && state.lang === 'en') ? 'en' : 'ru';
+      Object.keys(VEXIS_DICT[lang]).forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = VEXIS_DICT[lang][id];
+      });
+      const langBtn = document.getElementById('lang-btn');
+      if (langBtn) langBtn.textContent = lang.toUpperCase();
+      const cdn = (typeof TG_CDN !== 'undefined') ? TG_CDN : 'https://changes.tg';
+      const cBox = document.getElementById('hub-art-cases');
+      if (cBox) {
+        cBox.innerHTML =
+          '<div class="fan-card fan-l"><img src="' + cdn + '/models/Top%20Hat/png/Velvet.png" alt="" onerror="onImgErr(this)"></div>' +
+          '<div class="fan-card fan-c"><img src="' + cdn + '/models/Durov%27s%20Cap/png/Monochrome.png" alt="" onerror="onImgErr(this)"></div>' +
+          '<div class="fan-card fan-r"><img src="' + cdn + '/models/Low%20Rider/png/Midnight.png" alt="" onerror="onImgErr(this)"></div>';
       }
-      paintHub();
-    })();
-    // VEXIS_HUB_V2_END
+      const uBox = document.getElementById('hub-art-upg');
+      if (uBox) {
+        uBox.innerHTML =
+          '<div class="upg-demo">' +
+            '<div class="upg-mini-box"><img src="' + cdn + '/models/Toy%20Bear/png/Plush.png" alt="" onerror="onImgErr(this)"></div>' +
+            '<div class="upg-ring-badge"><div class="upg-ring-inner">50%</div></div>' +
+            '<div class="upg-mini-box"><img src="' + cdn + '/models/Swiss%20Watch/png/Matrix.png" alt="" onerror="onImgErr(this)"></div>' +
+          '</div>';
+      }
+    };
+    window.openHubSection = function(sec) {
+      window.activeHubSection = sec;
+      document.getElementById('games-hub').style.display = 'none';
+      document.getElementById('section-cases').style.display = sec === 'cases' ? 'block' : 'none';
+      document.getElementById('section-upgrade').style.display = sec === 'upgrade' ? 'block' : 'none';
+      if (sec === 'cases' && typeof renderCases === 'function') renderCases();
+      if (sec === 'upgrade' && typeof renderUpgrade === 'function') renderUpgrade();
+    };
+    window.backToHub = function() {
+      window.activeHubSection = null;
+      if (typeof activeCase !== 'undefined') activeCase = null;
+      document.getElementById('cases-home').style.display = 'block';
+      document.getElementById('case-room').style.display = 'none';
+      document.getElementById('section-cases').style.display = 'none';
+      document.getElementById('section-upgrade').style.display = 'none';
+      document.getElementById('games-hub').style.display = 'block';
+    };
+    window.goTab = function(name, btn) {
+      document.querySelectorAll('.tab').forEach(function(tab) { tab.classList.remove('active'); });
+      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+      const target = document.getElementById('tab-' + name);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (name === 'games' && !window.activeHubSection) window.backToHub();
+      if (name === 'inv' && typeof renderInv === 'function') renderInv();
+    };
+    window.setTopupCurrency = function(cur) {
+      window.topupCurrency = cur === 'GRAM' ? 'GRAM' : 'XTR';
+      const isEn = typeof state !== 'undefined' && state.lang === 'en';
+      const sBtn = document.getElementById('pay-tab-stars');
+      const gBtn = document.getElementById('pay-tab-gram');
+      const desc = document.getElementById('lbl-topup-desc');
+      const inp = document.getElementById('topup-amount');
+      if (sBtn) sBtn.classList.toggle('active', window.topupCurrency === 'XTR');
+      if (gBtn) gBtn.classList.toggle('active', window.topupCurrency === 'GRAM');
+      if (desc) {
+        desc.textContent = window.topupCurrency === 'GRAM'
+          ? (isEn ? 'Top up with GRAM (min. 1 GRAM, 1 GRAM = 10 ★)' : 'Пополнение в GRAM (мин. 1 GRAM, 1 GRAM = 10 ★)')
+          : (isEn ? 'Pay via Telegram Stars (min. 10 ★)' : 'Оплата через Telegram Stars (мин. 10 ★)');
+      }
+      if (inp) {
+        inp.min = window.topupCurrency === 'GRAM' ? '1' : '10';
+        inp.value = window.topupCurrency === 'GRAM' ? '5' : '50';
+      }
+    };
+    window.sendTopup = function() {
+      const raw = parseFloat((document.getElementById('topup-amount') || {}).value || '0');
+      const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      const botBase = 'https://t.me';
+      const isEn = typeof state !== 'undefined' && state.lang === 'en';
+      const isGram = window.topupCurrency === 'GRAM';
+      if (isGram ? (!raw || raw < 1) : (!parseInt(raw, 10) || parseInt(raw, 10) < 10)) {
+        return typeof toast === 'function' && toast(isGram ? (isEn ? 'Minimum 1 GRAM' : 'Минимум 1 GRAM') : (isEn ? 'Minimum 10 ★' : 'Минимум 10 ★'));
+      }
+      const amt = isGram ? Math.round(raw * 100) / 100 : parseInt(raw, 10);
+      if (typeof closeModal === 'function') closeModal('modal-topup');
+      if (tgApp && tgApp.initData) {
+        try { tgApp.sendData(JSON.stringify({ action: 'topup', currency: window.topupCurrency, amount: amt, balance: state.balance })); } catch (e) {}
+      }
+      if (tgApp && typeof tgApp.openTelegramLink === 'function') {
+        tgApp.openTelegramLink(botBase + (isGram ? ('topup_gram_' + String(amt).replace('.', 'p')) : ('topup_' + amt)));
+      }
+    };
+    window.paintHubUI();
+    window.setTopupCurrency('XTR');
+    // VEXIS_CLEAN_END
   </script>
 </body>
 </html>
