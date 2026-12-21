@@ -161,13 +161,13 @@
       <div class="player-ava" id="player-ava">VX</div>
       <div class="player-meta">
         <div class="player-name" id="player-name">VEXIS</div>
-        <div class="player-rank" id="player-rank">?????</div>
+        <div class="player-rank" id="player-rank">Игрок</div>
       </div>
     </div>
     <div class="header-right">
       <button class="lang-btn" id="lang-btn" onclick="toggleLang()">RU</button>
       <div class="balance-pill">
-        <span>? <span id="bal-val">0</span></span>
+        <span>★ <span id="bal-val">0</span></span>
         <button class="btn-topup" onclick="openModal('modal-topup')">+</button>
       </div>
     </div>
@@ -200,7 +200,7 @@
 
       <div id="section-cases" style="display:none;">
         <div id="cases-home">
-          <button class="btn-back" id="btn-back-hub-1" onclick="backToHub()">? ????</button>
+          <button class="btn-back" id="btn-back-hub-1" onclick="backToHub()">← Игры</button>
           <div class="section-head" id="lbl-cases-head">??????? ? ?????</div>
           <div class="cases-grid" id="cases-grid"></div>
         </div>
@@ -224,7 +224,7 @@
       </div>
 
       <div id="section-upgrade" style="display:none;">
-        <button class="btn-back" id="btn-back-hub-2" onclick="backToHub()">? ????</button>
+        <button class="btn-back" id="btn-back-hub-2" onclick="backToHub()">← Игры</button>
         <div class="section-head" id="lbl-upg-head">??????? ????????</div>
         <div class="upg-box" id="upg-arena-box">
           <div class="upg-tabs">
@@ -295,11 +295,11 @@
   <nav>
     <button class="nav-btn active" onclick="goTab('games', this)">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-      <span id="nav-lbl-games">????</span>
+      <span id="nav-lbl-games">Игры</span>
     </button>
     <button class="nav-btn" onclick="goTab('inv', this)">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg>
-      <span id="nav-lbl-inv">?????????</span>
+      <span id="nav-lbl-inv">Инвентарь</span>
     </button>
   </nav>
   <div class="modal-bg" id="modal-topup">
@@ -1189,6 +1189,85 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp: n
     buildHubArtwork();
     hydratePlayerHeader();
     
+  
+    // VEXIS_HUB_V2_START
+    (function() {
+      const RU_TEXT = {
+        'player-rank': 'Игрок',
+        'nav-lbl-games': 'Игры',
+        'nav-lbl-inv': 'Инвентарь',
+        'btn-back-hub-1': '← Игры',
+        'btn-back-hub-2': '← Игры',
+        'hub-hero-title': 'VEXIS CASES',
+        'hub-hero-sub': 'Выбери режим и забирай подарки Telegram',
+        'hub-chip-cases': 'Классика',
+        'hub-title-cases': 'КЕЙСЫ',
+        'hub-sub-cases': '10 коллекций с редкими моделями',
+        'hub-cta-cases': 'Открыть кейсы →',
+        'hub-chip-upg': 'Популярное',
+        'hub-title-upg': 'АПГРЕЙД',
+        'hub-sub-upg': 'Умножай подарки и звёзды до ×8',
+        'hub-cta-upg': 'Улучшить →',
+        'pay-tab-stars': '★ Звёзды',
+        'pay-tab-gram': 'GRAM',
+        'qbtn-max': 'МАКС'
+      };
+      const EN_TEXT = {
+        'player-rank': 'Player',
+        'nav-lbl-games': 'Games',
+        'nav-lbl-inv': 'Inventory',
+        'btn-back-hub-1': '← Games',
+        'btn-back-hub-2': '← Games',
+        'hub-hero-title': 'VEXIS CASES',
+        'hub-hero-sub': 'Pick a mode and win Telegram gifts',
+        'hub-chip-cases': 'Classic',
+        'hub-title-cases': 'CASES',
+        'hub-sub-cases': '10 collections with rare models',
+        'hub-cta-cases': 'Open cases →',
+        'hub-chip-upg': 'Popular',
+        'hub-title-upg': 'UPGRADE',
+        'hub-sub-upg': 'Multiply gifts and stars up to ×8',
+        'hub-cta-upg': 'Upgrade now →',
+        'pay-tab-stars': '★ Stars',
+        'pay-tab-gram': 'GRAM',
+        'qbtn-max': 'MAX'
+      };
+
+      function paintHub() {
+        const isEn = typeof state !== 'undefined' && state.lang === 'en';
+        const dict = isEn ? EN_TEXT : RU_TEXT;
+        Object.keys(dict).forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = dict[id];
+        });
+        const cBox = document.getElementById('hub-art-cases');
+        if (cBox && typeof TG_CDN !== 'undefined') {
+          cBox.innerHTML =
+            '<div class="fan-card fan-l"><img src="' + TG_CDN + '/models/Top%20Hat/png/Velvet.png" alt="" onerror="onImgErr(this)"></div>' +
+            '<div class="fan-card fan-c"><img src="' + TG_CDN + '/models/Durov%27s%20Cap/png/Monochrome.png" alt="" onerror="onImgErr(this)"></div>' +
+            '<div class="fan-card fan-r"><img src="' + TG_CDN + '/models/Low%20Rider/png/Midnight.png" alt="" onerror="onImgErr(this)"></div>';
+        }
+        const uBox = document.getElementById('hub-art-upg');
+        if (uBox && typeof TG_CDN !== 'undefined') {
+          uBox.innerHTML =
+            '<div class="upg-demo">' +
+              '<div class="upg-mini-box"><img src="' + TG_CDN + '/models/Toy%20Bear/png/Plush.png" alt="" onerror="onImgErr(this)"></div>' +
+              '<div class="upg-ring-badge"><div class="upg-ring-inner">50%</div></div>' +
+              '<div class="upg-mini-box"><img src="' + TG_CDN + '/models/Swiss%20Watch/png/Matrix.png" alt="" onerror="onImgErr(this)"></div>' +
+            '</div>';
+        }
+      }
+
+      const prevApply = window.applyLang;
+      if (typeof prevApply === 'function') {
+        window.applyLang = function() {
+          prevApply();
+          paintHub();
+        };
+      }
+      paintHub();
+    })();
+    // VEXIS_HUB_V2_END
   </script>
 </body>
 </html>
