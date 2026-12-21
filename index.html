@@ -642,11 +642,6 @@
     .showcase { width: 126px !important; height: 92px !important; transform: scale(0.88); transform-origin: right center; }
     /* VEXUP_TWEAK_END */
   
-    /* INSTANT_BOOT_START */
-    .snow-layer { display: none !important; }
-    .item-card.selected, .upg-slot.filled { animation: none !important; }
-    /* INSTANT_BOOT_END */
-  
     /* HEADER_PRO_START */
     header {
       padding: 10px 14px !important;
@@ -735,6 +730,58 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
     }
     /* HEADER_PRO_END */
+  
+    /* COMPACT_HDR_START */
+    header {
+      padding: 7px 12px !important;
+      min-height: 46px !important;
+    }
+    .header-home-btn {
+      padding: 4px 8px !important;
+      border-radius: 10px !important;
+      font-size: 14px !important;
+    }
+    .header-home-btn .vex-part,
+    .header-home-btn .up-part {
+      font-size: 14px !important;
+      line-height: 1 !important;
+    }
+    .header-right { gap: 5px !important; }
+    .lang-btn {
+      height: 29px !important;
+      padding: 0 9px !important;
+      border-radius: 10px !important;
+      font-size: 10px !important;
+    }
+    .balance-pill {
+      height: 29px !important;
+      gap: 6px !important;
+      padding: 3px 3px 3px 9px !important;
+      border-radius: 11px !important;
+    }
+    #bal-sym {
+      font-size: 9.5px !important;
+      line-height: 1 !important;
+    }
+    #bal-val {
+      font-size: 11.5px !important;
+      line-height: 1 !important;
+    }
+    .btn-topup {
+      width: 22px !important;
+      height: 22px !important;
+      border-radius: 7px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 0 !important;
+    }
+    .btn-topup svg {
+      width: 11px !important;
+      height: 11px !important;
+      display: block !important;
+    }
+    /* COMPACT_HDR_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1991,6 +2038,34 @@
     };
     renderMines();
     // UPG_MINES_JS_END
+
+    // RESTORE_HUB_ART_START
+    function paintRealHubArt() {
+      const cBox = document.getElementById('hub-art-cases');
+      const uBox = document.getElementById('hub-art-upg');
+      const cdnBase = 'https://' + 'cdn.changes.tg' + '/gifts/originals/';
+      if (cBox) {
+        cBox.innerHTML =
+          '<div class="fan l"><img src="' + cdnBase + '5168103777563050263/Original.png" alt="" decoding="async"></div>' +
+          '<div class="fan c"><img src="' + cdnBase + '5170521118301225164/Original.png" alt="" decoding="async"></div>' +
+          '<div class="fan r"><img src="' + cdnBase + '5168043875654172773/Original.png" alt="" decoding="async"></div>';
+      }
+      if (uBox) {
+        uBox.innerHTML =
+          '<div class="upg-mini">' +
+            '<div class="mini-slot"><img src="' + cdnBase + '5170233102089322756/Original.png" alt="" decoding="async"></div>' +
+            '<div class="ring-50"><span>50%</span></div>' +
+            '<div class="mini-slot"><img src="' + cdnBase + '5170690322832818290/Original.png" alt="" decoding="async"></div>' +
+          '</div>';
+      }
+    }
+    const _prevApplyForArt = applyLang;
+    applyLang = function() {
+      _prevApplyForArt();
+      paintRealHubArt();
+    };
+    paintRealHubArt();
+    // RESTORE_HUB_ART_END
   </script>
 </body>
 </html>
