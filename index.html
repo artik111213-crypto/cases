@@ -513,6 +513,105 @@
       border: 1px solid rgba(52, 211, 153, 0.42);
     }
     /* ULTRA_UI_V3_END */
+  
+    /* UPG_MINES_V1_START */
+    #upg-arena-box { position: relative; overflow: hidden; }
+    .upg-side-glow {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 48%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 8;
+    }
+    .upg-side-glow.glow-win {
+      opacity: 1;
+      background: linear-gradient(270deg, rgba(16, 185, 129, 0.72) 0%, rgba(16, 185, 129, 0.24) 48%, transparent 100%);
+      box-shadow: inset -18px 0 38px rgba(16, 185, 129, 0.78);
+    }
+    .upg-side-glow.glow-lose {
+      opacity: 1;
+      background: linear-gradient(270deg, rgba(239, 68, 68, 0.76) 0%, rgba(239, 68, 68, 0.26) 48%, transparent 100%);
+      box-shadow: inset -18px 0 38px rgba(239, 68, 68, 0.82);
+    }
+    @keyframes pickedPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.9), 0 0 20px rgba(56, 189, 248, 0.55); }
+      50% { box-shadow: 0 0 0 2px rgba(125, 211, 252, 1), 0 0 30px rgba(45, 212, 191, 0.82); }
+    }
+    .item-card.selected, .upg-slot.filled {
+      border-color: #38bdf8 !important;
+      animation: pickedPulse 1.8s ease-in-out infinite;
+    }
+    .upg-fast-row { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+    .hub-mines {
+      background: linear-gradient(130deg, #0b1930 0%, #172554 55%, #0f172a 100%) !important;
+      border-color: rgba(125, 211, 252, 0.38) !important;
+    }
+    .mines-demo {
+      display: grid;
+      grid-template-columns: repeat(3, 30px);
+      gap: 5px;
+    }
+    .mines-demo span {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(186, 230, 253, 0.32);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .mines-demo span.gem { border-color: rgba(56, 189, 248, 0.65); background: rgba(14, 165, 233, 0.22); }
+    .mines-demo span.boom { border-color: rgba(248, 113, 113, 0.65); background: rgba(239, 68, 68, 0.2); }
+    .mines-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mines-stat {
+      background: var(--inner);
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .mines-stat-lbl { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .mines-stat-val { font-size: 14px; font-weight: 900; color: #e0f2fe; margin-top: 2px; }
+    .mines-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .mine-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 13px;
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      background: linear-gradient(160deg, rgba(22, 38, 68, 0.95), rgba(9, 16, 32, 0.98));
+      box-shadow: inset 0 1px 0 rgba(240, 249, 255, 0.22), 0 4px 10px rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 900;
+      color: rgba(186, 230, 253, 0.36);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .mine-cell:active { transform: scale(0.92); }
+    .mine-cell.safe {
+      border-color: rgba(52, 211, 153, 0.78);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.36) 0%, rgba(6, 78, 59, 0.55) 100%);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.42);
+      color: #a7f3d0;
+    }
+    .mine-cell.bomb {
+      border-color: rgba(248, 113, 113, 0.9);
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.48) 0%, rgba(127, 29, 29, 0.65) 100%);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.52);
+    }
+    .mine-cell.dim { opacity: 0.52; }
+    /* UPG_MINES_V1_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -561,6 +660,21 @@
           </div>
           <div class="showcase" id="hub-art-upg"></div>
         </div>
+        <div class="hub-card hub-mines" onclick="openSection('mines')">
+          <div class="hub-left">
+            <span class="hub-chip" id="hub-chip-mines">Новинка</span>
+            <div class="hub-title" id="hub-title-mines">МИНЫ</div>
+            <div class="hub-desc" id="hub-desc-mines">Открывай кристаллы и забирай множитель</div>
+            <div class="hub-cta" id="hub-cta-mines">Играть →</div>
+          </div>
+          <div class="showcase">
+            <div class="mines-demo">
+              <span class="gem">💎</span><span>❄</span><span class="gem">💎</span>
+              <span>❄</span><span class="boom">💣</span><span>❄</span>
+              <span class="gem">💎</span><span>❄</span><span class="gem">💎</span>
+            </div>
+          </div>
+        </div>
       </div>
       <div id="section-cases" style="display:none;">
         <div id="cases-home">
@@ -590,10 +704,12 @@
         <button class="btn-back" id="btn-back-2" onclick="backToHub()"></button>
         <div class="section-head" id="lbl-upg-head"></div>
         <div class="upg-box" id="upg-arena-box">
+          <div class="upg-side-glow" id="upg-side-glow"></div>
           <div class="upg-tabs">
             <button class="upg-tab active" id="utab-inv" onclick="setUpgMode('inv')"></button>
             <button class="upg-tab" id="utab-bal" onclick="setUpgMode('bal')"></button>
           </div>
+          <div class="upg-fast-row"><button class="fast-btn" id="btn-upg-fast" style="height:34px;font-size:11px;" onclick="toggleUpgFast()">⚡ Фаст</button></div>
           <div class="wheel-stage">
             <svg class="wheel-svg" viewBox="0 0 220 220">
               <defs>
@@ -642,6 +758,44 @@
         </div>
         <div class="sub-label" id="lbl-step2"></div>
         <div id="upg-targets-list"></div>
+      </div>
+    </div>
+      <div id="section-mines" style="display:none;">
+        <button class="btn-back" id="btn-back-3" onclick="backToHub()">← Игры</button>
+        <div class="section-head" id="lbl-mines-head">Мины</div>
+        <div class="upg-box">
+          <div class="mines-stats">
+            <div class="mines-stat">
+              <div class="mines-stat-lbl" id="lbl-m-mult">Множитель</div>
+              <div class="mines-stat-val" id="mines-mult">×1.00</div>
+            </div>
+            <div class="mines-stat">
+              <div class="mines-stat-lbl" id="lbl-m-next">Следующий</div>
+              <div class="mines-stat-val" id="mines-next">×1.00</div>
+            </div>
+            <div class="mines-stat">
+              <div class="mines-stat-lbl" id="lbl-m-win">Выигрыш</div>
+              <div class="mines-stat-val" id="mines-win" style="color:var(--gold);">0 ★</div>
+            </div>
+          </div>
+          <div class="mines-grid" id="mines-grid"></div>
+          <input type="number" class="input-box" id="mines-bet" value="10" min="1" />
+          <div class="quick-bets">
+            <button class="q-btn" onclick="setMinesBet(10)">10 ★</button>
+            <button class="q-btn" onclick="setMinesBet(25)">25 ★</button>
+            <button class="q-btn" onclick="setMinesBet(50)">50 ★</button>
+            <button class="q-btn" onclick="setMinesBet('max')">MAX</button>
+          </div>
+          <div class="sub-label" style="margin:8px 0 6px;" id="lbl-m-count">Количество мин</div>
+          <div class="quick-bets" id="mines-count-row">
+            <button class="q-btn" onclick="setMinesCount(1, this)">1</button>
+            <button class="q-btn active" onclick="setMinesCount(3, this)">3</button>
+            <button class="q-btn" onclick="setMinesCount(5, this)">5</button>
+            <button class="q-btn" onclick="setMinesCount(10, this)">10</button>
+            <button class="q-btn" onclick="setMinesCount(24, this)">24</button>
+          </div>
+          <button class="btn-primary" id="btn-mines-action" onclick="minesAction()">Начать игру</button>
+        </div>
       </div>
     </div>
     <div id="tab-inv" class="tab">
@@ -1488,6 +1642,224 @@
     }, 2500);
     save();
     applyLang();
+
+    // UPG_MINES_JS_START
+    let upgFast = false;
+    function toggleUpgFast() {
+      if (upgSpinning) return;
+      upgFast = !upgFast;
+      const b = document.getElementById('btn-upg-fast');
+      if (b) b.classList.toggle('active', upgFast);
+    }
+
+    function flashUpgSide(isWin) {
+      const g = document.getElementById('upg-side-glow');
+      if (!g) return;
+      g.classList.remove('glow-win', 'glow-lose');
+      void g.offsetWidth;
+      g.classList.add(isWin ? 'glow-win' : 'glow-lose');
+      clearTimeout(g._t);
+      g._t = setTimeout(function() {
+        g.classList.remove('glow-win', 'glow-lose');
+      }, 1000);
+    }
+
+    spinUpgrade = function() {
+      const b = betAmt();
+      if (!b || upgSpinning) return;
+      const chance = upgMult ? (100 / upgMult) : Math.min(85, (b / selTarget.price) * 94);
+      if (upgMode === 'inv') {
+        state.inventory.splice(selInv, 1);
+        selInv = null;
+      } else {
+        if (state.balance < b) return toast(t('noStars'));
+        state.balance -= b;
+      }
+      save();
+      upgSpinning = true;
+      const isFastNow = Boolean(upgFast || fastMode);
+      const durSec = isFastNow ? 0.85 : 5.4;
+      const deg = Math.random() * 360;
+      const win = deg < (chance / 100) * 360;
+      wheelDeg = Math.ceil(wheelDeg / 360) * 360 + (isFastNow ? 1080 : 2160) + deg;
+      const sp = document.getElementById('wheel-spinner');
+      sp.style.transition = 'transform ' + durSec + 's cubic-bezier(0.06, 0.92, 0.14, 1)';
+      sp.style.transform = 'rotate(' + wheelDeg + 'deg)';
+      const box = document.getElementById('upg-arena-box');
+      setTimeout(function() {
+        upgSpinning = false;
+        flashUpgSide(win);
+        if (win) {
+          box.classList.add('win');
+          if (upgMult) { state.balance += b * upgMult; toast(t('winUpg') + (b * upgMult) + ' ★'); }
+          else { state.inventory.push(Object.assign({}, selTarget)); toast(t('winUpg') + gName(selTarget)); }
+        } else {
+          box.classList.add('lose');
+          toast(t('loseUpg'));
+        }
+        setTimeout(function() { box.classList.remove('win', 'lose'); }, 1000);
+        selTarget = null;
+        save();
+        renderUpgrade();
+      }, Math.round(durSec * 1000) + 80);
+    };
+
+    const _origOpenSec = openSection;
+    openSection = function(sec) {
+      activeSec = sec;
+      document.getElementById('games-hub').style.display = 'none';
+      document.getElementById('section-cases').style.display = sec === 'cases' ? 'block' : 'none';
+      document.getElementById('section-upgrade').style.display = sec === 'upgrade' ? 'block' : 'none';
+      const sm = document.getElementById('section-mines');
+      if (sm) sm.style.display = sec === 'mines' ? 'block' : 'none';
+      if (sec === 'cases') renderCases();
+      if (sec === 'upgrade') renderUpgrade();
+      if (sec === 'mines') renderMines();
+    };
+
+    const _origBackHub = backToHub;
+    backToHub = function() {
+      if (minesActive) return;
+      _origBackHub();
+      const sm = document.getElementById('section-mines');
+      if (sm) sm.style.display = 'none';
+    };
+
+    let minesCount = 3, minesActive = false, minesBetVal = 0, minesBombs = [], minesOpened = [], minesOver = false;
+
+    function calcMinesMult(opened, bombs) {
+      if (opened <= 0) return 1;
+      let prob = 1;
+      for (let i = 0; i < opened; i++) {
+        prob *= (25 - bombs - i) / (25 - i);
+      }
+      return Math.max(1.01, Math.floor((0.96 / prob) * 100) / 100);
+    }
+
+    function setMinesBet(v) {
+      if (minesActive) return;
+      const inp = document.getElementById('mines-bet');
+      if (inp) inp.value = v === 'max' ? Math.max(1, state.balance) : v;
+    }
+
+    function setMinesCount(c, btn) {
+      if (minesActive) return;
+      minesCount = c;
+      document.querySelectorAll('#mines-count-row .q-btn').forEach(function(b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderMines();
+    }
+
+    function minesAction() {
+      const isEn = state.lang === 'en';
+      if (minesActive) {
+        if (minesOpened.length === 0) return toast(isEn ? 'Open at least 1 tile!' : 'Открой хотя бы 1 клетку!');
+        const win = Math.floor(minesBetVal * calcMinesMult(minesOpened.length, minesCount));
+        state.balance += win;
+        minesActive = false;
+        minesOver = true;
+        save();
+        renderMines();
+        toast((isEn ? 'Cashed out: +' : 'Забрано: +') + win + ' ★');
+        return;
+      }
+      const bet = parseInt((document.getElementById('mines-bet') || {}).value || '0', 10);
+      if (!bet || bet < 1) return toast(isEn ? 'Enter a valid bet' : 'Укажи ставку');
+      if (state.balance < bet) return toast(t('noStars'));
+      state.balance -= bet;
+      save();
+      minesBetVal = bet;
+      minesActive = true;
+      minesOver = false;
+      minesOpened = [];
+      minesBombs = [];
+      while (minesBombs.length < minesCount) {
+        const idx = Math.floor(Math.random() * 25);
+        if (minesBombs.indexOf(idx) === -1) minesBombs.push(idx);
+      }
+      renderMines();
+    }
+
+    function clickMineCell(idx) {
+      if (!minesActive || minesOpened.indexOf(idx) !== -1) return;
+      const isEn = state.lang === 'en';
+      if (minesBombs.indexOf(idx) !== -1) {
+        minesActive = false;
+        minesOver = true;
+        renderMines(idx);
+        toast(isEn ? 'Boom! Mine hit' : 'Бум! Попалась мина');
+        return;
+      }
+      minesOpened.push(idx);
+      if (minesOpened.length >= 25 - minesCount) {
+        const win = Math.floor(minesBetVal * calcMinesMult(minesOpened.length, minesCount));
+        state.balance += win;
+        minesActive = false;
+        minesOver = true;
+        save();
+        toast((isEn ? 'Field cleared! +' : 'Поле пройдено! +') + win + ' ★');
+      }
+      renderMines();
+    }
+
+    function renderMines(hitIdx) {
+      const isEn = state.lang === 'en';
+      const curM = calcMinesMult(minesOpened.length, minesCount);
+      const nextM = (minesOpened.length < 25 - minesCount) ? calcMinesMult(minesOpened.length + 1, minesCount) : curM;
+      const curWin = minesActive ? Math.floor(minesBetVal * curM) : 0;
+      const mEl = document.getElementById('mines-mult');
+      const nEl = document.getElementById('mines-next');
+      const wEl = document.getElementById('mines-win');
+      const btn = document.getElementById('btn-mines-action');
+      if (mEl) mEl.textContent = '×' + curM.toFixed(2);
+      if (nEl) nEl.textContent = '×' + nextM.toFixed(2);
+      if (wEl) wEl.textContent = curWin + ' ★';
+      if (btn) {
+        btn.textContent = minesActive
+          ? ((isEn ? 'Cash out ' : 'Забрать ') + curWin + ' ★')
+          : (isEn ? 'Start Game' : 'Начать игру');
+      }
+      const grid = document.getElementById('mines-grid');
+      if (!grid) return;
+      let html = '';
+      for (let i = 0; i < 25; i++) {
+        const isOpen = minesOpened.indexOf(i) !== -1;
+        const isBomb = minesBombs.indexOf(i) !== -1;
+        if (isOpen) {
+          html += '<button class="mine-cell safe">💎</button>';
+        } else if (minesOver && isBomb) {
+          html += '<button class="mine-cell bomb' + (i === hitIdx ? '' : ' dim') + '">💣</button>';
+        } else {
+          html += '<button class="mine-cell" onclick="clickMineCell(' + i + ')">❄</button>';
+        }
+      }
+      grid.innerHTML = html;
+      const labels = {
+        'hub-chip-mines': isEn ? 'New' : 'Новинка',
+        'hub-title-mines': isEn ? 'MINES' : 'МИНЫ',
+        'hub-desc-mines': isEn ? 'Open crystals and cash out multiplier' : 'Открывай кристаллы и забирай множитель',
+        'hub-cta-mines': isEn ? 'Play →' : 'Играть →',
+        'btn-back-3': isEn ? '← Games' : '← Игры',
+        'lbl-mines-head': isEn ? 'Mines' : 'Мины',
+        'lbl-m-mult': isEn ? 'Multiplier' : 'Множитель',
+        'lbl-m-next': isEn ? 'Next' : 'Следующий',
+        'lbl-m-win': isEn ? 'Win' : 'Выигрыш',
+        'lbl-m-count': isEn ? 'Mines count' : 'Количество мин',
+        'btn-upg-fast': isEn ? '⚡ Fast' : '⚡ Фаст'
+      };
+      Object.keys(labels).forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = labels[id];
+      });
+    }
+
+    const _origApplyMines = applyLang;
+    applyLang = function() {
+      _origApplyMines();
+      renderMines();
+    };
+    renderMines();
+    // UPG_MINES_JS_END
   </script>
 </body>
 </html>
