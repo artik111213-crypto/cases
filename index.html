@@ -344,6 +344,175 @@
       100% { transform: translate3d(24px, 106vh, 0); opacity: 0; }
     }
     /* WINTER_VIBE_END */
+  
+    /* ULTRA_UI_V3_START */
+    .cases-grid { gap: 13px !important; }
+    .case-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px !important;
+      padding: 32px 12px 16px !important;
+      background:
+        radial-gradient(140px 92px at 50% 34%, rgba(56, 189, 248, 0.24), transparent 72%),
+        linear-gradient(175deg, rgba(16, 31, 58, 0.96) 0%, rgba(8, 15, 30, 0.98) 65%, rgba(6, 11, 22, 1) 100%) !important;
+      border: 1px solid rgba(186, 230, 253, 0.30) !important;
+      box-shadow:
+        0 18px 36px rgba(2, 6, 23, 0.68),
+        inset 0 1px 0 rgba(240, 249, 255, 0.28),
+        inset 0 -18px 32px rgba(14, 116, 144, 0.12) !important;
+    }
+    .case-card::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 40px;
+      width: 96px;
+      height: 76px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.26) 0%, rgba(37, 99, 235, 0.08) 58%, transparent 76%);
+      pointer-events: none;
+    }
+    .case-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 18%;
+      right: 18%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.72), transparent);
+      pointer-events: none;
+    }
+    .case-badge {
+      top: 11px !important;
+      left: 11px !important;
+      padding: 4px 9px !important;
+      border-radius: 999px !important;
+      letter-spacing: 0.6px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(37, 99, 235, 0.22)) !important;
+      border: 1px solid rgba(186, 230, 253, 0.38) !important;
+      color: #e0f2fe !important;
+    }
+    .case-card img {
+      position: relative;
+      z-index: 2;
+      width: 86px !important;
+      height: 86px !important;
+      margin: 4px auto 10px !important;
+      filter: drop-shadow(0 12px 18px rgba(2, 8, 23, 0.85)) !important;
+    }
+    .case-title {
+      font-size: 13.5px !important;
+      font-weight: 900 !important;
+      color: #f8fafc !important;
+      letter-spacing: 0.2px;
+      margin-bottom: 9px !important;
+    }
+    .price-pill {
+      padding: 5px 13px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.16)) !important;
+      border: 1px solid rgba(253, 224, 71, 0.42) !important;
+      color: #fde68a !important;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.18);
+    }
+
+    .items-grid { gap: 10px !important; }
+    .item-card {
+      position: relative;
+      border-radius: 19px !important;
+      padding: 10px 7px 11px !important;
+      background:
+        radial-gradient(96px 66px at 50% 42%, rgba(148, 163, 184, 0.16), transparent 74%),
+        linear-gradient(180deg, rgba(16, 26, 46, 0.96) 0%, rgba(8, 13, 25, 0.99) 100%) !important;
+      border: 1px solid rgba(148, 163, 184, 0.24) !important;
+      box-shadow: 0 10px 22px rgba(2, 6, 23, 0.56), inset 0 1px 0 rgba(240, 249, 255, 0.16) !important;
+    }
+    .item-card.rarity-blue {
+      background:
+        radial-gradient(96px 68px at 50% 42%, rgba(56, 189, 248, 0.28), transparent 74%),
+        linear-gradient(180deg, rgba(14, 32, 62, 0.96) 0%, rgba(7, 15, 30, 0.99) 100%) !important;
+      border-color: rgba(56, 189, 248, 0.44) !important;
+    }
+    .item-card.rarity-purple {
+      background:
+        radial-gradient(96px 68px at 50% 42%, rgba(192, 132, 252, 0.34), transparent 74%),
+        linear-gradient(180deg, rgba(34, 22, 62, 0.96) 0%, rgba(11, 13, 28, 0.99) 100%) !important;
+      border-color: rgba(192, 132, 252, 0.52) !important;
+    }
+    .drop-top {
+      display: inline-block;
+      padding: 2px 8px;
+      margin-bottom: 4px;
+      border-radius: 999px;
+      font-size: 10.5px !important;
+      font-weight: 900;
+      color: #fde68a !important;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+    }
+    .item-card img, .item-card svg {
+      width: 56px !important;
+      height: 56px !important;
+      margin: 5px auto 6px !important;
+      filter: drop-shadow(0 8px 14px rgba(2, 6, 23, 0.8)) !important;
+    }
+    .item-rarity {
+      display: inline-block;
+      margin-top: 3px !important;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 8.5px !important;
+      letter-spacing: 0.7px;
+      background: rgba(100, 116, 139, 0.22);
+      color: #cbd5e1 !important;
+    }
+    .item-card.rarity-blue .item-rarity { background: rgba(56, 189, 248, 0.2); color: #bae6fd !important; }
+    .item-card.rarity-purple .item-rarity { background: rgba(192, 132, 252, 0.24); color: #f3e8ff !important; }
+
+    .wheel-stage {
+      width: 236px !important;
+      height: 236px !important;
+      margin: 8px auto 20px !important;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.18) 0%, rgba(15, 23, 42, 0.92) 56%, rgba(2, 6, 23, 0.98) 100%) !important;
+      box-shadow:
+        0 0 0 1px rgba(186, 230, 253, 0.22),
+        0 0 42px rgba(45, 212, 191, 0.24),
+        inset 0 0 34px rgba(2, 6, 23, 0.94) !important;
+    }
+    .wheel-inner {
+      width: 152px !important;
+      height: 152px !important;
+      background: radial-gradient(circle at 50% 24%, #152b4f 0%, #071022 72%, #040914 100%) !important;
+      border: 1.5px solid rgba(186, 230, 253, 0.34) !important;
+      box-shadow: inset 0 2px 14px rgba(56, 189, 248, 0.22), 0 10px 26px rgba(0, 0, 0, 0.65) !important;
+    }
+    .wheel-progress {
+      filter: drop-shadow(0 0 10px rgba(45, 212, 191, 0.72));
+      transition: stroke-dashoffset 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .wheel-arrow {
+      border-left: 11px solid transparent !important;
+      border-right: 11px solid transparent !important;
+      border-top: 20px solid #fde047 !important;
+      filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.95));
+    }
+    .chance-big {
+      font-size: 32px !important;
+      letter-spacing: -0.5px;
+      color: #f0f9ff !important;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+    .chance-mult {
+      margin-top: 5px !important;
+      padding: 3px 10px !important;
+      border-radius: 999px !important;
+      background: rgba(16, 185, 129, 0.2) !important;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+    }
+    /* ULTRA_UI_V3_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -426,9 +595,18 @@
             <button class="upg-tab" id="utab-bal" onclick="setUpgMode('bal')"></button>
           </div>
           <div class="wheel-stage">
-            <svg class="wheel-svg" viewBox="0 0 200 200">
-              <circle cx="100" cy="100" r="82" fill="none" stroke="#162032" stroke-width="14" />
-              <circle id="wheel-progress" class="wheel-progress" cx="100" cy="100" r="82" fill="none" stroke="#22c55e" stroke-width="14" stroke-dasharray="515.22" stroke-dashoffset="515.22" />
+            <svg class="wheel-svg" viewBox="0 0 220 220">
+              <defs>
+                <linearGradient id="upgArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="50%" stop-color="#2dd4bf" />
+                  <stop offset="100%" stop-color="#a855f7" />
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="110" r="102" fill="none" stroke="rgba(186,230,253,0.16)" stroke-width="1.5" stroke-dasharray="2 7" />
+              <circle cx="110" cy="110" r="91" fill="none" stroke="rgba(15,23,42,0.92)" stroke-width="18" />
+              <circle cx="110" cy="110" r="91" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="18" stroke-dasharray="2 12.3" />
+              <circle id="wheel-progress" class="wheel-progress" cx="110" cy="110" r="82" fill="none" stroke="url(#upgArcGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="515.22" stroke-dashoffset="515.22" />
             </svg>
             <div class="wheel-inner">
               <div class="chance-big" id="upg-chance">0.0%</div>
@@ -585,10 +763,10 @@
       { id: 'nft_pop', ru: 'Леденец • Радуга', en: 'Lol Pop • Rainbow', img: CDN + '/models/Lol%20Pop/png/Original.png', price: 538, r: 'blue' },
       { id: 'nft_candle', ru: 'Свеча • Золото', en: 'B-Day Candle • Gold', img: CDN + '/models/B-Day%20Candle/png/Original.png', price: 538, r: 'blue' },
       { id: 'nft_jester', ru: 'Шут • Арлекин', en: 'Jester Hat • Harlequin', img: CDN + '/models/Jester%20Hat/png/Original.png', price: 549, r: 'blue' },
-      { id: 'nft_mood', ru: 'Лунный свет • Затмение', en: 'Lunar Mood • Eclipse', img: CDN + '/models/Lunar%20Mood/png/Eclipse.png', price: 551, r: 'blue' },
+      { id: 'nft_mood', ru: 'Лунный свет • Затмение', en: 'Lunar Mood • Eclipse', img: CDN + '/models/Lunar%20Mood/png/Original.png', price: 551, r: 'blue' },
       { id: 'nft_float', ru: 'Круг • Фламинго', en: 'Pool Float • Flamingo', img: CDN + '/models/Pool%20Float/png/Original.png', price: 559, r: 'blue' },
       { id: 'nft_candy2', ru: 'Трость • Иней', en: 'Candy Cane • Frost', img: CDN + '/models/Candy%20Cane/png/Original.png', price: 559, r: 'blue' },
-      { id: 'nft_tie', ru: 'Шёлковый галстук', en: 'Silk Tie • Crimson', img: CDN + '/models/Silk%20Tie/png/Crimson.png', price: 560, r: 'blue' },
+      { id: 'nft_tie', ru: 'Шёлковый галстук', en: 'Silk Tie • Crimson', img: CDN + '/models/Silk%20Tie/png/Original.png', price: 560, r: 'blue' },
       { id: 'nft_swag', ru: 'Свэг-сумка • Неон', en: 'Swag Bag • Neon', img: CDN + '/models/Swag%20Bag/png/Original.png', price: 564, r: 'blue' },
       { id: 'nft_drink', ru: 'Напиток • Какао', en: 'Holiday Drink • Cocoa', img: CDN + '/models/Holiday%20Drink/png/Original.png', price: 596, r: 'blue' },
       { id: 'nft_candycane', ru: 'Трость • Мята', en: 'Candy Cane • Peppermint', img: CDN + '/models/Candy%20Cane/png/Original.png', price: 598, r: 'blue' },
