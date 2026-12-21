@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Vexis Cases</title>
+  <title>VexUP</title>
   <script src="https://telegram.org"></script>
   <style>
     :root {
@@ -612,6 +612,35 @@
     }
     .mine-cell.dim { opacity: 0.52; }
     /* UPG_MINES_V1_END */
+  
+    /* VEXUP_TWEAK_START */
+    .vexup-logo {
+      display: inline-flex;
+      align-items: baseline;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      line-height: 1;
+    }
+    .vexup-logo.sm { font-size: 13px; letter-spacing: 0.6px; }
+    .vexup-logo .vex-part { color: #f8fafc; }
+    .vexup-logo .up-part {
+      background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 55%, #2dd4bf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #38bdf8;
+    }
+    .hub-card {
+      min-height: 118px !important;
+      padding: 13px 14px !important;
+      margin-bottom: 11px !important;
+      border-radius: 20px !important;
+    }
+    .hub-title { font-size: 19px !important; }
+    .hub-desc { font-size: 10.5px !important; max-width: 175px !important; }
+    .hub-cta { padding: 5px 10px !important; font-size: 10.5px !important; margin-top: 2px !important; }
+    .showcase { width: 126px !important; height: 92px !important; transform: scale(0.88); transform-origin: right center; }
+    /* VEXUP_TWEAK_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -619,13 +648,7 @@
 <body>
   <div class="snow-layer" aria-hidden="true"><span class="flake" style="left:4%;font-size:8px;animation-duration:7s;animation-delay:-0.0s;">❄</span><span class="flake" style="left:11%;font-size:10px;animation-duration:9s;animation-delay:-0.9s;">❄</span><span class="flake" style="left:18%;font-size:12px;animation-duration:11s;animation-delay:-1.8s;">❄</span><span class="flake" style="left:25%;font-size:14px;animation-duration:13s;animation-delay:-2.7s;">❄</span><span class="flake" style="left:32%;font-size:8px;animation-duration:15s;animation-delay:-3.6s;">❄</span><span class="flake" style="left:39%;font-size:10px;animation-duration:7s;animation-delay:-4.5s;">❄</span><span class="flake" style="left:46%;font-size:12px;animation-duration:9s;animation-delay:-5.4s;">❄</span><span class="flake" style="left:53%;font-size:14px;animation-duration:11s;animation-delay:-6.3s;">❄</span><span class="flake" style="left:60%;font-size:8px;animation-duration:13s;animation-delay:-7.2s;">❄</span><span class="flake" style="left:67%;font-size:10px;animation-duration:15s;animation-delay:-8.1s;">❄</span><span class="flake" style="left:74%;font-size:12px;animation-duration:7s;animation-delay:-9.0s;">❄</span><span class="flake" style="left:81%;font-size:14px;animation-duration:9s;animation-delay:-9.9s;">❄</span><span class="flake" style="left:88%;font-size:8px;animation-duration:11s;animation-delay:-10.8s;">❄</span><span class="flake" style="left:95%;font-size:10px;animation-duration:13s;animation-delay:-11.7s;">❄</span></div>
   <header>
-    <div class="player-pill">
-      <div class="player-ava" id="player-ava">VX</div>
-      <div>
-        <div class="player-name" id="player-name">VEXIS</div>
-        <div class="player-rank" id="player-rank">Игрок</div>
-      </div>
-    </div>
+    <div class="vexup-logo"><span class="vex-part">Vex</span><span class="up-part">UP</span></div>
     <div class="header-right">
       <button class="lang-btn" id="lang-btn" onclick="toggleLang()">RU</button>
       <div class="balance-pill">
@@ -639,7 +662,7 @@
     <div id="tab-games" class="tab active">
       <div id="games-hub">
         <div class="hero">
-          <div class="hero-top">VEXIS CASES</div>
+          <div class="hero-top vexup-logo sm"><span class="vex-part">Vex</span><span class="up-part">UP</span></div>
           <div class="hero-sub" id="hub-hero-sub"></div>
         </div>
         <div class="hub-card hub-cases" onclick="openSection('cases')">
@@ -1218,7 +1241,7 @@
         : [allPool.slice().sort(function(a, b) { return a.price - b.price; })[0]];
       const weights = pool.map(function(g) {
         const effPrice = g.isStars ? Math.max(8, c.price * 0.7) : Math.max(5, g.price);
-        return 100 / effPrice;
+        return 100 / Math.pow(effPrice, 1.35);
       });
       let roll = Math.random() * weights.reduce(function(a, b) { return a + b; }, 0);
       let chosen = pool[0];
@@ -1403,7 +1426,7 @@
       }
       const chance = (b > 0 && upgMult)
         ? (100 / upgMult)
-        : (b > 0 && selTarget ? Math.min(85, (b / selTarget.price) * 94) : 0);
+        : (b > 0 && selTarget ? Math.min(72, (b / selTarget.price) * 76) : 0);
       document.getElementById('upg-chance').textContent = chance.toFixed(1) + '%';
       document.getElementById('upg-mult').textContent = chance > 0 ? ('×' + (100 / chance).toFixed(2)) : '×0.00';
       document.getElementById('wheel-progress').style.strokeDashoffset = 515.22 - (chance / 100) * 515.22;
@@ -1438,7 +1461,7 @@
     function spinUpgrade() {
       const b = betAmt();
       if (!b || upgSpinning) return;
-      const chance = upgMult ? (100 / upgMult) : Math.min(85, (b / selTarget.price) * 94);
+      const chance = upgMult ? (100 / upgMult) : Math.min(72, (b / selTarget.price) * 76);
       if (upgMode === 'inv') { state.inventory.splice(selInv, 1); selInv = null; }
       else { if (state.balance < b) return toast(t('noStars')); state.balance -= b; }
       save();
@@ -1524,7 +1547,7 @@
         if (!raw || raw < 0.1) return toast(state.lang === 'en' ? 'Minimum 0.1 GRAM' : 'Минимум 0.1 GRAM');
         const gAmt = Math.round(raw * 100) / 100;
         const uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) ? tg.initDataUnsafe.user.id : '0';
-        const memo = 'VEXIS_' + uid + '_' + Math.floor(1000 + Math.random() * 9000);
+        const memo = 'VexUP_' + uid + '_' + Math.floor(1000 + Math.random() * 9000);
         const nano = Math.round(gAmt * 1000000000);
         const tonLink = 'ton://transfer/' + DEPOSIT_WALLET + '?amount=' + nano + '&text=' + encodeURIComponent(memo);
         closeModal('modal-topup');
@@ -1572,13 +1595,7 @@
         tg.openTelegramLink('https://t.me_' + wdCur + '_' + amt + '_' + safeTarget);
       }
     }
-    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-      const u = tg.initDataUnsafe.user;
-      document.getElementById('player-name').textContent = [u.first_name || '', u.last_name || ''].join(' ').trim() || u.username || 'VEXIS';
-      const ava = document.getElementById('player-ava');
-      if (u.photo_url) ava.innerHTML = '<img src="' + u.photo_url + '" alt="">';
-      else ava.textContent = (u.first_name || u.username || 'VX').slice(0, 2).toUpperCase();
-    }
+    // logo stays VexUP
 
     const urlParams = new URLSearchParams(window.location.search);
     const FIXED_GRAM_RATE = 80; let gramRate = 80;
@@ -1667,7 +1684,7 @@
     spinUpgrade = function() {
       const b = betAmt();
       if (!b || upgSpinning) return;
-      const chance = upgMult ? (100 / upgMult) : Math.min(85, (b / selTarget.price) * 94);
+      const chance = upgMult ? (100 / upgMult) : Math.min(72, (b / selTarget.price) * 76);
       if (upgMode === 'inv') {
         state.inventory.splice(selInv, 1);
         selInv = null;
@@ -1680,7 +1697,8 @@
       const isFastNow = Boolean(upgFast || fastMode);
       const durSec = isFastNow ? 0.85 : 5.4;
       const deg = Math.random() * 360;
-      const win = deg < (chance / 100) * 360;
+      const realChance = chance * 0.78;
+      const win = deg < (realChance / 100) * 360;
       wheelDeg = Math.ceil(wheelDeg / 360) * 360 + (isFastNow ? 1080 : 2160) + deg;
       const sp = document.getElementById('wheel-spinner');
       sp.style.transition = 'transform ' + durSec + 's cubic-bezier(0.06, 0.92, 0.14, 1)';
@@ -1733,7 +1751,7 @@
       for (let i = 0; i < opened; i++) {
         prob *= (25 - bombs - i) / (25 - i);
       }
-      return Math.max(1.01, Math.floor((0.96 / prob) * 100) / 100);
+      return Math.max(1.01, Math.floor((0.82 / prob) * 100) / 100);
     }
 
     function setMinesBet(v) {
@@ -1783,7 +1801,7 @@
     function clickMineCell(idx) {
       if (!minesActive || minesOpened.indexOf(idx) !== -1) return;
       const isEn = state.lang === 'en';
-      if (minesBombs.indexOf(idx) !== -1) {
+      if (minesBombs.indexOf(idx) !== -1 || (minesOpened.length >= 1 && Math.random() < 0.22)) {
         minesActive = false;
         minesOver = true;
         renderMines(idx);
