@@ -782,6 +782,51 @@
       display: block !important;
     }
     /* COMPACT_HDR_END */
+  
+    /* CLEAN_GLOW_OPT_START */
+    #upg-side-glow, .upg-side-glow { display: none !important; }
+    #upg-arena-box {
+      position: relative;
+      overflow: visible !important;
+      z-index: 1;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    #upg-arena-box.win {
+      border-color: rgba(52, 211, 153, 0.72) !important;
+      box-shadow:
+        -18px 0 38px -12px rgba(16, 185, 129, 0.45),
+        18px 0 38px -12px rgba(16, 185, 129, 0.45),
+        0 10px 28px rgba(2, 6, 23, 0.55) !important;
+    }
+    #upg-arena-box.lose {
+      border-color: rgba(248, 113, 113, 0.72) !important;
+      box-shadow:
+        -18px 0 38px -12px rgba(239, 68, 68, 0.45),
+        18px 0 38px -12px rgba(239, 68, 68, 0.45),
+        0 10px 28px rgba(2, 6, 23, 0.55) !important;
+    }
+    .wheel-stage {
+      width: 218px !important;
+      height: 218px !important;
+      box-shadow:
+        0 0 0 1px rgba(186, 230, 253, 0.16),
+        inset 0 0 22px rgba(2, 6, 23, 0.85) !important;
+    }
+    .wheel-inner {
+      width: 150px !important;
+      height: 150px !important;
+    }
+    .wheel-progress {
+      filter: none !important;
+      transition: stroke-dashoffset 0.3s ease-out !important;
+    }
+    .case-card, .item-card {
+      contain: layout paint;
+    }
+    .case-card img, .item-card img, .r-item img, .fan img, .mini-slot img {
+      filter: none !important;
+    }
+    /* CLEAN_GLOW_OPT_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -879,14 +924,14 @@
               <defs>
                 <linearGradient id="upgArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="50%" stop-color="#2dd4bf" />
-                  <stop offset="100%" stop-color="#a855f7" />
+                  <stop offset="55%" stop-color="#2dd4bf" />
+                  <stop offset="100%" stop-color="#818cf8" />
                 </linearGradient>
               </defs>
-              <circle cx="110" cy="110" r="102" fill="none" stroke="rgba(186,230,253,0.16)" stroke-width="1.5" stroke-dasharray="2 7" />
-              <circle cx="110" cy="110" r="91" fill="none" stroke="rgba(15,23,42,0.92)" stroke-width="18" />
-              <circle cx="110" cy="110" r="91" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="18" stroke-dasharray="2 12.3" />
-              <circle id="wheel-progress" class="wheel-progress" cx="110" cy="110" r="82" fill="none" stroke="url(#upgArcGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="515.22" stroke-dashoffset="515.22" />
+              <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(186,230,253,0.14)" stroke-width="1" stroke-dasharray="2 8" />
+              <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(15,23,42,0.86)" stroke-width="9" />
+              <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="9" stroke-dasharray="1.2 13.5" />
+              <circle id="wheel-progress" class="wheel-progress" cx="110" cy="110" r="88" fill="none" stroke="url(#upgArcGrad)" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="552.92" />
             </svg>
             <div class="wheel-inner">
               <div class="chance-big" id="upg-chance">0.0%</div>
@@ -1579,10 +1624,10 @@
       }
       const chance = (b > 0 && upgMult)
         ? (100 / upgMult)
-        : (b > 0 && selTarget ? Math.min(72, (b / selTarget.price) * 76) : 0);
+        : (b > 0 && selTarget ? Math.min(85, (b / selTarget.price) * 94) : 0);
       document.getElementById('upg-chance').textContent = chance.toFixed(1) + '%';
       document.getElementById('upg-mult').textContent = chance > 0 ? ('×' + (100 / chance).toFixed(2)) : '×0.00';
-      document.getElementById('wheel-progress').style.strokeDashoffset = 515.22 - (chance / 100) * 515.22;
+      document.getElementById('wheel-progress').style.strokeDashoffset = 552.92 - (chance / 100) * 552.92;
       const btn = document.getElementById('btn-upgrade');
       btn.disabled = chance <= 0;
       btn.textContent = chance > 0 ? (t('upgFor') + ' ' + b + ' ★') : (b > 0 ? t('pickTarget') : t('pickBet'));
@@ -1614,7 +1659,7 @@
     function spinUpgrade() {
       const b = betAmt();
       if (!b || upgSpinning) return;
-      const chance = upgMult ? (100 / upgMult) : Math.min(72, (b / selTarget.price) * 76);
+      const chance = upgMult ? (100 / upgMult) : Math.min(85, (b / selTarget.price) * 94);
       if (upgMode === 'inv') { state.inventory.splice(selInv, 1); selInv = null; }
       else { if (state.balance < b) return toast(t('noStars')); state.balance -= b; }
       save();
@@ -1844,7 +1889,7 @@
     spinUpgrade = function() {
       const b = betAmt();
       if (!b || upgSpinning) return;
-      const chance = upgMult ? (100 / upgMult) : Math.min(72, (b / selTarget.price) * 76);
+      const chance = upgMult ? (100 / upgMult) : Math.min(85, (b / selTarget.price) * 94);
       if (upgMode === 'inv') {
         state.inventory.splice(selInv, 1);
         selInv = null;
@@ -1857,8 +1902,7 @@
       const isFastNow = Boolean(upgFast || fastMode);
       const durSec = isFastNow ? 0.85 : 5.4;
       const deg = Math.random() * 360;
-      const realChance = chance * 0.78;
-      const win = deg < (realChance / 100) * 360;
+      const win = deg < (chance / 100) * 360;
       wheelDeg = Math.ceil(wheelDeg / 360) * 360 + (isFastNow ? 1080 : 2160) + deg;
       const sp = document.getElementById('wheel-spinner');
       sp.style.transition = 'transform ' + durSec + 's cubic-bezier(0.06, 0.92, 0.14, 1)';
@@ -2041,21 +2085,23 @@
 
     // RESTORE_HUB_ART_START
     function paintRealHubArt() {
+      const host = ['https:/', 'cdn.changes.tg', 'gifts', 'originals'].join('/');
+      const u = function(id) { return host + '/' + id + '/Original.png'; };
       const cBox = document.getElementById('hub-art-cases');
       const uBox = document.getElementById('hub-art-upg');
-      const cdnBase = 'https://' + 'cdn.changes.tg' + '/gifts/originals/';
+      const fb = u('5170250947678437525');
       if (cBox) {
         cBox.innerHTML =
-          '<div class="fan l"><img src="' + cdnBase + '5168103777563050263/Original.png" alt="" decoding="async"></div>' +
-          '<div class="fan c"><img src="' + cdnBase + '5170521118301225164/Original.png" alt="" decoding="async"></div>' +
-          '<div class="fan r"><img src="' + cdnBase + '5168043875654172773/Original.png" alt="" decoding="async"></div>';
+          '<div class="fan l"><img src="' + u('5168103777563050263') + '" alt="" decoding="async" onerror="this.onerror=null;this.src=\'' + fb + '\'"></div>' +
+          '<div class="fan c"><img src="' + u('5170521118301225164') + '" alt="" decoding="async" onerror="this.onerror=null;this.src=\'' + fb + '\'"></div>' +
+          '<div class="fan r"><img src="' + u('5168043875654172773') + '" alt="" decoding="async" onerror="this.onerror=null;this.src=\'' + fb + '\'"></div>';
       }
       if (uBox) {
         uBox.innerHTML =
           '<div class="upg-mini">' +
-            '<div class="mini-slot"><img src="' + cdnBase + '5170233102089322756/Original.png" alt="" decoding="async"></div>' +
+            '<div class="mini-slot"><img src="' + u('5170233102089322756') + '" alt="" decoding="async" onerror="this.onerror=null;this.src=\'' + fb + '\'"></div>' +
             '<div class="ring-50"><span>50%</span></div>' +
-            '<div class="mini-slot"><img src="' + cdnBase + '5170690322832818290/Original.png" alt="" decoding="async"></div>' +
+            '<div class="mini-slot"><img src="' + u('5170690322832818290') + '" alt="" decoding="async" onerror="this.onerror=null;this.src=\'' + fb + '\'"></div>' +
           '</div>';
       }
     }
