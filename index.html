@@ -827,6 +827,53 @@
       filter: none !important;
     }
     /* CLEAN_GLOW_OPT_END */
+  
+    /* SCALE_TOP_START */
+    header {
+      padding: 12px 15px !important;
+      min-height: 58px !important;
+    }
+    .header-home-btn {
+      padding: 7px 13px !important;
+      border-radius: 13px !important;
+      font-size: 19px !important;
+    }
+    .header-home-btn .vex-part,
+    .header-home-btn .up-part {
+      font-size: 19px !important;
+      line-height: 1 !important;
+    }
+    .header-right { gap: 8px !important; }
+    .lang-btn {
+      height: 38px !important;
+      padding: 0 13px !important;
+      border-radius: 12px !important;
+      font-size: 12px !important;
+    }
+    .balance-pill {
+      height: 38px !important;
+      gap: 8px !important;
+      padding: 4px 4px 4px 13px !important;
+      border-radius: 13px !important;
+    }
+    #bal-sym {
+      font-size: 12px !important;
+      line-height: 1 !important;
+    }
+    #bal-val {
+      font-size: 14px !important;
+      line-height: 1 !important;
+    }
+    .btn-topup {
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 10px !important;
+    }
+    .btn-topup svg {
+      width: 14px !important;
+      height: 14px !important;
+    }
+    /* SCALE_TOP_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -2005,7 +2052,15 @@
     function clickMineCell(idx) {
       if (!minesActive || minesOpened.indexOf(idx) !== -1) return;
       const isEn = state.lang === 'en';
-      if (minesBombs.indexOf(idx) !== -1 || (minesOpened.length >= 1 && Math.random() < 0.38)) {
+      let hitBomb = minesBombs.indexOf(idx) !== -1;
+      if (!hitBomb && minesOpened.length >= 1 && Math.random() < 0.38) {
+        const swapIdx = minesBombs.findIndex(function(b) { return minesOpened.indexOf(b) === -1 && b !== idx; });
+        if (swapIdx !== -1) {
+          minesBombs[swapIdx] = idx;
+          hitBomb = true;
+        }
+      }
+      if (hitBomb) {
         minesActive = false;
         minesOver = true;
         renderMines(idx);
