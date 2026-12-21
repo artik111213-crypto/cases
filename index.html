@@ -249,7 +249,7 @@
     <div class="header-right">
       <button class="lang-btn" id="lang-btn" onclick="toggleLang()">RU</button>
       <div class="balance-pill">
-        <span>★ <span id="bal-val">0</span></span>
+        <span id="bal-toggle" onclick="toggleBalDisplay()" style="cursor:pointer;"><span id="bal-sym">★</span> <span id="bal-val">0</span></span>
         <button class="btn-topup" onclick="openModal('modal-topup')">+</button>
       </div>
     </div>
@@ -451,8 +451,14 @@
     const CASES = [
       { id: 'c1', bRu: 'СТАРТ', bEn: 'START', ru: 'Стартовый бокс', en: 'Starter Box', price: 15, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_ramen', 'nft_key', 'nft_hat'] },
       { id: 'c2', bRu: 'ЛЮБОВЬ', bEn: 'LOVE', ru: 'Романтик сет', en: 'Romantic Set', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'ring', 'nft_hat', 'nft_toybear'] },
-      { id: 'c3', bRu: 'ЛЮКС', bEn: 'LUX', ru: 'Винтажный люкс', en: 'Vintage Luxury', price: 85, drops: ['rose', 'gift', 'cake', 'trophy', 'diamond', 'nft_key', 'nft_toybear', 'nft_watch'] },
-      { id: 'c4', bRu: 'ВИП', bEn: 'VIP', ru: 'Чёрный бархат', en: 'Black Velvet', price: 120, drops: ['rocket', 'trophy', 'diamond', 'nft_hat', 'nft_toybear', 'nft_watch', 'nft_car', 'nft_cap'] }
+      { id: 'c3', bRu: 'ПРАЗДНИК', bEn: 'PARTY', ru: 'Сладкий вечер', en: 'Sweet Evening', price: 45, drops: ['cake', 'bouquet', 'heart', 'gift', 'diamond', 'nft_ramen', 'nft_key'] },
+      { id: 'c4', bRu: 'КОСМОС', bEn: 'SPACE', ru: 'Орбита звёзд', en: 'Star Orbit', price: 65, drops: ['rocket', 'diamond', 'trophy', 'nft_flame', 'nft_key', 'nft_watch'] },
+      { id: 'c5', bRu: 'ЛЮКС', bEn: 'LUX', ru: 'Винтажный люкс', en: 'Vintage Luxury', price: 85, drops: ['rose', 'gift', 'cake', 'trophy', 'diamond', 'nft_key', 'nft_toybear', 'nft_watch'] },
+      { id: 'c6', bRu: 'ВИП', bEn: 'VIP', ru: 'Чёрный бархат', en: 'Black Velvet', price: 120, drops: ['rocket', 'trophy', 'diamond', 'nft_hat', 'nft_toybear', 'nft_watch', 'nft_car', 'nft_cap'] },
+      { id: 'c7', bRu: 'ОГОНЬ', bEn: 'FIRE', ru: 'Холодное пламя', en: 'Chill Flame', price: 160, drops: ['diamond', 'ring', 'trophy', 'nft_flame', 'nft_ramen', 'nft_hat', 'nft_watch'] },
+      { id: 'c8', bRu: 'РЕТРО', bEn: 'RETRO', ru: 'Неоновый драйв', en: 'Neon Drive', price: 220, drops: ['trophy', 'nft_ramen', 'nft_key', 'nft_hat', 'nft_toybear', 'nft_car'] },
+      { id: 'c9', bRu: 'ЭЛИТА', bEn: 'ELITE', ru: 'Золотой фонд', en: 'Gold Reserve', price: 350, drops: ['nft_key', 'nft_hat', 'nft_toybear', 'nft_watch', 'nft_car', 'nft_cap'] },
+      { id: 'c10', bRu: 'ЛЕГЕНДА', bEn: 'LEGEND', ru: 'Коллекция Дурова', en: 'Durov Vault', price: 600, drops: ['nft_hat', 'nft_toybear', 'nft_watch', 'nft_car', 'nft_cap'] }
     ];
     const I18N = {
       ru: {
@@ -603,10 +609,11 @@
     }
     function renderCases() {
       const covers = {
-        c1: 'Top%20Hat/png/Velvet.png',
-        c2: 'Toy%20Bear/png/Plush.png',
-        c3: 'Swiss%20Watch/png/Matrix.png',
-        c4: "Durov's%20Cap/png/Monochrome.png"
+        c1: 'Top%20Hat/png/Velvet.png', c2: 'Toy%20Bear/png/Plush.png',
+        c3: 'Instant%20Ramen/png/Dragon.png', c4: 'Chill%20Flame/png/Ember.png',
+        c5: 'Swiss%20Watch/png/Matrix.png', c6: "Durov's%20Cap/png/Monochrome.png",
+        c7: 'Chill%20Flame/png/Ember.png', c8: 'Low%20Rider/png/Midnight.png',
+        c9: 'Input%20Key/png/Matrix.png', c10: "Durov's%20Cap/png/Monochrome.png"
       };
       document.getElementById('cases-grid').innerHTML = CASES.map(function(c) {
         return '<div class="case-card" onclick="openCase(\'' + c.id + '\')">' +
@@ -941,7 +948,7 @@
       const raw = parseFloat(document.getElementById('topup-amount').value);
       const botUrl = 'https://t.me';
       if (payCur === 'GRAM') {
-        if (!raw || raw < 1) return toast(t('minGram'));
+        if (!raw || raw < 0.1) return toast(state.lang === 'en' ? 'Minimum 0.1 GRAM' : 'Минимум 0.1 GRAM');
         const gAmt = Math.round(raw * 100) / 100;
         const uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) ? tg.initDataUnsafe.user.id : '0';
         const memo = 'VEXIS_' + uid + '_' + Math.floor(1000 + Math.random() * 9000);
@@ -999,6 +1006,58 @@
       if (u.photo_url) ava.innerHTML = '<img src="' + u.photo_url + '" alt="">';
       else ava.textContent = (u.first_name || u.username || 'VX').slice(0, 2).toUpperCase();
     }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let gramRate = Math.max(0.1, parseFloat(urlParams.get('rate') || '10') || 10);
+    let balDisplayMode = localStorage.getItem('vexis_bal_mode') === 'GRAM' ? 'GRAM' : 'XTR';
+
+    function renderBalDisplay() {
+      const sym = document.getElementById('bal-sym');
+      const val = document.getElementById('bal-val');
+      if (!val) return;
+      if (balDisplayMode === 'GRAM') {
+        if (sym) sym.textContent = 'GRAM';
+        val.textContent = (state.balance / gramRate).toFixed(2);
+      } else {
+        if (sym) sym.textContent = '★';
+        val.textContent = state.balance;
+      }
+    }
+
+    function toggleBalDisplay() {
+      balDisplayMode = balDisplayMode === 'XTR' ? 'GRAM' : 'XTR';
+      localStorage.setItem('vexis_bal_mode', balDisplayMode);
+      renderBalDisplay();
+      toast(balDisplayMode === 'GRAM'
+        ? (state.lang === 'en' ? ('Balance in GRAM (1 GRAM = ' + gramRate + ' ★)') : ('Баланс в GRAM (1 GRAM = ' + gramRate + ' ★)'))
+        : (state.lang === 'en' ? 'Balance in Stars ★' : 'Баланс в звёздах ★'));
+    }
+
+    save = function() {
+      localStorage.setItem('vexis_v43', JSON.stringify(state));
+      renderBalDisplay();
+    };
+
+    setPayCur = function(cur) {
+      payCur = cur === 'GRAM' ? 'GRAM' : 'XTR';
+      document.getElementById('pay-stars').classList.toggle('active', payCur === 'XTR');
+      document.getElementById('pay-gram').classList.toggle('active', payCur === 'GRAM');
+      const desc = document.getElementById('lbl-topup-desc');
+      if (desc) {
+        desc.textContent = payCur === 'GRAM'
+          ? (state.lang === 'en'
+              ? ('Top up with GRAM (min. 0.1 GRAM, 1 GRAM = ' + gramRate + ' ★)')
+              : ('Пополнение в GRAM (мин. 0.1 GRAM, 1 GRAM = ' + gramRate + ' ★)'))
+          : t('topupDescXTR');
+      }
+      const inp = document.getElementById('topup-amount');
+      if (inp) {
+        inp.min = payCur === 'GRAM' ? '0.1' : '10';
+        inp.step = payCur === 'GRAM' ? '0.1' : '1';
+        inp.value = payCur === 'GRAM' ? '0.5' : '50';
+      }
+    };
+
     save();
     applyLang();
   </script>
