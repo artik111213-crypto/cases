@@ -35,7 +35,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 16px;
       background: rgba(6, 10, 20, 0.86);
-      backdrop-filter: blur(16px);
+      
       border-bottom: 1px solid var(--line);
     }
     .player-pill { display: flex; align-items: center; gap: 10px; }
@@ -224,13 +224,13 @@
     .empty-banner { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); }
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      display: flex; background: rgba(6, 10, 20, 0.94); backdrop-filter: blur(16px);
+      display: flex; background: rgba(6, 10, 20, 0.94); 
       border-top: 1px solid var(--line); padding: 10px 0 12px;
     }
     .nav-btn { flex: 1; background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .nav-btn.active { color: #38bdf8; }
     .nav-btn svg { width: 21px; height: 21px; }
-    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(4, 7, 13, 0.84); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(4, 7, 13, 0.84);  display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal-card { width: 100%; max-width: 350px; background: #0f172a; border: 1px solid var(--line); border-radius: 22px; padding: 20px; text-align: center; }
     .btn-row { display: flex; gap: 8px; margin-top: 10px; }
@@ -419,13 +419,18 @@
     </div>
   </div>
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) { tg.ready(); tg.expand(); }
-    const CDN = 'https://' + 'cdn.' + 'changes.tg' + '/gifts';
+    let tg = null;
+    function initTg() { tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null; if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} } }
+    const CDN = 'https://' + 'cdn.changes.tg' + '/gifts';
     const STAR_SVG = '<svg viewBox="0 0 64 64" width="48" height="48"><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="#fbbf24" stroke="#b45309" stroke-width="2"/></svg>';
-    function fallbackSvg(label) {
-      const txt = String(label || 'GIFT').slice(0, 2).toUpperCase();
-      const svg = '<svg xmlns="http://w3.org" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect x="6" y="6" width="52" height="52" rx="16" fill="url(#g)"/><text x="32" y="38" font-family="Arial,sans-serif" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">' + txt + '</text></svg>';
+    function fallbackSvg(label, c1, c2) {
+      const a = c1 || '#38bdf8', b = c2 || '#2563eb';
+      const txt = String(label || 'VX').slice(0, 2).toUpperCase();
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + a + '"/><stop offset="100%" stop-color="' + b + '"/></linearGradient></defs>' +
+        '<rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g)"/>' +
+        '<text x="32" y="39" font-family="Arial,sans-serif" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">' + txt + '</text></svg>';
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
     function giftImg(url, alt) {
@@ -482,7 +487,7 @@
         navGames: 'Игры', navInv: 'Инвентарь',
         topupTitle: 'Пополнение баланса', payStars: '★ Звёзды',
         topupDescXTR: 'Оплата через Telegram Stars (мин. 10 ★)',
-        topupDescGRAM: 'Пополнение в GRAM (мин. 1 GRAM, 1 GRAM = 1 ★)',
+        topupDescGRAM: 'Пополнение в GRAM (мин. 1 GRAM, 1 GRAM = 80 ★)',
         close: 'Закрыть', pay: 'Оплатить', wmTitle: 'Вывод звёзд', wmDesc: 'Укажи сумму вывода (от 100 ★)', wmSend: 'Отправить',
         winTitle: 'ВЫ ВЫИГРАЛИ!', claim: 'Забрать', sellFor: 'Продать за ★', great: 'Отлично',
         emptyInv: 'Инвентарь пуст', noStars: 'Недостаточно звёзд!', minTopup: 'Минимум 10 ★', minGram: 'Минимум 1 GRAM',
@@ -505,7 +510,7 @@
         navGames: 'Games', navInv: 'Inventory',
         topupTitle: 'Top Up Balance', payStars: '★ Stars',
         topupDescXTR: 'Pay via Telegram Stars (min. 10 ★)',
-        topupDescGRAM: 'Top up with GRAM (min. 1 GRAM, 1 GRAM = 1 ★)',
+        topupDescGRAM: 'Top up with GRAM (min. 1 GRAM, 1 GRAM = 80 ★)',
         close: 'Close', pay: 'Pay Now', wmTitle: 'Withdraw Stars', wmDesc: 'Enter amount (min. 100 ★)', wmSend: 'Send Request',
         winTitle: 'YOU WON!', claim: 'Claim', sellFor: 'Sell for ★', great: 'Great',
         emptyInv: 'Inventory is empty', noStars: 'Not enough stars!', minTopup: 'Minimum 10 ★', minGram: 'Minimum 1 GRAM',
@@ -569,22 +574,24 @@
       });
       document.getElementById('custom-bal-bet').placeholder = t('betPh');
       document.getElementById('hub-art-cases').innerHTML =
-        '<div class="fan l"><img src="' + CDN + '/models/Top%20Hat/png/Velvet.png" alt=""></div>' +
-        '<div class="fan c"><img src="' + CDN + '/models/Durov%27s%20Cap/png/Monochrome.png" alt=""></div>' +
-        '<div class="fan r"><img src="' + CDN + '/models/Low%20Rider/png/Midnight.png" alt=""></div>';
+        '<div class="fan l"><img src="' + CDN + '/originals/5168103777563050263/Original.png" alt="" onerror="this.onerror=null;this.src=fallbackSvg(\'RS\',\'#fb7185\',\'#e11d48\')"></div>' +
+        '<div class="fan c"><img src="' + CDN + '/originals/5170521118301225164/Original.png" alt="" onerror="this.onerror=null;this.src=fallbackSvg(\'DM\',\'#38bdf8\',\'#2563eb\')"></div>' +
+        '<div class="fan r"><img src="' + CDN + '/originals/5168043875654172773/Original.png" alt="" onerror="this.onerror=null;this.src=fallbackSvg(\'TR\',\'#fbbf24\',\'#d97706\')"></div>';
       document.getElementById('hub-art-upg').innerHTML =
-        '<div class="upg-mini"><div class="mini-slot"><img src="' + CDN + '/models/Toy%20Bear/png/Plush.png" alt=""></div>' +
+        '<div class="upg-mini"><div class="mini-slot"><img src="' + CDN + '/originals/5170233102089322756/Original.png" alt="" onerror="this.onerror=null;this.src=fallbackSvg(\'BR\',\'#f59e0b\',\'#b45309\')"></div>' +
         '<div class="ring-50"><span>50%</span></div>' +
-        '<div class="mini-slot"><img src="' + CDN + '/models/Swiss%20Watch/png/Matrix.png" alt=""></div></div>';
+        '<div class="mini-slot"><img src="' + CDN + '/originals/5170690322832818290/Original.png" alt="" onerror="this.onerror=null;this.src=fallbackSvg(\'RG\',\'#34d399\',\'#059669\')"></div></div>';
       setPayCur(payCur);
-      renderCases();
-      if (activeCase) {
-        document.getElementById('room-title').textContent = state.lang === 'en' ? activeCase.en : activeCase.ru;
-        renderDrops();
-        updateSpinBtn();
+      if (activeSec === 'cases') {
+        renderCases();
+        if (activeCase) {
+          document.getElementById('room-title').textContent = state.lang === 'en' ? activeCase.en : activeCase.ru;
+          renderDrops();
+          updateSpinBtn();
+        }
       }
-      renderUpgrade();
-      renderInv();
+      if (activeSec === 'upgrade') renderUpgrade();
+      if (document.getElementById('tab-inv').classList.contains('active')) renderInv();
     }
     function goTab(name, btn) {
       if (spinning || upgSpinning) return;
@@ -629,7 +636,7 @@
       document.getElementById('cases-grid').innerHTML = CASES.map(function(c) {
         return '<div class="case-card" onclick="openCase(\'' + c.id + '\')">' +
           '<div class="case-badge">' + (state.lang === 'en' ? c.bEn : c.bRu) + '</div>' +
-          '<img src="' + covers[c.id] + '" alt="" onerror="this.onerror=null;this.src=fallbackSvg(c.ru)">' +
+          '<img src="' + covers[c.id] + '" alt="" onerror="this.onerror=null;this.src=fallbackSvg(c.bRu)">' +
           '<div class="case-title">' + (state.lang === 'en' ? c.en : c.ru) + '</div>' +
           '<div class="price-pill">★ ' + c.price + '</div></div>';
       }).join('');
@@ -1019,7 +1026,7 @@
     }
 
     const urlParams = new URLSearchParams(window.location.search);
-    const FIXED_GRAM_RATE = 1; let gramRate = FIXED_GRAM_RATE;
+    const FIXED_GRAM_RATE = 80; let gramRate = 80;
     let balDisplayMode = localStorage.getItem('vexis_bal_mode') === 'GRAM' ? 'GRAM' : 'XTR';
 
     function renderBalDisplay() {
@@ -1069,6 +1076,15 @@
       }
     };
 
+    initTg();
+    window.addEventListener('DOMContentLoaded', initTg);
+    setTimeout(function() {
+      document.querySelectorAll('img').forEach(function(im) {
+        if (!im.complete || im.naturalWidth === 0) {
+          if (typeof im.onerror === 'function') im.onerror();
+        }
+      });
+    }, 2500);
     save();
     applyLang();
   </script>
