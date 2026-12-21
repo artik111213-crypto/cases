@@ -421,11 +421,17 @@
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
-    const CDN = 'https://changes.tg';
+    const CDN = 'https://' + 'cdn.' + 'changes.tg' + '/gifts';
     const STAR_SVG = '<svg viewBox="0 0 64 64" width="48" height="48"><polygon points="32,6 40,22 58,25 45,38 48,56 32,47 16,56 19,38 6,25 24,22" fill="#fbbf24" stroke="#b45309" stroke-width="2"/></svg>';
+    function fallbackSvg(label) {
+      const txt = String(label || 'GIFT').slice(0, 2).toUpperCase();
+      const svg = '<svg xmlns="http://w3.org" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect x="6" y="6" width="52" height="52" rx="16" fill="url(#g)"/><text x="32" y="38" font-family="Arial,sans-serif" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">' + txt + '</text></svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
     function giftImg(url, alt) {
       if (url === 'STAR') return STAR_SVG;
-      return '<img src="' + url + '" alt="' + (alt || '') + '" loading="lazy" onerror="this.onerror=null;this.src=CDN+\'/originals/5170250947678437525/Original.png\'">';
+      const fb = fallbackSvg(alt);
+      return '<img src="' + url + '" alt="' + (alt || '') + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + fb + '\'">';
     }
     const GIFTS = [
       { id: 'stars1_5', ru: '1–5 ★', en: '1–5 ★', label: '1–5', img: 'STAR', price: 3, isStars: true, r: 'gray' },
@@ -449,16 +455,16 @@
       { id: 'nft_cap', ru: 'Кепка Дурова', en: "Durov's Cap", img: CDN + '/models/Durov%27s%20Cap/png/Monochrome.png', price: 85273, r: 'purple' }
     ];
     const CASES = [
-      { id: 'c1', bRu: 'СТАРТ', bEn: 'START', ru: 'Стартовый бокс', en: 'Starter Box', price: 15, drops: ['stars1_5', 'bear', 'rose', 'cake', 'diamond', 'nft_flame', 'nft_ramen', 'nft_key', 'nft_hat'] },
-      { id: 'c2', bRu: 'ЛЮБОВЬ', bEn: 'LOVE', ru: 'Романтик сет', en: 'Romantic Set', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'rocket', 'ring', 'nft_hat', 'nft_toybear'] },
-      { id: 'c3', bRu: 'ПРАЗДНИК', bEn: 'PARTY', ru: 'Сладкий вечер', en: 'Sweet Evening', price: 45, drops: ['cake', 'bouquet', 'heart', 'gift', 'diamond', 'nft_ramen', 'nft_key'] },
-      { id: 'c4', bRu: 'КОСМОС', bEn: 'SPACE', ru: 'Орбита звёзд', en: 'Star Orbit', price: 65, drops: ['rocket', 'diamond', 'trophy', 'nft_flame', 'nft_key', 'nft_watch'] },
-      { id: 'c5', bRu: 'ЛЮКС', bEn: 'LUX', ru: 'Винтажный люкс', en: 'Vintage Luxury', price: 85, drops: ['rose', 'gift', 'cake', 'trophy', 'diamond', 'nft_key', 'nft_toybear', 'nft_watch'] },
-      { id: 'c6', bRu: 'ВИП', bEn: 'VIP', ru: 'Чёрный бархат', en: 'Black Velvet', price: 120, drops: ['rocket', 'trophy', 'diamond', 'nft_hat', 'nft_toybear', 'nft_watch', 'nft_car', 'nft_cap'] },
-      { id: 'c7', bRu: 'ОГОНЬ', bEn: 'FIRE', ru: 'Холодное пламя', en: 'Chill Flame', price: 160, drops: ['diamond', 'ring', 'trophy', 'nft_flame', 'nft_ramen', 'nft_hat', 'nft_watch'] },
-      { id: 'c8', bRu: 'РЕТРО', bEn: 'RETRO', ru: 'Неоновый драйв', en: 'Neon Drive', price: 220, drops: ['trophy', 'nft_ramen', 'nft_key', 'nft_hat', 'nft_toybear', 'nft_car'] },
-      { id: 'c9', bRu: 'ЭЛИТА', bEn: 'ELITE', ru: 'Золотой фонд', en: 'Gold Reserve', price: 350, drops: ['nft_key', 'nft_hat', 'nft_toybear', 'nft_watch', 'nft_car', 'nft_cap'] },
-      { id: 'c10', bRu: 'ЛЕГЕНДА', bEn: 'LEGEND', ru: 'Коллекция Дурова', en: 'Durov Vault', price: 600, drops: ['nft_hat', 'nft_toybear', 'nft_watch', 'nft_car', 'nft_cap'] }
+      { id: 'c1', bRu: 'СТАРТ', bEn: 'START', ru: 'Стартовый', en: 'Starter', price: 15, drops: ['stars1_5', 'bear', 'heart', 'rose', 'gift', 'cake', 'diamond'] },
+      { id: 'c2', bRu: 'ЛЮБОВЬ', bEn: 'LOVE', ru: 'Сердечный', en: 'Heart Box', price: 30, drops: ['heart', 'bear', 'rose', 'gift', 'bouquet', 'ring', 'diamond'] },
+      { id: 'c3', bRu: 'ПРАЗДНИК', bEn: 'PARTY', ru: 'Праздничный', en: 'Birthday', price: 50, drops: ['cake', 'bouquet', 'heart', 'gift', 'rocket', 'trophy', 'diamond'] },
+      { id: 'c4', bRu: 'КОСМОС', bEn: 'SPACE', ru: 'Космический', en: 'Space', price: 75, drops: ['rocket', 'diamond', 'ring', 'trophy', 'nft_flame', 'nft_key'] },
+      { id: 'c5', bRu: 'ЛЮКС', bEn: 'LUX', ru: 'Люкс', en: 'Luxury', price: 100, drops: ['rose', 'cake', 'trophy', 'diamond', 'ring', 'nft_flame', 'nft_ramen', 'nft_key'] },
+      { id: 'c6', bRu: 'ПРЕМИУМ', bEn: 'PREMIUM', ru: 'Премиум', en: 'Premium', price: 150, drops: ['rocket', 'trophy', 'diamond', 'nft_flame', 'nft_ramen', 'nft_key', 'nft_hat'] },
+      { id: 'c7', bRu: 'ОГОНЬ', bEn: 'FIRE', ru: 'Пламя', en: 'Flame', price: 200, drops: ['diamond', 'ring', 'trophy', 'nft_flame', 'nft_ramen', 'nft_hat', 'nft_toybear'] },
+      { id: 'c8', bRu: 'РЕТРО', bEn: 'RETRO', ru: 'Драйв', en: 'Drive', price: 300, drops: ['trophy', 'nft_ramen', 'nft_key', 'nft_hat', 'nft_toybear', 'nft_watch'] },
+      { id: 'c9', bRu: 'ЭЛИТА', bEn: 'ELITE', ru: 'Элитный', en: 'Elite', price: 500, drops: ['nft_key', 'nft_hat', 'nft_toybear', 'nft_watch', 'nft_car'] },
+      { id: 'c10', bRu: 'ЛЕГЕНДА', bEn: 'LEGEND', ru: 'Легенда', en: 'Legend', price: 1000, drops: ['nft_hat', 'nft_toybear', 'nft_watch', 'nft_car', 'nft_cap'] }
     ];
     const I18N = {
       ru: {
@@ -476,7 +482,7 @@
         navGames: 'Игры', navInv: 'Инвентарь',
         topupTitle: 'Пополнение баланса', payStars: '★ Звёзды',
         topupDescXTR: 'Оплата через Telegram Stars (мин. 10 ★)',
-        topupDescGRAM: 'Пополнение в GRAM (мин. 1 GRAM, 1 GRAM = 10 ★)',
+        topupDescGRAM: 'Пополнение в GRAM (мин. 1 GRAM, 1 GRAM = 1 ★)',
         close: 'Закрыть', pay: 'Оплатить', wmTitle: 'Вывод звёзд', wmDesc: 'Укажи сумму вывода (от 100 ★)', wmSend: 'Отправить',
         winTitle: 'ВЫ ВЫИГРАЛИ!', claim: 'Забрать', sellFor: 'Продать за ★', great: 'Отлично',
         emptyInv: 'Инвентарь пуст', noStars: 'Недостаточно звёзд!', minTopup: 'Минимум 10 ★', minGram: 'Минимум 1 GRAM',
@@ -499,7 +505,7 @@
         navGames: 'Games', navInv: 'Inventory',
         topupTitle: 'Top Up Balance', payStars: '★ Stars',
         topupDescXTR: 'Pay via Telegram Stars (min. 10 ★)',
-        topupDescGRAM: 'Top up with GRAM (min. 1 GRAM, 1 GRAM = 10 ★)',
+        topupDescGRAM: 'Top up with GRAM (min. 1 GRAM, 1 GRAM = 1 ★)',
         close: 'Close', pay: 'Pay Now', wmTitle: 'Withdraw Stars', wmDesc: 'Enter amount (min. 100 ★)', wmSend: 'Send Request',
         winTitle: 'YOU WON!', claim: 'Claim', sellFor: 'Sell for ★', great: 'Great',
         emptyInv: 'Inventory is empty', noStars: 'Not enough stars!', minTopup: 'Minimum 10 ★', minGram: 'Minimum 1 GRAM',
@@ -609,16 +615,21 @@
     }
     function renderCases() {
       const covers = {
-        c1: 'Top%20Hat/png/Velvet.png', c2: 'Toy%20Bear/png/Plush.png',
-        c3: 'Instant%20Ramen/png/Dragon.png', c4: 'Chill%20Flame/png/Ember.png',
-        c5: 'Swiss%20Watch/png/Matrix.png', c6: "Durov's%20Cap/png/Monochrome.png",
-        c7: 'Chill%20Flame/png/Ember.png', c8: 'Low%20Rider/png/Midnight.png',
-        c9: 'Input%20Key/png/Matrix.png', c10: "Durov's%20Cap/png/Monochrome.png"
+        c1: CDN + '/originals/5170233102089322756/Original.png',
+        c2: CDN + '/originals/5170145012310081615/Original.png',
+        c3: CDN + '/originals/5170144170496491616/Original.png',
+        c4: CDN + '/originals/5170564780938756245/Original.png',
+        c5: CDN + '/originals/5170521118301225164/Original.png',
+        c6: CDN + '/originals/5170690322832818290/Original.png',
+        c7: CDN + '/originals/5168043875654172773/Original.png',
+        c8: CDN + '/models/Top%20Hat/png/Velvet.png',
+        c9: CDN + '/models/Swiss%20Watch/png/Matrix.png',
+        c10: CDN + "/models/Durov's%20Cap/png/Monochrome.png"
       };
       document.getElementById('cases-grid').innerHTML = CASES.map(function(c) {
         return '<div class="case-card" onclick="openCase(\'' + c.id + '\')">' +
           '<div class="case-badge">' + (state.lang === 'en' ? c.bEn : c.bRu) + '</div>' +
-          '<img src="' + CDN + '/models/' + covers[c.id] + '" alt="">' +
+          '<img src="' + covers[c.id] + '" alt="" onerror="this.onerror=null;this.src=fallbackSvg(c.ru)">' +
           '<div class="case-title">' + (state.lang === 'en' ? c.en : c.ru) + '</div>' +
           '<div class="price-pill">★ ' + c.price + '</div></div>';
       }).join('');
@@ -1008,7 +1019,7 @@
     }
 
     const urlParams = new URLSearchParams(window.location.search);
-    let gramRate = Math.max(0.1, parseFloat(urlParams.get('rate') || '10') || 10);
+    const FIXED_GRAM_RATE = 1; let gramRate = FIXED_GRAM_RATE;
     let balDisplayMode = localStorage.getItem('vexis_bal_mode') === 'GRAM' ? 'GRAM' : 'XTR';
 
     function renderBalDisplay() {
