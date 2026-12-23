@@ -1009,6 +1009,92 @@
     }
     .cf-row.cashed .cf-badge { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
     /* CRASH_V1_END */
+  
+    /* CRASH_ALIGN_V2_START */
+    #section-crash { padding-bottom: 24px; }
+    .crash-box-clean { padding: 14px !important; }
+    .crash-stage {
+      height: 216px !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .crash-mult-center {
+      left: 50% !important;
+      top: 14px !important;
+      transform: translateX(-50%) !important;
+      font-size: 28px !important;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .crash-rocket-wrap {
+      left: 50% !important;
+      top: 56% !important;
+      width: 118px !important;
+      height: 118px !important;
+      transform: translate(-50%, -50%) !important;
+      z-index: 2 !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s ease, opacity 0.25s ease, filter 0.25s ease !important;
+    }
+    .crash-rocket-wrap.waiting-bg {
+      opacity: 0.42 !important;
+      filter: blur(0.6px) saturate(0.85);
+      transform: translate(-50%, -50%) scale(0.95) !important;
+    }
+    .crash-rocket-wrap.flying {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55));
+      animation: rocketCenterFly 1.05s ease-in-out infinite !important;
+    }
+    @keyframes rocketCenterFly {
+      0%, 100% { transform: translate(-50%, -53%) rotate(-8deg) scale(1.02); }
+      50% { transform: translate(-50%, -59%) rotate(-4deg) scale(1.05); }
+    }
+    .crash-countdown-ring {
+      left: 50% !important;
+      top: 56% !important;
+      width: 108px !important;
+      height: 108px !important;
+      transform: translate(-50%, -50%) !important;
+      z-index: 6 !important;
+    }
+    .crash-countdown-num { font-size: 36px !important; line-height: 1; }
+    .crash-hist-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .crash-hist-lbl {
+      flex: 0 0 auto;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .crash-hist-row {
+      flex: 1;
+      min-width: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .crash-bet-full {
+      width: 100% !important;
+      height: 44px;
+      margin: 0 0 8px !important;
+      text-align: center;
+    }
+    .crash-q-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 7px !important;
+      margin-bottom: 10px !important;
+    }
+    /* CRASH_ALIGN_V2_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1246,18 +1332,11 @@
       <div id="section-crash" style="display:none;">
         <button class="btn-back" id="btn-back-crash" onclick="backToHub()">← Игры</button>
         <div class="section-head" id="lbl-crash-head">Краш</div>
-        <div class="upg-box">
+        <div class="upg-box crash-box-clean">
           <div class="crash-stage" id="crash-stage">
             <div class="crash-stars-bg"></div>
             <div class="crash-mult-center" id="crash-mult">×1.00</div>
-            <div class="crash-countdown-ring" id="crash-cd-wrap">
-              <svg viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="6"/>
-                <circle id="crash-cd-arc" cx="50" cy="50" r="42" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0"/>
-              </svg>
-              <div class="crash-countdown-num" id="crash-cd-num">5</div>
-            </div>
-            <div class="crash-rocket-wrap" id="crash-rocket" style="display:none;">
+            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket">
               <svg viewBox="0 0 120 120" width="118" height="118">
   <defs>
     <linearGradient id="rkBody" x1="0" y1="0" x2="1" y2="1">
@@ -1303,23 +1382,29 @@
   </g>
 </svg>
             </div>
+            <div class="crash-countdown-ring" id="crash-cd-wrap">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="rgba(7,11,22,0.45)" stroke="rgba(148,163,184,0.28)" stroke-width="6"/>
+                <circle id="crash-cd-arc" cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0"/>
+              </svg>
+              <div class="crash-countdown-num" id="crash-cd-num">5</div>
+            </div>
           </div>
-          <div class="crash-hist-row" id="crash-history"></div>
-          <div style="display:flex;gap:8px;margin-bottom:8px;">
-            <input type="number" class="input-box" style="margin:0;flex:1;" id="crash-bet" value="10" min="1" />
-            <input type="number" step="0.1" class="input-box" style="margin:0;width:112px;" id="crash-auto" placeholder="Авто ×" />
+          <div class="crash-hist-wrap">
+            <div class="crash-hist-lbl" id="lbl-crash-hist">Прошлые иксы</div>
+            <div class="crash-hist-row" id="crash-history"></div>
           </div>
-          <div class="quick-bets">
-            <button class="q-btn" onclick="setCrashBet(10)">10 ★</button>
-            <button class="q-btn" onclick="setCrashBet(25)">25 ★</button>
-            <button class="q-btn" onclick="setCrashBet(50)">50 ★</button>
-            <button class="q-btn" onclick="setCrashBet('max')">MAX</button>
+          <input type="number" class="input-box crash-bet-full" id="crash-bet" value="10" min="1" autocomplete="off" />
+          <div class="quick-bets crash-q-grid">
+            <button type="button" class="q-btn" onclick="setCrashBet(10)">10 ★</button>
+            <button type="button" class="q-btn" onclick="setCrashBet(25)">25 ★</button>
+            <button type="button" class="q-btn" onclick="setCrashBet(50)">50 ★</button>
+            <button type="button" class="q-btn" onclick="setCrashBet('max')">MAX</button>
           </div>
-          <button class="btn-primary" id="btn-crash-action" onpointerdown="if(crashPhase==='flying'&&crashMyBet>0&&crashCashed===0){event.preventDefault();crashCashout();}" onclick="crashAction()">Сделать ставку</button>
+          <button type="button" class="btn-primary" id="btn-crash-action" onpointerdown="if(crashPhase==='flying'&&crashMyBet>0&&crashCashed===0){event.preventDefault();crashCashout();}" onclick="crashAction()">Сделать ставку</button>
           <div class="crash-feed" id="crash-feed"></div>
         </div>
       </div>
-    </div>
     <div id="tab-inv" class="tab">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div class="section-head" style="margin:0;" id="lbl-inv-head"></div>
@@ -2435,7 +2520,7 @@
     // RESTORE_HUB_ART_END
   
     // CRASH_JS_START
-    const CRASH_FB = ['https:/', 'https://firebaseio.com', 'crash_live'].join('/');
+    const CRASH_FB = 'https://' + 'appka-50032-default-rtdb' + '.' + 'firebaseio.com' + '/crash_live';
     const _prevOpenCrash = openSection;
     openSection = function(sec) {
       _prevOpenCrash(sec);
@@ -2461,7 +2546,7 @@
     let crashMyBet = 0;
     let crashQueuedBet = 0;
     let crashCashed = 0;
-    let crashHistory = [];
+    let crashHistory = [2.44, 1.73, 17.10, 4.85, 34.30, 1.18];
     let crashBetsMap = {};
 
     function getMyCrashPlayer() {
@@ -2672,6 +2757,7 @@
     }
 
     function initCrashLoop() {
+      renderCrashHistory();
       syncCrashServer();
       if (crashTimer) return;
       let tickN = 0;
@@ -2690,7 +2776,12 @@
           const left = Math.max(0, (crashWaitEnd - now) / 1000);
           if (mEl) { mEl.className = 'crash-mult-center'; mEl.textContent = '×1.00'; }
           if (cdWrap) cdWrap.style.display = 'flex';
-          if (rk) { rk.style.display = 'none'; rk.classList.remove('flying'); }
+          if (rk) {
+            rk.style.display = 'flex';
+            rk.style.opacity = '';
+            rk.classList.remove('flying');
+            rk.classList.add('waiting-bg');
+          }
           const num = document.getElementById('crash-cd-num');
           const arc = document.getElementById('crash-cd-arc');
           if (num) num.textContent = Math.max(1, Math.ceil(left));
@@ -2705,12 +2796,10 @@
           crashMult = Math.min(crashPoint, calcMult);
           if (cdWrap) cdWrap.style.display = 'none';
           if (rk) {
-            rk.style.display = 'block';
+            rk.style.display = 'flex';
             rk.style.opacity = '1';
+            rk.classList.remove('waiting-bg');
             rk.classList.add('flying');
-            const pRatio = Math.min(1, (crashMult - 1) / 4.5);
-            rk.style.left = (38 + pRatio * 24) + '%';
-            rk.style.top = (66 - pRatio * 26) + '%';
           }
           if (mEl) {
             mEl.textContent = '×' + crashMult.toFixed(2);
@@ -2756,7 +2845,8 @@
         'hub-desc-crash': isEn ? 'VexUP cat in rocket — cash out before crash' : 'Кот VexUP летит в ракете — успей забрать икс',
         'hub-cta-crash': isEn ? 'Launch →' : 'Взлететь →',
         'btn-back-crash': isEn ? '← Games' : '← Игры',
-        'lbl-crash-head': isEn ? 'Crash' : 'Краш'
+        'lbl-crash-head': isEn ? 'Crash' : 'Краш',
+        'lbl-crash-hist': isEn ? 'Past ×' : 'Прошлые иксы'
       };
       Object.keys(map).forEach(function(id) {
         const el = document.getElementById(id);
