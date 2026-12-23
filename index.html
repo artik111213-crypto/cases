@@ -3468,6 +3468,12 @@
       requestAnimationFrame(frame);
     }
     startVexUp3DLoop();
-    // VEXUP_3D_RENDERER_END  </script>
+    // VEXUP_3D_RENDERER_END  
+    // BOOT_SAFETY_GUARD
+    window.addEventListener('DOMContentLoaded', function() {
+      try { if (typeof applyLang === 'function') applyLang(); } catch (e) { console.error(e); }
+      try { if (typeof paintRealHubArt === 'function') paintRealHubArt(); } catch (e) { console.error(e); }
+    });
+  </script>
 </body>
 </html>
