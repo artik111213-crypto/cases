@@ -1096,7 +1096,7 @@
     }
     /* CRASH_ALIGN_V2_END */
   
-    /* CRASH_RUNNER_V3_START */
+    /* CRASH_PRO_V4_START */
     .crash-top-nav {
       display: flex;
       align-items: center;
@@ -1107,64 +1107,121 @@
       margin: 0 !important;
       text-align: center;
       flex: 1;
+      font-size: 20px !important;
+      letter-spacing: 0.4px;
     }
-    .crash-track-floor {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 34px;
-      height: 2px;
-      background: rgba(148, 163, 184, 0.22);
-      border-radius: 2px;
+    .crash-stage {
+      position: relative;
+      height: 236px !important;
+      border-radius: 22px !important;
+      overflow: hidden;
+      background:
+        radial-gradient(240px 150px at 50% 48%, rgba(56, 189, 248, 0.22), transparent 72%),
+        radial-gradient(180px 120px at 75% 25%, rgba(129, 140, 248, 0.18), transparent 70%),
+        linear-gradient(180deg, #071022 0%, #040812 100%) !important;
+      border: 1px solid rgba(125, 211, 252, 0.28) !important;
+      box-shadow: inset 0 0 36px rgba(2, 6, 23, 0.92), 0 12px 28px rgba(2, 6, 23, 0.55) !important;
     }
-    .crash-trail-line {
+    @keyframes spaceDrift {
+      0% { background-position: 0px 0px, 0px 0px; }
+      100% { background-position: -180px 90px, -120px 60px; }
+    }
+    .crash-stars-bg {
       position: absolute;
-      left: 14px;
-      bottom: 33px;
-      width: 0px;
-      height: 4px;
-      border-radius: 4px;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, #38bdf8 45%, #c084fc 100%);
-      box-shadow: 0 0 14px rgba(168, 85, 247, 0.85), 0 0 6px rgba(56, 189, 248, 0.75);
-      z-index: 2;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 24px 32px, rgba(255,255,255,0.85), transparent),
+        radial-gradient(2.5px 2.5px at 96px 74px, rgba(125,211,252,0.9), transparent),
+        radial-gradient(1.5px 1.5px at 152px 28px, rgba(253,224,71,0.85), transparent),
+        radial-gradient(2px 2px at 64px 128px, rgba(192,132,252,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 140px 145px, rgba(255,255,255,0.75), transparent);
+      background-size: 180px 160px, 180px 160px;
+      opacity: 0.75;
       pointer-events: none;
     }
-    .crash-rocket-wrap {
-      left: 16% !important;
-      top: auto !important;
-      bottom: 24px !important;
-      width: 108px !important;
-      height: 102px !important;
+    .crash-stars-bg.active { animation: spaceDrift 3.2s linear infinite; }
+    .crash-mult-center {
+      position: absolute !important;
+      left: 50% !important;
+      top: 16px !important;
       transform: translateX(-50%) !important;
-      z-index: 3 !important;
+      font-size: 32px !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.5px;
+      color: #f8fafc;
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.65);
+      z-index: 6;
+    }
+    .crash-mult-center.won { color: #34d399 !important; text-shadow: 0 0 24px rgba(16, 185, 129, 0.75) !important; }
+    .crash-mult-center.crashed { color: #f87171 !important; text-shadow: 0 0 24px rgba(239, 68, 68, 0.8) !important; }
+    .crash-rocket-wrap {
+      position: absolute !important;
+      width: 136px !important;
+      height: 110px !important;
+      left: 50%;
+      top: 52%;
+      bottom: auto !important;
+      transform: translate(-50%, -50%) rotate(-18deg);
+      z-index: 4 !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      will-change: left, top, transform;
+      transition: left 0.12s linear, top 0.12s linear, opacity 0.25s ease, filter 0.25s ease !important;
     }
     .crash-rocket-wrap.waiting-bg {
       left: 50% !important;
-      bottom: 36px !important;
-      opacity: 0.45 !important;
-      transform: translateX(-50%) scale(0.95) !important;
+      top: 53% !important;
+      opacity: 0.42 !important;
+      filter: blur(0.6px);
+      transform: translate(-50%, -50%) rotate(-14deg) scale(0.94) !important;
     }
-    @keyframes catStrideFront {
-      0%, 100% { transform: rotate(-16deg); }
-      50% { transform: rotate(22deg); }
+    @keyframes rocketAscendHover {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-20deg) scale(1.03); }
+      50% { transform: translate(-50%, -55%) rotate(-16deg) scale(1.06); }
     }
-    @keyframes catStrideBack {
-      0%, 100% { transform: rotate(22deg); }
-      50% { transform: rotate(-16deg); }
-    }
-    @keyframes catBodyBob {
-      0%, 100% { transform: translateX(-50%) translateY(0px); }
-      50% { transform: translateX(-50%) translateY(-4px); }
-    }
-    .cat-leg-front, .cat-leg-back, .cat-arm { transform-box: fill-box; transform-origin: top center; }
     .crash-rocket-wrap.flying {
       opacity: 1 !important;
-      animation: catBodyBob 0.34s ease-in-out infinite !important;
+      filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.6));
+      animation: rocketAscendHover 0.95s ease-in-out infinite !important;
     }
-    .crash-rocket-wrap.flying .cat-leg-front { animation: catStrideFront 0.34s ease-in-out infinite; }
-    .crash-rocket-wrap.flying .cat-leg-back { animation: catStrideBack 0.34s ease-in-out infinite; }
-    .crash-rocket-wrap.flying .cat-arm { animation: catStrideBack 0.34s ease-in-out infinite; }
-    /* CRASH_RUNNER_V3_END */
+    .rocket-flame { transform-origin: 40px 88px; animation: flamePulseH 0.14s ease-in-out infinite; }
+    @keyframes flamePulseH {
+      0%, 100% { transform: scaleX(0.92); opacity: 0.9; }
+      50% { transform: scaleX(1.26); opacity: 1; }
+    }
+    .crash-bottom-bar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      z-index: 5;
+    }
+    .crash-bar-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.35) 0%, #0284c7 55%, #38bdf8 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+      transition: width 0.12s linear;
+    }
+    .crash-bar-dot {
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff, 0 0 18px #38bdf8;
+    }
+    /* CRASH_PRO_V4_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1229,66 +1286,70 @@
             <div class="hub-desc" id="hub-desc-crash">Кот VexUP летит в ракете — успей забрать икс</div>
             <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
           </div>
-          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 150 120" width="98" height="80">
+          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 160 130" width="104" height="84">
   <defs>
-    <linearGradient id="rkFlameH" x1="1" y1="0.5" x2="0" y2="0.5">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="50%" stop-color="#fb923c"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    <radialGradient id="engGlow" cx="0.8" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="jetFlame" x1="1" y1="0.5" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#fde047"/>
+      <stop offset="65%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="rkHull" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#c084fc"/>
-      <stop offset="55%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#1e1b4b"/>
+    <linearGradient id="hullMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="22%" stop-color="#818cf8"/>
+      <stop offset="70%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
-    <linearGradient id="rkTip" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#2563eb"/>
+    <linearGradient id="noseIce" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="goldCrown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
     </linearGradient>
   </defs>
-  <!-- Пламя двигателя слева -->
+  <circle cx="34" cy="88" r="26" fill="url(#engGlow)"/>
   <g class="rocket-flame">
-    <path d="M36 78 Q4 86 36 94 Q24 86 36 78 Z" fill="url(#rkFlameH)"/>
-    <path d="M36 81 Q16 86 36 91 Z" fill="#fef9c3"/>
+    <path d="M40 79 Q-6 88 40 97 Q22 88 40 79 Z" fill="url(#jetFlame)"/>
+    <path d="M40 83 Q10 88 40 93 Z" fill="#ffffff"/>
   </g>
-  <!-- Пушистый хвост кота сзади -->
-  <path d="M58 66 C34 62 28 44 41 38 C49 34 55 46 49 53 C46 57 54 60 61 60 Z" fill="#181824" stroke="#a855f7" stroke-width="1.5"/>
-  <!-- Верхний и нижний стабилизаторы ракеты -->
-  <polygon points="44,75 30,62 56,75" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/>
-  <polygon points="44,97 30,110 56,97" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/>
-  <!-- Сопло и корпус горизонтальной ракеты -->
-  <rect x="36" y="79" width="7" height="14" rx="2" fill="#312e81" stroke="#818cf8" stroke-width="1.2"/>
-  <path d="M43 74 L106 74 C122 74 136 81 142 86 C136 91 122 98 106 98 L43 98 Z" fill="url(#rkHull)" stroke="#e9d5ff" stroke-width="1.5"/>
-  <!-- Носовой обтекатель -->
-  <path d="M114 75 C126 77 136 82 142 86 C136 90 126 95 114 97 Z" fill="url(#rkTip)"/>
-  <!-- Иллюминаторы на корпусе -->
-  <circle cx="96" cy="86" r="4.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
-  <circle cx="109" cy="86" r="3.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-  <!-- Нога кота, обхватывающая ракету -->
-  <path d="M68 68 L74 88 L83 88 L77 68 Z" fill="#0f111a" stroke="#a855f7" stroke-width="1.3"/>
-  <path d="M71 87 L87 87 C90 87 91 90 91 93 L71 93 Z" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
-  <rect x="71" y="92" width="20" height="3" rx="1.4" fill="#f8fafc"/>
-  <!-- Худи кота верхом на ракете -->
-  <path d="M58 44 C56 56 57 65 59 71 L86 71 C88 63 87 53 83 44 Z" fill="#11131f" stroke="#9333ea" stroke-width="1.5"/>
-  <!-- Золотая цепь -->
-  <path d="M61 45 Q73 53 83 45" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
-  <!-- Рука кота, держащаяся за корпус ракеты -->
-  <path d="M77 48 L91 66 L83 72 L70 55 Z" fill="#161826" stroke="#a855f7" stroke-width="1.3"/>
-  <circle cx="88" cy="71" r="4" fill="#f8fafc"/>
-  <!-- Голова кота VexUP -->
-  <polygon points="57,26 59,10 69,21" fill="#11131f" stroke="#a855f7" stroke-width="1.4"/>
-  <polygon points="84,26 88,10 76,21" fill="#11131f" stroke="#a855f7" stroke-width="1.4"/>
-  <ellipse cx="73" cy="31" rx="17" ry="14.5" fill="#11131f" stroke="#7c3aed" stroke-width="1.3"/>
-  <path d="M58 33 Q73 45 88 33 Q85 44 73 44 Q60 44 58 33 Z" fill="#f8fafc"/>
-  <!-- Золотая корона -->
-  <polygon points="65,16 68,6 73,12 78,6 81,16" fill="#fbbf24" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>
-  <!-- Очки -->
-  <rect x="60" y="24" width="12" height="7.5" rx="2" fill="#030712" stroke="#c084fc" stroke-width="1.4"/>
-  <rect x="75" y="24" width="12" height="7.5" rx="2" fill="#030712" stroke="#c084fc" stroke-width="1.4"/>
-  <line x1="72" y1="27" x2="75" y2="27" stroke="#c084fc" stroke-width="1.6"/>
-  <!-- Нос и ухмылка -->
-  <polygon points="73,34 76,34 74.5,36" fill="#f472b6"/>
-  <path d="M69 38 Q74 41 80 37.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M62 67 C35 64 28 43 43 36 C52 32 59 45 52 53 C48 58 57 61 65 61 Z" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.5"/>
+  <polygon points="48,76 31,59 62,76" fill="#4f46e5" stroke="#bae6fd" stroke-width="1.2"/>
+  <polygon points="48,100 31,116 62,100" fill="#312e81" stroke="#7dd3fc" stroke-width="1.2"/>
+  <rect x="39" y="80" width="8" height="16" rx="2.5" fill="#1e293b" stroke="#93c5fd" stroke-width="1.3"/>
+  <path d="M47 75 L112 75 C129 75 144 82 151 88 C144 94 129 101 112 101 L47 101 Z" fill="url(#hullMetal)" stroke="#e0f2fe" stroke-width="1.4"/>
+  <path d="M120 76 C133 78 144 83 151 88 C144 93 133 98 120 100 Z" fill="url(#noseIce)"/>
+  <path d="M54 79 L114 79" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="101" cy="88" r="5" fill="#060d1f" stroke="#38bdf8" stroke-width="1.6"/>
+  <circle cx="100" cy="87" r="1.5" fill="#bae6fd"/>
+  <circle cx="115" cy="88" r="3.8" fill="#060d1f" stroke="#38bdf8" stroke-width="1.4"/>
+  <path d="M72 69 L78 90 L88 90 L82 69 Z" fill="#090d16" stroke="#38bdf8" stroke-width="1.3"/>
+  <path d="M75 89 L92 89 C95 89 96 92 96 95 L75 95 Z" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="1.2"/>
+  <rect x="75" y="94" width="21" height="3.2" rx="1.5" fill="#ffffff"/>
+  <path d="M61 44 C59 57 60 67 62 73 L91 73 C93 64 92 54 88 44 Z" fill="#0b101d" stroke="#38bdf8" stroke-width="1.5"/>
+  <path d="M64 46 Q77 55 88 46" fill="none" stroke="url(#goldCrown)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M81 49 L96 68 L87 74 L74 56 Z" fill="#111827" stroke="#7dd3fc" stroke-width="1.3"/>
+  <circle cx="93" cy="73" r="4.3" fill="#f8fafc"/>
+  <polygon points="60,26 62,9 73,21" fill="#0b101d" stroke="#38bdf8" stroke-width="1.4"/>
+  <polygon points="89,26 93,9 80,21" fill="#0b101d" stroke="#38bdf8" stroke-width="1.4"/>
+  <ellipse cx="77" cy="31" rx="18" ry="15" fill="#0b101d" stroke="#38bdf8" stroke-width="1.3"/>
+  <path d="M61 33 Q77 46 93 33 Q90 45 77 45 Q63 45 61 33 Z" fill="#f8fafc"/>
+  <polygon points="68,16 71,5 77,12 83,5 86,16" fill="url(#goldCrown)" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>
+  <rect x="63" y="24" width="13" height="8" rx="2.2" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="79" y="24" width="13" height="8" rx="2.2" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="76" y1="27" x2="79" y2="27" stroke="#38bdf8" stroke-width="1.8"/>
+  <line x1="65" y1="26" x2="69" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="81" y1="26" x2="85" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="77,34.5 80.5,34.5 78.8,36.8" fill="#fb7185"/>
+  <path d="M73 39 Q78.5 42.5 85 38.5" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
 </svg></div>
         </div>
       </div>
@@ -1421,80 +1482,85 @@
           <div style="width:74px;"></div>
         </div>
         <div class="upg-box crash-box-clean">
-          <div class="crash-stage" id="crash-stage">
-            <div class="crash-stars-bg"></div>
+                    <div class="crash-stage" id="crash-stage">
+            <div class="crash-stars-bg" id="crash-stars"></div>
             <div class="crash-mult-center" id="crash-mult">×1.00</div>
-            <div class="crash-track-floor"></div>
-            <div class="crash-trail-line" id="crash-trail"></div>
             <div class="crash-rocket-wrap waiting-bg" id="crash-rocket">
-              <svg viewBox="0 0 150 120" width="124" height="100">
+              <svg viewBox="0 0 160 130" width="136" height="110">
   <defs>
-    <linearGradient id="rkFlameH" x1="1" y1="0.5" x2="0" y2="0.5">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="50%" stop-color="#fb923c"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    <radialGradient id="engGlow" cx="0.8" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="jetFlame" x1="1" y1="0.5" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#fde047"/>
+      <stop offset="65%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="rkHull" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#c084fc"/>
-      <stop offset="55%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#1e1b4b"/>
+    <linearGradient id="hullMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="22%" stop-color="#818cf8"/>
+      <stop offset="70%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
-    <linearGradient id="rkTip" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#2563eb"/>
+    <linearGradient id="noseIce" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="goldCrown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
     </linearGradient>
   </defs>
-  <!-- Пламя двигателя слева -->
+  <circle cx="34" cy="88" r="26" fill="url(#engGlow)"/>
   <g class="rocket-flame">
-    <path d="M36 78 Q4 86 36 94 Q24 86 36 78 Z" fill="url(#rkFlameH)"/>
-    <path d="M36 81 Q16 86 36 91 Z" fill="#fef9c3"/>
+    <path d="M40 79 Q-6 88 40 97 Q22 88 40 79 Z" fill="url(#jetFlame)"/>
+    <path d="M40 83 Q10 88 40 93 Z" fill="#ffffff"/>
   </g>
-  <!-- Пушистый хвост кота сзади -->
-  <path d="M58 66 C34 62 28 44 41 38 C49 34 55 46 49 53 C46 57 54 60 61 60 Z" fill="#181824" stroke="#a855f7" stroke-width="1.5"/>
-  <!-- Верхний и нижний стабилизаторы ракеты -->
-  <polygon points="44,75 30,62 56,75" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/>
-  <polygon points="44,97 30,110 56,97" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/>
-  <!-- Сопло и корпус горизонтальной ракеты -->
-  <rect x="36" y="79" width="7" height="14" rx="2" fill="#312e81" stroke="#818cf8" stroke-width="1.2"/>
-  <path d="M43 74 L106 74 C122 74 136 81 142 86 C136 91 122 98 106 98 L43 98 Z" fill="url(#rkHull)" stroke="#e9d5ff" stroke-width="1.5"/>
-  <!-- Носовой обтекатель -->
-  <path d="M114 75 C126 77 136 82 142 86 C136 90 126 95 114 97 Z" fill="url(#rkTip)"/>
-  <!-- Иллюминаторы на корпусе -->
-  <circle cx="96" cy="86" r="4.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
-  <circle cx="109" cy="86" r="3.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-  <!-- Нога кота, обхватывающая ракету -->
-  <path d="M68 68 L74 88 L83 88 L77 68 Z" fill="#0f111a" stroke="#a855f7" stroke-width="1.3"/>
-  <path d="M71 87 L87 87 C90 87 91 90 91 93 L71 93 Z" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
-  <rect x="71" y="92" width="20" height="3" rx="1.4" fill="#f8fafc"/>
-  <!-- Худи кота верхом на ракете -->
-  <path d="M58 44 C56 56 57 65 59 71 L86 71 C88 63 87 53 83 44 Z" fill="#11131f" stroke="#9333ea" stroke-width="1.5"/>
-  <!-- Золотая цепь -->
-  <path d="M61 45 Q73 53 83 45" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
-  <!-- Рука кота, держащаяся за корпус ракеты -->
-  <path d="M77 48 L91 66 L83 72 L70 55 Z" fill="#161826" stroke="#a855f7" stroke-width="1.3"/>
-  <circle cx="88" cy="71" r="4" fill="#f8fafc"/>
-  <!-- Голова кота VexUP -->
-  <polygon points="57,26 59,10 69,21" fill="#11131f" stroke="#a855f7" stroke-width="1.4"/>
-  <polygon points="84,26 88,10 76,21" fill="#11131f" stroke="#a855f7" stroke-width="1.4"/>
-  <ellipse cx="73" cy="31" rx="17" ry="14.5" fill="#11131f" stroke="#7c3aed" stroke-width="1.3"/>
-  <path d="M58 33 Q73 45 88 33 Q85 44 73 44 Q60 44 58 33 Z" fill="#f8fafc"/>
-  <!-- Золотая корона -->
-  <polygon points="65,16 68,6 73,12 78,6 81,16" fill="#fbbf24" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>
-  <!-- Очки -->
-  <rect x="60" y="24" width="12" height="7.5" rx="2" fill="#030712" stroke="#c084fc" stroke-width="1.4"/>
-  <rect x="75" y="24" width="12" height="7.5" rx="2" fill="#030712" stroke="#c084fc" stroke-width="1.4"/>
-  <line x1="72" y1="27" x2="75" y2="27" stroke="#c084fc" stroke-width="1.6"/>
-  <!-- Нос и ухмылка -->
-  <polygon points="73,34 76,34 74.5,36" fill="#f472b6"/>
-  <path d="M69 38 Q74 41 80 37.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M62 67 C35 64 28 43 43 36 C52 32 59 45 52 53 C48 58 57 61 65 61 Z" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.5"/>
+  <polygon points="48,76 31,59 62,76" fill="#4f46e5" stroke="#bae6fd" stroke-width="1.2"/>
+  <polygon points="48,100 31,116 62,100" fill="#312e81" stroke="#7dd3fc" stroke-width="1.2"/>
+  <rect x="39" y="80" width="8" height="16" rx="2.5" fill="#1e293b" stroke="#93c5fd" stroke-width="1.3"/>
+  <path d="M47 75 L112 75 C129 75 144 82 151 88 C144 94 129 101 112 101 L47 101 Z" fill="url(#hullMetal)" stroke="#e0f2fe" stroke-width="1.4"/>
+  <path d="M120 76 C133 78 144 83 151 88 C144 93 133 98 120 100 Z" fill="url(#noseIce)"/>
+  <path d="M54 79 L114 79" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="101" cy="88" r="5" fill="#060d1f" stroke="#38bdf8" stroke-width="1.6"/>
+  <circle cx="100" cy="87" r="1.5" fill="#bae6fd"/>
+  <circle cx="115" cy="88" r="3.8" fill="#060d1f" stroke="#38bdf8" stroke-width="1.4"/>
+  <path d="M72 69 L78 90 L88 90 L82 69 Z" fill="#090d16" stroke="#38bdf8" stroke-width="1.3"/>
+  <path d="M75 89 L92 89 C95 89 96 92 96 95 L75 95 Z" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="1.2"/>
+  <rect x="75" y="94" width="21" height="3.2" rx="1.5" fill="#ffffff"/>
+  <path d="M61 44 C59 57 60 67 62 73 L91 73 C93 64 92 54 88 44 Z" fill="#0b101d" stroke="#38bdf8" stroke-width="1.5"/>
+  <path d="M64 46 Q77 55 88 46" fill="none" stroke="url(#goldCrown)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M81 49 L96 68 L87 74 L74 56 Z" fill="#111827" stroke="#7dd3fc" stroke-width="1.3"/>
+  <circle cx="93" cy="73" r="4.3" fill="#f8fafc"/>
+  <polygon points="60,26 62,9 73,21" fill="#0b101d" stroke="#38bdf8" stroke-width="1.4"/>
+  <polygon points="89,26 93,9 80,21" fill="#0b101d" stroke="#38bdf8" stroke-width="1.4"/>
+  <ellipse cx="77" cy="31" rx="18" ry="15" fill="#0b101d" stroke="#38bdf8" stroke-width="1.3"/>
+  <path d="M61 33 Q77 46 93 33 Q90 45 77 45 Q63 45 61 33 Z" fill="#f8fafc"/>
+  <polygon points="68,16 71,5 77,12 83,5 86,16" fill="url(#goldCrown)" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>
+  <rect x="63" y="24" width="13" height="8" rx="2.2" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="79" y="24" width="13" height="8" rx="2.2" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="76" y1="27" x2="79" y2="27" stroke="#38bdf8" stroke-width="1.8"/>
+  <line x1="65" y1="26" x2="69" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="81" y1="26" x2="85" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="77,34.5 80.5,34.5 78.8,36.8" fill="#fb7185"/>
+  <path d="M73 39 Q78.5 42.5 85 38.5" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
 </svg>
             </div>
             <div class="crash-countdown-ring" id="crash-cd-wrap">
               <svg viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="42" fill="rgba(7,11,22,0.52)" stroke="rgba(148,163,184,0.28)" stroke-width="6"/>
-                <circle id="crash-cd-arc" cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0"/>
+                <circle cx="50" cy="50" r="42" fill="rgba(6,13,28,0.68)" stroke="rgba(148,163,184,0.24)" stroke-width="5.5"/>
+                <circle id="crash-cd-arc" cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0"/>
               </svg>
               <div class="crash-countdown-num" id="crash-cd-num">5</div>
+            </div>
+            <div class="crash-bottom-bar">
+              <div class="crash-bar-fill" id="crash-trail"><span class="crash-bar-dot"></span></div>
             </div>
           </div>
           <div class="crash-hist-wrap">
@@ -2694,7 +2760,11 @@
       if (!el) return;
       const isEn = state.lang === 'en';
       const me = getMyCrashPlayer();
-      const entries = Object.values(crashBetsMap || {}).filter(function(b) { return b && b.bet > 0; });
+      const mergedMap = Object.assign({}, crashBetsMap || {});
+      if (crashMyBet > 0 && !mergedMap[me.uid]) {
+        mergedMap[me.uid] = { uid: me.uid, name: me.name, bet: crashMyBet, win: crashCashed, mult: crashMult };
+      }
+      const entries = Object.values(mergedMap).filter(function(b) { return b && b.bet > 0; });
       if (!entries.length && crashQueuedBet <= 0) {
         el.innerHTML = '<div class="empty-banner" style="padding:12px;">' + (isEn ? 'No bets in this round yet' : 'Пока нет ставок в этом раунде') + '</div>';
         return;
@@ -2879,16 +2949,19 @@
         const cdWrap = document.getElementById('crash-cd-wrap');
         const rk = document.getElementById('crash-rocket');
 
+        const starsBg = document.getElementById('crash-stars');
         if (crashPhase === 'waiting') {
           const left = Math.max(0, (crashWaitEnd - now) / 1000);
           if (mEl) { mEl.className = 'crash-mult-center'; mEl.textContent = '×1.00'; }
           if (cdWrap) cdWrap.style.display = 'flex';
+          if (starsBg) starsBg.classList.remove('active');
           const trLine = document.getElementById('crash-trail');
-          if (trLine) trLine.style.width = '0px';
+          if (trLine) trLine.style.width = '0%';
           if (rk) {
             rk.style.display = 'flex';
             rk.style.opacity = '';
             rk.style.left = '50%';
+            rk.style.top = '53%';
             rk.classList.remove('flying');
             rk.classList.add('waiting-bg');
           }
@@ -2905,21 +2978,23 @@
           const calcMult = +(1 + sec * 0.16 + Math.pow(sec, 1.55) * 0.045).toFixed(2);
           crashMult = Math.min(crashPoint, calcMult);
           if (cdWrap) cdWrap.style.display = 'none';
-          const stBox = document.getElementById('crash-stage');
+          if (starsBg) starsBg.classList.add('active');
           const trLine = document.getElementById('crash-trail');
-          const progressX = Math.min(1, (crashMult - 1) / 4.0);
-          const pctX = 15 + progressX * 69;
+          const climb = Math.min(1, sec / 2.2);
+          const easeClimb = 1 - Math.pow(1 - climb, 2.5);
+          const posX = 22 + easeClimb * 30;
+          const posY = 72 - easeClimb * 24;
           if (rk) {
             rk.style.display = 'flex';
             rk.style.opacity = '1';
-            rk.style.left = pctX + '%';
+            rk.style.left = posX.toFixed(1) + '%';
+            rk.style.top = posY.toFixed(1) + '%';
             rk.classList.remove('waiting-bg');
             rk.classList.add('flying');
           }
-          if (trLine && stBox) {
-            const stageW = stBox.clientWidth || 320;
-            const catPx = (pctX / 100) * stageW;
-            trLine.style.width = Math.max(0, catPx - 22) + 'px';
+          if (trLine) {
+            const barPct = Math.min(96, 8 + ((crashMult - 1) / 4.5) * 88);
+            trLine.style.width = barPct.toFixed(1) + '%';
           }
           if (mEl) {
             mEl.textContent = '×' + crashMult.toFixed(2);
