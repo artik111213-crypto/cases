@@ -1258,7 +1258,7 @@
     /* CRASH_STRAIGHT_V5_END */
   
     /* CRASH_BOOM_V6_START */
-    .crash-rocket-wrap { width: 220px !important; height: 165px !important; }
+    .crash-rocket-wrap { width: 176px !important; height: 132px !important; }
     .rocket-flame { transform-origin: 50px 103px !important; }
     .crash-boom {
       position: absolute;
@@ -1314,6 +1314,17 @@
       z-index: 6;
     }
     /* CRASH_BOOM_V6_END */
+  
+    /* ROCKET_FIT_V7_START */
+    .crash-rocket-wrap {
+      width: 176px !important;
+      height: 132px !important;
+      top: 60% !important;
+    }
+    .crash-rocket-wrap.waiting-bg {
+      top: 60% !important;
+    }
+    /* ROCKET_FIT_V7_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1514,7 +1525,7 @@
             <div class="crash-stars-bg" id="crash-stars"></div>
             <div class="crash-mult-center" id="crash-mult">×1.00</div>
             <div class="crash-rocket-wrap waiting-bg" id="crash-rocket">
-              <canvas id="crash-rocket-canvas" width="440" height="330" style="width:220px;height:165px;display:block;"></canvas>
+              <canvas id="crash-rocket-canvas" width="440" height="330" style="width:176px;height:132px;display:block;"></canvas>
             </div>
             <div class="crash-countdown-ring" id="crash-cd-wrap">
               <svg viewBox="0 0 100 100">
@@ -2959,7 +2970,7 @@
             rk.style.display = 'flex';
             rk.style.opacity = '';
             rk.style.left = '50%';
-            rk.style.top = '53%';
+            rk.style.top = '60%';
             rk.classList.remove('flying');
             rk.classList.add('waiting-bg');
           }
@@ -2978,7 +2989,7 @@
             rk.style.display = 'flex';
             rk.style.opacity = '';
             rk.style.left = '50%';
-            rk.style.top = '53%';
+            rk.style.top = '60%';
             rk.classList.remove('flying');
             rk.classList.add('waiting-bg');
           }
@@ -3000,7 +3011,7 @@
           const stride = Math.min(1, sec / 2.6);
           const easeStride = 1 - Math.pow(1 - stride, 2.2);
           const posX = 24 + easeStride * 32;
-          const posY = 53;
+          const posY = 60;
           if (rk) {
             rk.style.display = 'flex';
             rk.style.opacity = '1';
