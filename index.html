@@ -3328,9 +3328,7 @@
       ctx.lineTo(213, 143); ctx.lineTo(217, 155); ctx.closePath();
       ctx.stroke();
 
-      const chainPts = [, [176, 124], [186, 129], [197, 131],
-, [218, 126], [226, 119], [231, 112]
-      ];
+      const chainPts = [[168, 116], [176, 124], [186, 129], [197, 131], [208, 130], [218, 126], [226, 119], [231, 112]];
       chainPts.forEach(function(cp) {
         const gLink = ctx.createRadialGradient(cp[0] - 2, cp[1] - 2, 1, cp[0], cp[1], 7.5);
         gLink.addColorStop(0, '#fef9c3');
@@ -3353,9 +3351,7 @@
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath(); ctx.arc(239, 183, 10.5, 0, Math.PI * 2); ctx.fill();
 
-      const ears = [,
-        [243, 66, 249, 26, 219, 52, 237, 60, 241, 36, 224, 53]
-      ];
+      const ears = [[159, 66, 165, 26, 193, 52, 169, 60, 172, 36, 188, 53], [243, 66, 249, 26, 219, 52, 237, 60, 241, 36, 224, 53]];
       ears.forEach(function(e) {
         ctx.save();
         ctx.shadowColor = 'rgba(168, 85, 247, 0.75)';
