@@ -1222,6 +1222,40 @@
       box-shadow: 0 0 10px #ffffff, 0 0 18px #38bdf8;
     }
     /* CRASH_PRO_V4_END */
+  
+    /* CRASH_STRAIGHT_V5_START */
+    .crash-rocket-wrap {
+      width: 152px !important;
+      height: 118px !important;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%) rotate(0deg) !important;
+      transition: left 0.14s linear, top 0.14s linear, opacity 0.25s ease !important;
+    }
+    .crash-rocket-wrap.waiting-bg {
+      left: 50% !important;
+      top: 53% !important;
+      opacity: 0.72 !important;
+      filter: drop-shadow(0 6px 18px rgba(139, 92, 246, 0.35)) !important;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1) !important;
+    }
+    @keyframes straightHover {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+      50% { transform: translate(-50%, -53%) rotate(0deg); }
+    }
+    .crash-rocket-wrap.flying {
+      opacity: 1 !important;
+      filter: drop-shadow(0 8px 24px rgba(56, 189, 248, 0.55)) !important;
+      animation: straightHover 0.65s ease-in-out infinite !important;
+    }
+    .crash-countdown-ring svg circle:first-child {
+      fill: rgba(5, 9, 20, 0.76) !important;
+    }
+    .crash-countdown-num {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 18px rgba(56, 189, 248, 0.85) !important;
+    }
+    .rocket-flame { transform-origin: 46px 94px !important; }
+    /* CRASH_STRAIGHT_V5_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1286,70 +1320,126 @@
             <div class="hub-desc" id="hub-desc-crash">Кот VexUP летит в ракете — успей забрать икс</div>
             <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
           </div>
-          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 160 130" width="104" height="84">
+          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 180 140" width="112" height="88">
   <defs>
-    <radialGradient id="engGlow" cx="0.8" cy="0.5" r="0.6">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="ambientAura" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="jetFlame" x1="1" y1="0.5" x2="0" y2="0.5">
+    <linearGradient id="jetStream" x1="1" y1="0.5" x2="0" y2="0.5">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="25%" stop-color="#fde047"/>
-      <stop offset="65%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="85%" stop-color="#7c3aed" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="hullMetal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="22%" stop-color="#818cf8"/>
-      <stop offset="70%" stop-color="#312e81"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+    <linearGradient id="hull3D" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="16%" stop-color="#93c5fd"/>
+      <stop offset="48%" stop-color="#4f46e5"/>
+      <stop offset="85%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#090d16"/>
     </linearGradient>
-    <linearGradient id="noseIce" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7dd3fc"/>
-      <stop offset="55%" stop-color="#0284c7"/>
-      <stop offset="100%" stop-color="#1e3a8a"/>
+    <linearGradient id="nose3D" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="45%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#172554"/>
     </linearGradient>
-    <linearGradient id="goldCrown" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="50%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#b45309"/>
+    <linearGradient id="hoodie3D" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27273a"/>
+      <stop offset="50%" stop-color="#11121d"/>
+      <stop offset="100%" stop-color="#05060b"/>
+    </linearGradient>
+    <linearGradient id="gold3D" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
     </linearGradient>
   </defs>
-  <circle cx="34" cy="88" r="26" fill="url(#engGlow)"/>
+
+  <!-- Фоновая аура -->
+  <ellipse cx="92" cy="78" rx="68" ry="48" fill="url(#ambientAura)"/>
+
+  <!-- Реактивный выхлоп строго горизонтально назад -->
   <g class="rocket-flame">
-    <path d="M40 79 Q-6 88 40 97 Q22 88 40 79 Z" fill="url(#jetFlame)"/>
-    <path d="M40 83 Q10 88 40 93 Z" fill="#ffffff"/>
+    <path d="M46 84 Q-12 94 46 104 Q22 94 46 84 Z" fill="url(#jetStream)"/>
+    <path d="M46 88 Q8 94 46 100 Z" fill="#ffffff"/>
   </g>
-  <path d="M62 67 C35 64 28 43 43 36 C52 32 59 45 52 53 C48 58 57 61 65 61 Z" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.5"/>
-  <polygon points="48,76 31,59 62,76" fill="#4f46e5" stroke="#bae6fd" stroke-width="1.2"/>
-  <polygon points="48,100 31,116 62,100" fill="#312e81" stroke="#7dd3fc" stroke-width="1.2"/>
-  <rect x="39" y="80" width="8" height="16" rx="2.5" fill="#1e293b" stroke="#93c5fd" stroke-width="1.3"/>
-  <path d="M47 75 L112 75 C129 75 144 82 151 88 C144 94 129 101 112 101 L47 101 Z" fill="url(#hullMetal)" stroke="#e0f2fe" stroke-width="1.4"/>
-  <path d="M120 76 C133 78 144 83 151 88 C144 93 133 98 120 100 Z" fill="url(#noseIce)"/>
-  <path d="M54 79 L114 79" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="101" cy="88" r="5" fill="#060d1f" stroke="#38bdf8" stroke-width="1.6"/>
-  <circle cx="100" cy="87" r="1.5" fill="#bae6fd"/>
-  <circle cx="115" cy="88" r="3.8" fill="#060d1f" stroke="#38bdf8" stroke-width="1.4"/>
-  <path d="M72 69 L78 90 L88 90 L82 69 Z" fill="#090d16" stroke="#38bdf8" stroke-width="1.3"/>
-  <path d="M75 89 L92 89 C95 89 96 92 96 95 L75 95 Z" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="1.2"/>
-  <rect x="75" y="94" width="21" height="3.2" rx="1.5" fill="#ffffff"/>
-  <path d="M61 44 C59 57 60 67 62 73 L91 73 C93 64 92 54 88 44 Z" fill="#0b101d" stroke="#38bdf8" stroke-width="1.5"/>
-  <path d="M64 46 Q77 55 88 46" fill="none" stroke="url(#goldCrown)" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M81 49 L96 68 L87 74 L74 56 Z" fill="#111827" stroke="#7dd3fc" stroke-width="1.3"/>
-  <circle cx="93" cy="73" r="4.3" fill="#f8fafc"/>
-  <polygon points="60,26 62,9 73,21" fill="#0b101d" stroke="#38bdf8" stroke-width="1.4"/>
-  <polygon points="89,26 93,9 80,21" fill="#0b101d" stroke="#38bdf8" stroke-width="1.4"/>
-  <ellipse cx="77" cy="31" rx="18" ry="15" fill="#0b101d" stroke="#38bdf8" stroke-width="1.3"/>
-  <path d="M61 33 Q77 46 93 33 Q90 45 77 45 Q63 45 61 33 Z" fill="#f8fafc"/>
-  <polygon points="68,16 71,5 77,12 83,5 86,16" fill="url(#goldCrown)" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>
-  <rect x="63" y="24" width="13" height="8" rx="2.2" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
-  <rect x="79" y="24" width="13" height="8" rx="2.2" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
-  <line x1="76" y1="27" x2="79" y2="27" stroke="#38bdf8" stroke-width="1.8"/>
-  <line x1="65" y1="26" x2="69" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round"/>
-  <line x1="81" y1="26" x2="85" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round"/>
-  <polygon points="77,34.5 80.5,34.5 78.8,36.8" fill="#fb7185"/>
-  <path d="M73 39 Q78.5 42.5 85 38.5" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Пушистый хвост кота с фиолетовым контуром -->
+  <path d="M70 72 C40 69 32 45 48 37 C58 32 66 47 58 56 C54 61 64 65 73 65 Z" fill="#131420" stroke="#a855f7" stroke-width="1.6"/>
+  <path d="M46 43 C42 46 42 54 48 56" fill="none" stroke="rgba(192,132,252,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Задний и нижний стабилизаторы ракеты -->
+  <polygon points="54,81 36,63 70,81" fill="#4338ca" stroke="#a5b4fc" stroke-width="1.2"/>
+  <polygon points="54,107 36,125 70,107" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.2"/>
+
+  <!-- Сопло двигателя -->
+  <rect x="44" y="85" width="9" height="18" rx="2.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="47" y1="86" x2="47" y2="102" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- Корпус ракеты с 3D-светотенью -->
+  <path d="M53 80 L124 80 C143 80 159 88 167 94 C159 100 143 108 124 108 L53 108 Z" fill="url(#hull3D)" stroke="#bae6fd" stroke-width="1.4"/>
+  <!-- Носовой конус -->
+  <path d="M132 81 C146 83 159 88 167 94 C159 100 146 105 132 107 Z" fill="url(#nose3D)"/>
+  <!-- Верхний глянцевый блик -->
+  <path d="M60 84 L126 84" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Тень от кота на корпусе ракеты -->
+  <ellipse cx="88" cy="83" rx="18" ry="3.5" fill="rgba(2,6,23,0.65)"/>
+
+  <!-- Иллюминаторы -->
+  <circle cx="112" cy="94" r="5.5" fill="#060d1f" stroke="#38bdf8" stroke-width="1.6"/>
+  <circle cx="110.5" cy="92.5" r="1.6" fill="#e0f2fe"/>
+  <circle cx="127" cy="94" r="4.2" fill="#060d1f" stroke="#38bdf8" stroke-width="1.4"/>
+
+  <!-- Штаны с фиолетовым лампасом и кроссовок VexUP -->
+  <path d="M78 72 L85 96 L97 96 L89 72 Z" fill="#0b0c14" stroke="#9333ea" stroke-width="1.3"/>
+  <line x1="83" y1="74" x2="90" y2="94" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M82 95 L101 95 C104 95 106 98 106 101 L82 101 Z" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
+  <rect x="82" y="100" width="24" height="3.5" rx="1.6" fill="#ffffff"/>
+  <line x1="89" y1="96" x2="93" y2="99" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="94" y1="96" x2="98" y2="99" stroke="#ffffff" stroke-width="1.3"/>
+
+  <!-- Оверсайз-худи кота -->
+  <path d="M67 45 C65 59 66 70 68 76 L100 76 C102 66 101 55 97 45 Z" fill="url(#hoodie3D)" stroke="#a855f7" stroke-width="1.5"/>
+  <!-- Фиолетовая неоновая корона на груди худи -->
+  <polygon points="79,63 81,58 84,61 87,58 89,63" fill="none" stroke="#c084fc" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- Массивная золотая цепь -->
+  <path d="M70 47 Q84 57 96 47" fill="none" stroke="url(#gold3D)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 47 Q84 57 96 47" fill="none" stroke="#fef9c3" stroke-width="1.3" stroke-dasharray="3.5 3" stroke-linecap="round"/>
+
+  <!-- Рука, держащаяся за ракету -->
+  <path d="M89 51 L105 71 L95 77 L81 58 Z" fill="#131420" stroke="#a855f7" stroke-width="1.3"/>
+  <circle cx="102" cy="76" r="4.5" fill="#f8fafc"/>
+
+  <!-- Голова кота VexUP -->
+  <polygon points="66,26 68,8 80,21" fill="#0d0e17" stroke="#a855f7" stroke-width="1.5"/>
+  <polygon points="70,23 71,13 77,20" fill="#2e1065"/>
+  <polygon points="97,26 101,8 88,21" fill="#0d0e17" stroke="#a855f7" stroke-width="1.5"/>
+  <polygon points="94,23 96,13 90,20" fill="#2e1065"/>
+
+  <ellipse cx="84" cy="31" rx="19" ry="16" fill="url(#hoodie3D)" stroke="#9333ea" stroke-width="1.4"/>
+  <!-- Белая мордочка и щёчки -->
+  <path d="M67 34 Q84 48 101 34 Q98 46 84 46 Q69 46 67 34 Z" fill="#f8fafc"/>
+
+  <!-- Золотая корона с объёмом -->
+  <polygon points="75,15 78,4 84,11 90,4 93,15" fill="url(#gold3D)" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round" filter="url(#softGlow)"/>
+
+  <!-- Стильные чёрные очки с неоновой рамкой и бликом -->
+  <rect x="69" y="24" width="14" height="8.5" rx="2.4" fill="#020617" stroke="#c084fc" stroke-width="1.5"/>
+  <rect x="86" y="24" width="14" height="8.5" rx="2.4" fill="#020617" stroke="#c084fc" stroke-width="1.5"/>
+  <line x1="83" y1="27.5" x2="86" y2="27.5" stroke="#c084fc" stroke-width="1.8"/>
+  <line x1="72" y1="26" x2="76" y2="30.5" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="89" y1="26" x2="93" y2="30.5" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Нос и уверенная ухмылка -->
+  <polygon points="84,35 88,35 86,37.5" fill="#fb7185"/>
+  <path d="M80 39.5 Q86 43.5 93 39" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round"/>
 </svg></div>
         </div>
       </div>
@@ -1486,70 +1576,126 @@
             <div class="crash-stars-bg" id="crash-stars"></div>
             <div class="crash-mult-center" id="crash-mult">×1.00</div>
             <div class="crash-rocket-wrap waiting-bg" id="crash-rocket">
-              <svg viewBox="0 0 160 130" width="136" height="110">
+              <svg viewBox="0 0 180 140" width="152" height="118">
   <defs>
-    <radialGradient id="engGlow" cx="0.8" cy="0.5" r="0.6">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="ambientAura" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="jetFlame" x1="1" y1="0.5" x2="0" y2="0.5">
+    <linearGradient id="jetStream" x1="1" y1="0.5" x2="0" y2="0.5">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="25%" stop-color="#fde047"/>
-      <stop offset="65%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="85%" stop-color="#7c3aed" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="hullMetal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="22%" stop-color="#818cf8"/>
-      <stop offset="70%" stop-color="#312e81"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+    <linearGradient id="hull3D" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="16%" stop-color="#93c5fd"/>
+      <stop offset="48%" stop-color="#4f46e5"/>
+      <stop offset="85%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#090d16"/>
     </linearGradient>
-    <linearGradient id="noseIce" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7dd3fc"/>
-      <stop offset="55%" stop-color="#0284c7"/>
-      <stop offset="100%" stop-color="#1e3a8a"/>
+    <linearGradient id="nose3D" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="45%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#172554"/>
     </linearGradient>
-    <linearGradient id="goldCrown" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="50%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#b45309"/>
+    <linearGradient id="hoodie3D" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27273a"/>
+      <stop offset="50%" stop-color="#11121d"/>
+      <stop offset="100%" stop-color="#05060b"/>
+    </linearGradient>
+    <linearGradient id="gold3D" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
     </linearGradient>
   </defs>
-  <circle cx="34" cy="88" r="26" fill="url(#engGlow)"/>
+
+  <!-- Фоновая аура -->
+  <ellipse cx="92" cy="78" rx="68" ry="48" fill="url(#ambientAura)"/>
+
+  <!-- Реактивный выхлоп строго горизонтально назад -->
   <g class="rocket-flame">
-    <path d="M40 79 Q-6 88 40 97 Q22 88 40 79 Z" fill="url(#jetFlame)"/>
-    <path d="M40 83 Q10 88 40 93 Z" fill="#ffffff"/>
+    <path d="M46 84 Q-12 94 46 104 Q22 94 46 84 Z" fill="url(#jetStream)"/>
+    <path d="M46 88 Q8 94 46 100 Z" fill="#ffffff"/>
   </g>
-  <path d="M62 67 C35 64 28 43 43 36 C52 32 59 45 52 53 C48 58 57 61 65 61 Z" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.5"/>
-  <polygon points="48,76 31,59 62,76" fill="#4f46e5" stroke="#bae6fd" stroke-width="1.2"/>
-  <polygon points="48,100 31,116 62,100" fill="#312e81" stroke="#7dd3fc" stroke-width="1.2"/>
-  <rect x="39" y="80" width="8" height="16" rx="2.5" fill="#1e293b" stroke="#93c5fd" stroke-width="1.3"/>
-  <path d="M47 75 L112 75 C129 75 144 82 151 88 C144 94 129 101 112 101 L47 101 Z" fill="url(#hullMetal)" stroke="#e0f2fe" stroke-width="1.4"/>
-  <path d="M120 76 C133 78 144 83 151 88 C144 93 133 98 120 100 Z" fill="url(#noseIce)"/>
-  <path d="M54 79 L114 79" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="101" cy="88" r="5" fill="#060d1f" stroke="#38bdf8" stroke-width="1.6"/>
-  <circle cx="100" cy="87" r="1.5" fill="#bae6fd"/>
-  <circle cx="115" cy="88" r="3.8" fill="#060d1f" stroke="#38bdf8" stroke-width="1.4"/>
-  <path d="M72 69 L78 90 L88 90 L82 69 Z" fill="#090d16" stroke="#38bdf8" stroke-width="1.3"/>
-  <path d="M75 89 L92 89 C95 89 96 92 96 95 L75 95 Z" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="1.2"/>
-  <rect x="75" y="94" width="21" height="3.2" rx="1.5" fill="#ffffff"/>
-  <path d="M61 44 C59 57 60 67 62 73 L91 73 C93 64 92 54 88 44 Z" fill="#0b101d" stroke="#38bdf8" stroke-width="1.5"/>
-  <path d="M64 46 Q77 55 88 46" fill="none" stroke="url(#goldCrown)" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M81 49 L96 68 L87 74 L74 56 Z" fill="#111827" stroke="#7dd3fc" stroke-width="1.3"/>
-  <circle cx="93" cy="73" r="4.3" fill="#f8fafc"/>
-  <polygon points="60,26 62,9 73,21" fill="#0b101d" stroke="#38bdf8" stroke-width="1.4"/>
-  <polygon points="89,26 93,9 80,21" fill="#0b101d" stroke="#38bdf8" stroke-width="1.4"/>
-  <ellipse cx="77" cy="31" rx="18" ry="15" fill="#0b101d" stroke="#38bdf8" stroke-width="1.3"/>
-  <path d="M61 33 Q77 46 93 33 Q90 45 77 45 Q63 45 61 33 Z" fill="#f8fafc"/>
-  <polygon points="68,16 71,5 77,12 83,5 86,16" fill="url(#goldCrown)" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>
-  <rect x="63" y="24" width="13" height="8" rx="2.2" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
-  <rect x="79" y="24" width="13" height="8" rx="2.2" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
-  <line x1="76" y1="27" x2="79" y2="27" stroke="#38bdf8" stroke-width="1.8"/>
-  <line x1="65" y1="26" x2="69" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round"/>
-  <line x1="81" y1="26" x2="85" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round"/>
-  <polygon points="77,34.5 80.5,34.5 78.8,36.8" fill="#fb7185"/>
-  <path d="M73 39 Q78.5 42.5 85 38.5" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Пушистый хвост кота с фиолетовым контуром -->
+  <path d="M70 72 C40 69 32 45 48 37 C58 32 66 47 58 56 C54 61 64 65 73 65 Z" fill="#131420" stroke="#a855f7" stroke-width="1.6"/>
+  <path d="M46 43 C42 46 42 54 48 56" fill="none" stroke="rgba(192,132,252,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Задний и нижний стабилизаторы ракеты -->
+  <polygon points="54,81 36,63 70,81" fill="#4338ca" stroke="#a5b4fc" stroke-width="1.2"/>
+  <polygon points="54,107 36,125 70,107" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.2"/>
+
+  <!-- Сопло двигателя -->
+  <rect x="44" y="85" width="9" height="18" rx="2.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="47" y1="86" x2="47" y2="102" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- Корпус ракеты с 3D-светотенью -->
+  <path d="M53 80 L124 80 C143 80 159 88 167 94 C159 100 143 108 124 108 L53 108 Z" fill="url(#hull3D)" stroke="#bae6fd" stroke-width="1.4"/>
+  <!-- Носовой конус -->
+  <path d="M132 81 C146 83 159 88 167 94 C159 100 146 105 132 107 Z" fill="url(#nose3D)"/>
+  <!-- Верхний глянцевый блик -->
+  <path d="M60 84 L126 84" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Тень от кота на корпусе ракеты -->
+  <ellipse cx="88" cy="83" rx="18" ry="3.5" fill="rgba(2,6,23,0.65)"/>
+
+  <!-- Иллюминаторы -->
+  <circle cx="112" cy="94" r="5.5" fill="#060d1f" stroke="#38bdf8" stroke-width="1.6"/>
+  <circle cx="110.5" cy="92.5" r="1.6" fill="#e0f2fe"/>
+  <circle cx="127" cy="94" r="4.2" fill="#060d1f" stroke="#38bdf8" stroke-width="1.4"/>
+
+  <!-- Штаны с фиолетовым лампасом и кроссовок VexUP -->
+  <path d="M78 72 L85 96 L97 96 L89 72 Z" fill="#0b0c14" stroke="#9333ea" stroke-width="1.3"/>
+  <line x1="83" y1="74" x2="90" y2="94" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M82 95 L101 95 C104 95 106 98 106 101 L82 101 Z" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
+  <rect x="82" y="100" width="24" height="3.5" rx="1.6" fill="#ffffff"/>
+  <line x1="89" y1="96" x2="93" y2="99" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="94" y1="96" x2="98" y2="99" stroke="#ffffff" stroke-width="1.3"/>
+
+  <!-- Оверсайз-худи кота -->
+  <path d="M67 45 C65 59 66 70 68 76 L100 76 C102 66 101 55 97 45 Z" fill="url(#hoodie3D)" stroke="#a855f7" stroke-width="1.5"/>
+  <!-- Фиолетовая неоновая корона на груди худи -->
+  <polygon points="79,63 81,58 84,61 87,58 89,63" fill="none" stroke="#c084fc" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- Массивная золотая цепь -->
+  <path d="M70 47 Q84 57 96 47" fill="none" stroke="url(#gold3D)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 47 Q84 57 96 47" fill="none" stroke="#fef9c3" stroke-width="1.3" stroke-dasharray="3.5 3" stroke-linecap="round"/>
+
+  <!-- Рука, держащаяся за ракету -->
+  <path d="M89 51 L105 71 L95 77 L81 58 Z" fill="#131420" stroke="#a855f7" stroke-width="1.3"/>
+  <circle cx="102" cy="76" r="4.5" fill="#f8fafc"/>
+
+  <!-- Голова кота VexUP -->
+  <polygon points="66,26 68,8 80,21" fill="#0d0e17" stroke="#a855f7" stroke-width="1.5"/>
+  <polygon points="70,23 71,13 77,20" fill="#2e1065"/>
+  <polygon points="97,26 101,8 88,21" fill="#0d0e17" stroke="#a855f7" stroke-width="1.5"/>
+  <polygon points="94,23 96,13 90,20" fill="#2e1065"/>
+
+  <ellipse cx="84" cy="31" rx="19" ry="16" fill="url(#hoodie3D)" stroke="#9333ea" stroke-width="1.4"/>
+  <!-- Белая мордочка и щёчки -->
+  <path d="M67 34 Q84 48 101 34 Q98 46 84 46 Q69 46 67 34 Z" fill="#f8fafc"/>
+
+  <!-- Золотая корона с объёмом -->
+  <polygon points="75,15 78,4 84,11 90,4 93,15" fill="url(#gold3D)" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round" filter="url(#softGlow)"/>
+
+  <!-- Стильные чёрные очки с неоновой рамкой и бликом -->
+  <rect x="69" y="24" width="14" height="8.5" rx="2.4" fill="#020617" stroke="#c084fc" stroke-width="1.5"/>
+  <rect x="86" y="24" width="14" height="8.5" rx="2.4" fill="#020617" stroke="#c084fc" stroke-width="1.5"/>
+  <line x1="83" y1="27.5" x2="86" y2="27.5" stroke="#c084fc" stroke-width="1.8"/>
+  <line x1="72" y1="26" x2="76" y2="30.5" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="89" y1="26" x2="93" y2="30.5" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Нос и уверенная ухмылка -->
+  <polygon points="84,35 88,35 86,37.5" fill="#fb7185"/>
+  <path d="M80 39.5 Q86 43.5 93 39" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round"/>
 </svg>
             </div>
             <div class="crash-countdown-ring" id="crash-cd-wrap">
@@ -2719,7 +2865,7 @@
     let crashMyBet = 0;
     let crashQueuedBet = 0;
     let crashCashed = 0;
-    let crashHistory = [2.44, 1.73, 17.10, 4.85, 34.30, 1.18];
+    let crashHistory = [2.44, 1.73, 17.10, 4.85, 18.40, 1.18];
     let crashBetsMap = {};
 
     function getMyCrashPlayer() {
@@ -2738,11 +2884,11 @@
     }
     function genCrashPoint() {
       const u = Math.random();
-      if (u < 0.18) return +(1.00 + Math.random() * 0.18).toFixed(2);
-      if (u < 0.58) return +(1.19 + Math.random() * 1.15).toFixed(2);
-      if (u < 0.86) return +(2.35 + Math.random() * 3.80).toFixed(2);
-      if (u < 0.97) return +(6.20 + Math.random() * 11.5).toFixed(2);
-      return +(18.0 + Math.random() * 32.0).toFixed(2);
+      if (u < 0.18) return +(1.00 + Math.random() * 0.25).toFixed(2);   // 18%: мгновенный 1.00-1.25x
+      if (u < 0.68) return +(1.26 + Math.random() * 1.74).toFixed(2);   // 50%: частые 1.26-3.00x
+      if (u < 0.91) return +(3.01 + Math.random() * 4.49).toFixed(2);   // 23%: средние 3.01-7.50x
+      if (u < 0.985) return +(7.51 + Math.random() * 7.48).toFixed(2);  // 7.5%: редкие 7.51-14.99x
+      return +(15.00 + Math.random() * 5.00).toFixed(2);                // 1.5%: очень редкие 15.00-20.00x (макс 20x)
     }
   
     function renderCrashHistory() {
@@ -2980,10 +3126,10 @@
           if (cdWrap) cdWrap.style.display = 'none';
           if (starsBg) starsBg.classList.add('active');
           const trLine = document.getElementById('crash-trail');
-          const climb = Math.min(1, sec / 2.2);
-          const easeClimb = 1 - Math.pow(1 - climb, 2.5);
-          const posX = 22 + easeClimb * 30;
-          const posY = 72 - easeClimb * 24;
+          const stride = Math.min(1, sec / 2.6);
+          const easeStride = 1 - Math.pow(1 - stride, 2.2);
+          const posX = 24 + easeStride * 32;
+          const posY = 53;
           if (rk) {
             rk.style.display = 'flex';
             rk.style.opacity = '1';
@@ -2993,7 +3139,7 @@
             rk.classList.add('flying');
           }
           if (trLine) {
-            const barPct = Math.min(96, 8 + ((crashMult - 1) / 4.5) * 88);
+            const barPct = Math.min(96, 8 + ((crashMult - 1) / 19.0) * 88);
             trLine.style.width = barPct.toFixed(1) + '%';
           }
           if (mEl) {
