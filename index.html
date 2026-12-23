@@ -1345,12 +1345,8 @@
     /* MOBILE_SCALE_V8_END */
   
     /* BOTTOM_PAD_FIX_START */
-    #tab-games, #tab-inv, #games-hub {
-      padding-bottom: 96px !important;
-    }
-    .hub-crash {
-      margin-bottom: 18px !important;
-    }
+    #tab-games, #tab-inv, #games-hub { padding-bottom: 96px !important; }
+    .hub-crash { margin-bottom: 18px !important; }
     /* BOTTOM_PAD_FIX_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
@@ -3162,9 +3158,7 @@
       aura.addColorStop(0.55, 'rgba(56, 189, 248, 0.15)');
       aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = aura;
-      ctx.beginPath();
-      ctx.ellipse(235, 178, 162, 112, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(235, 178, 162, 112, 0, 0, Math.PI * 2); ctx.fill();
 
       const flameLen = (isFlying ? 96 : 38) + pulse * (isFlying ? 14 : 4);
       const flameH = (isFlying ? 23 : 12) + pulse * 2.2;
@@ -3179,8 +3173,7 @@
       ctx.moveTo(nozX, nozY - flameH);
       ctx.quadraticCurveTo(nozX - flameLen * 0.55, nozY - flameH * 0.65, nozX - flameLen, nozY);
       ctx.quadraticCurveTo(nozX - flameLen * 0.55, nozY + flameH * 0.65, nozX, nozY + flameH);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
       const midFlame = ctx.createLinearGradient(nozX, nozY, nozX - flameLen * 0.72, nozY);
       midFlame.addColorStop(0, '#ffffff');
@@ -3192,8 +3185,7 @@
       ctx.moveTo(nozX, nozY - flameH * 0.56);
       ctx.quadraticCurveTo(nozX - flameLen * 0.4, nozY - flameH * 0.34, nozX - flameLen * 0.72, nozY);
       ctx.quadraticCurveTo(nozX - flameLen * 0.4, nozY + flameH * 0.34, nozX, nozY + flameH * 0.56);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
       ctx.save();
       ctx.translate(0, bob);
@@ -3208,8 +3200,7 @@
       ctx.bezierCurveTo(96, 186, 74, 124, 110, 96);
       ctx.bezierCurveTo(136, 78, 162, 114, 142, 138);
       ctx.bezierCurveTo(130, 152, 148, 166, 170, 168);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
       ctx.fillStyle = '#f1f5f9';
       ctx.beginPath();
@@ -3221,21 +3212,16 @@
       const finTop = ctx.createLinearGradient(112, 152, 155, 205);
       finTop.addColorStop(0, '#818cf8');
       finTop.addColorStop(1, '#1e1b4b');
-      ctx.fillStyle = finTop;
-      ctx.strokeStyle = '#c4b5fd';
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(126, 198); ctx.lineTo(86, 152); ctx.lineTo(104, 152); ctx.lineTo(168, 198);
+      ctx.fillStyle = finTop; ctx.strokeStyle = '#c4b5fd'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(126, 198); ctx.lineTo(86, 152); ctx.lineTo(104, 152); ctx.lineTo(168, 198);
       ctx.closePath(); ctx.fill(); ctx.stroke();
 
       ctx.fillStyle = '#1e1b4b';
-      ctx.beginPath();
-      ctx.moveTo(126, 266); ctx.lineTo(86, 310); ctx.lineTo(106, 310); ctx.lineTo(168, 266);
+      ctx.beginPath(); ctx.moveTo(126, 266); ctx.lineTo(86, 310); ctx.lineTo(106, 310); ctx.lineTo(168, 266);
       ctx.closePath(); ctx.fill(); ctx.stroke();
 
       ctx.fillStyle = '#334155';
-      drawRRect(ctx, 102, 210, 22, 44, 5);
-      ctx.fill();
+      drawRRect(ctx, 102, 210, 22, 44, 5); ctx.fill();
 
       const hullGrad = ctx.createLinearGradient(0, 194, 0, 270);
       hullGrad.addColorStop(0, '#f8fafc');
@@ -3249,8 +3235,7 @@
       ctx.bezierCurveTo(352, 195, 392, 214, 412, 232);
       ctx.bezierCurveTo(392, 250, 352, 269, 306, 269);
       ctx.lineTo(122, 269); ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fill(); ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2; ctx.stroke();
 
       const noseGrad = ctx.createLinearGradient(325, 195, 395, 268);
       noseGrad.addColorStop(0, '#e0f2fe');
@@ -3262,12 +3247,9 @@
       ctx.bezierCurveTo(360, 200, 393, 216, 412, 232);
       ctx.bezierCurveTo(393, 248, 360, 264, 324, 268);
       ctx.quadraticCurveTo(334, 232, 324, 196);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
-      ctx.fillStyle = '#0369a1';
-      ctx.strokeStyle = '#7dd3fc';
-      ctx.lineWidth = 2;
+      ctx.fillStyle = '#0369a1'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(276, 232, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.arc(308, 232, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = 'rgba(255,255,255,0.75)';
@@ -3281,10 +3263,7 @@
 
       ctx.fillStyle = '#0d0e17';
       ctx.beginPath();
-      ctx.moveTo(156, 118);
-      ctx.bezierCurveTo(136, 126, 134, 152, 158, 156);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(156, 118); ctx.bezierCurveTo(136, 126, 134, 152, 158, 156); ctx.closePath(); ctx.fill();
 
       ctx.fillStyle = '#11121e';
       ctx.beginPath();
@@ -3292,8 +3271,7 @@
       ctx.bezierCurveTo(222, 196, 232, 214, 236, 234);
       ctx.quadraticCurveTo(216, 240, 196, 234);
       ctx.bezierCurveTo(194, 214, 188, 194, 182, 174);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
       ctx.strokeStyle = '#9333ea'; ctx.lineWidth = 4; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(197, 178); ctx.lineTo(214, 231); ctx.stroke();
@@ -3304,18 +3282,15 @@
       ctx.beginPath();
       ctx.moveTo(195, 231); ctx.lineTo(234, 231);
       ctx.bezierCurveTo(248, 231, 256, 237, 257, 245);
-      ctx.lineTo(195, 245); ctx.closePath();
-      ctx.fill();
+      ctx.lineTo(195, 245); ctx.closePath(); ctx.fill();
 
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath();
       ctx.moveTo(239, 233); ctx.quadraticCurveTo(255, 234, 257, 245);
-      ctx.lineTo(236, 245); ctx.closePath();
-      ctx.fill();
+      ctx.lineTo(236, 245); ctx.closePath(); ctx.fill();
 
       ctx.fillStyle = '#f8fafc';
-      drawRRect(ctx, 194, 243, 64, 9, 4);
-      ctx.fill();
+      drawRRect(ctx, 194, 243, 64, 9, 4); ctx.fill();
 
       ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -3337,20 +3312,16 @@
       ctx.bezierCurveTo(152, 138, 154, 166, 162, 182);
       ctx.quadraticCurveTo(198, 188, 235, 182);
       ctx.bezierCurveTo(241, 160, 237, 134, 226, 114);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
       ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
       ctx.beginPath();
       ctx.moveTo(195, 155); ctx.lineTo(199, 143); ctx.lineTo(206, 150);
-      ctx.lineTo(213, 143); ctx.lineTo(217, 155); ctx.closePath();
-      ctx.stroke();
+      ctx.lineTo(213, 143); ctx.lineTo(217, 155); ctx.closePath(); ctx.stroke();
 
       function drawGoldLink(cx, cy) {
         const gLink = ctx.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, 7.5);
-        gLink.addColorStop(0, '#fef9c3');
-        gLink.addColorStop(0.45, '#f59e0b');
-        gLink.addColorStop(1, '#78350f');
+        gLink.addColorStop(0, '#fef9c3'); gLink.addColorStop(0.45, '#f59e0b'); gLink.addColorStop(1, '#78350f');
         ctx.fillStyle = gLink;
         ctx.beginPath(); ctx.ellipse(cx, cy, 7.2, 5, 0.2, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1; ctx.stroke();
@@ -3364,37 +3335,28 @@
       ctx.bezierCurveTo(226, 142, 238, 158, 246, 174);
       ctx.quadraticCurveTo(236, 184, 226, 184);
       ctx.bezierCurveTo(214, 168, 204, 154, 195, 142);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath(); ctx.arc(239, 183, 10.5, 0, Math.PI * 2); ctx.fill();
 
-      // Левое ухо
       ctx.fillStyle = '#12131f';
       ctx.beginPath(); ctx.moveTo(159, 66); ctx.lineTo(165, 26); ctx.lineTo(193, 52); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#f472b6';
       ctx.beginPath(); ctx.moveTo(169, 60); ctx.lineTo(172, 36); ctx.lineTo(188, 53); ctx.closePath(); ctx.fill();
 
-      // Правое ухо
       ctx.fillStyle = '#12131f';
       ctx.beginPath(); ctx.moveTo(243, 66); ctx.lineTo(249, 26); ctx.lineTo(219, 52); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#f472b6';
       ctx.beginPath(); ctx.moveTo(237, 60); ctx.lineTo(241, 36); ctx.lineTo(224, 53); ctx.closePath(); ctx.fill();
 
-      // Голова кота
       const headGrad = ctx.createRadialGradient(196, 70, 8, 204, 84, 48);
-      headGrad.addColorStop(0, '#2e3047');
-      headGrad.addColorStop(0.55, '#121320');
-      headGrad.addColorStop(1, '#07080e');
+      headGrad.addColorStop(0, '#2e3047'); headGrad.addColorStop(0.55, '#121320'); headGrad.addColorStop(1, '#07080e');
       ctx.fillStyle = headGrad;
       ctx.beginPath(); ctx.ellipse(204, 84, 46, 37, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Белоснежные щёчки
       const cheekGrad = ctx.createLinearGradient(0, 86, 0, 121);
-      cheekGrad.addColorStop(0, '#ffffff');
-      cheekGrad.addColorStop(0.8, '#f1f5f9');
-      cheekGrad.addColorStop(1, '#cbd5e1');
+      cheekGrad.addColorStop(0, '#ffffff'); cheekGrad.addColorStop(0.8, '#f1f5f9'); cheekGrad.addColorStop(1, '#cbd5e1');
       ctx.fillStyle = cheekGrad;
       ctx.beginPath();
       ctx.moveTo(157, 89); ctx.lineTo(152, 95); ctx.lineTo(161, 98);
@@ -3402,43 +3364,26 @@
       ctx.bezierCurveTo(222, 121, 240, 116, 247, 98);
       ctx.lineTo(256, 95); ctx.lineTo(251, 89);
       ctx.quadraticCurveTo(204, 114, 157, 89);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
       const crownGrad = ctx.createLinearGradient(182, 14, 224, 44);
-      crownGrad.addColorStop(0, '#fef9c3');
-      crownGrad.addColorStop(0.45, '#fbbf24');
-      crownGrad.addColorStop(1, '#b45309');
-      ctx.fillStyle = crownGrad;
-      ctx.strokeStyle = '#fef08a';
-      ctx.lineWidth = 1.6;
-      ctx.lineJoin = 'round';
+      crownGrad.addColorStop(0, '#fef9c3'); crownGrad.addColorStop(0.45, '#fbbf24'); crownGrad.addColorStop(1, '#b45309');
+      ctx.fillStyle = crownGrad; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
       ctx.beginPath();
       ctx.moveTo(183, 42); ctx.lineTo(187, 17); ctx.lineTo(198, 31);
       ctx.lineTo(207, 15); ctx.lineTo(216, 31); ctx.lineTo(226, 18); ctx.lineTo(224, 42);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+      ctx.closePath(); ctx.fill(); ctx.stroke();
 
       ctx.fillStyle = '#03050a';
-      drawRRect(ctx, 162, 65, 86, 7, 3.5);
-      ctx.fill();
+      drawRRect(ctx, 162, 65, 86, 7, 3.5); ctx.fill();
 
       function drawGlassesLens(gx) {
         const lensGrad = ctx.createLinearGradient(gx, 67, gx + 36, 90);
-        lensGrad.addColorStop(0, '#1e2235');
-        lensGrad.addColorStop(0.4, '#05070e');
-        lensGrad.addColorStop(1, '#010205');
-        ctx.fillStyle = lensGrad;
-        ctx.strokeStyle = '#090b12';
-        ctx.lineWidth = 3;
-        drawRRect(ctx, gx, 67, 36, 22, 6);
-        ctx.fill();
-        ctx.stroke();
+        lensGrad.addColorStop(0, '#1e2235'); lensGrad.addColorStop(0.4, '#05070e'); lensGrad.addColorStop(1, '#010205');
+        ctx.fillStyle = lensGrad; ctx.strokeStyle = '#090b12'; ctx.lineWidth = 3;
+        drawRRect(ctx, gx, 67, 36, 22, 6); ctx.fill(); ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)';
-        ctx.lineWidth = 2.4;
-        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(gx + 6, 72); ctx.lineTo(gx + 15, 82); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(gx + 13, 72); ctx.lineTo(gx + 18, 77); ctx.stroke();
       }
@@ -3446,18 +3391,10 @@
       drawGlassesLens(209);
 
       ctx.fillStyle = '#fb7185';
-      ctx.beginPath();
-      ctx.moveTo(202, 92); ctx.lineTo(211, 92); ctx.lineTo(206.5, 98);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(202, 92); ctx.lineTo(211, 92); ctx.lineTo(206.5, 98); ctx.closePath(); ctx.fill();
 
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2.5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(195, 102);
-      ctx.quadraticCurveTo(207, 111, 222, 101);
-      ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(195, 102); ctx.quadraticCurveTo(207, 111, 222, 101); ctx.stroke();
 
       ctx.restore();
       ctx.restore();
