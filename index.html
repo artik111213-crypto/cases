@@ -1343,6 +1343,15 @@
       box-sizing: border-box !important;
     }
     /* MOBILE_SCALE_V8_END */
+  
+    /* BOTTOM_PAD_FIX_START */
+    #tab-games, #tab-inv, #games-hub {
+      padding-bottom: 96px !important;
+    }
+    .hub-crash {
+      margin-bottom: 18px !important;
+    }
+    /* BOTTOM_PAD_FIX_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -3121,6 +3130,21 @@
     // CRASH_JS_END
 
     // VEXUP_3D_RENDERER_START
+    function drawRRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
     function renderVexUp3DScene(canvas, tSec, isFlying) {
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -3174,9 +3198,6 @@
       ctx.save();
       ctx.translate(0, bob);
 
-      ctx.save();
-      ctx.shadowColor = 'rgba(168, 85, 247, 0.75)';
-      ctx.shadowBlur = 10;
       const tailGrad = ctx.createLinearGradient(92, 102, 165, 192);
       tailGrad.addColorStop(0, '#2b2c3f');
       tailGrad.addColorStop(0.5, '#131420');
@@ -3189,7 +3210,6 @@
       ctx.bezierCurveTo(130, 152, 148, 166, 170, 168);
       ctx.closePath();
       ctx.fill();
-      ctx.restore();
 
       ctx.fillStyle = '#f1f5f9';
       ctx.beginPath();
@@ -3214,7 +3234,8 @@
       ctx.closePath(); ctx.fill(); ctx.stroke();
 
       ctx.fillStyle = '#334155';
-      ctx.beginPath(); ctx.roundRect(102, 210, 22, 44, 5); ctx.fill();
+      drawRRect(ctx, 102, 210, 22, 44, 5);
+      ctx.fill();
 
       const hullGrad = ctx.createLinearGradient(0, 194, 0, 270);
       hullGrad.addColorStop(0, '#f8fafc');
@@ -3244,14 +3265,14 @@
       ctx.closePath();
       ctx.fill();
 
-      [[276, 232, 13], [308, 232, 10]].forEach(function(pt) {
-        ctx.fillStyle = '#0369a1';
-        ctx.strokeStyle = '#7dd3fc';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(pt[0], pt[1], pt[2], 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.75)';
-        ctx.beginPath(); ctx.arc(pt[0] - 3, pt[1] - 3, 2.6, 0, Math.PI * 2); ctx.fill();
-      });
+      ctx.fillStyle = '#0369a1';
+      ctx.strokeStyle = '#7dd3fc';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(276, 232, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(308, 232, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.beginPath(); ctx.arc(273, 229, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(305, 229, 2.2, 0, Math.PI * 2); ctx.fill();
 
       ctx.save();
       ctx.translate(212, 198);
@@ -3293,7 +3314,8 @@
       ctx.fill();
 
       ctx.fillStyle = '#f8fafc';
-      ctx.beginPath(); ctx.roundRect(194, 243, 64, 9, 4); ctx.fill();
+      drawRRect(ctx, 194, 243, 64, 9, 4);
+      ctx.fill();
 
       ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -3301,13 +3323,10 @@
       ctx.stroke();
 
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2;
-      [216, 224, 232].forEach(function(lx) {
-        ctx.beginPath(); ctx.moveTo(lx, 232); ctx.lineTo(lx + 6, 238); ctx.stroke();
-      });
+      ctx.beginPath(); ctx.moveTo(216, 232); ctx.lineTo(222, 238); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(224, 232); ctx.lineTo(230, 238); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(232, 232); ctx.lineTo(238, 238); ctx.stroke();
 
-      ctx.save();
-      ctx.shadowColor = 'rgba(168, 85, 247, 0.7)';
-      ctx.shadowBlur = 10;
       const hoodieGrad = ctx.createLinearGradient(156, 110, 238, 186);
       hoodieGrad.addColorStop(0, '#27283d');
       hoodieGrad.addColorStop(0.55, '#11121f');
@@ -3320,7 +3339,6 @@
       ctx.bezierCurveTo(241, 160, 237, 134, 226, 114);
       ctx.closePath();
       ctx.fill();
-      ctx.restore();
 
       ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -3328,16 +3346,17 @@
       ctx.lineTo(213, 143); ctx.lineTo(217, 155); ctx.closePath();
       ctx.stroke();
 
-      const chainPts = [[168, 116], [176, 124], [186, 129], [197, 131], [208, 130], [218, 126], [226, 119], [231, 112]];
-      chainPts.forEach(function(cp) {
-        const gLink = ctx.createRadialGradient(cp[0] - 2, cp[1] - 2, 1, cp[0], cp[1], 7.5);
+      function drawGoldLink(cx, cy) {
+        const gLink = ctx.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, 7.5);
         gLink.addColorStop(0, '#fef9c3');
         gLink.addColorStop(0.45, '#f59e0b');
         gLink.addColorStop(1, '#78350f');
         ctx.fillStyle = gLink;
-        ctx.beginPath(); ctx.ellipse(cp[0], cp[1], 7.2, 5, 0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx, cy, 7.2, 5, 0.2, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1; ctx.stroke();
-      });
+      }
+      drawGoldLink(168, 116); drawGoldLink(176, 124); drawGoldLink(186, 129); drawGoldLink(197, 131);
+      drawGoldLink(208, 130); drawGoldLink(218, 126); drawGoldLink(226, 119); drawGoldLink(231, 112);
 
       ctx.fillStyle = '#131422';
       ctx.beginPath();
@@ -3351,31 +3370,27 @@
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath(); ctx.arc(239, 183, 10.5, 0, Math.PI * 2); ctx.fill();
 
-      const ears = [[159, 66, 165, 26, 193, 52, 169, 60, 172, 36, 188, 53], [243, 66, 249, 26, 219, 52, 237, 60, 241, 36, 224, 53]];
-      ears.forEach(function(e) {
-        ctx.save();
-        ctx.shadowColor = 'rgba(168, 85, 247, 0.75)';
-        ctx.shadowBlur = 8;
-        ctx.fillStyle = '#12131f';
-        ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(e[2], e[3]); ctx.lineTo(e[4], e[5]); ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-        ctx.fillStyle = '#f472b6';
-        ctx.beginPath(); ctx.moveTo(e[6], e[7]); ctx.lineTo(e[8], e[9]); ctx.lineTo(e[10], e[11]); ctx.closePath();
-        ctx.fill();
-      });
+      // Левое ухо
+      ctx.fillStyle = '#12131f';
+      ctx.beginPath(); ctx.moveTo(159, 66); ctx.lineTo(165, 26); ctx.lineTo(193, 52); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f472b6';
+      ctx.beginPath(); ctx.moveTo(169, 60); ctx.lineTo(172, 36); ctx.lineTo(188, 53); ctx.closePath(); ctx.fill();
 
-      ctx.save();
-      ctx.shadowColor = 'rgba(168, 85, 247, 0.72)';
-      ctx.shadowBlur = 12;
+      // Правое ухо
+      ctx.fillStyle = '#12131f';
+      ctx.beginPath(); ctx.moveTo(243, 66); ctx.lineTo(249, 26); ctx.lineTo(219, 52); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f472b6';
+      ctx.beginPath(); ctx.moveTo(237, 60); ctx.lineTo(241, 36); ctx.lineTo(224, 53); ctx.closePath(); ctx.fill();
+
+      // Голова кота
       const headGrad = ctx.createRadialGradient(196, 70, 8, 204, 84, 48);
       headGrad.addColorStop(0, '#2e3047');
       headGrad.addColorStop(0.55, '#121320');
       headGrad.addColorStop(1, '#07080e');
       ctx.fillStyle = headGrad;
       ctx.beginPath(); ctx.ellipse(204, 84, 46, 37, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
 
+      // Белоснежные щёчки
       const cheekGrad = ctx.createLinearGradient(0, 86, 0, 121);
       cheekGrad.addColorStop(0, '#ffffff');
       cheekGrad.addColorStop(0.8, '#f1f5f9');
@@ -3394,9 +3409,6 @@
       crownGrad.addColorStop(0, '#fef9c3');
       crownGrad.addColorStop(0.45, '#fbbf24');
       crownGrad.addColorStop(1, '#b45309');
-      ctx.save();
-      ctx.shadowColor = 'rgba(251, 191, 36, 0.9)';
-      ctx.shadowBlur = 14;
       ctx.fillStyle = crownGrad;
       ctx.strokeStyle = '#fef08a';
       ctx.lineWidth = 1.6;
@@ -3407,12 +3419,12 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      ctx.restore();
 
       ctx.fillStyle = '#03050a';
-      ctx.beginPath(); ctx.roundRect(162, 65, 86, 7, 3.5); ctx.fill();
+      drawRRect(ctx, 162, 65, 86, 7, 3.5);
+      ctx.fill();
 
-      [165, 209].forEach(function(gx) {
+      function drawGlassesLens(gx) {
         const lensGrad = ctx.createLinearGradient(gx, 67, gx + 36, 90);
         lensGrad.addColorStop(0, '#1e2235');
         lensGrad.addColorStop(0.4, '#05070e');
@@ -3420,14 +3432,18 @@
         ctx.fillStyle = lensGrad;
         ctx.strokeStyle = '#090b12';
         ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.roundRect(gx, 67, 36, 22, [4, 4, 9, 9]); ctx.fill(); ctx.stroke();
+        drawRRect(ctx, gx, 67, 36, 22, 6);
+        ctx.fill();
+        ctx.stroke();
 
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)';
         ctx.lineWidth = 2.4;
         ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(gx + 6, 72); ctx.lineTo(gx + 15, 82); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(gx + 13, 72); ctx.lineTo(gx + 18, 77); ctx.stroke();
-      });
+      }
+      drawGlassesLens(165);
+      drawGlassesLens(209);
 
       ctx.fillStyle = '#fb7185';
       ctx.beginPath();
@@ -3467,13 +3483,10 @@
       }
       requestAnimationFrame(frame);
     }
+
+    if (typeof applyLang === 'function') applyLang();
+    if (typeof paintRealHubArt === 'function') paintRealHubArt();
     startVexUp3DLoop();
-    // VEXUP_3D_RENDERER_END  
-    // BOOT_SAFETY_GUARD
-    window.addEventListener('DOMContentLoaded', function() {
-      try { if (typeof applyLang === 'function') applyLang(); } catch (e) { console.error(e); }
-      try { if (typeof paintRealHubArt === 'function') paintRealHubArt(); } catch (e) { console.error(e); }
-    });
-  </script>
+    // VEXUP_3D_RENDERER_END  </script>
 </body>
 </html>
