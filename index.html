@@ -1,10 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VexUP</title>
-  <script src="https://telegram.org"></script>
+</script>
   <style>
     :root {
       --bg: #050811;
@@ -874,6 +871,144 @@
       height: 14px !important;
     }
     /* SCALE_TOP_END */
+  
+    /* CRASH_V1_START */
+    .hub-crash {
+      background: linear-gradient(130deg, #140f2d 0%, #2e1065 52%, #0f172a 100%) !important;
+      border-color: rgba(192, 132, 252, 0.42) !important;
+    }
+    .hub-chip.crash {
+      background: rgba(168, 85, 247, 0.24);
+      color: #f3e8ff;
+      border-color: rgba(192, 132, 252, 0.48);
+    }
+    .hub-cta.crash {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.45), rgba(56, 189, 248, 0.3));
+      border-color: rgba(192, 132, 252, 0.52);
+      color: #faf5ff;
+    }
+    .crash-stage {
+      position: relative;
+      height: 224px;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(220px 140px at 50% 48%, rgba(139, 92, 246, 0.24), transparent 72%),
+        radial-gradient(circle at 50% 100%, rgba(14, 165, 233, 0.16), transparent 65%),
+        #070b16;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      margin-bottom: 10px;
+    }
+    .crash-stars-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 22%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(2px 2px at 82% 18%, rgba(192,132,252,0.9), transparent),
+        radial-gradient(1.5px 1.5px at 28% 74%, rgba(56,189,248,0.85), transparent),
+        radial-gradient(2px 2px at 72% 66%, rgba(253,224,71,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 48% 14%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 90% 80%, rgba(255,255,255,0.75), transparent);
+      pointer-events: none;
+    }
+    .crash-countdown-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 118px;
+      height: 118px;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+    .crash-countdown-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .crash-countdown-num { font-size: 38px; font-weight: 900; color: #f8fafc; text-shadow: 0 0 20px rgba(168, 85, 247, 0.7); }
+    .crash-mult-center {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 5;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #f8fafc;
+      text-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+      font-variant-numeric: tabular-nums;
+    }
+    .crash-mult-center.crashed { color: #f87171; text-shadow: 0 0 22px rgba(239, 68, 68, 0.7); }
+    .crash-mult-center.won { color: #34d399; text-shadow: 0 0 22px rgba(16, 185, 129, 0.7); }
+    .crash-rocket-wrap {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 126px;
+      height: 126px;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      will-change: transform;
+      transition: opacity 0.2s ease;
+    }
+    @keyframes rocketHover {
+      0%, 100% { transform: translate(-50%, -52%) rotate(-12deg); }
+      50% { transform: translate(-48%, -56%) rotate(-9deg); }
+    }
+    .crash-rocket-wrap.flying { animation: rocketHover 1.1s ease-in-out infinite; }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1); opacity: 0.95; }
+      50% { transform: scaleY(1.22); opacity: 1; }
+    }
+    .rocket-flame { transform-origin: 60px 98px; animation: flameFlicker 0.16s ease-in-out infinite; }
+    .crash-hist-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .crash-hist-row::-webkit-scrollbar { display: none; }
+    .ch-pill {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .ch-pill.mid { border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; background: rgba(14, 116, 144, 0.22); }
+    .ch-pill.high { border-color: rgba(192, 132, 252, 0.65); color: #e9d5ff; background: rgba(126, 34, 206, 0.26); }
+    .ch-pill.gold { border-color: rgba(251, 191, 36, 0.7); color: #fde68a; background: rgba(180, 83, 9, 0.26); }
+    .crash-feed { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+    .cf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: rgba(9, 15, 29, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 12px;
+    }
+    .cf-row.me { border-color: rgba(56, 189, 248, 0.55); background: rgba(14, 34, 64, 0.72); }
+    .cf-row.cashed { border-color: rgba(52, 211, 153, 0.52); }
+    .cf-ava {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #fff; font-size: 10px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-right: 8px;
+    }
+    .cf-badge {
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 900;
+      background: rgba(56, 189, 248, 0.16); color: #7dd3fc;
+    }
+    .cf-row.cashed .cf-badge { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    /* CRASH_V1_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -929,6 +1064,60 @@
               <span>❄</span><span class="boom">💣</span><span>❄</span>
               <span class="gem">💎</span><span>❄</span><span class="gem">💎</span>
             </div>
+          </div>
+        </div>
+        <div class="hub-card hub-crash" onclick="openSection('crash')">
+          <div class="hub-left">
+            <span class="hub-chip crash" id="hub-chip-crash">Хит</span>
+            <div class="hub-title" id="hub-title-crash">КРАШ</div>
+            <div class="hub-desc" id="hub-desc-crash">Кот VexUP летит в ракете — успей забрать икс</div>
+            <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
+          </div>
+          <div class="showcase" style="display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 120 120" width="88" height="88">
+  <defs>
+    <linearGradient id="rkBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="rkNose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="rkFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <clipPath id="portholeClip"><circle cx="60" cy="58" r="21"/></clipPath>
+  </defs>
+  <g class="rocket-flame">
+    <path d="M49 95 Q60 119 71 95 Q60 104 49 95 Z" fill="url(#rkFlame)"/>
+    <path d="M54 95 Q60 110 66 95 Z" fill="#fef9c3"/>
+  </g>
+  <path d="M36 74 L22 92 L40 88 Z" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/>
+  <path d="M84 74 L98 92 L80 88 Z" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/>
+  <path d="M60 12 C42 28 38 56 42 90 L78 90 C82 56 78 28 60 12 Z" fill="url(#rkBody)" stroke="#e9d5ff" stroke-width="1.6"/>
+  <path d="M60 12 C51 20 47 28 45 35 L75 35 C73 28 69 20 60 12 Z" fill="url(#rkNose)"/>
+  <rect x="46" y="90" width="28" height="6" rx="3" fill="#312e81" stroke="#818cf8" stroke-width="1.2"/>
+  <circle cx="60" cy="58" r="23.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <g clip-path="url(#portholeClip)">
+    <circle cx="60" cy="58" r="21" fill="#1e1b4b"/>
+    <path d="M44 79 C46 69 74 69 76 79 Z" fill="#111827"/>
+    <path d="M50 72 Q60 77 70 72" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+    <polygon points="46,50 48,39 55,46" fill="#0f172a" stroke="#a855f7" stroke-width="1"/>
+    <polygon points="74,50 72,39 65,46" fill="#0f172a" stroke="#a855f7" stroke-width="1"/>
+    <ellipse cx="60" cy="56" rx="14" ry="12" fill="#0f172a"/>
+    <path d="M49 58 Q60 67 71 58 Q69 66 60 66 Q51 66 49 58 Z" fill="#f8fafc"/>
+    <polygon points="53,44 56,37 60,42 64,37 67,44" fill="#fbbf24" stroke="#fef08a" stroke-width="0.9"/>
+    <rect x="47" y="51" width="11" height="6.5" rx="2" fill="#020617" stroke="#c084fc" stroke-width="1.2"/>
+    <rect x="62" y="51" width="11" height="6.5" rx="2" fill="#020617" stroke="#c084fc" stroke-width="1.2"/>
+    <line x1="58" y1="53.5" x2="62" y2="53.5" stroke="#c084fc" stroke-width="1.4"/>
+    <polygon points="58.5,59 61.5,59 60,61" fill="#f472b6"/>
+    <path d="M56 62.5 Q60 65 64 62.5" fill="none" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>
           </div>
         </div>
       </div>
@@ -1051,6 +1240,83 @@
             <button class="q-btn" onclick="setMinesCount(24, this)">24</button>
           </div>
           <button class="btn-primary" id="btn-mines-action" onclick="minesAction()">Начать игру</button>
+        </div>
+      </div>
+    </div>
+      <div id="section-crash" style="display:none;">
+        <button class="btn-back" id="btn-back-crash" onclick="backToHub()">← Игры</button>
+        <div class="section-head" id="lbl-crash-head">Краш</div>
+        <div class="upg-box">
+          <div class="crash-stage" id="crash-stage">
+            <div class="crash-stars-bg"></div>
+            <div class="crash-mult-center" id="crash-mult">×1.00</div>
+            <div class="crash-countdown-ring" id="crash-cd-wrap">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="6"/>
+                <circle id="crash-cd-arc" cx="50" cy="50" r="42" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0"/>
+              </svg>
+              <div class="crash-countdown-num" id="crash-cd-num">5</div>
+            </div>
+            <div class="crash-rocket-wrap" id="crash-rocket" style="display:none;">
+              <svg viewBox="0 0 120 120" width="118" height="118">
+  <defs>
+    <linearGradient id="rkBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="rkNose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="rkFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <clipPath id="portholeClip"><circle cx="60" cy="58" r="21"/></clipPath>
+  </defs>
+  <g class="rocket-flame">
+    <path d="M49 95 Q60 119 71 95 Q60 104 49 95 Z" fill="url(#rkFlame)"/>
+    <path d="M54 95 Q60 110 66 95 Z" fill="#fef9c3"/>
+  </g>
+  <path d="M36 74 L22 92 L40 88 Z" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/>
+  <path d="M84 74 L98 92 L80 88 Z" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/>
+  <path d="M60 12 C42 28 38 56 42 90 L78 90 C82 56 78 28 60 12 Z" fill="url(#rkBody)" stroke="#e9d5ff" stroke-width="1.6"/>
+  <path d="M60 12 C51 20 47 28 45 35 L75 35 C73 28 69 20 60 12 Z" fill="url(#rkNose)"/>
+  <rect x="46" y="90" width="28" height="6" rx="3" fill="#312e81" stroke="#818cf8" stroke-width="1.2"/>
+  <circle cx="60" cy="58" r="23.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <g clip-path="url(#portholeClip)">
+    <circle cx="60" cy="58" r="21" fill="#1e1b4b"/>
+    <path d="M44 79 C46 69 74 69 76 79 Z" fill="#111827"/>
+    <path d="M50 72 Q60 77 70 72" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+    <polygon points="46,50 48,39 55,46" fill="#0f172a" stroke="#a855f7" stroke-width="1"/>
+    <polygon points="74,50 72,39 65,46" fill="#0f172a" stroke="#a855f7" stroke-width="1"/>
+    <ellipse cx="60" cy="56" rx="14" ry="12" fill="#0f172a"/>
+    <path d="M49 58 Q60 67 71 58 Q69 66 60 66 Q51 66 49 58 Z" fill="#f8fafc"/>
+    <polygon points="53,44 56,37 60,42 64,37 67,44" fill="#fbbf24" stroke="#fef08a" stroke-width="0.9"/>
+    <rect x="47" y="51" width="11" height="6.5" rx="2" fill="#020617" stroke="#c084fc" stroke-width="1.2"/>
+    <rect x="62" y="51" width="11" height="6.5" rx="2" fill="#020617" stroke="#c084fc" stroke-width="1.2"/>
+    <line x1="58" y1="53.5" x2="62" y2="53.5" stroke="#c084fc" stroke-width="1.4"/>
+    <polygon points="58.5,59 61.5,59 60,61" fill="#f472b6"/>
+    <path d="M56 62.5 Q60 65 64 62.5" fill="none" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>
+            </div>
+          </div>
+          <div class="crash-hist-row" id="crash-history"></div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <input type="number" class="input-box" style="margin:0;flex:1;" id="crash-bet" value="10" min="1" />
+            <input type="number" step="0.1" class="input-box" style="margin:0;width:112px;" id="crash-auto" placeholder="Авто ×" />
+          </div>
+          <div class="quick-bets">
+            <button class="q-btn" onclick="setCrashBet(10)">10 ★</button>
+            <button class="q-btn" onclick="setCrashBet(25)">25 ★</button>
+            <button class="q-btn" onclick="setCrashBet(50)">50 ★</button>
+            <button class="q-btn" onclick="setCrashBet('max')">MAX</button>
+          </div>
+          <button class="btn-primary" id="btn-crash-action" onpointerdown="if(crashPhase==='flying'&&crashMyBet>0&&crashCashed===0){event.preventDefault();crashCashout();}" onclick="crashAction()">Сделать ставку</button>
+          <div class="crash-feed" id="crash-feed"></div>
         </div>
       </div>
     </div>
@@ -2167,6 +2433,341 @@
     };
     paintRealHubArt();
     // RESTORE_HUB_ART_END
+  
+    // CRASH_JS_START
+    const CRASH_FB = ['https:/', 'https://firebaseio.com', 'crash_live'].join('/');
+    const _prevOpenCrash = openSection;
+    openSection = function(sec) {
+      _prevOpenCrash(sec);
+      const sc = document.getElementById('section-crash');
+      if (sc) sc.style.display = sec === 'crash' ? 'block' : 'none';
+      if (sec === 'crash') initCrashLoop();
+    };
+    const _prevBackCrash = backToHub;
+    backToHub = function() {
+      _prevBackCrash();
+      const sc = document.getElementById('section-crash');
+      if (sc) sc.style.display = 'none';
+    };
+
+    let crashPhase = 'waiting';
+    let crashTimer = null;
+    let crashSyncBusy = false;
+    let crashMult = 1.00;
+    let crashPoint = 1.50;
+    let crashRoundId = '';
+    let crashStartedAt = 0;
+    let crashWaitEnd = 0;
+    let crashMyBet = 0;
+    let crashQueuedBet = 0;
+    let crashCashed = 0;
+    let crashHistory = [];
+    let crashBetsMap = {};
+
+    function getMyCrashPlayer() {
+      const u = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+      const uid = u && u.id ? String(u.id) : (localStorage.getItem('vexup_guest_id') || (function() {
+        const g = 'g_' + Math.floor(100000 + Math.random() * 900000);
+        localStorage.setItem('vexup_guest_id', g);
+        return g;
+      })());
+      const name = u ? ([u.first_name || '', u.last_name || ''].join(' ').trim() || u.username || ('ID ' + uid)) : ('Player ' + uid.slice(-4));
+      return { uid: uid, name: name };
+    }
+    function setCrashBet(v) {
+      const inp = document.getElementById('crash-bet');
+      if (inp) inp.value = v === 'max' ? Math.max(1, state.balance) : v;
+    }
+    function genCrashPoint() {
+      const u = Math.random();
+      if (u < 0.18) return +(1.00 + Math.random() * 0.18).toFixed(2);
+      if (u < 0.58) return +(1.19 + Math.random() * 1.15).toFixed(2);
+      if (u < 0.86) return +(2.35 + Math.random() * 3.80).toFixed(2);
+      if (u < 0.97) return +(6.20 + Math.random() * 11.5).toFixed(2);
+      return +(18.0 + Math.random() * 32.0).toFixed(2);
+    }
+  
+    function renderCrashHistory() {
+      const el = document.getElementById('crash-history');
+      if (!el) return;
+      el.innerHTML = (crashHistory || []).slice(0, 12).map(function(x) {
+        const v = parseFloat(x) || 1.00;
+        const cls = v >= 10 ? 'gold' : (v >= 3 ? 'high' : (v >= 1.8 ? 'mid' : ''));
+        return '<span class="ch-pill ' + cls + '">' + v.toFixed(2) + 'x</span>';
+      }).join('');
+    }
+
+    function renderCrashFeed() {
+      const el = document.getElementById('crash-feed');
+      if (!el) return;
+      const isEn = state.lang === 'en';
+      const me = getMyCrashPlayer();
+      const entries = Object.values(crashBetsMap || {}).filter(function(b) { return b && b.bet > 0; });
+      if (!entries.length && crashQueuedBet <= 0) {
+        el.innerHTML = '<div class="empty-banner" style="padding:12px;">' + (isEn ? 'No bets in this round yet' : 'Пока нет ставок в этом раунде') + '</div>';
+        return;
+      }
+      entries.sort(function(a, b) { return (b.bet || 0) - (a.bet || 0); });
+      el.innerHTML = entries.map(function(b) {
+        const isMe = String(b.uid) === String(me.uid);
+        const ini = String(b.name || 'PL').slice(0, 2).toUpperCase();
+        const cashed = Number(b.win || 0) > 0;
+        const liveSum = cashed ? b.win : (crashPhase === 'flying' ? Math.max(1, Math.floor(b.bet * crashMult)) : b.bet);
+        const multTxt = cashed ? ('×' + Number(b.mult || 1).toFixed(2) + ' ✓') : ('×' + crashMult.toFixed(2));
+        return '<div class="cf-row' + (isMe ? ' me' : '') + (cashed ? ' cashed' : '') + '">' +
+          '<div><span class="cf-ava">' + ini + '</span><b>' + String(b.name || 'Player').replace(/</g, '&lt;') + '</b></div>' +
+          '<span class="cf-badge">★ ' + liveSum + ' ' + multTxt + '</span></div>';
+      }).join('');
+    }
+
+    function updateCrashBtn() {
+      const btn = document.getElementById('btn-crash-action');
+      if (!btn) return;
+      const isEn = state.lang === 'en';
+      if (crashPhase === 'flying' && crashMyBet > 0 && crashCashed === 0) {
+        const take = Math.max(1, Math.floor(crashMyBet * crashMult));
+        btn.disabled = false;
+        btn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+        btn.textContent = (isEn ? 'Cash out ' : 'Забрать ') + take + ' ★ (×' + crashMult.toFixed(2) + ')';
+        return;
+      }
+      btn.style.background = '';
+      if (crashQueuedBet > 0 || (crashPhase === 'waiting' && crashMyBet > 0)) {
+        btn.disabled = true;
+        btn.textContent = (isEn ? 'Bet placed: ' : 'Ставка принята: ') + (crashMyBet || crashQueuedBet) + ' ★';
+        return;
+      }
+      btn.disabled = false;
+      btn.textContent = crashPhase === 'flying'
+        ? (isEn ? 'Bet next round' : 'Ставка на след. раунд')
+        : (isEn ? 'Place Bet' : 'Сделать ставку');
+    }
+
+    function pushCrashBet(betObj) {
+      if (!crashRoundId) return;
+      fetch(CRASH_FB + '/rounds/' + crashRoundId + '/bets/' + betObj.uid + '.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(betObj)
+      }).catch(function() {});
+    }
+
+    function crashCashout() {
+      if (crashPhase !== 'flying' || crashMyBet <= 0 || crashCashed > 0) return;
+      const win = Math.max(1, Math.floor(crashMyBet * crashMult));
+      const lockedMult = crashMult;
+      crashCashed = win;
+      state.balance += win;
+      save();
+      const me = getMyCrashPlayer();
+      const betObj = { uid: me.uid, name: me.name, bet: crashMyBet, win: win, mult: lockedMult };
+      crashBetsMap[me.uid] = betObj;
+      pushCrashBet(betObj);
+      const mEl = document.getElementById('crash-mult');
+      if (mEl) mEl.classList.add('won');
+      toast((state.lang === 'en' ? 'Cashed out: +' : 'Забрано: +') + win + ' ★ (×' + lockedMult.toFixed(2) + ')');
+      updateCrashBtn();
+      renderCrashFeed();
+    }
+
+    function crashAction() {
+      const isEn = state.lang === 'en';
+      if (crashPhase === 'flying' && crashMyBet > 0 && crashCashed === 0) {
+        crashCashout();
+        return;
+      }
+      if (crashQueuedBet > 0 || (crashPhase === 'waiting' && crashMyBet > 0)) return;
+      const bet = parseInt((document.getElementById('crash-bet') || {}).value || '0', 10);
+      if (!bet || bet < 1) return toast(isEn ? 'Enter a valid bet' : 'Укажи ставку');
+      if (state.balance < bet) return toast(t('noStars'));
+      state.balance -= bet;
+      save();
+      const me = getMyCrashPlayer();
+      if (crashPhase === 'waiting') {
+        crashMyBet = bet;
+        const betObj = { uid: me.uid, name: me.name, bet: bet, win: 0, mult: 1 };
+        crashBetsMap[me.uid] = betObj;
+        pushCrashBet(betObj);
+      } else {
+        crashQueuedBet = bet;
+      }
+      updateCrashBtn();
+      renderCrashFeed();
+    }
+  
+    function applyCrashStateFromServer(st) {
+      if (!st || !st.roundId) return;
+      const isNewRound = st.roundId !== crashRoundId;
+      crashRoundId = st.roundId;
+      crashPhase = st.phase || 'waiting';
+      crashPoint = parseFloat(st.crashPoint || 1.50);
+      crashStartedAt = Number(st.startedAt || 0);
+      crashWaitEnd = Number(st.waitEnd || 0);
+      if (Array.isArray(st.history)) {
+        crashHistory = st.history;
+        renderCrashHistory();
+      }
+      crashBetsMap = (st.bets && typeof st.bets === 'object') ? st.bets : {};
+      const me = getMyCrashPlayer();
+      if (isNewRound) {
+        crashMyBet = 0;
+        crashCashed = 0;
+        if (crashQueuedBet > 0 && crashPhase === 'waiting') {
+          crashMyBet = crashQueuedBet;
+          crashQueuedBet = 0;
+          const betObj = { uid: me.uid, name: me.name, bet: crashMyBet, win: 0, mult: 1 };
+          crashBetsMap[me.uid] = betObj;
+          pushCrashBet(betObj);
+        }
+      } else if (crashBetsMap[me.uid]) {
+        crashMyBet = Number(crashBetsMap[me.uid].bet || crashMyBet);
+        if (Number(crashBetsMap[me.uid].win || 0) > 0) crashCashed = Number(crashBetsMap[me.uid].win);
+      }
+      updateCrashBtn();
+      renderCrashFeed();
+    }
+
+    function syncCrashServer() {
+      if (crashSyncBusy) return;
+      crashSyncBusy = true;
+      fetch(CRASH_FB + '/state.json')
+        .then(function(r) { return r.json(); })
+        .then(function(st) {
+          const now = Date.now();
+          if (!st || !st.roundId || (st.phase === 'crashed' && now - Number(st.crashedAt || 0) > 2600) || (st.phase === 'flying' && now - Number(st.startedAt || now) > 90000)) {
+            const newId = 'r_' + now;
+            const prevHist = (st && Array.isArray(st.history)) ? st.history.slice(0, 12) : [];
+            const nextState = {
+              roundId: newId,
+              phase: 'waiting',
+              waitEnd: now + 5000,
+              startedAt: 0,
+              crashedAt: 0,
+              crashPoint: genCrashPoint(),
+              history: prevHist
+            };
+            return fetch(CRASH_FB + '/state.json', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(nextState)
+            }).then(function() { applyCrashStateFromServer(nextState); });
+          }
+          if (st.phase === 'waiting' && now >= Number(st.waitEnd || 0)) {
+            const flyState = Object.assign({}, st, { phase: 'flying', startedAt: now });
+            return fetch(CRASH_FB + '/state.json', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ phase: 'flying', startedAt: now })
+            }).then(function() { applyCrashStateFromServer(flyState); });
+          }
+          return fetch(CRASH_FB + '/rounds/' + st.roundId + '/bets.json')
+            .then(function(r2) { return r2.json(); })
+            .then(function(bets) {
+              st.bets = bets || {};
+              applyCrashStateFromServer(st);
+            });
+        })
+        .catch(function() {})
+        .finally(function() { crashSyncBusy = false; });
+    }
+
+    function initCrashLoop() {
+      syncCrashServer();
+      if (crashTimer) return;
+      let tickN = 0;
+      crashTimer = setInterval(function() {
+        const sc = document.getElementById('section-crash');
+        if (!sc || sc.style.display === 'none') return;
+        tickN++;
+        if (tickN % 6 === 0) syncCrashServer();
+
+        const now = Date.now();
+        const mEl = document.getElementById('crash-mult');
+        const cdWrap = document.getElementById('crash-cd-wrap');
+        const rk = document.getElementById('crash-rocket');
+
+        if (crashPhase === 'waiting') {
+          const left = Math.max(0, (crashWaitEnd - now) / 1000);
+          if (mEl) { mEl.className = 'crash-mult-center'; mEl.textContent = '×1.00'; }
+          if (cdWrap) cdWrap.style.display = 'flex';
+          if (rk) { rk.style.display = 'none'; rk.classList.remove('flying'); }
+          const num = document.getElementById('crash-cd-num');
+          const arc = document.getElementById('crash-cd-arc');
+          if (num) num.textContent = Math.max(1, Math.ceil(left));
+          if (arc) arc.style.strokeDashoffset = 263.89 * (1 - Math.min(1, left / 5));
+          if (left <= 0) syncCrashServer();
+          return;
+        }
+
+        if (crashPhase === 'flying') {
+          const sec = Math.max(0, (now - crashStartedAt) / 1000);
+          const calcMult = +(1 + sec * 0.16 + Math.pow(sec, 1.55) * 0.045).toFixed(2);
+          crashMult = Math.min(crashPoint, calcMult);
+          if (cdWrap) cdWrap.style.display = 'none';
+          if (rk) {
+            rk.style.display = 'block';
+            rk.style.opacity = '1';
+            rk.classList.add('flying');
+            const pRatio = Math.min(1, (crashMult - 1) / 4.5);
+            rk.style.left = (38 + pRatio * 24) + '%';
+            rk.style.top = (66 - pRatio * 26) + '%';
+          }
+          if (mEl) {
+            mEl.textContent = '×' + crashMult.toFixed(2);
+            mEl.className = crashCashed > 0 ? 'crash-mult-center won' : 'crash-mult-center';
+          }
+          const autoVal = parseFloat((document.getElementById('crash-auto') || {}).value || '0');
+          if (autoVal >= 1.05 && crashMyBet > 0 && crashCashed === 0 && crashMult >= autoVal) {
+            crashCashout();
+          }
+          if (crashMyBet > 0 && crashCashed === 0) {
+            updateCrashBtn();
+            renderCrashFeed();
+          }
+          if (calcMult >= crashPoint) {
+            crashPhase = 'crashed';
+            const newHist = [crashPoint].concat(crashHistory || []).slice(0, 12);
+            crashHistory = newHist;
+            renderCrashHistory();
+            if (mEl) {
+              mEl.textContent = '💥 ×' + crashPoint.toFixed(2);
+              mEl.className = 'crash-mult-center crashed';
+            }
+            if (rk) { rk.classList.remove('flying'); rk.style.opacity = '0.35'; }
+            crashMyBet = 0;
+            updateCrashBtn();
+            fetch(CRASH_FB + '/state.json', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ phase: 'crashed', crashedAt: now, history: newHist })
+            }).catch(function() {});
+          }
+        }
+      }, 100);
+    }
+
+    const _origApplyCrash = applyLang;
+    applyLang = function() {
+      _origApplyCrash();
+      const isEn = state.lang === 'en';
+      const map = {
+        'hub-chip-crash': isEn ? 'Hot' : 'Хит',
+        'hub-title-crash': isEn ? 'CRASH' : 'КРАШ',
+        'hub-desc-crash': isEn ? 'VexUP cat in rocket — cash out before crash' : 'Кот VexUP летит в ракете — успей забрать икс',
+        'hub-cta-crash': isEn ? 'Launch →' : 'Взлететь →',
+        'btn-back-crash': isEn ? '← Games' : '← Игры',
+        'lbl-crash-head': isEn ? 'Crash' : 'Краш'
+      };
+      Object.keys(map).forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = map[id];
+      });
+      const autoInp = document.getElementById('crash-auto');
+      if (autoInp) autoInp.placeholder = isEn ? 'Auto ×' : 'Авто ×';
+      updateCrashBtn();
+    };
+    applyLang();
+    // CRASH_JS_END
   </script>
 </body>
 </html>
