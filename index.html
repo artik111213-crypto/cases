@@ -1348,6 +1348,15 @@
     #tab-games, #tab-inv, #games-hub { padding-bottom: 96px !important; }
     .hub-crash { margin-bottom: 18px !important; }
     /* BOTTOM_PAD_FIX_END */
+  
+    /* NORMAL_SCALE_V9_START */
+    html { font-size: 16px !important; -webkit-text-size-adjust: 100% !important; }
+    body { margin: 0 auto !important; max-width: 480px !important; width: 100% !important; }
+    .hub-card { min-height: 136px !important; padding: 16px !important; }
+    .hub-title { font-size: 21px !important; }
+    .hub-desc { font-size: 12px !important; max-width: 195px !important; }
+    .hub-cta { font-size: 12px !important; padding: 7px 14px !important; }
+    /* NORMAL_SCALE_V9_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1412,7 +1421,7 @@
             <div class="hub-desc" id="hub-desc-crash">Кот VexUP летит в ракете — успей забрать икс</div>
             <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
           </div>
-          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><canvas id="hub-crash-canvas" width="240" height="180" style="width:120px;height:90px;display:block;"></canvas></div>
+          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><div style="position:relative;width:120px;height:90px;"><canvas id="hub-crash-canvas" width="240" height="180" style="width:120px;height:90px;display:block;"></canvas><img id="vexup-cat-sprite" src="vexup_cat.png" alt="VexUP" style="position:absolute;left:28%;top:2%;width:44%;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 4px 10px rgba(168,85,247,0.65));" onerror="this.style.display='none'"></div></div>
         </div>
       </div>
       <div id="section-cases" style="display:none;">
@@ -1547,7 +1556,7 @@
                     <div class="crash-stage" id="crash-stage">
             <div class="crash-stars-bg" id="crash-stars"></div>
             <div class="crash-mult-center" id="crash-mult">×1.00</div>
-            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><canvas id="crash-rocket-canvas" width="440" height="330" style="width:176px;height:132px;display:block;"></canvas></div>
+            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><div style="position:relative;width:176px;height:132px;"><canvas id="crash-rocket-canvas" width="440" height="330" style="width:176px;height:132px;display:block;"></canvas><img id="vexup-cat-sprite" src="vexup_cat.png" alt="VexUP" style="position:absolute;left:28%;top:2%;width:44%;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 4px 10px rgba(168,85,247,0.65));" onerror="this.style.display='none'"></div></div>
             <div class="crash-countdown-ring" id="crash-cd-wrap">
               <svg viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="42" fill="rgba(6,13,28,0.68)" stroke="rgba(148,163,184,0.24)" stroke-width="5.5"/>
@@ -3349,6 +3358,24 @@
         ctx.restore();
         ctx.restore();
       }
+
+      
+      window.openSection = window.openSection || function(sec) {
+        var hub = document.getElementById('games-hub');
+        if (hub) hub.style.display = 'none';
+        ['cases', 'upgrade', 'mines', 'crash'].forEach(function(k) {
+          var el = document.getElementById('section-' + k);
+          if (el) el.style.display = (k === sec) ? 'block' : 'none';
+        });
+      };
+      window.backToHub = window.backToHub || function() {
+        var hub = document.getElementById('games-hub');
+        if (hub) hub.style.display = 'block';
+        ['cases', 'upgrade', 'mines', 'crash'].forEach(function(k) {
+          var el = document.getElementById('section-' + k);
+          if (el) el.style.display = 'none';
+        });
+      };
 
       function loop(ts) {
         var t = ts * 0.001;
