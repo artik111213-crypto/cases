@@ -1446,6 +1446,78 @@
       transform: translate(-50%, -50%) rotate(-18deg) !important;
     }
     /* LAYOUT_POLISH_V11_END */
+  
+    /* COMPACT_STICKY_V12_START */
+    html, body {
+      margin: 0 auto !important;
+      padding: 0 !important;
+      width: 100% !important;
+      max-width: 392px !important;
+      overflow-x: hidden !important;
+    }
+    .topbar, header, .header-bar, .top-bar {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 90 !important;
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 100% !important;
+      max-width: 392px !important;
+      margin: 0 auto !important;
+      padding: 10px 14px !important;
+      box-sizing: border-box !important;
+      background: rgba(6, 12, 26, 0.92) !important;
+      backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+    }
+    main, .container, .wrap, #tab-games, #tab-inv {
+      width: 100% !important;
+      max-width: 392px !important;
+      margin: 0 auto !important;
+      padding: 8px 14px 104px 14px !important;
+      box-sizing: border-box !important;
+    }
+    #games-hub, #section-cases, #section-upgrade, #section-mines, #section-crash {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    .crash-top-nav {
+      margin: 2px 0 8px 0 !important;
+    }
+    .crash-stage {
+      height: 196px !important;
+    }
+    .crash-box-clean {
+      padding: 12px !important;
+    }
+    .crash-hist-wrap {
+      overflow: hidden !important;
+    }
+    .crash-hist-row {
+      overflow-x: auto !important;
+      scrollbar-width: none;
+    }
+    .crash-bet-full {
+      height: 42px !important;
+      margin-bottom: 8px !important;
+    }
+    .crash-q-grid {
+      margin-bottom: 8px !important;
+    }
+    #btn-crash-action {
+      height: 46px !important;
+      margin-bottom: 6px !important;
+    }
+    .crash-rocket-wrap.waiting-bg {
+      left: 50% !important;
+      top: 52% !important;
+      transform: translate(-50%, -50%) rotate(0deg) !important;
+    }
+    .crash-rocket-wrap.flying {
+      transform: translate(-50%, -50%) rotate(-18deg) !important;
+    }
+    /* COMPACT_STICKY_V12_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1510,7 +1582,7 @@
             <div class="hub-desc" id="hub-desc-crash">Красная 3D-ракета набирает высоту — успей забрать икс</div>
             <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
           </div>
-          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><canvas id="hub-crash-canvas" width="240" height="170" style="width:122px;height:86px;display:block;"></canvas></div></div>
+          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><img src="https://githubusercontent.com" alt="Rocket 3D" style="width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(239,68,68,0.6));transform:rotate(12deg);display:block;" onerror="this.style.display=\'none\';document.getElementById(\'hub-crash-canvas\').style.display=\'block\';"><canvas id="hub-crash-canvas" width="240" height="170" style="width:118px;height:84px;display:none;"></canvas></div></div>
         </div>
       </div>
       <div id="section-cases" style="display:none;">
@@ -1645,7 +1717,7 @@
                     <div class="crash-stage" id="crash-stage">
             <div class="crash-stars-bg" id="crash-stars"></div>
             <div class="crash-mult-center" id="crash-mult">×1.00</div>
-            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><canvas id="crash-rocket-canvas" width="440" height="300" style="width:184px;height:125px;display:block;"></canvas></div></div>
+            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><img id="crash-rocket-3d-img" src="https://githubusercontent.com" alt="Rocket 3D" style="width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(239,68,68,0.65));transform:rotate(45deg);display:block;" onerror="this.style.display=\'none\';document.getElementById(\'crash-rocket-canvas\').style.display=\'block\';"><canvas id="crash-rocket-canvas" width="440" height="300" style="width:176px;height:120px;display:none;"></canvas></div></div>
             <div class="crash-countdown-ring" id="crash-cd-wrap" style="display:none;">
               <svg viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="42" fill="rgba(6,13,28,0.68)" stroke="rgba(148,163,184,0.24)" stroke-width="5.5"/>
@@ -3082,7 +3154,7 @@
           if (idleBadge) idleBadge.style.display = 'block';
           if (starsBg) starsBg.classList.remove('active');
           if (trLine) trLine.style.width = '0%';
-          if (rk) { rk.style.opacity = '1'; rk.style.left = '50%'; rk.style.top = '56%'; rk.classList.remove('flying'); rk.classList.add('waiting-bg'); }
+          if (rk) { rk.style.opacity = '1'; rk.style.left = '50%'; rk.style.top = '52%'; rk.classList.remove('flying'); rk.classList.add('waiting-bg'); }
           return;
         }
         if (idleBadge) idleBadge.style.display = 'none';
@@ -3093,7 +3165,7 @@
           if (cdWrap) cdWrap.style.display = 'flex';
           if (starsBg) starsBg.classList.remove('active');
           if (trLine) trLine.style.width = '0%';
-          if (rk) { rk.style.opacity = '1'; rk.style.left = '50%'; rk.style.top = '56%'; rk.classList.remove('flying'); rk.classList.add('waiting-bg'); }
+          if (rk) { rk.style.opacity = '1'; rk.style.left = '50%'; rk.style.top = '52%'; rk.classList.remove('flying'); rk.classList.add('waiting-bg'); }
           const num = document.getElementById('crash-cd-num');
           const arc = document.getElementById('crash-cd-arc');
           if (num) num.textContent = Math.max(1, Math.ceil(left));
@@ -3117,7 +3189,7 @@
             rk.style.opacity = '1';
             const ease = 1 - Math.pow(1 - stride, 2.2);
             rk.style.left = (22 + ease * 32).toFixed(1) + '%';
-            rk.style.top = (68 - ease * 18).toFixed(1) + '%';
+            rk.style.top = (66 - ease * 20).toFixed(1) + '%';
             rk.classList.remove('waiting-bg');
             rk.classList.add('flying');
           }
