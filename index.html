@@ -1390,6 +1390,26 @@
     }
     #tab-games, #tab-inv, #games-hub { padding-bottom: 94px !important; }
     /* ULTRA_POLISH_V10_END */
+  
+    /* CRASH_CLEAN_FINAL_START */
+    html { font-size: 16px !important; -webkit-text-size-adjust: 100% !important; }
+    body { margin: 0 auto !important; max-width: 480px !important; width: 100% !important; }
+    #tab-games, #tab-inv, #games-hub { padding-bottom: 94px !important; }
+    .hub-card { cursor: pointer !important; touch-action: manipulation; }
+    .hub-card * { pointer-events: none; }
+    .crash-rocket-wrap {
+      width: 184px !important;
+      height: 125px !important;
+      left: 50%;
+      top: 56% !important;
+      bottom: auto !important;
+      transform: translate(-50%, -50%) !important;
+      z-index: 4 !important;
+      transition: left 0.14s linear, opacity 0.2s ease !important;
+    }
+    .crash-rocket-wrap.waiting-bg { left: 50% !important; top: 56% !important; opacity: 0.78 !important; filter: none !important; }
+    .crash-rocket-wrap.flying { opacity: 1 !important; filter: drop-shadow(0 8px 22px rgba(239, 68, 68, 0.55)) !important; }
+    /* CRASH_CLEAN_FINAL_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1451,7 +1471,7 @@
           <div class="hub-left">
             <span class="hub-chip crash" id="hub-chip-crash">Хит</span>
             <div class="hub-title" id="hub-title-crash">КРАШ</div>
-            <div class="hub-desc" id="hub-desc-crash">3D-ракета набирает высоту — успей забрать икс</div>
+            <div class="hub-desc" id="hub-desc-crash">Красная 3D-ракета набирает высоту — успей забрать икс</div>
             <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
           </div>
           <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><canvas id="hub-crash-canvas" width="240" height="170" style="width:122px;height:86px;display:block;"></canvas></div></div>
@@ -2734,7 +2754,7 @@
     };
     paintRealHubArt();
     // RESTORE_HUB_ART_END
-  
+
     // CRASH_JS_START
     const CRASH_FB = 'https://' + 'appka-50032-default-rtdb' + '.' + 'firebaseio.com' + '/crash_live';
     const _prevOpenCrash = openSection;
@@ -2752,20 +2772,19 @@
     };
 
     let crashPhase = 'idle';
-    let crashBoomPlayedRound = '';
-    let crashBoomPlayedRound = '';
     let crashTimer = null;
     let crashSyncBusy = false;
     let crashMult = 1.00;
-    let crashPoint = 1.50;
+    let crashPoint = 1.80;
     let crashRoundId = '';
     let crashStartedAt = 0;
     let crashWaitEnd = 0;
     let crashMyBet = 0;
     let crashQueuedBet = 0;
     let crashCashed = 0;
-    let crashHistory = [2.44, 1.73, 17.10, 4.85, 18.40, 1.18];
+    let crashHistory = [2.44, 1.73, 14.20, 4.85, 1.18, 6.20];
     let crashBetsMap = {};
+    let crashBoomRound = '';
 
     function getMyCrashPlayer() {
       const u = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
@@ -2783,13 +2802,12 @@
     }
     function genCrashPoint() {
       const u = Math.random();
-      if (u < 0.18) return +(1.00 + Math.random() * 0.25).toFixed(2);   // 18%: мгновенный 1.00-1.25x
-      if (u < 0.68) return +(1.26 + Math.random() * 1.74).toFixed(2);   // 50%: частые 1.26-3.00x
-      if (u < 0.91) return +(3.01 + Math.random() * 4.49).toFixed(2);   // 23%: средние 3.01-7.50x
-      if (u < 0.985) return +(7.51 + Math.random() * 7.48).toFixed(2);  // 7.5%: редкие 7.51-14.99x
-      return +(15.00 + Math.random() * 5.00).toFixed(2);                // 1.5%: очень редкие 15.00-20.00x (макс 20x)
+      if (u < 0.18) return +(1.00 + Math.random() * 0.25).toFixed(2);
+      if (u < 0.68) return +(1.26 + Math.random() * 1.74).toFixed(2);
+      if (u < 0.91) return +(3.01 + Math.random() * 4.49).toFixed(2);
+      if (u < 0.985) return +(7.51 + Math.random() * 7.48).toFixed(2);
+      return +(15.00 + Math.random() * 5.00).toFixed(2);
     }
-  
     function renderCrashHistory() {
       const el = document.getElementById('crash-history');
       if (!el) return;
@@ -2799,17 +2817,16 @@
         return '<span class="ch-pill ' + cls + '">' + v.toFixed(2) + 'x</span>';
       }).join('');
     }
-
     function renderCrashFeed() {
       const el = document.getElementById('crash-feed');
       if (!el) return;
       const isEn = state.lang === 'en';
       const me = getMyCrashPlayer();
-      const mergedMap = Object.assign({}, crashBetsMap || {});
-      if (crashMyBet > 0 && !mergedMap[me.uid]) {
-        mergedMap[me.uid] = { uid: me.uid, name: me.name, bet: crashMyBet, win: crashCashed, mult: crashMult };
+      const merged = Object.assign({}, crashBetsMap || {});
+      if (crashMyBet > 0 && !merged[me.uid]) {
+        merged[me.uid] = { uid: me.uid, name: me.name, bet: crashMyBet, win: crashCashed, mult: crashMult };
       }
-      const entries = Object.values(mergedMap).filter(function(b) { return b && b.bet > 0; });
+      const entries = Object.values(merged).filter(function(b) { return b && b.bet > 0; });
       if (!entries.length && crashQueuedBet <= 0) {
         el.innerHTML = '<div class="empty-banner" style="padding:12px;">' + (isEn ? 'No bets in this round yet' : 'Пока нет ставок в этом раунде') + '</div>';
         return;
@@ -2826,7 +2843,6 @@
           '<span class="cf-badge">★ ' + liveSum + ' ' + multTxt + '</span></div>';
       }).join('');
     }
-
     function updateCrashBtn() {
       const btn = document.getElementById('btn-crash-action');
       if (!btn) return;
@@ -2849,7 +2865,6 @@
         ? (isEn ? 'Bet next round' : 'Ставка на след. раунд')
         : (isEn ? 'Place Bet' : 'Сделать ставку');
     }
-
     function pushCrashBet(betObj) {
       if (!crashRoundId) return;
       fetch(CRASH_FB + '/rounds/' + crashRoundId + '/bets/' + betObj.uid + '.json', {
@@ -2858,7 +2873,6 @@
         body: JSON.stringify(betObj)
       }).catch(function() {});
     }
-
     function crashCashout() {
       if (crashPhase !== 'flying' || crashMyBet <= 0 || crashCashed > 0) return;
       const win = Math.max(1, Math.floor(crashMyBet * crashMult));
@@ -2876,7 +2890,6 @@
       updateCrashBtn();
       renderCrashFeed();
     }
-
     function crashAction() {
       const isEn = state.lang === 'en';
       if (crashPhase === 'flying' && crashMyBet > 0 && crashCashed === 0) {
@@ -2892,6 +2905,7 @@
       const me = getMyCrashPlayer();
       if (crashPhase === 'idle' || crashPhase === 'waiting') {
         crashMyBet = bet;
+        if (!crashRoundId) crashRoundId = 'r_' + Date.now();
         const betObj = { uid: me.uid, name: me.name, bet: bet, win: 0, mult: 1 };
         crashBetsMap[me.uid] = betObj;
         pushCrashBet(betObj);
@@ -2911,16 +2925,15 @@
       updateCrashBtn();
       renderCrashFeed();
     }
-  
     function applyCrashStateFromServer(st) {
       if (!st || !st.roundId) return;
       const isNewRound = st.roundId !== crashRoundId;
       crashRoundId = st.roundId;
-      crashPhase = st.phase || 'waiting';
-      crashPoint = parseFloat(st.crashPoint || 1.50);
+      crashPhase = st.phase || 'idle';
+      crashPoint = parseFloat(st.crashPoint || 1.80);
       crashStartedAt = Number(st.startedAt || 0);
       crashWaitEnd = Number(st.waitEnd || 0);
-      if (Array.isArray(st.history)) {
+      if (Array.isArray(st.history) && st.history.length) {
         crashHistory = st.history;
         renderCrashHistory();
       }
@@ -2936,19 +2949,13 @@
           crashBetsMap[me.uid] = betObj;
           pushCrashBet(betObj);
         }
-      } else {
-        if (crashBetsMap[me.uid]) {
-          crashMyBet = Math.max(crashMyBet, Number(crashBetsMap[me.uid].bet || 0));
-          if (Number(crashBetsMap[me.uid].win || 0) > 0) crashCashed = Math.max(crashCashed, Number(crashBetsMap[me.uid].win));
-        }
-        if (crashMyBet > 0 && !crashBetsMap[me.uid]) {
-          crashBetsMap[me.uid] = { uid: me.uid, name: me.name, bet: crashMyBet, win: crashCashed, mult: crashMult };
-        }
+      } else if (crashBetsMap[me.uid]) {
+        crashMyBet = Math.max(crashMyBet, Number(crashBetsMap[me.uid].bet || 0));
+        if (Number(crashBetsMap[me.uid].win || 0) > 0) crashCashed = Math.max(crashCashed, Number(crashBetsMap[me.uid].win));
       }
       updateCrashBtn();
       renderCrashFeed();
     }
-
     function syncCrashServer() {
       if (crashSyncBusy) return;
       crashSyncBusy = true;
@@ -2959,11 +2966,11 @@
           if (!st || !st.roundId || (st.phase === 'crashed' && now - Number(st.crashedAt || 0) > 2600) || (st.phase === 'flying' && now - Number(st.startedAt || now) > 90000)) {
             const newId = 'r_' + now;
             const prevHist = (st && Array.isArray(st.history)) ? st.history.slice(0, 12) : (crashHistory || []);
-            const hasQueued = crashQueuedBet > 0;
+            const hasQ = crashQueuedBet > 0;
             const nextState = {
               roundId: newId,
-              phase: hasQueued ? 'waiting' : 'idle',
-              waitEnd: hasQueued ? (now + 5000) : 0,
+              phase: hasQ ? 'waiting' : 'idle',
+              waitEnd: hasQ ? (now + 5000) : 0,
               startedAt: 0,
               crashedAt: 0,
               crashPoint: genCrashPoint(),
@@ -3005,9 +3012,10 @@
         .catch(function() {})
         .finally(function() { crashSyncBusy = false; });
     }
-
     function initCrashLoop() {
       renderCrashHistory();
+      renderCrashFeed();
+      updateCrashBtn();
       syncCrashServer();
       if (crashTimer) return;
       let tickN = 0;
@@ -3020,49 +3028,30 @@
         const now = Date.now();
         const mEl = document.getElementById('crash-mult');
         const cdWrap = document.getElementById('crash-cd-wrap');
-        const rk = document.getElementById('crash-rocket');
-
-        const starsBg = document.getElementById('crash-stars');
         const idleBadge = document.getElementById('crash-idle-badge');
+        const rk = document.getElementById('crash-rocket');
+        const trLine = document.getElementById('crash-trail');
         const boomEl = document.getElementById('crash-boom');
+        const starsBg = document.getElementById('crash-stars');
+
         if (crashPhase === 'idle') {
           if (mEl) { mEl.className = 'crash-mult-center'; mEl.textContent = '×1.00'; }
           if (cdWrap) cdWrap.style.display = 'none';
-          if (boomEl) boomEl.classList.remove('active');
-          if (idleBadge) {
-            idleBadge.style.display = 'block';
-            idleBadge.textContent = state.lang === 'en' ? 'Place 1st bet to start countdown' : 'Сделай ставку, чтобы запустить отсчёт';
-          }
+          if (idleBadge) idleBadge.style.display = 'block';
           if (starsBg) starsBg.classList.remove('active');
-          const trLine = document.getElementById('crash-trail');
           if (trLine) trLine.style.width = '0%';
-          if (rk) {
-            rk.style.display = 'flex';
-            rk.style.opacity = '';
-            rk.style.left = '50%';
-            rk.style.top = '60%';
-            rk.classList.remove('flying');
-            rk.classList.add('waiting-bg');
-          }
+          if (rk) { rk.style.opacity = '1'; rk.style.left = '50%'; rk.style.top = '56%'; rk.classList.remove('flying'); rk.classList.add('waiting-bg'); }
           return;
         }
         if (idleBadge) idleBadge.style.display = 'none';
+
         if (crashPhase === 'waiting') {
-          if (boomEl) boomEl.classList.remove('active');
           const left = Math.max(0, (crashWaitEnd - now) / 1000);
           if (mEl) { mEl.className = 'crash-mult-center'; mEl.textContent = '×1.00'; }
           if (cdWrap) cdWrap.style.display = 'flex';
           if (starsBg) starsBg.classList.remove('active');
-          const trLine = document.getElementById('crash-trail');
           if (trLine) trLine.style.width = '0%';
-          if (rk) {
-            rk.style.display = 'flex';
-            rk.style.opacity = '';
-            rk.style.left = '50%';
-            rk.style.top = '60%';
-            rk.classList.remove('flying');
-            rk.classList.add('waiting-bg');
-          }
+          if (rk) { rk.style.opacity = '1'; rk.style.left = '50%'; rk.style.top = '56%'; rk.classList.remove('flying'); rk.classList.add('waiting-bg'); }
           const num = document.getElementById('crash-cd-num');
           const arc = document.getElementById('crash-cd-arc');
           if (num) num.textContent = Math.max(1, Math.ceil(left));
@@ -3072,62 +3061,39 @@
         }
 
         if (crashPhase === 'flying') {
+          if (cdWrap) cdWrap.style.display = 'none';
+          if (starsBg) starsBg.classList.add('active');
           const sec = Math.max(0, (now - crashStartedAt) / 1000);
           const calcMult = +(1 + sec * 0.16 + Math.pow(sec, 1.55) * 0.045).toFixed(2);
           crashMult = Math.min(crashPoint, calcMult);
-          if (cdWrap) cdWrap.style.display = 'none';
-          if (starsBg) starsBg.classList.add('active');
-          const trLine = document.getElementById('crash-trail');
-          const stride = Math.min(1, sec / 2.6);
-          const easeStride = 1 - Math.pow(1 - stride, 2.2);
-          const posX = 24 + easeStride * 32;
-          const posY = 60;
-          if (rk) {
-            rk.style.display = 'flex';
-            rk.style.opacity = '1';
-            rk.style.left = posX.toFixed(1) + '%';
-            rk.style.top = posY.toFixed(1) + '%';
-            rk.classList.remove('waiting-bg');
-            rk.classList.add('flying');
-          }
-          if (trLine) {
-            const barPct = Math.min(96, 8 + ((crashMult - 1) / 19.0) * 88);
-            trLine.style.width = barPct.toFixed(1) + '%';
-          }
           if (mEl) {
             mEl.textContent = '×' + crashMult.toFixed(2);
             mEl.className = crashCashed > 0 ? 'crash-mult-center won' : 'crash-mult-center';
           }
-          const autoVal = parseFloat((document.getElementById('crash-auto') || {}).value || '0');
-          if (autoVal >= 1.05 && crashMyBet > 0 && crashCashed === 0 && crashMult >= autoVal) {
-            crashCashout();
+          if (rk) {
+            const stride = Math.min(1, sec / 2.5);
+            rk.style.opacity = '1';
+            rk.style.left = (24 + (1 - Math.pow(1 - stride, 2.2)) * 30).toFixed(1) + '%';
+            rk.style.top = '56%';
+            rk.classList.remove('waiting-bg');
+            rk.classList.add('flying');
           }
-          if (crashMyBet > 0 && crashCashed === 0) {
-            updateCrashBtn();
-            renderCrashFeed();
-          }
+          if (trLine) trLine.style.width = Math.min(96, 8 + ((crashMult - 1) / 19.0) * 88).toFixed(1) + '%';
+          if (crashMyBet > 0 && crashCashed === 0) { updateCrashBtn(); renderCrashFeed(); }
+
           if (calcMult >= crashPoint) {
             crashPhase = 'crashed';
             const newHist = [crashPoint].concat(crashHistory || []).slice(0, 12);
             crashHistory = newHist;
             renderCrashHistory();
-            if (mEl) {
-              mEl.textContent = '💥 ×' + crashPoint.toFixed(2);
-              mEl.className = 'crash-mult-center crashed';
-            }
-            if (rk) {
-              if (boomEl && crashBoomPlayedRound !== crashRoundId) {
-                crashBoomPlayedRound = crashRoundId;
-                boomEl.style.left = rk.style.left || '52%';
-                boomEl.style.top = rk.style.top || '60%';
-                boomEl.classList.remove('active');
-                void boomEl.offsetWidth;
-                boomEl.classList.add('active');
-                clearTimeout(boomEl._hideT);
-                boomEl._hideT = setTimeout(function() { boomEl.classList.remove('active'); }, 800);
-              }
-              rk.classList.remove('flying');
-              rk.style.opacity = '0';
+            if (mEl) { mEl.textContent = '💥 ×' + crashPoint.toFixed(2); mEl.className = 'crash-mult-center crashed'; }
+            if (rk) { rk.classList.remove('flying'); rk.style.opacity = '0'; }
+            if (boomEl && crashBoomRound !== crashRoundId) {
+              crashBoomRound = crashRoundId;
+              boomEl.classList.remove('active');
+              void boomEl.offsetWidth;
+              boomEl.classList.add('active');
+              setTimeout(function() { boomEl.classList.remove('active'); }, 800);
             }
             crashMyBet = 0;
             updateCrashBtn();
@@ -3140,6 +3106,138 @@
         }
       }, 100);
     }
+    function drawRedRocket3D(cv, t, fly) {
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.save();
+      ctx.scale(cv.width / 440, cv.height / 300);
+
+      const pulse = Math.sin(t * 22);
+      const hover = fly ? Math.sin(t * 9) * 3 : Math.sin(t * 3) * 1.5;
+
+      const aura = ctx.createRadialGradient(238, 152, 16, 238, 152, 168);
+      aura.addColorStop(0, 'rgba(239, 68, 68, 0.36)');
+      aura.addColorStop(0.55, 'rgba(249, 115, 22, 0.14)');
+      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath(); ctx.ellipse(238, 152, 174, 110, 0, 0, Math.PI * 2); ctx.fill();
+
+      const fl = (fly ? 126 : 54) + pulse * (fly ? 18 : 5);
+      const fh = (fly ? 28 : 15) + pulse * 2.5;
+      const nx = 108, ny = 152 + hover;
+
+      const outerJet = ctx.createLinearGradient(nx, ny, nx - fl, ny);
+      outerJet.addColorStop(0, 'rgba(249, 115, 22, 0.98)');
+      outerJet.addColorStop(0.4, 'rgba(239, 68, 68, 0.85)');
+      outerJet.addColorStop(1, 'rgba(185, 28, 28, 0)');
+      ctx.fillStyle = outerJet;
+      ctx.beginPath(); ctx.moveTo(nx, ny - fh);
+      ctx.quadraticCurveTo(nx - fl * 0.55, ny - fh * 0.65, nx - fl, ny);
+      ctx.quadraticCurveTo(nx - fl * 0.55, ny + fh * 0.65, nx, ny + fh);
+      ctx.closePath(); ctx.fill();
+
+      const coreJet = ctx.createLinearGradient(nx, ny, nx - fl * 0.72, ny);
+      coreJet.addColorStop(0, '#ffffff');
+      coreJet.addColorStop(0.35, '#fef08a');
+      coreJet.addColorStop(0.75, '#fb923c');
+      coreJet.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      ctx.fillStyle = coreJet;
+      ctx.beginPath(); ctx.moveTo(nx, ny - fh * 0.56);
+      ctx.quadraticCurveTo(nx - fl * 0.42, ny - fh * 0.34, nx - fl * 0.72, ny);
+      ctx.quadraticCurveTo(nx - fl * 0.42, ny + fh * 0.34, nx, ny + fh * 0.56);
+      ctx.closePath(); ctx.fill();
+
+      ctx.save();
+      ctx.translate(0, hover);
+
+      const finTop = ctx.createLinearGradient(110, 60, 165, 118);
+      finTop.addColorStop(0, '#fca5a5'); finTop.addColorStop(0.35, '#ef4444'); finTop.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = finTop; ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(132, 114); ctx.lineTo(86, 60); ctx.lineTo(114, 60); ctx.lineTo(184, 114);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      const finBot = ctx.createLinearGradient(110, 186, 165, 244);
+      finBot.addColorStop(0, '#dc2626'); finBot.addColorStop(1, '#450a0a');
+      ctx.fillStyle = finBot; ctx.strokeStyle = '#f87171'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(132, 190); ctx.lineTo(86, 244); ctx.lineTo(114, 244); ctx.lineTo(184, 190);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      const nozGrad = ctx.createLinearGradient(0, 126, 0, 178);
+      nozGrad.addColorStop(0, '#e2e8f0'); nozGrad.addColorStop(0.35, '#475569'); nozGrad.addColorStop(0.85, '#0f172a'); nozGrad.addColorStop(1, '#64748b');
+      ctx.fillStyle = nozGrad;
+      ctx.beginPath(); ctx.rect(106, 127, 24, 50); ctx.fill();
+      ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      const hullGrad = ctx.createLinearGradient(0, 108, 0, 196);
+      hullGrad.addColorStop(0, '#ffffff');
+      hullGrad.addColorStop(0.22, '#f1f5f9');
+      hullGrad.addColorStop(0.55, '#cbd5e1');
+      hullGrad.addColorStop(0.85, '#64748b');
+      hullGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = hullGrad;
+      ctx.beginPath();
+      ctx.moveTo(128, 110); ctx.lineTo(318, 110);
+      ctx.bezierCurveTo(366, 110, 406, 132, 426, 152);
+      ctx.bezierCurveTo(406, 172, 366, 194, 318, 194);
+      ctx.lineTo(128, 194); ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+      const stripeGrad = ctx.createLinearGradient(0, 110, 0, 194);
+      stripeGrad.addColorStop(0, '#fca5a5'); stripeGrad.addColorStop(0.45, '#dc2626'); stripeGrad.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = stripeGrad;
+      ctx.fillRect(142, 111, 22, 82);
+
+      const noseGrad = ctx.createLinearGradient(330, 110, 412, 194);
+      noseGrad.addColorStop(0, '#fecaca');
+      noseGrad.addColorStop(0.28, '#ef4444');
+      noseGrad.addColorStop(0.75, '#b91c1c');
+      noseGrad.addColorStop(1, '#450a0a');
+      ctx.fillStyle = noseGrad;
+      ctx.beginPath();
+      ctx.moveTo(328, 111);
+      ctx.bezierCurveTo(368, 115, 405, 134, 426, 152);
+      ctx.bezierCurveTo(405, 170, 368, 189, 328, 193);
+      ctx.quadraticCurveTo(342, 152, 328, 111);
+      ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(138, 119); ctx.lineTo(356, 119); ctx.stroke();
+
+      const midFin = ctx.createLinearGradient(116, 145, 192, 159);
+      midFin.addColorStop(0, '#fca5a5'); midFin.addColorStop(0.5, '#dc2626'); midFin.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = midFin;
+      ctx.beginPath(); ctx.rect(114, 145, 78, 14); ctx.fill();
+      ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 1.2; ctx.stroke();
+
+      function drawWin(wx, wy, wr) {
+        ctx.fillStyle = '#334155';
+        ctx.beginPath(); ctx.arc(wx, wy, wr + 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.stroke();
+        const glass = ctx.createRadialGradient(wx - 4, wy - 4, 1, wx, wy, wr);
+        glass.addColorStop(0, '#e0f2fe'); glass.addColorStop(0.5, '#0284c7'); glass.addColorStop(1, '#082f49');
+        ctx.fillStyle = glass;
+        ctx.beginPath(); ctx.arc(wx, wy, wr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        ctx.beginPath(); ctx.arc(wx - wr * 0.32, wy - wr * 0.32, wr * 0.25, 0, Math.PI * 2); ctx.fill();
+      }
+      drawWin(248, 152, 18);
+      drawWin(292, 152, 14);
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function rocketAnimLoop(ts) {
+      const t = ts * 0.001;
+      const mCv = document.getElementById('crash-rocket-canvas');
+      const hCv = document.getElementById('hub-crash-canvas');
+      const sc = document.getElementById('section-crash');
+      if (mCv && sc && sc.style.display !== 'none') drawRedRocket3D(mCv, t, crashPhase === 'flying');
+      if (hCv && (!sc || sc.style.display === 'none')) drawRedRocket3D(hCv, t, true);
+      requestAnimationFrame(rocketAnimLoop);
+    }
 
     const _origApplyCrash = applyLang;
     applyLang = function() {
@@ -3148,7 +3246,7 @@
       const map = {
         'hub-chip-crash': isEn ? 'Hot' : 'Хит',
         'hub-title-crash': isEn ? 'CRASH' : 'КРАШ',
-        'hub-desc-crash': isEn ? 'VexUP cat in rocket — cash out before crash' : 'Кот VexUP летит в ракете — успей забрать икс',
+        'hub-desc-crash': isEn ? 'Red 3D rocket climbs up — cash out in time' : 'Красная 3D-ракета набирает высоту — успей забрать икс',
         'hub-cta-crash': isEn ? 'Launch →' : 'Взлететь →',
         'btn-back-crash': isEn ? '← Games' : '← Игры',
         'lbl-crash-head': isEn ? 'Crash' : 'Краш',
@@ -3158,419 +3256,11 @@
         const el = document.getElementById(id);
         if (el) el.textContent = map[id];
       });
-      const autoInp = document.getElementById('crash-auto');
-      if (autoInp) autoInp.placeholder = isEn ? 'Auto ×' : 'Авто ×';
       updateCrashBtn();
     };
     applyLang();
+    requestAnimationFrame(rocketAnimLoop);
     // CRASH_JS_END
-</script>
-  <script id="vexup-isolated-fix">
-    (function() {
-      function rr(ctx, x, y, w, h, r) {
-        var rad = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + rad, y); ctx.lineTo(x + w - rad, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + rad); ctx.lineTo(x + w, y + h - rad);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h); ctx.lineTo(x + rad, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - rad); ctx.lineTo(x, y + rad);
-        ctx.quadraticCurveTo(x, y, x + rad, y); ctx.closePath();
-      }
-
-      function drawRed3DRocket(cv, t, fly) {
-        if (!cv) return;
-        var ctx = cv.getContext('2d');
-        if (!ctx) return;
-        ctx.clearRect(0, 0, cv.width, cv.height);
-        ctx.save();
-        ctx.scale(cv.width / 440, cv.height / 300);
-
-        var pulse = Math.sin(t * 22);
-        var hover = fly ? Math.sin(t * 9) * 3.2 : Math.sin(t * 3) * 1.6;
-
-        var aura = ctx.createRadialGradient(238, 152, 16, 238, 152, 168);
-        aura.addColorStop(0, 'rgba(239, 68, 68, 0.36)');
-        aura.addColorStop(0.55, 'rgba(249, 115, 22, 0.14)');
-        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = aura;
-        ctx.beginPath(); ctx.ellipse(238, 152, 174, 110, 0, 0, Math.PI * 2); ctx.fill();
-
-        var fl = (fly ? 124 : 54) + pulse * (fly ? 18 : 5);
-        var fh = (fly ? 28 : 15) + pulse * 2.5;
-        var nx = 108, ny = 152 + hover;
-
-        var outerJet = ctx.createLinearGradient(nx, ny, nx - fl, ny);
-        outerJet.addColorStop(0, 'rgba(249, 115, 22, 0.98)');
-        outerJet.addColorStop(0.4, 'rgba(239, 68, 68, 0.85)');
-        outerJet.addColorStop(0.8, 'rgba(185, 28, 28, 0.3)');
-        outerJet.addColorStop(1, 'rgba(185, 28, 28, 0)');
-        ctx.fillStyle = outerJet;
-        ctx.beginPath(); ctx.moveTo(nx, ny - fh);
-        ctx.quadraticCurveTo(nx - fl * 0.55, ny - fh * 0.65, nx - fl, ny);
-        ctx.quadraticCurveTo(nx - fl * 0.55, ny + fh * 0.65, nx, ny + fh);
-        ctx.closePath(); ctx.fill();
-
-        var coreJet = ctx.createLinearGradient(nx, ny, nx - fl * 0.72, ny);
-        coreJet.addColorStop(0, '#ffffff');
-        coreJet.addColorStop(0.35, '#fef08a');
-        coreJet.addColorStop(0.75, '#fb923c');
-        coreJet.addColorStop(1, 'rgba(251, 146, 60, 0)');
-        ctx.fillStyle = coreJet;
-        ctx.beginPath(); ctx.moveTo(nx, ny - fh * 0.56);
-        ctx.quadraticCurveTo(nx - fl * 0.42, ny - fh * 0.34, nx - fl * 0.72, ny);
-        ctx.quadraticCurveTo(nx - fl * 0.42, ny + fh * 0.34, nx, ny + fh * 0.56);
-        ctx.closePath(); ctx.fill();
-
-        ctx.save();
-        ctx.translate(0, hover);
-
-        var finTop = ctx.createLinearGradient(110, 60, 165, 118);
-        finTop.addColorStop(0, '#fca5a5'); finTop.addColorStop(0.35, '#ef4444'); finTop.addColorStop(1, '#7f1d1d');
-        ctx.fillStyle = finTop; ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(132, 114); ctx.lineTo(86, 60); ctx.lineTo(114, 60); ctx.lineTo(184, 114);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        var finBot = ctx.createLinearGradient(110, 186, 165, 244);
-        finBot.addColorStop(0, '#dc2626'); finBot.addColorStop(1, '#450a0a');
-        ctx.fillStyle = finBot; ctx.strokeStyle = '#f87171'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(132, 190); ctx.lineTo(86, 244); ctx.lineTo(114, 244); ctx.lineTo(184, 190);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        var nozGrad = ctx.createLinearGradient(0, 126, 0, 178);
-        nozGrad.addColorStop(0, '#e2e8f0'); nozGrad.addColorStop(0.35, '#475569'); nozGrad.addColorStop(0.85, '#0f172a'); nozGrad.addColorStop(1, '#64748b');
-        ctx.fillStyle = nozGrad;
-        rr(ctx, 106, 127, 24, 50, 5); ctx.fill();
-        ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1.5; ctx.stroke();
-
-        var hullGrad = ctx.createLinearGradient(0, 108, 0, 196);
-        hullGrad.addColorStop(0, '#ffffff');
-        hullGrad.addColorStop(0.22, '#f1f5f9');
-        hullGrad.addColorStop(0.55, '#cbd5e1');
-        hullGrad.addColorStop(0.85, '#64748b');
-        hullGrad.addColorStop(1, '#1e293b');
-        ctx.fillStyle = hullGrad;
-        ctx.beginPath();
-        ctx.moveTo(128, 110); ctx.lineTo(318, 110);
-        ctx.bezierCurveTo(366, 110, 406, 132, 426, 152);
-        ctx.bezierCurveTo(406, 172, 366, 194, 318, 194);
-        ctx.lineTo(128, 194); ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
-
-        var stripeGrad = ctx.createLinearGradient(0, 110, 0, 194);
-        stripeGrad.addColorStop(0, '#fca5a5'); stripeGrad.addColorStop(0.45, '#dc2626'); stripeGrad.addColorStop(1, '#7f1d1d');
-        ctx.fillStyle = stripeGrad;
-        ctx.fillRect(142, 111, 22, 82);
-
-        var noseGrad = ctx.createLinearGradient(330, 110, 412, 194);
-        noseGrad.addColorStop(0, '#fecaca');
-        noseGrad.addColorStop(0.28, '#ef4444');
-        noseGrad.addColorStop(0.75, '#b91c1c');
-        noseGrad.addColorStop(1, '#450a0a');
-        ctx.fillStyle = noseGrad;
-        ctx.beginPath();
-        ctx.moveTo(328, 111);
-        ctx.bezierCurveTo(368, 115, 405, 134, 426, 152);
-        ctx.bezierCurveTo(405, 170, 368, 189, 328, 193);
-        ctx.quadraticCurveTo(342, 152, 328, 111);
-        ctx.closePath(); ctx.fill();
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(138, 119); ctx.lineTo(356, 119); ctx.stroke();
-
-        var midFin = ctx.createLinearGradient(116, 145, 192, 159);
-        midFin.addColorStop(0, '#fca5a5'); midFin.addColorStop(0.5, '#dc2626'); midFin.addColorStop(1, '#7f1d1d');
-        ctx.fillStyle = midFin;
-        rr(ctx, 114, 145, 78, 14, 7); ctx.fill();
-        ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 1.2; ctx.stroke();
-
-        function drawWindow(wx, wy, wr) {
-          ctx.fillStyle = '#334155';
-          ctx.beginPath(); ctx.arc(wx, wy, wr + 4, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.stroke();
-          var glass = ctx.createRadialGradient(wx - 4, wy - 4, 1, wx, wy, wr);
-          glass.addColorStop(0, '#e0f2fe'); glass.addColorStop(0.5, '#0284c7'); glass.addColorStop(1, '#082f49');
-          ctx.fillStyle = glass;
-          ctx.beginPath(); ctx.arc(wx, wy, wr, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
-          ctx.beginPath(); ctx.arc(wx - wr * 0.32, wy - wr * 0.32, wr * 0.25, 0, Math.PI * 2); ctx.fill();
-        }
-        drawWindow(248, 152, 18);
-        drawWindow(292, 152, 14);
-
-        ctx.restore();
-        ctx.restore();
-      }
-      var cFB = 'https://' + 'appka-50032-default-rtdb' + '.' + 'firebaseio.com' + '/crash_live';
-      var cState = { phase: 'idle', roundId: '', waitEnd: 0, startedAt: 0, crashPoint: 1.8, mult: 1.00, myBet: 0, queuedBet: 0, cashed: 0, hist: [2.44, 1.73, 14.20, 4.85, 1.18, 6.20], bets: {} };
-
-      function getBal() {
-        if (typeof state !== 'undefined' && typeof state.balance === 'number') return state.balance;
-        var el = document.getElementById('bal-val');
-        return el ? parseInt(el.textContent.replace(/\D/g, '') || '0', 10) : 0;
-      }
-      function setBal(v) {
-        if (typeof state !== 'undefined') { state.balance = v; if (typeof save === 'function') save(); }
-        var el = document.getElementById('bal-val');
-        if (el) el.textContent = String(v);
-      }
-      function getMe() {
-        var u = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe) ? window.Telegram.WebApp.initDataUnsafe.user : null;
-        var uid = u && u.id ? String(u.id) : (localStorage.getItem('vexup_guest_id') || 'g_1001');
-        var name = u ? ([u.first_name || '', u.last_name || ''].join(' ').trim() || u.username || ('ID ' + uid)) : 'Player';
-        return { uid: uid, name: name };
-      }
-      function genPt() {
-        var u = Math.random();
-        if (u < 0.18) return +(1.00 + Math.random() * 0.25).toFixed(2);
-        if (u < 0.68) return +(1.26 + Math.random() * 1.74).toFixed(2);
-        if (u < 0.91) return +(3.01 + Math.random() * 4.49).toFixed(2);
-        if (u < 0.985) return +(7.51 + Math.random() * 7.48).toFixed(2);
-        return +(15.00 + Math.random() * 5.00).toFixed(2);
-      }
-      function renderHist() {
-        var el = document.getElementById('crash-history');
-        if (!el) return;
-        el.innerHTML = cState.hist.slice(0, 10).map(function(x) {
-          var v = parseFloat(x) || 1.00;
-          var cls = v >= 10 ? 'gold' : (v >= 3 ? 'high' : (v >= 1.8 ? 'mid' : ''));
-          return '<span class="ch-pill ' + cls + '">' + v.toFixed(2) + 'x</span>';
-        }).join('');
-      }
-      function renderFeed() {
-        var el = document.getElementById('crash-feed');
-        if (!el) return;
-        var me = getMe();
-        var map = Object.assign({}, cState.bets || {});
-        if (cState.myBet > 0 && !map[me.uid]) {
-          map[me.uid] = { uid: me.uid, name: me.name, bet: cState.myBet, win: cState.cashed, mult: cState.mult };
-        }
-        var list = Object.values(map).filter(function(b) { return b && b.bet > 0; });
-        if (!list.length) {
-          el.innerHTML = '<div class="empty-banner" style="padding:12px;">Пока нет ставок в этом раунде</div>';
-          return;
-        }
-        el.innerHTML = list.map(function(b) {
-          var isMe = String(b.uid) === String(me.uid);
-          var won = Number(b.win || 0) > 0;
-          var sum = won ? b.win : (cState.phase === 'flying' ? Math.max(1, Math.floor(b.bet * cState.mult)) : b.bet);
-          var mTxt = won ? ('×' + Number(b.mult || 1).toFixed(2) + ' ✓') : ('×' + cState.mult.toFixed(2));
-          return '<div class="cf-row' + (isMe ? ' me' : '') + (won ? ' cashed' : '') + '"><div><span class="cf-ava">' + String(b.name || 'PL').slice(0, 2).toUpperCase() + '</span><b>' + String(b.name || 'Player').replace(/</g, '&lt;') + '</b></div><span class="cf-badge">★ ' + sum + ' ' + mTxt + '</span></div>';
-        }).join('');
-      }
-      function updateBtn() {
-        var btn = document.getElementById('btn-crash-action');
-        if (!btn) return;
-        if (cState.phase === 'flying' && cState.myBet > 0 && cState.cashed === 0) {
-          var take = Math.max(1, Math.floor(cState.myBet * cState.mult));
-          btn.disabled = false;
-          btn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
-          btn.textContent = 'Забрать ' + take + ' ★ (×' + cState.mult.toFixed(2) + ')';
-          return;
-        }
-        btn.style.background = '';
-        if (cState.queuedBet > 0 || ((cState.phase === 'waiting' || cState.phase === 'idle') && cState.myBet > 0)) {
-          btn.disabled = true;
-          btn.textContent = 'Ставка принята: ' + (cState.myBet || cState.queuedBet) + ' ★';
-          return;
-        }
-        btn.disabled = false;
-        btn.textContent = cState.phase === 'flying' ? 'Ставка на след. раунд' : 'Сделать ставку';
-      }
-
-      window.setCrashBet = function(v) {
-        var inp = document.getElementById('crash-bet');
-        if (inp) inp.value = v === 'max' ? Math.max(1, getBal()) : v;
-      };
-      window.crashCashout = function() {
-        if (cState.phase !== 'flying' || cState.myBet <= 0 || cState.cashed > 0) return;
-        var win = Math.max(1, Math.floor(cState.myBet * cState.mult));
-        cState.cashed = win;
-        setBal(getBal() + win);
-        var me = getMe();
-        var bObj = { uid: me.uid, name: me.name, bet: cState.myBet, win: win, mult: cState.mult };
-        cState.bets[me.uid] = bObj;
-        if (cState.roundId) fetch(cFB + '/rounds/' + cState.roundId + '/bets/' + me.uid + '.json', { method: 'PUT', body: JSON.stringify(bObj) }).catch(function() {});
-        var mEl = document.getElementById('crash-mult');
-        if (mEl) mEl.classList.add('won');
-        if (typeof toast === 'function') toast('Забрано: +' + win + ' ★');
-        updateBtn();
-        renderFeed();
-      };
-      window.crashAction = function() {
-        if (cState.phase === 'flying' && cState.myBet > 0 && cState.cashed === 0) { window.crashCashout(); return; }
-        if (cState.queuedBet > 0 || ((cState.phase === 'waiting' || cState.phase === 'idle') && cState.myBet > 0)) return;
-        var bet = parseInt((document.getElementById('crash-bet') || {}).value || '0', 10);
-        if (!bet || bet < 1) return (typeof toast === 'function' ? toast('Укажи ставку') : null);
-        if (getBal() < bet) return (typeof toast === 'function' ? toast('Недостаточно звёзд') : null);
-        setBal(getBal() - bet);
-        var me = getMe();
-        if (cState.phase === 'idle' || cState.phase === 'waiting') {
-          cState.myBet = bet;
-          if (!cState.roundId) cState.roundId = 'r_' + Date.now();
-          var bObj = { uid: me.uid, name: me.name, bet: bet, win: 0, mult: 1 };
-          cState.bets[me.uid] = bObj;
-          if (cState.phase === 'idle') {
-            cState.phase = 'waiting';
-            cState.waitEnd = Date.now() + 5000;
-            cState.crashPoint = genPt();
-            fetch(cFB + '/state.json', {
-              method: 'PUT',
-              body: JSON.stringify({ roundId: cState.roundId, phase: 'waiting', waitEnd: cState.waitEnd, startedAt: 0, crashedAt: 0, crashPoint: cState.crashPoint, history: cState.hist })
-            }).catch(function() {});
-          }
-          fetch(cFB + '/rounds/' + cState.roundId + '/bets/' + me.uid + '.json', { method: 'PUT', body: JSON.stringify(bObj) }).catch(function() {});
-        } else {
-          cState.queuedBet = bet;
-        }
-        updateBtn();
-        renderFeed();
-      };
-      function goSec(sec) {
-        var hub = document.getElementById('games-hub');
-        if (hub) hub.style.display = 'none';
-        ['cases', 'upgrade', 'mines', 'crash'].forEach(function(k) {
-          var el = document.getElementById('section-' + k);
-          if (el) el.style.display = (k === sec) ? 'block' : 'none';
-        });
-        if (sec === 'crash') { renderHist(); renderFeed(); updateBtn(); }
-      }
-      function goHub() {
-        var hub = document.getElementById('games-hub');
-        if (hub) hub.style.display = 'block';
-        ['cases', 'upgrade', 'mines', 'crash'].forEach(function(k) {
-          var el = document.getElementById('section-' + k);
-          if (el) el.style.display = 'none';
-        });
-      }
-      if (typeof window.openSection !== 'function') window.openSection = goSec;
-      if (typeof window.backToHub !== 'function') window.backToHub = goHub;
-
-      document.addEventListener('click', function(e) {
-        var card = e.target.closest('.hub-card');
-        if (card) {
-          var m = (card.getAttribute('onclick') || '').match(/openSection\('([^']+)'\)/);
-          if (m && m[1]) goSec(m[1]);
-        }
-        if (e.target.closest('.btn-back')) goHub();
-        var navBtn = e.target.closest('.nav-btn');
-        if (navBtn) {
-          var nm = (navBtn.getAttribute('onclick') || '').match(/goTab\('([^']+)'/);
-          if (nm && nm[1]) {
-            document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
-            document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
-            var tb = document.getElementById('tab-' + nm[1]);
-            if (tb) tb.classList.add('active');
-            navBtn.classList.add('active');
-          }
-        }
-      }, true);
-
-      var boomShownRound = '';
-      setInterval(function() {
-        var sc = document.getElementById('section-crash');
-        if (!sc || sc.style.display === 'none') return;
-        var now = Date.now();
-        var mEl = document.getElementById('crash-mult');
-        var cdWrap = document.getElementById('crash-cd-wrap');
-        var idleBadge = document.getElementById('crash-idle-badge');
-        var rk = document.getElementById('crash-rocket');
-        var trLine = document.getElementById('crash-trail');
-        var boomEl = document.getElementById('crash-boom');
-
-        if (cState.phase === 'idle') {
-          if (mEl) { mEl.className = 'crash-mult-center'; mEl.textContent = '×1.00'; }
-          if (cdWrap) cdWrap.style.display = 'none';
-          if (idleBadge) idleBadge.style.display = 'block';
-          if (trLine) trLine.style.width = '0%';
-          if (rk) { rk.style.opacity = '1'; rk.style.left = '50%'; rk.style.top = '56%'; }
-          return;
-        }
-        if (idleBadge) idleBadge.style.display = 'none';
-
-        if (cState.phase === 'waiting') {
-          var left = Math.max(0, (cState.waitEnd - now) / 1000);
-          if (cdWrap) cdWrap.style.display = 'flex';
-          var num = document.getElementById('crash-cd-num');
-          var arc = document.getElementById('crash-cd-arc');
-          if (num) num.textContent = Math.max(1, Math.ceil(left));
-          if (arc) arc.style.strokeDashoffset = 263.89 * (1 - Math.min(1, left / 5));
-          if (left <= 0) {
-            cState.phase = 'flying';
-            cState.startedAt = now;
-            cState.mult = 1.00;
-            updateBtn();
-          }
-          return;
-        }
-
-        if (cState.phase === 'flying') {
-          if (cdWrap) cdWrap.style.display = 'none';
-          var sec = Math.max(0, (now - cState.startedAt) / 1000);
-          var calc = +(1 + sec * 0.16 + Math.pow(sec, 1.55) * 0.045).toFixed(2);
-          cState.mult = Math.min(cState.crashPoint, calc);
-          if (mEl) {
-            mEl.textContent = '×' + cState.mult.toFixed(2);
-            mEl.className = cState.cashed > 0 ? 'crash-mult-center won' : 'crash-mult-center';
-          }
-          if (rk) {
-            var stride = Math.min(1, sec / 2.5);
-            rk.style.opacity = '1';
-            rk.style.left = (24 + (1 - Math.pow(1 - stride, 2.2)) * 30).toFixed(1) + '%';
-            rk.style.top = '56%';
-          }
-          if (trLine) trLine.style.width = Math.min(96, 8 + ((cState.mult - 1) / 19.0) * 88).toFixed(1) + '%';
-          if (cState.myBet > 0 && cState.cashed === 0) { updateBtn(); renderFeed(); }
-
-          if (calc >= cState.crashPoint) {
-            cState.phase = 'crashed';
-            cState.hist.unshift(cState.crashPoint);
-            if (cState.hist.length > 12) cState.hist.pop();
-            renderHist();
-            if (mEl) { mEl.textContent = '💥 ×' + cState.crashPoint.toFixed(2); mEl.className = 'crash-mult-center crashed'; }
-            if (rk) rk.style.opacity = '0';
-            if (boomEl && boomShownRound !== cState.roundId) {
-              boomShownRound = cState.roundId;
-              boomEl.classList.remove('active');
-              void boomEl.offsetWidth;
-              boomEl.classList.add('active');
-              setTimeout(function() { boomEl.classList.remove('active'); }, 800);
-            }
-            cState.myBet = 0;
-            updateBtn();
-            setTimeout(function() {
-              cState.roundId = 'r_' + Date.now();
-              cState.cashed = 0;
-              cState.bets = {};
-              if (cState.queuedBet > 0) {
-                cState.myBet = cState.queuedBet;
-                cState.queuedBet = 0;
-                cState.phase = 'waiting';
-                cState.waitEnd = Date.now() + 5000;
-                cState.crashPoint = genPt();
-              } else {
-                cState.phase = 'idle';
-              }
-              updateBtn();
-              renderFeed();
-            }, 2200);
-          }
-        }
-      }, 100);
-
-      function loop(ts) {
-        var t = ts * 0.001;
-        var mCv = document.getElementById('crash-rocket-canvas');
-        var hCv = document.getElementById('hub-crash-canvas');
-        var sc = document.getElementById('section-crash');
-        if (mCv && sc && sc.style.display !== 'none') drawRed3DRocket(mCv, t, cState.phase === 'flying');
-        if (hCv && (!sc || sc.style.display === 'none')) drawRed3DRocket(hCv, t, true);
-        requestAnimationFrame(loop);
-      }
-      renderHist();
-      renderFeed();
-      updateBtn();
-      requestAnimationFrame(loop);
-    })();
   </script>
 </body>
 </html>
