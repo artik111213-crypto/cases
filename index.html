@@ -3525,6 +3525,8 @@
       cars: [],
       catX: 114,
       targetX: 114,
+      jumpProg: 1,
+      dust: [],
       loopOn: false
     };
 
@@ -3569,15 +3571,38 @@
       const nextStep = stepsState.step + 1;
       if (nextStep > 6) return;
 
-      const laneX = 165 + nextStep * 92;
+      const laneX = 198 + nextStep * 114;
       stepsState.targetX = laneX;
+      stepsState.jumpProg = 0;
+      for (let d = 0; d < 7; d++) {
+        stepsState.dust.push({
+          x: stepsState.catX + (Math.random() - 0.5) * 20,
+          y: 344 + (Math.random() - 0.5) * 10,
+          vx: -1.5 - Math.random() * 2.5,
+          vy: -0.5 - Math.random() * 1.8,
+          alpha: 0.85,
+          r: 3 + Math.random() * 4
+        });
+      }
 
-      if (Math.random() < cfg.hitChance) {
+      const stepFactor = 0.65 + (nextStep - 1) * 0.24;
+      const dynamicHitChance = Math.min(0.88, cfg.hitChance * stepFactor);
+
+      if (Math.random() < dynamicHitChance) {
         stepsState.step = nextStep;
         stepsState.hitStep = nextStep;
         stepsState.active = false;
         stepsState.over = true;
-        stepsState.cars.push({ lane: nextStep, x: laneX, y: -90, speed: 16, color: '#ef4444', killer: true });
+        stepsState.cars.push({
+          lane: nextStep,
+          x: laneX,
+          y: -115,
+          speed: 19 + Math.random() * 5,
+          baseSpeed: 19,
+          jitterT: 0,
+          color: '#ef4444',
+          killer: true
+        });
         toast('💥 Кот попал под машину на шаге ' + nextStep + '!');
         updateStepsBtn();
         return;
@@ -3830,77 +3855,152 @@
       ctx.clearRect(0, 0, W, H);
 
       const roadG = ctx.createLinearGradient(0, 0, 0, H);
-      roadG.addColorStop(0, '#161c2e');
-      roadG.addColorStop(0.5, '#1e263d');
-      roadG.addColorStop(1, '#121726');
+      roadG.addColorStop(0, '#141923');
+      roadG.addColorStop(0.5, '#1b2230');
+      roadG.addColorStop(1, '#111620');
       ctx.fillStyle = roadG;
       ctx.fillRect(0, 0, W, H);
 
-      const grassG = ctx.createLinearGradient(0, 0, 135, 0);
-      grassG.addColorStop(0, '#14532d');
-      grassG.addColorStop(1, '#16a34a');
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+      for (let gx = 190; gx < W; gx += 18) {
+        for (let gy = 8; gy < H; gy += 18) {
+          if (((gx * 7 + gy * 13) % 5) === 0) ctx.fillRect(gx, gy, 2, 2);
+        }
+      }
+
+      const grassG = ctx.createLinearGradient(0, 0, 134, 0);
+      grassG.addColorStop(0, '#0f3d22');
+      grassG.addColorStop(0.7, '#166534');
+      grassG.addColorStop(1, '#15803d');
       ctx.fillStyle = grassG;
-      ctx.fillRect(0, 0, 136, H);
+      ctx.fillRect(0, 0, 134, H);
+
+      ctx.fillStyle = 'rgba(74, 222, 128, 0.14)';
+      for (let ty = 14; ty < H; ty += 26) {
+        ctx.fillRect(22 + (ty % 3) * 24, ty, 3, 7);
+        ctx.fillRect(78 - (ty % 2) * 18, ty + 10, 3, 6);
+      }
 
       [[34, 65, 26], [62, 55, 22], [32, 335, 24], [58, 350, 20]].forEach(function(b) {
+        ctx.fillStyle = 'rgba(0,0,0,0.32)';
+        ctx.beginPath(); ctx.arc(b[0] + 4, b[1] + 6, b[2], 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#15803d';
         ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#22c55e';
-        ctx.beginPath(); ctx.arc(b[0] - 5, b[1] - 5, b[2] * 0.65, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(b[0] - 5, b[1] - 5, b[2] * 0.62, 0, Math.PI * 2); ctx.fill();
       });
 
-      ctx.fillStyle = 'rgba(0,0,0,0.35)';
-      ctx.beginPath(); ctx.ellipse(76, 446, 28, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.beginPath(); ctx.ellipse(76, 448, 28, 9, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath(); ctx.arc(74, 412, 26, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.arc(74, 412, 21, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 6.5;
+      ctx.beginPath(); ctx.arc(74, 412, 20.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#0f172a';
       ctx.fillRect(62, 408, 24, 8);
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillRect(136, 0, 48, H);
       ctx.fillStyle = '#64748b';
-      ctx.fillRect(180, 0, 8, H);
-      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      ctx.fillRect(134, 0, 44, H);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
       for (let y = 0; y < H; y += 54) {
-        ctx.beginPath(); ctx.moveTo(136, y); ctx.lineTo(184, y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(134, y); ctx.lineTo(178, y); ctx.stroke();
+      }
+      for (let by = 0; by < H; by += 36) {
+        ctx.fillStyle = (Math.floor(by / 36) % 2 === 0) ? '#eab308' : '#1e293b';
+        ctx.fillRect(178, by, 10, 36);
       }
 
       const cfg = STEPS_CONFIG[stepsState.diff] || STEPS_CONFIG.easy;
-      const prizeIcons = ['⭐', '🧸', '🌹', '🚀', '🚀', '🏆'];
       const betVal = Math.max(1, parseInt((document.getElementById('steps-bet') || {}).value || '10', 10));
+      const nowSec = performance.now() * 0.001;
 
+      function drawGiftBadge(gx, gy, idx, passed, isNext) {
+        ctx.save();
+        const floatY = Math.sin(nowSec * 3.2 + idx) * 3;
+        ctx.translate(gx, gy + floatY);
+
+        const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 42);
+        if (passed) {
+          glow.addColorStop(0, 'rgba(16, 185, 129, 0.55)');
+          glow.addColorStop(1, 'rgba(16, 185, 129, 0)');
+        } else if (isNext) {
+          glow.addColorStop(0, 'rgba(168, 85, 247, 0.65)');
+          glow.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        } else {
+          glow.addColorStop(0, 'rgba(251, 191, 36, 0.25)');
+          glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        }
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill();
+
+        const medG = ctx.createLinearGradient(-26, -28, 26, 28);
+        medG.addColorStop(0, passed ? '#059669' : (isNext ? '#4c1d95' : '#1e293b'));
+        medG.addColorStop(1, passed ? '#022c22' : '#090d16');
+        ctx.fillStyle = medG;
+        ctx.beginPath(); ctx.arc(0, 0, 31, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = passed ? '#34d399' : (isNext ? '#c084fc' : '#fbbf24');
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.beginPath(); ctx.ellipse(0, -14, 20, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+        if (idx === 5) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.moveTo(-12, -12); ctx.lineTo(12, -12); ctx.lineTo(8, 4); ctx.lineTo(-8, 4);
+          ctx.closePath(); ctx.fill();
+          ctx.fillRect(-3, 4, 6, 8);
+          ctx.fillRect(-9, 12, 18, 4);
+          ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(-12, -5, 5, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+          ctx.beginPath(); ctx.arc(12, -5, 5, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
+        } else {
+          const boxColors = ['#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981'];
+          const cMain = boxColors[idx % boxColors.length];
+          ctx.fillStyle = cMain;
+          ctx.fillRect(-13, -6, 26, 20);
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fillRect(-15, -11, 30, 6);
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(-3, -11, 6, 25);
+          ctx.beginPath(); ctx.ellipse(-5, -14, 5, 3, -0.35, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(5, -14, 5, 3, 0.35, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
       for (let i = 1; i <= 6; i++) {
         const lx = 198 + i * 114;
 
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
-        ctx.setLineDash([22, 20]);
-        ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.moveTo(lx + 57, 10); ctx.lineTo(lx + 57, H - 10); ctx.stroke();
-        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+        ctx.fillRect(lx - 24, 0, 12, H);
+        ctx.fillRect(lx + 12, 0, 12, H);
+
+        if (i === 3) {
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.55)';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(lx + 54, 0); ctx.lineTo(lx + 54, H); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(lx + 60, 0); ctx.lineTo(lx + 60, H); ctx.stroke();
+        } else if (i < 6) {
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.32)';
+          ctx.setLineDash([24, 22]);
+          ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(lx + 57, 8); ctx.lineTo(lx + 57, H - 8); ctx.stroke();
+          ctx.setLineDash([]);
+        }
 
         const passed = stepsState.step >= i && stepsState.hitStep !== i;
         const isNext = stepsState.active && stepsState.step + 1 === i;
 
-        const medG = ctx.createRadialGradient(lx - 8, 122, 4, lx, 132, 34);
-        medG.addColorStop(0, passed ? '#10b981' : '#334155');
-        medG.addColorStop(1, passed ? '#064e3b' : '#0f172a');
-        ctx.fillStyle = medG;
-        ctx.beginPath(); ctx.arc(lx, 132, 31, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = passed ? '#34d399' : 'rgba(148, 163, 184, 0.35)';
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-
-        ctx.font = '26px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(prizeIcons[i - 1], lx, 133);
+        drawGiftBadge(lx, 126, i - 1, passed, isNext);
 
         const prize = Math.max(1, Math.floor(betVal * cfg.mults[i - 1]));
-        ctx.fillStyle = passed ? '#6ee7b7' : '#fbbf24';
-        ctx.font = 'bold 17px sans-serif';
-        ctx.fillText(prize + ' ★', lx, 182);
+        ctx.fillStyle = passed ? '#6ee7b7' : '#fde047';
+        ctx.font = '900 17px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(prize + ' ★', lx, 178);
 
         const manholeG = ctx.createRadialGradient(lx - 10, 318, 6, lx, 332, 44);
         if (passed) {
@@ -3911,7 +4011,7 @@
           manholeG.addColorStop(1, '#1e1b4b');
         } else {
           manholeG.addColorStop(0, '#27324a');
-          manholeG.addColorStop(1, '#0d1322');
+          manholeG.addColorStop(1, '#0b101b');
         }
         ctx.fillStyle = manholeG;
         ctx.beginPath(); ctx.arc(lx, 332, 42, 0, Math.PI * 2); ctx.fill();
@@ -3920,16 +4020,16 @@
         ctx.lineWidth = isNext ? 4.5 : 3.5;
         ctx.beginPath(); ctx.arc(lx, 332, 36, 0, Math.PI * 2); ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
         ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(lx, 332, 29, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(lx, 332, 28, 0, Math.PI * 2); ctx.stroke();
 
         ctx.fillStyle = passed ? '#ecfdf5' : (isNext ? '#ffffff' : '#e2e8f0');
         ctx.font = '900 19px sans-serif';
         ctx.fillText('×' + cfg.mults[i - 1].toFixed(2), lx, 333);
 
         if (passed && stepsState.step > i) {
-          ctx.fillStyle = 'rgba(0,0,0,0.4)';
+          ctx.fillStyle = 'rgba(0,0,0,0.45)';
           ctx.fillRect(lx - 30, 260, 60, 16);
           const barG = ctx.createLinearGradient(lx - 30, 254, lx + 30, 254);
           barG.addColorStop(0, '#b45309'); barG.addColorStop(0.5, '#fbbf24'); barG.addColorStop(1, '#b45309');
@@ -3940,13 +4040,39 @@
         }
       }
 
+      for (let d = stepsState.dust.length - 1; d >= 0; d--) {
+        const pt = stepsState.dust[d];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.alpha -= 0.04;
+        if (pt.alpha <= 0) {
+          stepsState.dust.splice(d, 1);
+          continue;
+        }
+        ctx.fillStyle = 'rgba(226, 232, 240, ' + pt.alpha.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+      }
+
       const targetPos = stepsState.step === 0 ? 114 : (198 + stepsState.step * 114);
-      stepsState.catX += (targetPos - stepsState.catX) * 0.24;
-      drawVexUpRoadCat(ctx, stepsState.catX, 322, 1.25, stepsState.over);
+      const dist = Math.abs(targetPos - stepsState.catX);
+      stepsState.catX += (targetPos - stepsState.catX) * 0.22;
+      if (stepsState.jumpProg < 1) {
+        stepsState.jumpProg = Math.min(1, stepsState.jumpProg + 0.085);
+      }
+      const jumpArcY = Math.sin(stepsState.jumpProg * Math.PI) * 34;
+      const jumpStretch = 1 + Math.sin(stepsState.jumpProg * Math.PI) * 0.14;
+      drawVexUpRoadCat(ctx, stepsState.catX, 322 - jumpArcY, 1.25 * (dist > 3 ? jumpStretch : 1), stepsState.over);
 
       for (let idx = stepsState.cars.length - 1; idx >= 0; idx--) {
         const c = stepsState.cars[idx];
-        c.y += c.speed * 1.15;
+        c.jitterT = (c.jitterT || 0) + 0.08;
+        if (!c.killer) {
+          if (Math.random() < 0.03) {
+            c.baseSpeed = 3.2 + Math.random() * 7.8;
+          }
+          c.speed = Math.max(2.5, c.baseSpeed + Math.sin(c.jitterT * 1.7) * 2.1);
+        }
+        c.y += c.speed;
         const laneCenter = 198 + c.lane * 114;
         if (!c.killer && c.lane === stepsState.step && c.y > 160 && c.y < 410) {
           c.y = 435;
@@ -3954,15 +4080,20 @@
         drawRealisticCar(ctx, laneCenter, c.y, c.color, c.killer);
         if (c.y > H + 140) stepsState.cars.splice(idx, 1);
       }
-      if (stepsState.cars.length < 4 && Math.random() < 0.045) {
+
+      if (stepsState.cars.length < 2 && Math.random() < 0.014) {
         const rLane = 1 + Math.floor(Math.random() * 6);
-        if (rLane !== stepsState.step) {
+        const laneBusy = stepsState.cars.some(function(car) { return car.lane === rLane; });
+        if (rLane !== stepsState.step && !laneBusy) {
           const colors = ['#38bdf8', '#a855f7', '#eab308', '#64748b'];
+          const spd = 4.0 + Math.random() * 5.5;
           stepsState.cars.push({
             lane: rLane,
             x: 198 + rLane * 114,
-            y: -120,
-            speed: 5.5 + Math.random() * 4.5,
+            y: -125,
+            speed: spd,
+            baseSpeed: spd,
+            jitterT: Math.random() * 6,
             color: colors[Math.floor(Math.random() * colors.length)],
             killer: false
           });
