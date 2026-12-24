@@ -3499,25 +3499,16 @@
     };
     applyLang();
     requestAnimationFrame(rocketAnimLoop);
-    // CRASH_JS_END
-  </script>
-  <script>
-    try {
-      if (window.Telegram && window.Telegram.WebApp) {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
-      }
-    } catch (e) {}
 
     // STEPS_GAME_JS_START
-    const STEPS_CONFIG = {
+    window.STEPS_CONFIG = {
       easy:     { mults: [1.14, 1.30, 1.49, 1.71, 1.97, 2.27, 2.62, 3.03, 3.51, 4.07, 4.73, 5.50, 6.40, 7.46, 8.70], hitChance: 0.12 },
       medium:   { mults: [1.22, 1.50, 1.85, 2.29, 2.84, 3.53, 4.40, 5.50, 6.88, 8.62, 10.80, 13.55, 17.00, 21.40, 27.00], hitChance: 0.18 },
       hard:     { mults: [1.32, 1.76, 2.36, 3.18, 4.30, 5.82, 7.90, 10.75, 14.65, 20.00, 27.40, 37.60, 51.80, 71.50, 99.00], hitChance: 0.25 },
       hardcore: { mults: [1.45, 2.15, 3.20, 4.80, 7.25, 11.00, 16.80, 25.80, 39.80, 61.50, 95.50, 149.00, 233.00, 365.00, 575.00], hitChance: 0.33 }
     };
 
-    let stepsState = {
+    window.stepsState = {
       active: false,
       over: false,
       won: false,
@@ -3528,149 +3519,10 @@
       cars: [],
       catX: 114,
       camX: 0,
-      targetX: 114,
       jumpProg: 1,
       dust: [],
       loopOn: false
     };
-
-    function setStepsBet(mode) {
-      const inp = document.getElementById('steps-bet');
-      if (!inp) return;
-      const cur = Math.max(1, parseInt(inp.value || '10', 10));
-      if (mode === 'half') inp.value = Math.max(1, Math.floor(cur / 2));
-      else if (mode === 'double') inp.value = Math.min(Math.max(1, state.balance), cur * 2);
-      else if (mode === 'max') inp.value = Math.max(1, state.balance);
-    }
-
-    function setStepsDiff(diff) {
-      if (stepsState.active) return;
-      stepsState.diff = diff;
-      document.querySelectorAll('.steps-diff-btn').forEach(function(b) {
-        b.classList.toggle('active', b.getAttribute('data-diff') === diff);
-      });
-    }
-
-    function updateStepsBtn() {
-      const btn = document.getElementById('btn-steps-action');
-      const cashBtn = document.getElementById('btn-steps-cash');
-      if (!btn) return;
-      const cfg = STEPS_CONFIG[stepsState.diff] || STEPS_CONFIG.easy;
-      if (stepsState.active) {
-        const nextIdx = Math.min(cfg.mults.length - 1, stepsState.step);
-        btn.style.background = 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)';
-        btn.textContent = 'Сделать шаг (×' + cfg.mults[nextIdx].toFixed(2) + ')';
-        if (cashBtn) {
-          if (stepsState.step > 0) {
-            const curMult = cfg.mults[stepsState.step - 1];
-            const winAmt = Math.max(1, Math.floor(stepsState.bet * curMult));
-            cashBtn.style.display = 'block';
-            cashBtn.textContent = 'Забрать ' + winAmt + ' ★';
-          } else {
-            cashBtn.style.display = 'none';
-          }
-        }
-      } else {
-        btn.style.background = 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)';
-        btn.textContent = 'Начать игру';
-        if (cashBtn) cashBtn.style.display = 'none';
-      }
-    }
-
-    function stepsTakeNextStep() {
-      if (!stepsState.active || stepsState.over) return;
-      const cfg = STEPS_CONFIG[stepsState.diff] || STEPS_CONFIG.easy;
-      const maxSteps = cfg.mults.length;
-      const nextStep = stepsState.step + 1;
-      if (nextStep > maxSteps) return;
-
-      const laneX = 198 + nextStep * 114;
-      stepsState.targetX = laneX;
-      stepsState.jumpProg = 0;
-      for (let d = 0; d < 8; d++) {
-        stepsState.dust.push({
-          x: stepsState.catX + (Math.random() - 0.5) * 20,
-          y: 344 + (Math.random() - 0.5) * 10,
-          vx: -1.2 - Math.random() * 2.0,
-          vy: -0.4 - Math.random() * 1.4,
-          alpha: 0.85,
-          r: 3 + Math.random() * 4
-        });
-      }
-
-      const stepFactor = 0.60 + (nextStep - 1) * 0.13;
-      const dynamicHitChance = Math.min(0.86, cfg.hitChance * stepFactor);
-
-      if (Math.random() < dynamicHitChance) {
-        stepsState.step = nextStep;
-        stepsState.hitStep = nextStep;
-        stepsState.active = false;
-        stepsState.over = true;
-        stepsState.cars.push({
-          lane: nextStep,
-          x: laneX,
-          y: -115,
-          speed: 14 + Math.random() * 3,
-          baseSpeed: 14,
-          jitterT: 0,
-          color: '#ef4444',
-          killer: true
-        });
-        toast('💥 Кот попал под машину на шаге ' + nextStep + '!');
-        updateStepsBtn();
-        return;
-      }
-
-      stepsState.step = nextStep;
-      if (nextStep === maxSteps) {
-        const win = Math.max(1, Math.floor(stepsState.bet * cfg.mults[maxSteps - 1]));
-        state.balance += win;
-        save();
-        stepsState.active = false;
-        stepsState.won = true;
-        toast('🏆 Финиш 15/15! Выигрыш: +' + win + ' ★');
-      }
-      updateStepsBtn();
-    }
-
-    function stepsCashout() {
-      if (!stepsState.active || stepsState.step <= 0) return;
-      const cfg = STEPS_CONFIG[stepsState.diff] || STEPS_CONFIG.easy;
-      const curMult = cfg.mults[stepsState.step - 1];
-      const win = Math.max(1, Math.floor(stepsState.bet * curMult));
-      state.balance += win;
-      save();
-      stepsState.active = false;
-      stepsState.won = true;
-      toast('Забрано: +' + win + ' ★ (×' + curMult.toFixed(2) + ')');
-      updateStepsBtn();
-    }
-
-    function stepsAction() {
-      if (stepsState.active) {
-        stepsTakeNextStep();
-        return;
-      }
-      const bet = parseInt((document.getElementById('steps-bet') || {}).value || '0', 10);
-      if (!bet || bet < 1) return toast('Укажи ставку');
-      if (state.balance < bet) return toast(t('noStars'));
-      state.balance -= bet;
-      save();
-
-      stepsState.active = true;
-      stepsState.over = false;
-      stepsState.won = false;
-      stepsState.bet = bet;
-      stepsState.step = 0;
-      stepsState.hitStep = -1;
-      stepsState.catX = 114;
-      stepsState.targetX = 114;
-      stepsState.camX = 0;
-      stepsState.jumpProg = 1;
-      updateStepsBtn();
-    }
-
-    // STEPS_HQ_ENGINE_START
     let vexCatSpriteImg = null;
     function getVexCatSprite() {
       if (vexCatSpriteImg) return vexCatSpriteImg;
@@ -3679,7 +3531,6 @@
       off.height = 260;
       const c = off.getContext('2d');
 
-      // Неоновое фиолетовое сияние вокруг кота
       const aura = c.createRadialGradient(120, 136, 16, 120, 136, 102);
       aura.addColorStop(0, 'rgba(168, 85, 247, 0.55)');
       aura.addColorStop(0.6, 'rgba(56, 189, 248, 0.16)');
@@ -3687,10 +3538,6 @@
       c.fillStyle = aura;
       c.beginPath(); c.arc(120, 136, 102, 0, Math.PI * 2); c.fill();
 
-      // Пушистый 3D-хвост с белым кончиком
-      c.save();
-      c.shadowColor = 'rgba(168, 85, 247, 0.75)';
-      c.shadowBlur = 10;
       const tailG = c.createLinearGradient(36, 120, 92, 210);
       tailG.addColorStop(0, '#3b3d5c'); tailG.addColorStop(0.5, '#151626'); tailG.addColorStop(1, '#080910');
       c.fillStyle = tailG;
@@ -3699,7 +3546,6 @@
       c.bezierCurveTo(74, 100, 94, 134, 76, 158);
       c.bezierCurveTo(64, 172, 80, 188, 96, 190);
       c.closePath(); c.fill();
-      c.restore();
 
       c.fillStyle = '#ffffff';
       c.beginPath(); c.moveTo(48, 122);
@@ -3707,10 +3553,6 @@
       c.bezierCurveTo(69, 128, 58, 133, 48, 122);
       c.fill();
 
-      // Оверсайз-худи VexUP со складками и фиолетовым контурным светом
-      c.save();
-      c.shadowColor = 'rgba(168, 85, 247, 0.7)';
-      c.shadowBlur = 12;
       const hoodG = c.createLinearGradient(68, 138, 172, 236);
       hoodG.addColorStop(0, '#363856'); hoodG.addColorStop(0.5, '#141524'); hoodG.addColorStop(1, '#07080e');
       c.fillStyle = hoodG;
@@ -3719,47 +3561,34 @@
       c.quadraticCurveTo(120, 242, 164, 232);
       c.bezierCurveTo(176, 208, 178, 172, 162, 142);
       c.closePath(); c.fill();
-      c.restore();
 
-      // Неоновая корона на груди худи
       c.strokeStyle = '#c084fc'; c.lineWidth = 3.5; c.lineJoin = 'round';
       c.beginPath();
       c.moveTo(104, 200); c.lineTo(109, 184); c.lineTo(120, 194); c.lineTo(131, 184); c.lineTo(136, 200);
       c.closePath(); c.stroke();
 
-      // Объёмная золотая цепь из звеньев
-      [[84, 150], [95, 160], [108, 165], [120, 166], [132, 165], [145, 160], [156, 150]].forEach(function(pt) {
-        const lg = c.createRadialGradient(pt[0] - 2, pt[1] - 2, 1, pt[0], pt[1], 9.5);
+      function drawChainLink(lx, ly) {
+        const lg = c.createRadialGradient(lx - 2, ly - 2, 1, lx, ly, 9.5);
         lg.addColorStop(0, '#fef9c3'); lg.addColorStop(0.45, '#f59e0b'); lg.addColorStop(1, '#78350f');
         c.fillStyle = lg;
-        c.beginPath(); c.ellipse(pt[0], pt[1], 8.8, 6, 0.18, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(lx, ly, 8.8, 6, 0.18, 0, Math.PI * 2); c.fill();
         c.strokeStyle = '#fde047'; c.lineWidth = 1.3; c.stroke();
-      });
+      }
+      drawChainLink(84, 150); drawChainLink(95, 160); drawChainLink(108, 165);
+      drawChainLink(120, 166); drawChainLink(132, 165); drawChainLink(145, 160); drawChainLink(156, 150);
 
-      // Уши с розовой внутренней раковиной и неоновым ореолом
-      c.save();
-      c.shadowColor = 'rgba(168, 85, 247, 0.8)';
-      c.shadowBlur = 10;
       c.fillStyle = '#131422';
       c.beginPath(); c.moveTo(66, 92); c.lineTo(73, 38); c.lineTo(109, 74); c.closePath(); c.fill();
       c.beginPath(); c.moveTo(174, 92); c.lineTo(167, 38); c.lineTo(131, 74); c.closePath(); c.fill();
-      c.restore();
-
       c.fillStyle = '#f472b6';
       c.beginPath(); c.moveTo(78, 84); c.lineTo(82, 52); c.lineTo(103, 75); c.closePath(); c.fill();
       c.beginPath(); c.moveTo(162, 84); c.lineTo(158, 52); c.lineTo(137, 75); c.closePath(); c.fill();
 
-      // Бархатная 3D-голова кота
-      c.save();
-      c.shadowColor = 'rgba(168, 85, 247, 0.8)';
-      c.shadowBlur = 14;
       const headG = c.createRadialGradient(110, 92, 10, 120, 110, 62);
       headG.addColorStop(0, '#3e4060'); headG.addColorStop(0.55, '#141524'); headG.addColorStop(1, '#07080e');
       c.fillStyle = headG;
       c.beginPath(); c.ellipse(120, 110, 58, 47, 0, 0, Math.PI * 2); c.fill();
-      c.restore();
 
-      // Пушистые белоснежные щёчки с меховыми кисточками по бокам
       const cheekG = c.createLinearGradient(0, 112, 0, 160);
       cheekG.addColorStop(0, '#ffffff'); cheekG.addColorStop(0.8, '#f1f5f9'); cheekG.addColorStop(1, '#cbd5e1');
       c.fillStyle = cheekG;
@@ -3771,34 +3600,26 @@
       c.quadraticCurveTo(120, 148, 61, 117);
       c.closePath(); c.fill();
 
-      // Парящая 3D золотая корона с сиянием
-      c.save();
-      c.shadowColor = 'rgba(251, 191, 36, 0.95)';
-      c.shadowBlur = 15;
       const crownG = c.createLinearGradient(94, 18, 146, 58);
       crownG.addColorStop(0, '#fef9c3'); crownG.addColorStop(0.45, '#fbbf24'); crownG.addColorStop(1, '#b45309');
       c.fillStyle = crownG; c.strokeStyle = '#fef08a'; c.lineWidth = 2; c.lineJoin = 'round';
       c.beginPath();
       c.moveTo(94, 56); c.lineTo(99, 23); c.lineTo(112, 41); c.lineTo(120, 20); c.lineTo(128, 41); c.lineTo(141, 23); c.lineTo(146, 56);
       c.closePath(); c.fill(); c.stroke();
-      c.restore();
 
-      // Глянцевые чёрные очки wayfarer с объёмными бликами
       c.fillStyle = '#03050a';
       c.fillRect(66, 86, 108, 9);
-      [70, 126].forEach(function(gx) {
+      function drawGlass(gx) {
         const lg = c.createLinearGradient(gx, 88, gx + 44, 118);
         lg.addColorStop(0, '#262b45'); lg.addColorStop(0.4, '#060810'); lg.addColorStop(1, '#010205');
         c.fillStyle = lg; c.strokeStyle = '#090b12'; c.lineWidth = 3.8;
-        c.beginPath();
-        if (c.roundRect) c.roundRect(gx, 88, 44, 29, 8); else c.rect(gx, 88, 44, 29);
-        c.fill(); c.stroke();
+        c.beginPath(); c.rect(gx, 88, 44, 29); c.fill(); c.stroke();
         c.strokeStyle = 'rgba(255, 255, 255, 0.8)'; c.lineWidth = 3; c.lineCap = 'round';
         c.beginPath(); c.moveTo(gx + 8, 95); c.lineTo(gx + 19, 107); c.stroke();
         c.beginPath(); c.moveTo(gx + 17, 95); c.lineTo(gx + 24, 102); c.stroke();
-      });
+      }
+      drawGlass(70); drawGlass(126);
 
-      // Розовый носик и уверенная ухмылка
       c.fillStyle = '#fb7185';
       c.beginPath(); c.moveTo(114, 121); c.lineTo(126, 121); c.lineTo(120, 129); c.closePath(); c.fill();
       c.strokeStyle = '#0f172a'; c.lineWidth = 3; c.lineCap = 'round';
@@ -3817,22 +3638,19 @@
       ctx.scale(scale, scale);
       if (crashed) ctx.rotate(0.65);
 
-      // Тень под персонажем на дороге/люке
       ctx.fillStyle = 'rgba(2, 6, 23, 0.55)';
       ctx.beginPath(); ctx.ellipse(0, 34, 28, 9, 0, 0, Math.PI * 2); ctx.fill();
 
       if (spr && spr.complete && spr.naturalWidth > 0) {
-        ctx.drawImage(spr, -44, -52, 88, 96);
+        ctx.drawImage(spr, -46, -54, 92, 100);
       }
       ctx.restore();
     }
+
     function drawRealisticCar(ctx, x, y, color, isKiller) {
       ctx.save();
       ctx.fillStyle = 'rgba(2, 6, 23, 0.55)';
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(x - 32, y + 8, 68, 108, 16);
-      else ctx.rect(x - 32, y + 8, 68, 108);
-      ctx.fill();
+      ctx.beginPath(); ctx.rect(x - 32, y + 8, 68, 108); ctx.fill();
 
       ctx.fillStyle = color;
       ctx.fillRect(x - 36, y + 32, 6, 11);
@@ -3845,24 +3663,12 @@
       bodyG.addColorStop(0.78, color);
       bodyG.addColorStop(1, '#090d16');
       ctx.fillStyle = isKiller ? '#ef4444' : bodyG;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(x - 31, y, 62, 106, 16);
-      else ctx.rect(x - 31, y, 62, 106);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      ctx.beginPath(); ctx.rect(x - 31, y, 62, 106); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.5; ctx.stroke();
 
       ctx.fillStyle = '#090d18';
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(x - 24, y + 20, 48, 22, 7);
-      else ctx.rect(x - 24, y + 20, 48, 22);
-      ctx.fill();
-
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(x - 22, y + 66, 44, 16, 6);
-      else ctx.rect(x - 22, y + 66, 44, 16);
-      ctx.fill();
+      ctx.fillRect(x - 24, y + 20, 48, 22);
+      ctx.fillRect(x - 22, y + 66, 44, 16);
 
       ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
       ctx.fillRect(x - 21, y + 44, 42, 20);
@@ -3881,11 +3687,148 @@
       ctx.fillRect(x + 11, y + 99, 12, 6);
       ctx.restore();
     }
+    function setStepsBet(mode) {
+      const inp = document.getElementById('steps-bet');
+      if (!inp) return;
+      const cur = Math.max(1, parseInt(inp.value || '10', 10));
+      if (mode === 'half') inp.value = Math.max(1, Math.floor(cur / 2));
+      else if (mode === 'double') inp.value = Math.min(Math.max(1, state.balance), cur * 2);
+      else if (mode === 'max') inp.value = Math.max(1, state.balance);
+    }
 
+    function setStepsDiff(diff) {
+      if (window.stepsState.active) return;
+      window.stepsState.diff = diff;
+      document.querySelectorAll('.steps-diff-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-diff') === diff);
+      });
+    }
+
+    function updateStepsBtn() {
+      const st = window.stepsState;
+      const btn = document.getElementById('btn-steps-action');
+      const cashBtn = document.getElementById('btn-steps-cash');
+      if (!btn) return;
+      const cfg = window.STEPS_CONFIG[st.diff] || window.STEPS_CONFIG.easy;
+      if (st.active) {
+        const nextIdx = Math.min(cfg.mults.length - 1, st.step);
+        btn.style.background = 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)';
+        btn.textContent = 'Сделать шаг (×' + cfg.mults[nextIdx].toFixed(2) + ')';
+        if (cashBtn) {
+          if (st.step > 0) {
+            const curMult = cfg.mults[st.step - 1];
+            const winAmt = Math.max(1, Math.floor(st.bet * curMult));
+            cashBtn.style.display = 'block';
+            cashBtn.textContent = 'Забрать ' + winAmt + ' ★';
+          } else {
+            cashBtn.style.display = 'none';
+          }
+        }
+      } else {
+        btn.style.background = 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)';
+        btn.textContent = 'Начать игру';
+        if (cashBtn) cashBtn.style.display = 'none';
+      }
+    }
+
+    function stepsTakeNextStep() {
+      const st = window.stepsState;
+      if (!st.active || st.over) return;
+      const cfg = window.STEPS_CONFIG[st.diff] || window.STEPS_CONFIG.easy;
+      const maxSteps = cfg.mults.length;
+      const nextStep = st.step + 1;
+      if (nextStep > maxSteps) return;
+
+      const laneX = 198 + nextStep * 114;
+      st.jumpProg = 0;
+      for (let d = 0; d < 8; d++) {
+        st.dust.push({
+          x: st.catX + (Math.random() - 0.5) * 20,
+          y: 344 + (Math.random() - 0.5) * 10,
+          vx: -1.2 - Math.random() * 2.0,
+          vy: -0.4 - Math.random() * 1.4,
+          alpha: 0.85,
+          r: 3 + Math.random() * 4
+        });
+      }
+
+      const stepFactor = 0.60 + (nextStep - 1) * 0.13;
+      const dynamicHitChance = Math.min(0.86, cfg.hitChance * stepFactor);
+
+      if (Math.random() < dynamicHitChance) {
+        st.step = nextStep;
+        st.hitStep = nextStep;
+        st.active = false;
+        st.over = true;
+        st.cars.push({
+          lane: nextStep,
+          x: laneX,
+          y: -115,
+          speed: 13 + Math.random() * 3,
+          baseSpeed: 13,
+          jitterT: 0,
+          color: '#ef4444',
+          killer: true
+        });
+        toast('💥 Кот попал под машину на шаге ' + nextStep + '!');
+        updateStepsBtn();
+        return;
+      }
+
+      st.step = nextStep;
+      if (nextStep === maxSteps) {
+        const win = Math.max(1, Math.floor(st.bet * cfg.mults[maxSteps - 1]));
+        state.balance += win;
+        save();
+        st.active = false;
+        st.won = true;
+        toast('🏆 Финиш 15/15! Выигрыш: +' + win + ' ★');
+      }
+      updateStepsBtn();
+    }
+
+    function stepsCashout() {
+      const st = window.stepsState;
+      if (!st.active || st.step <= 0) return;
+      const cfg = window.STEPS_CONFIG[st.diff] || window.STEPS_CONFIG.easy;
+      const curMult = cfg.mults[st.step - 1];
+      const win = Math.max(1, Math.floor(st.bet * curMult));
+      state.balance += win;
+      save();
+      st.active = false;
+      st.won = true;
+      toast('Забрано: +' + win + ' ★ (×' + curMult.toFixed(2) + ')');
+      updateStepsBtn();
+    }
+
+    function stepsAction() {
+      const st = window.stepsState;
+      if (st.active) {
+        stepsTakeNextStep();
+        return;
+      }
+      const bet = parseInt((document.getElementById('steps-bet') || {}).value || '0', 10);
+      if (!bet || bet < 1) return toast('Укажи ставку');
+      if (state.balance < bet) return toast(t('noStars'));
+      state.balance -= bet;
+      save();
+
+      st.active = true;
+      st.over = false;
+      st.won = false;
+      st.bet = bet;
+      st.step = 0;
+      st.hitStep = -1;
+      st.catX = 114;
+      st.camX = 0;
+      st.jumpProg = 1;
+      updateStepsBtn();
+    }
     function drawStepsScene(cv) {
       if (!cv) return;
       const ctx = cv.getContext('2d');
       if (!ctx) return;
+      const st = window.stepsState;
       const W = cv.width, H = cv.height;
       ctx.clearRect(0, 0, W, H);
 
@@ -3897,11 +3840,32 @@
       ctx.fillRect(0, 0, W, H);
 
       ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
-      for (let gx = 190; gx < W; gx += 18) {
+      for (let gx = 0; gx < W; gx += 18) {
         for (let gy = 8; gy < H; gy += 18) {
           if (((gx * 7 + gy * 13) % 5) === 0) ctx.fillRect(gx, gy, 2, 2);
         }
       }
+
+      const cfg = window.STEPS_CONFIG[st.diff] || window.STEPS_CONFIG.easy;
+      const totalSteps = cfg.mults.length;
+      const betVal = Math.max(1, parseInt((document.getElementById('steps-bet') || {}).value || '10', 10));
+
+      const targetPos = st.step <= 0 ? 114 : (198 + st.step * 114);
+      if (Math.abs(targetPos - st.catX) > 0.5) {
+        st.catX += (targetPos - st.catX) * 0.13;
+      } else {
+        st.catX = targetPos;
+      }
+      if (st.jumpProg < 1) {
+        st.jumpProg = Math.min(1, st.jumpProg + 0.04);
+      }
+
+      const maxCamX = Math.max(0, (198 + totalSteps * 114 + 140) - W);
+      const desiredCamX = Math.max(0, Math.min(maxCamX, st.catX - 230));
+      st.camX += (desiredCamX - st.camX) * 0.13;
+
+      ctx.save();
+      ctx.translate(-st.camX, 0);
 
       const grassG = ctx.createLinearGradient(0, 0, 134, 0);
       grassG.addColorStop(0, '#0f3d22');
@@ -3910,20 +3874,15 @@
       ctx.fillStyle = grassG;
       ctx.fillRect(0, 0, 134, H);
 
-      ctx.fillStyle = 'rgba(74, 222, 128, 0.14)';
-      for (let ty = 14; ty < H; ty += 26) {
-        ctx.fillRect(22 + (ty % 3) * 24, ty, 3, 7);
-        ctx.fillRect(78 - (ty % 2) * 18, ty + 10, 3, 6);
-      }
-
-      [[34, 65, 26], [62, 55, 22], [32, 335, 24], [58, 350, 20]].forEach(function(b) {
+      function drawBush(bx, by, br) {
         ctx.fillStyle = 'rgba(0,0,0,0.32)';
-        ctx.beginPath(); ctx.arc(b[0] + 4, b[1] + 6, b[2], 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx + 4, by + 6, br, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#15803d';
-        ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#22c55e';
-        ctx.beginPath(); ctx.arc(b[0] - 5, b[1] - 5, b[2] * 0.62, 0, Math.PI * 2); ctx.fill();
-      });
+        ctx.beginPath(); ctx.arc(bx - 5, by - 5, br * 0.62, 0, Math.PI * 2); ctx.fill();
+      }
+      drawBush(34, 65, 26); drawBush(62, 55, 22); drawBush(32, 335, 24); drawBush(58, 350, 20);
 
       ctx.fillStyle = 'rgba(0,0,0,0.38)';
       ctx.beginPath(); ctx.ellipse(76, 448, 28, 9, 0, 0, Math.PI * 2); ctx.fill();
@@ -3945,79 +3904,19 @@
         ctx.fillRect(178, by, 10, 36);
       }
 
-      const cfg = STEPS_CONFIG[stepsState.diff] || STEPS_CONFIG.easy;
-      const betVal = Math.max(1, parseInt((document.getElementById('steps-bet') || {}).value || '10', 10));
-      const nowSec = performance.now() * 0.001;
-
-      function drawGiftBadge(gx, gy, idx, passed, isNext) {
-        ctx.save();
-        const floatY = Math.sin(nowSec * 3.2 + idx) * 3;
-        ctx.translate(gx, gy + floatY);
-
-        const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 42);
-        if (passed) {
-          glow.addColorStop(0, 'rgba(16, 185, 129, 0.55)');
-          glow.addColorStop(1, 'rgba(16, 185, 129, 0)');
-        } else if (isNext) {
-          glow.addColorStop(0, 'rgba(168, 85, 247, 0.65)');
-          glow.addColorStop(1, 'rgba(168, 85, 247, 0)');
-        } else {
-          glow.addColorStop(0, 'rgba(251, 191, 36, 0.25)');
-          glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
-        }
-        ctx.fillStyle = glow;
-        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill();
-
-        const medG = ctx.createLinearGradient(-26, -28, 26, 28);
-        medG.addColorStop(0, passed ? '#059669' : (isNext ? '#4c1d95' : '#1e293b'));
-        medG.addColorStop(1, passed ? '#022c22' : '#090d16');
-        ctx.fillStyle = medG;
-        ctx.beginPath(); ctx.arc(0, 0, 31, 0, Math.PI * 2); ctx.fill();
-
-        ctx.strokeStyle = passed ? '#34d399' : (isNext ? '#c084fc' : '#fbbf24');
-        ctx.lineWidth = 2.6;
-        ctx.stroke();
-
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-        ctx.beginPath(); ctx.ellipse(0, -14, 20, 9, 0, 0, Math.PI * 2); ctx.fill();
-
-        if (idx === 14) {
-          ctx.fillStyle = '#fbbf24';
-          ctx.beginPath();
-          ctx.moveTo(-12, -12); ctx.lineTo(12, -12); ctx.lineTo(8, 4); ctx.lineTo(-8, 4);
-          ctx.closePath(); ctx.fill();
-          ctx.fillRect(-3, 4, 6, 8);
-          ctx.fillRect(-9, 12, 18, 4);
-          ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.arc(-12, -5, 5, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
-          ctx.beginPath(); ctx.arc(12, -5, 5, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
-        } else {
-          const boxColors = ['#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981'];
-          const cMain = boxColors[idx % boxColors.length];
-          ctx.fillStyle = cMain;
-          ctx.fillRect(-13, -6, 26, 20);
-          ctx.fillStyle = 'rgba(255,255,255,0.22)';
-          ctx.fillRect(-15, -11, 30, 6);
-          ctx.fillStyle = '#fde047';
-          ctx.fillRect(-3, -11, 6, 25);
-          ctx.beginPath(); ctx.ellipse(-5, -14, 5, 3, -0.35, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(5, -14, 5, 3, 0.35, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
-      }
-      for (let i = 1; i <= 6; i++) {
+      for (let i = 1; i <= totalSteps; i++) {
         const lx = 198 + i * 114;
 
         ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
         ctx.fillRect(lx - 24, 0, 12, H);
         ctx.fillRect(lx + 12, 0, 12, H);
 
-        if (i === 3) {
+        if (i === 7) {
           ctx.strokeStyle = 'rgba(250, 204, 21, 0.55)';
           ctx.lineWidth = 3;
           ctx.beginPath(); ctx.moveTo(lx + 54, 0); ctx.lineTo(lx + 54, H); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(lx + 60, 0); ctx.lineTo(lx + 60, H); ctx.stroke();
-        } else if (i < 6) {
+        } else if (i < totalSteps) {
           ctx.strokeStyle = 'rgba(226, 232, 240, 0.32)';
           ctx.setLineDash([24, 22]);
           ctx.lineWidth = 3.5;
@@ -4025,21 +3924,19 @@
           ctx.setLineDash([]);
         }
 
-        const passed = stepsState.step >= i && stepsState.hitStep !== i;
-        const isNext = stepsState.active && stepsState.step + 1 === i;
-
-        
+        const passed = st.step >= i && st.hitStep !== i;
+        const isNext = st.active && st.step + 1 === i;
 
         const prize = Math.max(1, Math.floor(betVal * cfg.mults[i - 1]));
         ctx.save();
-        ctx.font = '900 30px sans-serif';
+        ctx.font = '900 28px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.lineWidth = 5;
         ctx.strokeStyle = '#020617';
-        ctx.strokeText(prize + ' ★', lx, 198);
+        ctx.strokeText(prize + ' ★', lx, 195);
         ctx.fillStyle = passed ? '#34d399' : '#fde047';
-        ctx.fillText(prize + ' ★', lx, 198);
+        ctx.fillText(prize + ' ★', lx, 195);
         ctx.restore();
 
         const manholeG = ctx.createRadialGradient(lx - 10, 318, 6, lx, 332, 44);
@@ -4060,15 +3957,13 @@
         ctx.lineWidth = isNext ? 4.5 : 3.5;
         ctx.beginPath(); ctx.arc(lx, 332, 36, 0, Math.PI * 2); ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(lx, 332, 28, 0, Math.PI * 2); ctx.stroke();
-
         ctx.fillStyle = passed ? '#ecfdf5' : (isNext ? '#ffffff' : '#e2e8f0');
-        ctx.font = '900 19px sans-serif';
+        ctx.font = '900 18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText('×' + cfg.mults[i - 1].toFixed(2), lx, 333);
 
-        if (passed && stepsState.step > i) {
+        if (passed && st.step > i) {
           ctx.fillStyle = 'rgba(0,0,0,0.45)';
           ctx.fillRect(lx - 30, 260, 60, 16);
           const barG = ctx.createLinearGradient(lx - 30, 254, lx + 30, 254);
@@ -4079,59 +3974,50 @@
           ctx.strokeRect(lx - 30, 254, 60, 14);
         }
       }
+      const endX = 198 + totalSteps * 114 + 62;
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(endX, 0, 260, H);
 
-      for (let d = stepsState.dust.length - 1; d >= 0; d--) {
-        const pt = stepsState.dust[d];
+      for (let d = st.dust.length - 1; d >= 0; d--) {
+        const pt = st.dust[d];
         pt.x += pt.vx;
         pt.y += pt.vy;
         pt.alpha -= 0.04;
         if (pt.alpha <= 0) {
-          stepsState.dust.splice(d, 1);
+          st.dust.splice(d, 1);
           continue;
         }
         ctx.fillStyle = 'rgba(226, 232, 240, ' + pt.alpha.toFixed(2) + ')';
         ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
       }
 
-      const targetPos = stepsState.step <= 0 ? 114 : (198 + stepsState.step * 114);
-      stepsState.targetX = targetPos;
-      if (Math.abs(targetPos - stepsState.catX) > 0.5) {
-        stepsState.catX += (targetPos - stepsState.catX) * 0.14;
-      } else {
-        stepsState.catX = targetPos;
-      }
-      if (stepsState.jumpProg < 1) {
-        stepsState.jumpProg = Math.min(1, stepsState.jumpProg + 0.042);
-      }
-      const jumpArcY = Math.sin(stepsState.jumpProg * Math.PI) * 46;
-      const jumpStretch = 1 + Math.sin(stepsState.jumpProg * Math.PI) * 0.14;
-      drawVexUpRoadCat(ctx, stepsState.catX, 322 - jumpArcY, 1.42 * (stepsState.jumpProg < 1 ? jumpStretch : 1), stepsState.over);
+      const jumpArcY = Math.sin(st.jumpProg * Math.PI) * 46;
+      const jumpStretch = 1 + Math.sin(st.jumpProg * Math.PI) * 0.14;
+      drawVexUpRoadCat(ctx, st.catX, 322 - jumpArcY, 1.42 * (st.jumpProg < 1 ? jumpStretch : 1), st.over);
 
-      for (let idx = stepsState.cars.length - 1; idx >= 0; idx--) {
-        const c = stepsState.cars[idx];
+      for (let idx = st.cars.length - 1; idx >= 0; idx--) {
+        const c = st.cars[idx];
         c.jitterT = (c.jitterT || 0) + 0.08;
         if (!c.killer) {
-          if (Math.random() < 0.03) {
-            c.baseSpeed = 2.0 + Math.random() * 4.2;
-          }
+          if (Math.random() < 0.03) c.baseSpeed = 2.0 + Math.random() * 4.2;
           c.speed = Math.max(1.6, c.baseSpeed + Math.sin(c.jitterT * 1.4) * 1.3);
         }
         c.y += c.speed;
         const laneCenter = 198 + c.lane * 114;
-        if (!c.killer && c.lane === stepsState.step && c.y > 160 && c.y < 410) {
+        if (!c.killer && c.lane === st.step && c.y > 160 && c.y < 410) {
           c.y = 435;
         }
         drawRealisticCar(ctx, laneCenter, c.y, c.color, c.killer);
-        if (c.y > H + 140) stepsState.cars.splice(idx, 1);
+        if (c.y > H + 140) st.cars.splice(idx, 1);
       }
 
-      if (stepsState.cars.length < 3 && Math.random() < 0.016) {
+      if (st.cars.length < 3 && Math.random() < 0.016) {
         const rLane = 1 + Math.floor(Math.random() * totalSteps);
-        const laneBusy = stepsState.cars.some(function(car) { return car.lane === rLane; });
-        if (rLane !== stepsState.step && !laneBusy) {
+        const laneBusy = st.cars.some(function(car) { return car.lane === rLane; });
+        if (rLane !== st.step && !laneBusy) {
           const colors = ['#38bdf8', '#a855f7', '#eab308', '#64748b'];
           const spd = 2.4 + Math.random() * 3.2;
-          stepsState.cars.push({
+          st.cars.push({
             lane: rLane,
             x: 198 + rLane * 114,
             y: -125,
@@ -4143,9 +4029,9 @@
           });
         }
       }
+
       ctx.restore();
     }
-    /* STEPS_HQ_END */
 
     function initStepsGame() {
       updateStepsBtn();
@@ -4153,11 +4039,11 @@
       if (cv && !cv._clickBound) {
         cv._clickBound = true;
         cv.addEventListener('click', function() {
-          if (stepsState.active) stepsTakeNextStep();
+          if (window.stepsState.active) stepsTakeNextStep();
         });
       }
-      if (stepsState.loopOn) return;
-      stepsState.loopOn = true;
+      if (window.stepsState.loopOn) return;
+      window.stepsState.loopOn = true;
       function stepFrame() {
         const sc = document.getElementById('section-steps');
         const mainCv = document.getElementById('steps-canvas');
@@ -4182,6 +4068,15 @@
     }
     initStepsGame();
     // STEPS_GAME_JS_END
+    // CRASH_JS_END
+  </script>
+  <script>
+    try {
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      }
+    } catch (e) {}
   </script>
 </body>
 </html>
