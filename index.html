@@ -3593,6 +3593,7 @@
 
       if (Math.random() < dynamicHitChance) {
         stepsState.step = nextStep;
+      stepsState.jumpProg = 0;
         stepsState.hitStep = nextStep;
         stepsState.active = false;
         stepsState.over = true;
@@ -3612,6 +3613,7 @@
       }
 
       stepsState.step = nextStep;
+      stepsState.jumpProg = 0;
       if (nextStep === maxSteps) {
         const win = Math.max(1, Math.floor(stepsState.bet * cfg.mults[maxSteps - 1]));
         state.balance += win;
@@ -3665,113 +3667,134 @@
     function getVexCatSprite() {
       if (vexCatSpriteImg) return vexCatSpriteImg;
       const off = document.createElement('canvas');
-      off.width = 220;
-      off.height = 240;
+      off.width = 240;
+      off.height = 260;
       const c = off.getContext('2d');
 
-      // Мягкий неоновый ореол вокруг персонажа
-      const aura = c.createRadialGradient(110, 125, 14, 110, 125, 95);
-      aura.addColorStop(0, 'rgba(168, 85, 247, 0.45)');
-      aura.addColorStop(0.65, 'rgba(56, 189, 248, 0.12)');
+      // Неоновое фиолетовое сияние вокруг кота
+      const aura = c.createRadialGradient(120, 136, 16, 120, 136, 102);
+      aura.addColorStop(0, 'rgba(168, 85, 247, 0.55)');
+      aura.addColorStop(0.6, 'rgba(56, 189, 248, 0.16)');
       aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
       c.fillStyle = aura;
-      c.beginPath(); c.arc(110, 125, 95, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(120, 136, 102, 0, Math.PI * 2); c.fill();
 
-      // Пушистый хвост с белым кончиком
-      const tailG = c.createLinearGradient(35, 115, 85, 195);
-      tailG.addColorStop(0, '#363852'); tailG.addColorStop(0.5, '#131422'); tailG.addColorStop(1, '#07080e');
+      // Пушистый 3D-хвост с белым кончиком
+      c.save();
+      c.shadowColor = 'rgba(168, 85, 247, 0.75)';
+      c.shadowBlur = 10;
+      const tailG = c.createLinearGradient(36, 120, 92, 210);
+      tailG.addColorStop(0, '#3b3d5c'); tailG.addColorStop(0.5, '#151626'); tailG.addColorStop(1, '#080910');
       c.fillStyle = tailG;
-      c.beginPath(); c.moveTo(78, 190);
-      c.bezierCurveTo(32, 188, 22, 134, 48, 112);
-      c.bezierCurveTo(68, 96, 86, 126, 70, 148);
-      c.bezierCurveTo(60, 160, 74, 174, 88, 176);
+      c.beginPath(); c.moveTo(84, 206);
+      c.bezierCurveTo(32, 204, 22, 144, 52, 118);
+      c.bezierCurveTo(74, 100, 94, 134, 76, 158);
+      c.bezierCurveTo(64, 172, 80, 188, 96, 190);
       c.closePath(); c.fill();
+      c.restore();
 
-      c.fillStyle = '#f8fafc';
-      c.beginPath(); c.moveTo(45, 116);
-      c.bezierCurveTo(56, 102, 74, 108, 76, 126);
-      c.bezierCurveTo(64, 122, 54, 126, 45, 116);
+      c.fillStyle = '#ffffff';
+      c.beginPath(); c.moveTo(48, 122);
+      c.bezierCurveTo(60, 106, 80, 113, 82, 133);
+      c.bezierCurveTo(69, 128, 58, 133, 48, 122);
       c.fill();
 
-      // Объёмное оверсайз-худи VexUP
-      const hoodG = c.createLinearGradient(64, 128, 156, 218);
-      hoodG.addColorStop(0, '#2e304a'); hoodG.addColorStop(0.5, '#131422'); hoodG.addColorStop(1, '#06070d');
+      // Оверсайз-худи VexUP со складками и фиолетовым контурным светом
+      c.save();
+      c.shadowColor = 'rgba(168, 85, 247, 0.7)';
+      c.shadowBlur = 12;
+      const hoodG = c.createLinearGradient(68, 138, 172, 236);
+      hoodG.addColorStop(0, '#363856'); hoodG.addColorStop(0.5, '#141524'); hoodG.addColorStop(1, '#07080e');
       c.fillStyle = hoodG;
-      c.beginPath(); c.moveTo(72, 132);
-      c.bezierCurveTo(58, 158, 60, 192, 70, 214);
-      c.quadraticCurveTo(110, 222, 150, 214);
-      c.bezierCurveTo(160, 192, 162, 158, 148, 132);
+      c.beginPath(); c.moveTo(78, 142);
+      c.bezierCurveTo(62, 172, 64, 208, 76, 232);
+      c.quadraticCurveTo(120, 242, 164, 232);
+      c.bezierCurveTo(176, 208, 178, 172, 162, 142);
       c.closePath(); c.fill();
+      c.restore();
 
-      // Неоновая фиолетовая корона на груди худи
-      c.strokeStyle = '#c084fc'; c.lineWidth = 3.2; c.lineJoin = 'round';
+      // Неоновая корона на груди худи
+      c.strokeStyle = '#c084fc'; c.lineWidth = 3.5; c.lineJoin = 'round';
       c.beginPath();
-      c.moveTo(96, 184); c.lineTo(100, 170); c.lineTo(110, 179); c.lineTo(120, 170); c.lineTo(124, 184);
+      c.moveTo(104, 200); c.lineTo(109, 184); c.lineTo(120, 194); c.lineTo(131, 184); c.lineTo(136, 200);
       c.closePath(); c.stroke();
 
-      // Массивная 3D золотая цепь из звеньев
-      [[78, 138], [88, 147], [100, 151], [112, 151], [124, 147], [134, 138]].forEach(function(pt) {
-        const lg = c.createRadialGradient(pt[0] - 2, pt[1] - 2, 1, pt[0], pt[1], 8.5);
+      // Объёмная золотая цепь из звеньев
+      [[84, 150], [95, 160], [108, 165], [120, 166], [132, 165], [145, 160], [156, 150]].forEach(function(pt) {
+        const lg = c.createRadialGradient(pt[0] - 2, pt[1] - 2, 1, pt[0], pt[1], 9.5);
         lg.addColorStop(0, '#fef9c3'); lg.addColorStop(0.45, '#f59e0b'); lg.addColorStop(1, '#78350f');
         c.fillStyle = lg;
-        c.beginPath(); c.ellipse(pt[0], pt[1], 8, 5.5, 0.2, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = '#fde047'; c.lineWidth = 1.2; c.stroke();
+        c.beginPath(); c.ellipse(pt[0], pt[1], 8.8, 6, 0.18, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#fde047'; c.lineWidth = 1.3; c.stroke();
       });
 
-      // Уши с розовой внутренней раковиной
-      c.fillStyle = '#121320';
-      c.beginPath(); c.moveTo(62, 84); c.lineTo(68, 36); c.lineTo(100, 68); c.closePath(); c.fill();
-      c.beginPath(); c.moveTo(158, 84); c.lineTo(152, 36); c.lineTo(120, 68); c.closePath(); c.fill();
+      // Уши с розовой внутренней раковиной и неоновым ореолом
+      c.save();
+      c.shadowColor = 'rgba(168, 85, 247, 0.8)';
+      c.shadowBlur = 10;
+      c.fillStyle = '#131422';
+      c.beginPath(); c.moveTo(66, 92); c.lineTo(73, 38); c.lineTo(109, 74); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(174, 92); c.lineTo(167, 38); c.lineTo(131, 74); c.closePath(); c.fill();
+      c.restore();
+
       c.fillStyle = '#f472b6';
-      c.beginPath(); c.moveTo(73, 77); c.lineTo(76, 49); c.lineTo(95, 69); c.closePath(); c.fill();
-      c.beginPath(); c.moveTo(147, 77); c.lineTo(144, 49); c.lineTo(125, 69); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(78, 84); c.lineTo(82, 52); c.lineTo(103, 75); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(162, 84); c.lineTo(158, 52); c.lineTo(137, 75); c.closePath(); c.fill();
 
-      // Голова кота с бархатным градиентом
-      const headG = c.createRadialGradient(102, 86, 10, 110, 102, 56);
-      headG.addColorStop(0, '#363854'); headG.addColorStop(0.55, '#131422'); headG.addColorStop(1, '#07080e');
+      // Бархатная 3D-голова кота
+      c.save();
+      c.shadowColor = 'rgba(168, 85, 247, 0.8)';
+      c.shadowBlur = 14;
+      const headG = c.createRadialGradient(110, 92, 10, 120, 110, 62);
+      headG.addColorStop(0, '#3e4060'); headG.addColorStop(0.55, '#141524'); headG.addColorStop(1, '#07080e');
       c.fillStyle = headG;
-      c.beginPath(); c.ellipse(110, 102, 52, 43, 0, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(120, 110, 58, 47, 0, 0, Math.PI * 2); c.fill();
+      c.restore();
 
-      // Белоснежные пушистые щёчки с меховыми кисточками
-      const cheekG = c.createLinearGradient(0, 104, 0, 146);
+      // Пушистые белоснежные щёчки с меховыми кисточками по бокам
+      const cheekG = c.createLinearGradient(0, 112, 0, 160);
       cheekG.addColorStop(0, '#ffffff'); cheekG.addColorStop(0.8, '#f1f5f9'); cheekG.addColorStop(1, '#cbd5e1');
       c.fillStyle = cheekG;
       c.beginPath();
-      c.moveTo(57, 108); c.lineTo(49, 115); c.lineTo(61, 119);
-      c.bezierCurveTo(69, 140, 90, 146, 110, 146);
-      c.bezierCurveTo(130, 146, 151, 140, 159, 119);
-      c.lineTo(171, 115); c.lineTo(163, 108);
-      c.quadraticCurveTo(110, 136, 57, 108);
+      c.moveTo(61, 117); c.lineTo(51, 125); c.lineTo(65, 130);
+      c.bezierCurveTo(74, 153, 98, 160, 120, 160);
+      c.bezierCurveTo(142, 160, 166, 153, 175, 130);
+      c.lineTo(189, 125); c.lineTo(179, 117);
+      c.quadraticCurveTo(120, 148, 61, 117);
       c.closePath(); c.fill();
 
-      // Парящая 3D золотая корона
-      const crownG = c.createLinearGradient(86, 18, 134, 54);
+      // Парящая 3D золотая корона с сиянием
+      c.save();
+      c.shadowColor = 'rgba(251, 191, 36, 0.95)';
+      c.shadowBlur = 15;
+      const crownG = c.createLinearGradient(94, 18, 146, 58);
       crownG.addColorStop(0, '#fef9c3'); crownG.addColorStop(0.45, '#fbbf24'); crownG.addColorStop(1, '#b45309');
-      c.fillStyle = crownG; c.strokeStyle = '#fef08a'; c.lineWidth = 1.8; c.lineJoin = 'round';
+      c.fillStyle = crownG; c.strokeStyle = '#fef08a'; c.lineWidth = 2; c.lineJoin = 'round';
       c.beginPath();
-      c.moveTo(86, 52); c.lineTo(91, 22); c.lineTo(103, 39); c.lineTo(110, 19); c.lineTo(117, 39); c.lineTo(129, 22); c.lineTo(134, 52);
+      c.moveTo(94, 56); c.lineTo(99, 23); c.lineTo(112, 41); c.lineTo(120, 20); c.lineTo(128, 41); c.lineTo(141, 23); c.lineTo(146, 56);
       c.closePath(); c.fill(); c.stroke();
+      c.restore();
 
-      // Глянцевые чёрные очки wayfarer с белыми бликами
+      // Глянцевые чёрные очки wayfarer с объёмными бликами
       c.fillStyle = '#03050a';
-      c.fillRect(62, 80, 96, 8);
-      [66, 116].forEach(function(gx) {
-        const lg = c.createLinearGradient(gx, 82, gx + 40, 110);
-        lg.addColorStop(0, '#22263d'); lg.addColorStop(0.4, '#05070e'); lg.addColorStop(1, '#010205');
-        c.fillStyle = lg; c.strokeStyle = '#090b12'; c.lineWidth = 3.5;
+      c.fillRect(66, 86, 108, 9);
+      [70, 126].forEach(function(gx) {
+        const lg = c.createLinearGradient(gx, 88, gx + 44, 118);
+        lg.addColorStop(0, '#262b45'); lg.addColorStop(0.4, '#060810'); lg.addColorStop(1, '#010205');
+        c.fillStyle = lg; c.strokeStyle = '#090b12'; c.lineWidth = 3.8;
         c.beginPath();
-        if (c.roundRect) c.roundRect(gx, 82, 40, 26, 7); else c.rect(gx, 82, 40, 26);
+        if (c.roundRect) c.roundRect(gx, 88, 44, 29, 8); else c.rect(gx, 88, 44, 29);
         c.fill(); c.stroke();
-        c.strokeStyle = 'rgba(255, 255, 255, 0.75)'; c.lineWidth = 2.8; c.lineCap = 'round';
-        c.beginPath(); c.moveTo(gx + 7, 88); c.lineTo(gx + 17, 99); c.stroke();
-        c.beginPath(); c.moveTo(gx + 15, 88); c.lineTo(gx + 21, 94); c.stroke();
+        c.strokeStyle = 'rgba(255, 255, 255, 0.8)'; c.lineWidth = 3; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(gx + 8, 95); c.lineTo(gx + 19, 107); c.stroke();
+        c.beginPath(); c.moveTo(gx + 17, 95); c.lineTo(gx + 24, 102); c.stroke();
       });
 
       // Розовый носик и уверенная ухмылка
       c.fillStyle = '#fb7185';
-      c.beginPath(); c.moveTo(105, 112); c.lineTo(115, 112); c.lineTo(110, 119); c.closePath(); c.fill();
-      c.strokeStyle = '#0f172a'; c.lineWidth = 2.8; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(98, 123); c.quadraticCurveTo(110, 133, 124, 122); c.stroke();
+      c.beginPath(); c.moveTo(114, 121); c.lineTo(126, 121); c.lineTo(120, 129); c.closePath(); c.fill();
+      c.strokeStyle = '#0f172a'; c.lineWidth = 3; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(106, 134); c.quadraticCurveTo(120, 145, 136, 133); c.stroke();
 
       const img = new Image();
       img.src = off.toDataURL('image/png');
@@ -3997,14 +4020,14 @@
         const passed = stepsState.step >= i && stepsState.hitStep !== i;
         const isNext = stepsState.active && stepsState.step + 1 === i;
 
-        drawGiftBadge(lx, 126, i - 1, passed, isNext);
+        
 
         const prize = Math.max(1, Math.floor(betVal * cfg.mults[i - 1]));
         ctx.fillStyle = passed ? '#6ee7b7' : '#fde047';
         ctx.font = '900 17px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(prize + ' ★', lx, 178);
+        ctx.fillText(prize + ' ★', lx, 212);
 
         const manholeG = ctx.createRadialGradient(lx - 10, 318, 6, lx, 332, 44);
         if (passed) {
@@ -4058,14 +4081,18 @@
       }
 
       const targetPos = stepsState.step === 0 ? 114 : (198 + stepsState.step * 114);
-      const dist = Math.abs(targetPos - stepsState.catX);
-      stepsState.catX += (targetPos - stepsState.catX) * 0.11;
-      if (stepsState.jumpProg < 1) {
-        stepsState.jumpProg = Math.min(1, stepsState.jumpProg + 0.042);
+      stepsState.targetX = targetPos;
+      if (Math.abs(targetPos - stepsState.catX) > 1.5) {
+        stepsState.catX += (targetPos - stepsState.catX) * 0.14;
+      } else {
+        stepsState.catX = targetPos;
       }
-      const jumpArcY = Math.sin(stepsState.jumpProg * Math.PI) * 42;
+      if (stepsState.jumpProg < 1) {
+        stepsState.jumpProg = Math.min(1, stepsState.jumpProg + 0.045);
+      }
+      const jumpArcY = Math.sin(stepsState.jumpProg * Math.PI) * 44;
       const jumpStretch = 1 + Math.sin(stepsState.jumpProg * Math.PI) * 0.14;
-      drawVexUpRoadCat(ctx, stepsState.catX, 322 - jumpArcY, 1.25 * (dist > 3 ? jumpStretch : 1), stepsState.over);
+      drawVexUpRoadCat(ctx, stepsState.catX, 322 - jumpArcY, 1.38 * (stepsState.jumpProg < 1 ? jumpStretch : 1), stepsState.over);
 
       for (let idx = stepsState.cars.length - 1; idx >= 0; idx--) {
         const c = stepsState.cars[idx];
