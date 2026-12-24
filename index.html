@@ -1357,6 +1357,39 @@
     .hub-desc { font-size: 12px !important; max-width: 195px !important; }
     .hub-cta { font-size: 12px !important; padding: 7px 14px !important; }
     /* NORMAL_SCALE_V9_END */
+  
+    /* ULTRA_POLISH_V10_START */
+    html { font-size: 16px !important; -webkit-text-size-adjust: 100% !important; }
+    body {
+      margin: 0 auto !important;
+      max-width: 480px !important;
+      width: 100% !important;
+      background: radial-gradient(circle at 50% 0%, #0d1b38 0%, #050914 65%) !important;
+    }
+    .hub-card {
+      position: relative;
+      cursor: pointer !important;
+      touch-action: manipulation;
+      min-height: 132px !important;
+      padding: 15px 16px !important;
+      border-radius: 22px !important;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      transition: transform 0.14s ease, box-shadow 0.18s ease !important;
+    }
+    .hub-card:active { transform: scale(0.98) !important; }
+    .hub-card * { pointer-events: none; }
+    .hub-title { font-size: 20px !important; letter-spacing: 0.4px; }
+    .hub-desc { font-size: 11.5px !important; max-width: 192px !important; line-height: 1.35; }
+    .hub-cta { font-size: 11.5px !important; padding: 6px 13px !important; border-radius: 11px !important; }
+    .upg-box, .case-card, .item-card, .mine-cell {
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    .btn-primary, .btn-back, .q-btn, .nav-btn, .mine-cell {
+      cursor: pointer !important;
+      touch-action: manipulation;
+    }
+    #tab-games, #tab-inv, #games-hub { padding-bottom: 94px !important; }
+    /* ULTRA_POLISH_V10_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1418,10 +1451,10 @@
           <div class="hub-left">
             <span class="hub-chip crash" id="hub-chip-crash">Хит</span>
             <div class="hub-title" id="hub-title-crash">КРАШ</div>
-            <div class="hub-desc" id="hub-desc-crash">Кот VexUP летит в ракете — успей забрать икс</div>
+            <div class="hub-desc" id="hub-desc-crash">3D-ракета набирает высоту — успей забрать икс</div>
             <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
           </div>
-          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><div style="position:relative;width:120px;height:90px;"><canvas id="hub-crash-canvas" width="240" height="180" style="width:120px;height:90px;display:block;"></canvas><img id="vexup-cat-sprite" src="vexup_cat.png" alt="VexUP" style="position:absolute;left:28%;top:2%;width:44%;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 4px 10px rgba(168,85,247,0.65));" onerror="this.style.display='none'"></div></div>
+          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><canvas id="hub-crash-canvas" width="240" height="170" style="width:122px;height:86px;display:block;"></canvas></div></div>
         </div>
       </div>
       <div id="section-cases" style="display:none;">
@@ -1556,7 +1589,7 @@
                     <div class="crash-stage" id="crash-stage">
             <div class="crash-stars-bg" id="crash-stars"></div>
             <div class="crash-mult-center" id="crash-mult">×1.00</div>
-            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><div style="position:relative;width:176px;height:132px;"><canvas id="crash-rocket-canvas" width="440" height="330" style="width:176px;height:132px;display:block;"></canvas><img id="vexup-cat-sprite" src="vexup_cat.png" alt="VexUP" style="position:absolute;left:28%;top:2%;width:44%;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 4px 10px rgba(168,85,247,0.65));" onerror="this.style.display='none'"></div></div>
+            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><canvas id="crash-rocket-canvas" width="440" height="300" style="width:184px;height:125px;display:block;"></canvas></div></div>
             <div class="crash-countdown-ring" id="crash-cd-wrap">
               <svg viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="42" fill="rgba(6,13,28,0.68)" stroke="rgba(148,163,184,0.24)" stroke-width="5.5"/>
@@ -3132,6 +3165,7 @@
     applyLang();
     // CRASH_JS_END
 </script>
+
   <script id="vexup-isolated-fix">
     (function() {
       function rr(ctx, x, y, w, h, r) {
@@ -3144,238 +3178,168 @@
         ctx.quadraticCurveTo(x, y, x + rad, y); ctx.closePath();
       }
 
-      function drawCatRocket(cv, t, fly) {
+      function drawRealistic3DRocket(cv, t, fly) {
         if (!cv) return;
         var ctx = cv.getContext('2d');
         if (!ctx) return;
         ctx.clearRect(0, 0, cv.width, cv.height);
         ctx.save();
-        ctx.scale(cv.width / 440, cv.height / 330);
+        ctx.scale(cv.width / 440, cv.height / 300);
 
-        var p = Math.sin(t * 18);
-        var bob = fly ? Math.sin(t * 9) * 2.5 : Math.sin(t * 3) * 1.2;
+        var pulse = Math.sin(t * 20);
+        var hover = fly ? Math.sin(t * 8) * 3 : Math.sin(t * 2.8) * 1.8;
 
-        var aura = ctx.createRadialGradient(235, 178, 16, 235, 178, 158);
-        aura.addColorStop(0, 'rgba(147, 51, 234, 0.45)');
-        aura.addColorStop(0.55, 'rgba(56, 189, 248, 0.15)');
+        // Внешнее атмосферное свечение
+        var aura = ctx.createRadialGradient(240, 152, 16, 240, 152, 165);
+        aura.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
+        aura.addColorStop(0.55, 'rgba(99, 102, 241, 0.14)');
         aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = aura;
-        ctx.beginPath(); ctx.ellipse(235, 178, 162, 112, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(240, 152, 172, 108, 0, 0, Math.PI * 2); ctx.fill();
 
-        var fl = (fly ? 96 : 42) + p * (fly ? 14 : 4);
-        var fh = (fly ? 23 : 13) + p * 2.2;
-        var nx = 104, ny = 232 + bob;
+        // Плазменный факел двигателя
+        var fl = (fly ? 118 : 52) + pulse * (fly ? 18 : 5);
+        var fh = (fly ? 27 : 15) + pulse * 2.5;
+        var nx = 108, ny = 152 + hover;
 
-        var ofl = ctx.createLinearGradient(nx, ny, nx - fl, ny);
-        ofl.addColorStop(0, 'rgba(56, 189, 248, 0.95)');
-        ofl.addColorStop(0.4, 'rgba(139, 92, 246, 0.8)');
-        ofl.addColorStop(1, 'rgba(99, 102, 241, 0)');
-        ctx.fillStyle = ofl;
+        var outerJet = ctx.createLinearGradient(nx, ny, nx - fl, ny);
+        outerJet.addColorStop(0, 'rgba(56, 189, 248, 0.96)');
+        outerJet.addColorStop(0.35, 'rgba(99, 102, 241, 0.82)');
+        outerJet.addColorStop(0.75, 'rgba(168, 85, 247, 0.35)');
+        outerJet.addColorStop(1, 'rgba(99, 102, 241, 0)');
+        ctx.fillStyle = outerJet;
         ctx.beginPath(); ctx.moveTo(nx, ny - fh);
         ctx.quadraticCurveTo(nx - fl * 0.55, ny - fh * 0.65, nx - fl, ny);
         ctx.quadraticCurveTo(nx - fl * 0.55, ny + fh * 0.65, nx, ny + fh);
         ctx.closePath(); ctx.fill();
 
-        var mfl = ctx.createLinearGradient(nx, ny, nx - fl * 0.72, ny);
-        mfl.addColorStop(0, '#ffffff'); mfl.addColorStop(0.35, '#fde047'); mfl.addColorStop(0.75, '#38bdf8'); mfl.addColorStop(1, 'rgba(56, 189, 248, 0)');
-        ctx.fillStyle = mfl;
+        var coreJet = ctx.createLinearGradient(nx, ny, nx - fl * 0.72, ny);
+        coreJet.addColorStop(0, '#ffffff');
+        coreJet.addColorStop(0.32, '#fef08a');
+        coreJet.addColorStop(0.72, '#38bdf8');
+        coreJet.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = coreJet;
         ctx.beginPath(); ctx.moveTo(nx, ny - fh * 0.56);
-        ctx.quadraticCurveTo(nx - fl * 0.4, ny - fh * 0.34, nx - fl * 0.72, ny);
-        ctx.quadraticCurveTo(nx - fl * 0.4, ny + fh * 0.34, nx, ny + fh * 0.56);
+        ctx.quadraticCurveTo(nx - fl * 0.42, ny - fh * 0.34, nx - fl * 0.72, ny);
+        ctx.quadraticCurveTo(nx - fl * 0.42, ny + fh * 0.34, nx, ny + fh * 0.56);
         ctx.closePath(); ctx.fill();
 
         ctx.save();
-        ctx.translate(0, bob);
+        ctx.translate(0, hover);
 
-        var tg = ctx.createLinearGradient(92, 102, 165, 192);
-        tg.addColorStop(0, '#2b2c3f'); tg.addColorStop(0.5, '#131420'); tg.addColorStop(1, '#07080e');
-        ctx.fillStyle = tg;
-        ctx.beginPath(); ctx.moveTo(162, 188);
-        ctx.bezierCurveTo(96, 186, 74, 124, 110, 96);
-        ctx.bezierCurveTo(136, 78, 162, 114, 142, 138);
-        ctx.bezierCurveTo(130, 152, 148, 166, 170, 168);
-        ctx.closePath(); ctx.fill();
+        // Верхний и нижний 3D-стабилизаторы
+        var finTop = ctx.createLinearGradient(110, 62, 165, 118);
+        finTop.addColorStop(0, '#bae6fd'); finTop.addColorStop(0.45, '#4f46e5'); finTop.addColorStop(1, '#1e1b4b');
+        ctx.fillStyle = finTop; ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(132, 114); ctx.lineTo(88, 62); ctx.lineTo(114, 62); ctx.lineTo(182, 114);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
 
-        ctx.fillStyle = '#f1f5f9';
-        ctx.beginPath(); ctx.moveTo(106, 100);
-        ctx.bezierCurveTo(118, 86, 140, 92, 145, 112);
-        ctx.bezierCurveTo(132, 108, 118, 112, 106, 100);
+        var finBot = ctx.createLinearGradient(110, 186, 165, 242);
+        finBot.addColorStop(0, '#312e81'); finBot.addColorStop(1, '#070b16');
+        ctx.fillStyle = finBot; ctx.strokeStyle = '#818cf8'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(132, 190); ctx.lineTo(88, 242); ctx.lineTo(114, 242); ctx.lineTo(182, 190);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Ребристое сопло двигателя
+        var nozGrad = ctx.createLinearGradient(0, 126, 0, 178);
+        nozGrad.addColorStop(0, '#cbd5e1'); nozGrad.addColorStop(0.35, '#475569'); nozGrad.addColorStop(0.85, '#0f172a'); nozGrad.addColorStop(1, '#64748b');
+        ctx.fillStyle = nozGrad;
+        rr(ctx, 106, 127, 24, 50, 5); ctx.fill();
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5; ctx.stroke();
+
+        // Титановый 3D-корпус ракеты
+        var hullGrad = ctx.createLinearGradient(0, 110, 0, 194);
+        hullGrad.addColorStop(0, '#ffffff');
+        hullGrad.addColorStop(0.15, '#bae6fd');
+        hullGrad.addColorStop(0.42, '#6366f1');
+        hullGrad.addColorStop(0.78, '#1e1b4b');
+        hullGrad.addColorStop(1, '#060a14');
+        ctx.fillStyle = hullGrad;
+        ctx.beginPath();
+        ctx.moveTo(128, 111); ctx.lineTo(318, 111);
+        ctx.bezierCurveTo(366, 111, 406, 132, 426, 152);
+        ctx.bezierCurveTo(406, 172, 366, 193, 318, 193);
+        ctx.lineTo(128, 193); ctx.closePath();
         ctx.fill();
+        ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2.2; ctx.stroke();
 
-        var ft = ctx.createLinearGradient(112, 152, 155, 205);
-        ft.addColorStop(0, '#818cf8'); ft.addColorStop(1, '#1e1b4b');
-        ctx.fillStyle = ft; ctx.strokeStyle = '#c4b5fd'; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.moveTo(126, 198); ctx.lineTo(86, 152); ctx.lineTo(104, 152); ctx.lineTo(168, 198);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = '#1e1b4b';
-        ctx.beginPath(); ctx.moveTo(126, 266); ctx.lineTo(86, 310); ctx.lineTo(106, 310); ctx.lineTo(168, 266);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = '#334155';
-        rr(ctx, 102, 210, 22, 44, 5); ctx.fill();
-        var hg = ctx.createLinearGradient(0, 194, 0, 270);
-        hg.addColorStop(0, '#f8fafc'); hg.addColorStop(0.18, '#bae6fd'); hg.addColorStop(0.45, '#6366f1'); hg.addColorStop(0.82, '#1e1b4b'); hg.addColorStop(1, '#090d18');
-        ctx.fillStyle = hg;
-        ctx.beginPath(); ctx.moveTo(122, 195); ctx.lineTo(306, 195);
-        ctx.bezierCurveTo(352, 195, 392, 214, 412, 232);
-        ctx.bezierCurveTo(392, 250, 352, 269, 306, 269);
-        ctx.lineTo(122, 269); ctx.closePath();
-        ctx.fill(); ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2; ctx.stroke();
-
-        var ng = ctx.createLinearGradient(325, 195, 395, 268);
-        ng.addColorStop(0, '#e0f2fe'); ng.addColorStop(0.4, '#0284c7'); ng.addColorStop(1, '#0f172a');
-        ctx.fillStyle = ng;
-        ctx.beginPath(); ctx.moveTo(324, 196);
-        ctx.bezierCurveTo(360, 200, 393, 216, 412, 232);
-        ctx.bezierCurveTo(393, 248, 360, 264, 324, 268);
-        ctx.quadraticCurveTo(334, 232, 324, 196);
-        ctx.closePath(); ctx.fill();
-
-        ctx.fillStyle = '#0369a1'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(276, 232, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.arc(308, 232, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.75)';
-        ctx.beginPath(); ctx.arc(273, 229, 2.6, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(305, 229, 2.2, 0, Math.PI * 2); ctx.fill();
-
-        ctx.save();
-        ctx.translate(212, 198); ctx.scale(0.84, 0.84); ctx.translate(-212, -198);
-
-        ctx.fillStyle = '#0d0e17';
-        ctx.beginPath(); ctx.moveTo(156, 118); ctx.bezierCurveTo(136, 126, 134, 152, 158, 156); ctx.closePath(); ctx.fill();
-
-        ctx.fillStyle = '#11121e';
-        ctx.beginPath(); ctx.moveTo(182, 174); ctx.lineTo(214, 174);
-        ctx.bezierCurveTo(222, 196, 232, 214, 236, 234);
-        ctx.quadraticCurveTo(216, 240, 196, 234);
-        ctx.bezierCurveTo(194, 214, 188, 194, 182, 174);
-        ctx.closePath(); ctx.fill();
-
-        ctx.strokeStyle = '#9333ea'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(197, 178); ctx.lineTo(214, 231); ctx.stroke();
-        ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(204, 178); ctx.lineTo(221, 231); ctx.stroke();
-
-        ctx.fillStyle = '#141524';
-        ctx.beginPath(); ctx.moveTo(195, 231); ctx.lineTo(234, 231);
-        ctx.bezierCurveTo(248, 231, 256, 237, 257, 245);
-        ctx.lineTo(195, 245); ctx.closePath(); ctx.fill();
-
-        ctx.fillStyle = '#f8fafc';
-        ctx.beginPath(); ctx.moveTo(239, 233); ctx.quadraticCurveTo(255, 234, 257, 245);
-        ctx.lineTo(236, 245); ctx.closePath(); ctx.fill();
-        rr(ctx, 194, 243, 64, 9, 4); ctx.fill();
-
-        ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(200, 240); ctx.lineTo(202, 235); ctx.lineTo(205, 238); ctx.lineTo(208, 235); ctx.lineTo(210, 240); ctx.stroke();
-
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(216, 232); ctx.lineTo(222, 238); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(224, 232); ctx.lineTo(230, 238); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(232, 232); ctx.lineTo(238, 238); ctx.stroke();
-        var hdg = ctx.createLinearGradient(156, 110, 238, 186);
-        hdg.addColorStop(0, '#27283d'); hdg.addColorStop(0.55, '#11121f'); hdg.addColorStop(1, '#06070c');
-        ctx.fillStyle = hdg;
-        ctx.beginPath(); ctx.moveTo(164, 114);
-        ctx.bezierCurveTo(152, 138, 154, 166, 162, 182);
-        ctx.quadraticCurveTo(198, 188, 235, 182);
-        ctx.bezierCurveTo(241, 160, 237, 134, 226, 114);
-        ctx.closePath(); ctx.fill();
-
-        ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
-        ctx.beginPath(); ctx.moveTo(195, 155); ctx.lineTo(199, 143); ctx.lineTo(206, 150); ctx.lineTo(213, 143); ctx.lineTo(217, 155); ctx.closePath(); ctx.stroke();
-
-        function link(cx, cy) {
-          var gl = ctx.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, 7.5);
-          gl.addColorStop(0, '#fef9c3'); gl.addColorStop(0.45, '#f59e0b'); gl.addColorStop(1, '#78350f');
-          ctx.fillStyle = gl;
-          ctx.beginPath(); ctx.ellipse(cx, cy, 7.2, 5, 0.2, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1; ctx.stroke();
-        }
-        link(168, 116); link(176, 124); link(186, 129); link(197, 131); link(208, 130); link(218, 126); link(226, 119); link(231, 112);
-
-        ctx.fillStyle = '#131422';
-        ctx.beginPath(); ctx.moveTo(210, 126);
-        ctx.bezierCurveTo(226, 142, 238, 158, 246, 174);
-        ctx.quadraticCurveTo(236, 184, 226, 184);
-        ctx.bezierCurveTo(214, 168, 204, 154, 195, 142);
-        ctx.closePath(); ctx.fill();
-
-        ctx.fillStyle = '#f8fafc';
-        ctx.beginPath(); ctx.arc(239, 183, 10.5, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = '#12131f';
-        ctx.beginPath(); ctx.moveTo(159, 66); ctx.lineTo(165, 26); ctx.lineTo(193, 52); ctx.closePath(); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(243, 66); ctx.lineTo(249, 26); ctx.lineTo(219, 52); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#f472b6';
-        ctx.beginPath(); ctx.moveTo(169, 60); ctx.lineTo(172, 36); ctx.lineTo(188, 53); ctx.closePath(); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(237, 60); ctx.lineTo(241, 36); ctx.lineTo(224, 53); ctx.closePath(); ctx.fill();
-        var hdg2 = ctx.createRadialGradient(196, 70, 8, 204, 84, 48);
-        hdg2.addColorStop(0, '#2e3047'); hdg2.addColorStop(0.55, '#121320'); hdg2.addColorStop(1, '#07080e');
-        ctx.fillStyle = hdg2;
-        ctx.beginPath(); ctx.ellipse(204, 84, 46, 37, 0, 0, Math.PI * 2); ctx.fill();
-
-        var cg = ctx.createLinearGradient(0, 86, 0, 121);
-        cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.8, '#f1f5f9'); cg.addColorStop(1, '#cbd5e1');
-        ctx.fillStyle = cg;
+        // Обтекаемый ледяной носовой конус
+        var noseGrad = ctx.createLinearGradient(335, 112, 412, 192);
+        noseGrad.addColorStop(0, '#f0f9ff'); noseGrad.addColorStop(0.35, '#0284c7'); noseGrad.addColorStop(0.85, '#1e3a8a'); noseGrad.addColorStop(1, '#090d1a');
+        ctx.fillStyle = noseGrad;
         ctx.beginPath();
-        ctx.moveTo(157, 89); ctx.lineTo(152, 95); ctx.lineTo(161, 98);
-        ctx.bezierCurveTo(168, 116, 186, 121, 204, 121);
-        ctx.bezierCurveTo(222, 121, 240, 116, 247, 98);
-        ctx.lineTo(256, 95); ctx.lineTo(251, 89);
-        ctx.quadraticCurveTo(204, 114, 157, 89);
+        ctx.moveTo(334, 112);
+        ctx.bezierCurveTo(372, 116, 406, 134, 426, 152);
+        ctx.bezierCurveTo(406, 170, 372, 188, 334, 192);
+        ctx.quadraticCurveTo(346, 152, 334, 112);
         ctx.closePath(); ctx.fill();
 
-        var crg = ctx.createLinearGradient(182, 14, 224, 44);
-        crg.addColorStop(0, '#fef9c3'); crg.addColorStop(0.45, '#fbbf24'); crg.addColorStop(1, '#b45309');
-        ctx.fillStyle = crg; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(183, 42); ctx.lineTo(187, 17); ctx.lineTo(198, 31); ctx.lineTo(207, 15); ctx.lineTo(216, 31); ctx.lineTo(226, 18); ctx.lineTo(224, 42);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Стыковочный шов и металлические заклёпки
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(212, 112); ctx.lineTo(212, 192); ctx.stroke();
+        ctx.fillStyle = 'rgba(240, 249, 255, 0.85)';
+        [120, 138, 166, 184].forEach(function(ry) {
+          ctx.beginPath(); ctx.arc(205, ry, 2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(219, ry, 2, 0, Math.PI * 2); ctx.fill();
+        });
 
-        ctx.fillStyle = '#03050a';
-        rr(ctx, 162, 65, 86, 7, 3.5); ctx.fill();
+        // Верхний глянцевый блик
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(140, 120); ctx.lineTo(320, 120); ctx.stroke();
 
-        function lens(gx) {
-          var lg = ctx.createLinearGradient(gx, 67, gx + 36, 90);
-          lg.addColorStop(0, '#1e2235'); lg.addColorStop(0.4, '#05070e'); lg.addColorStop(1, '#010205');
-          ctx.fillStyle = lg; ctx.strokeStyle = '#090b12'; ctx.lineWidth = 3;
-          rr(ctx, gx, 67, 36, 22, 6); ctx.fill(); ctx.stroke();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(gx + 6, 72); ctx.lineTo(gx + 15, 82); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(gx + 13, 72); ctx.lineTo(gx + 18, 77); ctx.stroke();
-        }
-        lens(165); lens(209);
+        // Центральный стабилизатор (3D-ребро жёсткости)
+        var midFin = ctx.createLinearGradient(118, 145, 185, 159);
+        midFin.addColorStop(0, '#e0f2fe'); midFin.addColorStop(1, '#3730a3');
+        ctx.fillStyle = midFin;
+        rr(ctx, 116, 146, 74, 12, 6); ctx.fill();
 
-        ctx.fillStyle = '#fb7185';
-        ctx.beginPath(); ctx.moveTo(202, 92); ctx.lineTo(211, 92); ctx.lineTo(206.5, 98); ctx.closePath(); ctx.fill();
+        // Три объёмных стеклянных иллюминатора
+        [[252, 152, 16], [292, 152, 13], [326, 152, 10]].forEach(function(pt) {
+          ctx.fillStyle = '#334155';
+          ctx.beginPath(); ctx.arc(pt[0], pt[1], pt[2] + 3.5, 0, Math.PI * 2); ctx.fill();
+          var glass = ctx.createRadialGradient(pt[0] - 4, pt[1] - 4, 1, pt[0], pt[1], pt[2]);
+          glass.addColorStop(0, '#bae6fd'); glass.addColorStop(0.5, '#0284c7'); glass.addColorStop(1, '#040b1a');
+          ctx.fillStyle = glass;
+          ctx.beginPath(); ctx.arc(pt[0], pt[1], pt[2], 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.beginPath(); ctx.arc(pt[0] - pt[2] * 0.32, pt[1] - pt[2] * 0.32, pt[2] * 0.25, 0, Math.PI * 2); ctx.fill();
+        });
 
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(195, 102); ctx.quadraticCurveTo(207, 111, 222, 101); ctx.stroke();
-
-        ctx.restore();
         ctx.restore();
         ctx.restore();
       }
 
-      
-      window.openSection = window.openSection || function(sec) {
+      // Гарантированные глобальные обработчики нажатий на карточки, вкладки и возврат
+      function safeOpenSec(sec) {
         var hub = document.getElementById('games-hub');
         if (hub) hub.style.display = 'none';
         ['cases', 'upgrade', 'mines', 'crash'].forEach(function(k) {
           var el = document.getElementById('section-' + k);
           if (el) el.style.display = (k === sec) ? 'block' : 'none';
         });
-      };
-      window.backToHub = window.backToHub || function() {
+        if (sec === 'crash' && typeof initCrashLoop === 'function') initCrashLoop();
+      }
+      function safeBackHub() {
         var hub = document.getElementById('games-hub');
         if (hub) hub.style.display = 'block';
         ['cases', 'upgrade', 'mines', 'crash'].forEach(function(k) {
           var el = document.getElementById('section-' + k);
           if (el) el.style.display = 'none';
         });
-      };
+      }
+      if (typeof window.openSection !== 'function') window.openSection = safeOpenSec;
+      if (typeof window.backToHub !== 'function') window.backToHub = safeBackHub;
+
+      document.addEventListener('click', function(e) {
+        var card = e.target.closest('.hub-card');
+        if (card) {
+          var oc = card.getAttribute('onclick') || '';
+          var m = oc.match(/openSection\('([^']+)'\)/);
+          if (m && m[1]) safeOpenSec(m[1]);
+        }
+        var backBtn = e.target.closest('.btn-back');
+        if (backBtn) safeBackHub();
+      }, true);
 
       function loop(ts) {
         var t = ts * 0.001;
@@ -3383,12 +3347,13 @@
         var hCv = document.getElementById('hub-crash-canvas');
         var sc = document.getElementById('section-crash');
         var fly = (typeof crashPhase !== 'undefined' && crashPhase === 'flying');
-        if (mCv && sc && sc.style.display !== 'none') drawCatRocket(mCv, t, fly);
-        if (hCv && (!sc || sc.style.display === 'none')) drawCatRocket(hCv, t, true);
+        if (mCv && sc && sc.style.display !== 'none') drawRealistic3DRocket(mCv, t, fly);
+        if (hCv && (!sc || sc.style.display === 'none')) drawRealistic3DRocket(hCv, t, true);
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
     })();
   </script>
+
 </body>
 </html>
