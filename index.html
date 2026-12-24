@@ -2972,14 +2972,31 @@
       _prevOpenCrash(sec);
       const sc = document.getElementById('section-crash');
       if (sc) sc.style.display = sec === 'crash' ? 'block' : 'none';
+      const scSt = document.getElementById('section-steps');
+      if (scSt) scSt.style.display = sec === 'steps' ? 'block' : 'none';
       if (sec === 'crash') initCrashLoop();
       if (sec === 'steps') initStepsGame();
+
+    document.addEventListener('click', function(e) {
+      if (e.target && e.target.closest('.hub-steps')) {
+        const hub = document.getElementById('games-hub');
+        if (hub) hub.style.display = 'none';
+        ['cases', 'upgrade', 'mines', 'crash', 'steps'].forEach(function(k) {
+          const el = document.getElementById('section-' + k);
+          if (el) el.style.display = (k === 'steps') ? 'block' : 'none';
+        });
+        if (typeof initStepsGame === 'function') initStepsGame();
+      }
+    }, true);
+
     };
     const _prevBackCrash = backToHub;
     backToHub = function() {
       _prevBackCrash();
       const sc = document.getElementById('section-crash');
       if (sc) sc.style.display = 'none';
+      const scSt = document.getElementById('section-steps');
+      if (scSt) scSt.style.display = 'none';
     };
 
     let crashPhase = 'idle';
