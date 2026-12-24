@@ -1491,68 +1491,39 @@
     }
     /* VEXUP_MASTER_UI_V15_END */
   
-    /* COMPACT_TUNE_V16_START */
+    /* NARROW_TOP_V17_START */
     body {
-      max-width: 380px !important;
-      padding: 58px 0 82px 0 !important;
+      max-width: 360px !important;
+      padding: 50px 0 84px 0 !important;
     }
-    .topbar, header, .header-bar, .top-bar, .bottom-nav, nav.nav, .nav-bar {
-      max-width: 380px !important;
+    .topbar, header, .header-bar, .top-bar {
+      max-width: 360px !important;
+      height: 48px !important;
+      padding: 0 12px !important;
+    }
+    .bottom-nav, nav.nav, .nav-bar {
+      max-width: 360px !important;
     }
     main, .container, .wrap, #tab-games, #tab-inv {
-      max-width: 380px !important;
-      padding: 6px 12px 18px 12px !important;
+      max-width: 360px !important;
+      padding: 2px 12px 18px 12px !important;
+      margin-top: 0 !important;
     }
     .crash-top-nav {
       margin: 0 0 6px 0 !important;
-    }
-    .crash-stage {
-      height: 168px !important;
-      margin-bottom: 8px !important;
-    }
-    .crash-mult-center {
-      top: 12px !important;
-      font-size: 28px !important;
+      padding: 0 !important;
     }
     .crash-rocket-wrap {
-      width: 140px !important;
-      height: 95px !important;
+      width: 184px !important;
+      height: 125px !important;
     }
     .crash-rocket-wrap.waiting-bg {
-      top: 50% !important;
-    }
-    .crash-idle-badge {
-      bottom: 24px !important;
-      padding: 5px 12px !important;
-      font-size: 10.5px !important;
-    }
-    .crash-bottom-bar {
-      bottom: 12px !important;
-    }
-    .crash-box-clean {
-      padding: 10px 12px !important;
-    }
-    .crash-hist-wrap {
-      margin-bottom: 8px !important;
+      top: 52% !important;
     }
     .crash-hist-lbl {
-      font-size: 10px !important;
+      font-size: 9.5px !important;
     }
-    .crash-bet-full {
-      height: 40px !important;
-      margin-bottom: 6px !important;
-    }
-    .crash-q-grid {
-      margin-bottom: 8px !important;
-    }
-    .crash-q-grid .q-btn {
-      padding: 7px 4px !important;
-    }
-    #btn-crash-action {
-      height: 44px !important;
-      margin-bottom: 4px !important;
-    }
-    /* COMPACT_TUNE_V16_END */
+    /* NARROW_TOP_V17_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1752,7 +1723,7 @@
                     <div class="crash-stage" id="crash-stage">
             <div class="crash-stars-bg" id="crash-stars"></div>
             <div class="crash-mult-center" id="crash-mult">×1.00</div>
-            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><canvas id="crash-rocket-canvas" width="440" height="300" style="width:140px;height:95px;display:block;"></canvas></div></div>
+            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><canvas id="crash-rocket-canvas" width="440" height="300" style="width:184px;height:125px;display:block;"></canvas></div></div>
             <div class="crash-countdown-ring" id="crash-cd-wrap" style="display:none;">
               <svg viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="42" fill="rgba(6,13,28,0.68)" stroke="rgba(148,163,184,0.24)" stroke-width="5.5"/>
