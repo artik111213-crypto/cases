@@ -1547,6 +1547,54 @@
       padding-top: 0 !important;
     }
     /* GAP_KILL_V13_END */
+  
+    /* ZERO_GAP_V14_START */
+    body {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+      min-height: 100vh !important;
+    }
+    .topbar, header, .header-bar, .top-bar {
+      position: relative !important;
+      top: 0 !important;
+      flex-shrink: 0 !important;
+      margin: 0 !important;
+    }
+    .hero {
+      display: none !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    main, .container, .wrap, #tab-games, #tab-inv {
+      flex: 0 1 auto !important;
+      margin-top: 0 !important;
+      padding-top: 6px !important;
+      min-height: 0 !important;
+      height: auto !important;
+    }
+    #games-hub[style*="none"],
+    #section-cases[style*="none"],
+    #section-upgrade[style*="none"],
+    #section-mines[style*="none"],
+    #section-crash[style*="none"] {
+      display: none !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    #section-crash, #section-cases, #section-upgrade, #section-mines, #games-hub {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    .crash-top-nav {
+      margin-top: 4px !important;
+      margin-bottom: 8px !important;
+    }
+    /* ZERO_GAP_V14_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
