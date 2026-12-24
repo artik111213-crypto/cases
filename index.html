@@ -4031,14 +4031,16 @@
         
 
         const prize = Math.max(1, Math.floor(betVal * cfg.mults[i - 1]));
-        ctx.font = '900 26px sans-serif';
+        ctx.save();
+        ctx.font = '900 30px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = 'rgba(2, 6, 23, 0.85)';
-        ctx.strokeText(prize + ' ★', lx, 212);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#020617';
+        ctx.strokeText(prize + ' ★', lx, 198);
         ctx.fillStyle = passed ? '#34d399' : '#fde047';
-        ctx.fillText(prize + ' ★', lx, 212);
+        ctx.fillText(prize + ' ★', lx, 198);
+        ctx.restore();
 
         const manholeG = ctx.createRadialGradient(lx - 10, 318, 6, lx, 332, 44);
         if (passed) {
@@ -4091,19 +4093,19 @@
         ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
       }
 
-      const targetPos = stepsState.step === 0 ? 114 : (198 + stepsState.step * 114);
+      const targetPos = stepsState.step <= 0 ? 114 : (198 + stepsState.step * 114);
       stepsState.targetX = targetPos;
-      if (Math.abs(targetPos - stepsState.catX) > 0.8) {
+      if (Math.abs(targetPos - stepsState.catX) > 0.5) {
         stepsState.catX += (targetPos - stepsState.catX) * 0.14;
       } else {
         stepsState.catX = targetPos;
       }
       if (stepsState.jumpProg < 1) {
-        stepsState.jumpProg = Math.min(1, stepsState.jumpProg + 0.045);
+        stepsState.jumpProg = Math.min(1, stepsState.jumpProg + 0.042);
       }
-      const jumpArcY = Math.sin(stepsState.jumpProg * Math.PI) * 44;
+      const jumpArcY = Math.sin(stepsState.jumpProg * Math.PI) * 46;
       const jumpStretch = 1 + Math.sin(stepsState.jumpProg * Math.PI) * 0.14;
-      drawVexUpRoadCat(ctx, stepsState.catX, 322 - jumpArcY, 1.38 * (stepsState.jumpProg < 1 ? jumpStretch : 1), stepsState.over);
+      drawVexUpRoadCat(ctx, stepsState.catX, 322 - jumpArcY, 1.42 * (stepsState.jumpProg < 1 ? jumpStretch : 1), stepsState.over);
 
       for (let idx = stepsState.cars.length - 1; idx >= 0; idx--) {
         const c = stepsState.cars[idx];
