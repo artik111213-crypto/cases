@@ -1518,6 +1518,35 @@
       transform: translate(-50%, -50%) rotate(-18deg) !important;
     }
     /* COMPACT_STICKY_V12_END */
+  
+    /* GAP_KILL_V13_START */
+    .topbar, header, .header-bar, .top-bar {
+      position: sticky !important;
+      top: 0 !important;
+      height: auto !important;
+      min-height: 52px !important;
+      margin-bottom: 0 !important;
+    }
+    .hero[style*="display: none"], .hero[style*="display:none"] {
+      display: none !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    main, .container, .wrap, #tab-games, #tab-inv {
+      padding-top: 6px !important;
+      margin-top: 0 !important;
+      min-height: 0 !important;
+    }
+    #games-hub, #section-cases, #section-upgrade, #section-mines, #section-crash {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    .crash-top-nav, .sec-head, .section-head {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    /* GAP_KILL_V13_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -1582,7 +1611,7 @@
             <div class="hub-desc" id="hub-desc-crash">Красная 3D-ракета набирает высоту — успей забрать икс</div>
             <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
           </div>
-          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><img src="https://githubusercontent.com" alt="Rocket 3D" style="width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(239,68,68,0.6));transform:rotate(12deg);display:block;" onerror="this.style.display=\'none\';document.getElementById(\'hub-crash-canvas\').style.display=\'block\';"><canvas id="hub-crash-canvas" width="240" height="170" style="width:118px;height:84px;display:none;"></canvas></div></div>
+          <div class="showcase" style="display:flex;align-items:center;justify-content:center;"><canvas id="hub-crash-canvas" width="240" height="170" style="width:122px;height:86px;display:block;"></canvas></div></div>
         </div>
       </div>
       <div id="section-cases" style="display:none;">
@@ -1717,7 +1746,7 @@
                     <div class="crash-stage" id="crash-stage">
             <div class="crash-stars-bg" id="crash-stars"></div>
             <div class="crash-mult-center" id="crash-mult">×1.00</div>
-            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><img id="crash-rocket-3d-img" src="https://githubusercontent.com" alt="Rocket 3D" style="width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(239,68,68,0.65));transform:rotate(45deg);display:block;" onerror="this.style.display=\'none\';document.getElementById(\'crash-rocket-canvas\').style.display=\'block\';"><canvas id="crash-rocket-canvas" width="440" height="300" style="width:176px;height:120px;display:none;"></canvas></div></div>
+            <div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><canvas id="crash-rocket-canvas" width="440" height="300" style="width:184px;height:125px;display:block;"></canvas></div></div>
             <div class="crash-countdown-ring" id="crash-cd-wrap" style="display:none;">
               <svg viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="42" fill="rgba(6,13,28,0.68)" stroke="rgba(148,163,184,0.24)" stroke-width="5.5"/>
