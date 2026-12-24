@@ -1326,70 +1326,10 @@
     }
     /* ROCKET_FIT_V7_END */
   
-    /* MOBILE_SCALE_V8_START */
-    html, body {
-      width: 100% !important;
-      max-width: 100vw !important;
-      overflow-x: hidden !important;
-    }
-    main, .container, .wrap, #tab-games, #tab-inv, #games-hub {
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-    }
-    .hub-card, .upg-box, .hero {
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-    }
-    /* MOBILE_SCALE_V8_END */
-  
     /* BOTTOM_PAD_FIX_START */
     #tab-games, #tab-inv, #games-hub { padding-bottom: 96px !important; }
     .hub-crash { margin-bottom: 18px !important; }
     /* BOTTOM_PAD_FIX_END */
-  
-    /* NORMAL_SCALE_V9_START */
-    html { font-size: 16px !important; -webkit-text-size-adjust: 100% !important; }
-    body { margin: 0 auto !important; max-width: 480px !important; width: 100% !important; }
-    .hub-card { min-height: 136px !important; padding: 16px !important; }
-    .hub-title { font-size: 21px !important; }
-    .hub-desc { font-size: 12px !important; max-width: 195px !important; }
-    .hub-cta { font-size: 12px !important; padding: 7px 14px !important; }
-    /* NORMAL_SCALE_V9_END */
-  
-    /* ULTRA_POLISH_V10_START */
-    html { font-size: 16px !important; -webkit-text-size-adjust: 100% !important; }
-    body {
-      margin: 0 auto !important;
-      max-width: 480px !important;
-      width: 100% !important;
-      background: radial-gradient(circle at 50% 0%, #0d1b38 0%, #050914 65%) !important;
-    }
-    .hub-card {
-      position: relative;
-      cursor: pointer !important;
-      touch-action: manipulation;
-      min-height: 132px !important;
-      padding: 15px 16px !important;
-      border-radius: 22px !important;
-      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-      transition: transform 0.14s ease, box-shadow 0.18s ease !important;
-    }
-    .hub-card:active { transform: scale(0.98) !important; }
-    .hub-card * { pointer-events: none; }
-    .hub-title { font-size: 20px !important; letter-spacing: 0.4px; }
-    .hub-desc { font-size: 11.5px !important; max-width: 192px !important; line-height: 1.35; }
-    .hub-cta { font-size: 11.5px !important; padding: 6px 13px !important; border-radius: 11px !important; }
-    .upg-box, .case-card, .item-card, .mine-cell {
-      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-    }
-    .btn-primary, .btn-back, .q-btn, .nav-btn, .mine-cell {
-      cursor: pointer !important;
-      touch-action: manipulation;
-    }
-    #tab-games, #tab-inv, #games-hub { padding-bottom: 94px !important; }
-    /* ULTRA_POLISH_V10_END */
   
     /* CRASH_CLEAN_FINAL_START */
     html { font-size: 16px !important; -webkit-text-size-adjust: 100% !important; }
@@ -1411,103 +1351,135 @@
     .crash-rocket-wrap.flying { opacity: 1 !important; filter: drop-shadow(0 8px 22px rgba(239, 68, 68, 0.55)) !important; }
     /* CRASH_CLEAN_FINAL_END */
   
-    /* LAYOUT_POLISH_V11_START */
-    html, body {
-      margin: 0 auto !important;
-      padding: 0 !important;
-      width: 100% !important;
-      max-width: 440px !important;
-      overflow-x: hidden !important;
-    }
-    main, .container, .wrap, #tab-games, #tab-inv {
-      width: 100% !important;
-      max-width: 440px !important;
-      margin: 0 auto !important;
-      padding: 10px 14px 96px 14px !important;
+    /* VEXUP_MASTER_UI_V15_START */
+    *, *::before, *::after {
       box-sizing: border-box !important;
     }
-    #games-hub, #section-cases, #section-upgrade, #section-mines, #section-crash {
-      margin-top: 0 !important;
-      padding-top: 2px !important;
+    html {
+      font-size: 16px !important;
+      -webkit-text-size-adjust: 100% !important;
+      background: #050914 !important;
     }
-    .crash-top-nav {
-      margin-top: 0 !important;
-      margin-bottom: 10px !important;
-    }
-    .crash-rocket-wrap {
-      transition: left 0.14s linear, top 0.14s linear, transform 0.35s ease, opacity 0.2s ease !important;
-    }
-    .crash-rocket-wrap.waiting-bg {
-      left: 50% !important;
-      top: 56% !important;
-      transform: translate(-50%, -50%) rotate(0deg) !important;
-    }
-    .crash-rocket-wrap.flying {
-      transform: translate(-50%, -50%) rotate(-18deg) !important;
-    }
-    /* LAYOUT_POLISH_V11_END */
-  
-    /* COMPACT_STICKY_V12_START */
-    html, body {
+    body {
+      display: block !important;
       margin: 0 auto !important;
-      padding: 0 !important;
+      padding: 62px 0 88px 0 !important;
       width: 100% !important;
-      max-width: 392px !important;
+      max-width: 430px !important;
+      min-height: 100vh !important;
       overflow-x: hidden !important;
+      background: radial-gradient(circle at 50% 0%, #0d1c3a 0%, #050914 68%) !important;
     }
     .topbar, header, .header-bar, .top-bar {
-      position: sticky !important;
+      position: fixed !important;
       top: 0 !important;
-      z-index: 90 !important;
-      display: flex !important;
-      visibility: visible !important;
-      opacity: 1 !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
       width: 100% !important;
-      max-width: 392px !important;
-      margin: 0 auto !important;
-      padding: 10px 14px !important;
-      box-sizing: border-box !important;
-      background: rgba(6, 12, 26, 0.92) !important;
-      backdrop-filter: blur(12px) !important;
+      max-width: 430px !important;
+      height: 54px !important;
+      z-index: 120 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      padding: 0 14px !important;
+      margin: 0 !important;
+      background: rgba(6, 12, 26, 0.94) !important;
+      backdrop-filter: blur(14px) !important;
       border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+    }
+    .bottom-nav, nav.nav, .nav-bar {
+      position: fixed !important;
+      bottom: 0 !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 100% !important;
+      max-width: 430px !important;
+      z-index: 120 !important;
     }
     main, .container, .wrap, #tab-games, #tab-inv {
       width: 100% !important;
-      max-width: 392px !important;
+      max-width: 430px !important;
       margin: 0 auto !important;
-      padding: 8px 14px 104px 14px !important;
-      box-sizing: border-box !important;
+      padding: 8px 14px 24px 14px !important;
+      min-height: 0 !important;
+      height: auto !important;
     }
     #games-hub, #section-cases, #section-upgrade, #section-mines, #section-crash {
-      margin-top: 0 !important;
-      padding-top: 0 !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
+    #games-hub[style*="none"],
+    #section-cases[style*="none"],
+    #section-upgrade[style*="none"],
+    #section-mines[style*="none"],
+    #section-crash[style*="none"] {
+      display: none !important;
+    }
+    .hero {
+      margin: 0 0 12px 0 !important;
+      padding: 14px !important;
+      border-radius: 20px !important;
+    }
+    .hub-card {
+      width: 100% !important;
+      min-height: 126px !important;
+      margin-bottom: 12px !important;
+      padding: 14px 16px !important;
+      border-radius: 20px !important;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    .hub-title { font-size: 19px !important; }
+    .hub-desc { font-size: 11.5px !important; max-width: 185px !important; }
     .crash-top-nav {
-      margin: 2px 0 8px 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      margin: 0 0 10px 0 !important;
+      padding: 0 !important;
+    }
+    .crash-box-clean, .upg-box, .case-card, .item-card {
+      width: 100% !important;
+      border-radius: 20px !important;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
     }
     .crash-stage {
-      height: 196px !important;
-    }
-    .crash-box-clean {
-      padding: 12px !important;
+      height: 192px !important;
+      margin-bottom: 10px !important;
     }
     .crash-hist-wrap {
+      width: 100% !important;
       overflow: hidden !important;
+      margin-bottom: 10px !important;
     }
     .crash-hist-row {
+      display: flex !important;
+      gap: 6px !important;
       overflow-x: auto !important;
-      scrollbar-width: none;
+      scrollbar-width: none !important;
     }
     .crash-bet-full {
-      height: 42px !important;
+      width: 100% !important;
+      height: 44px !important;
       margin-bottom: 8px !important;
     }
     .crash-q-grid {
-      margin-bottom: 8px !important;
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 6px !important;
+      width: 100% !important;
+      margin-bottom: 10px !important;
+    }
+    .crash-q-grid .q-btn {
+      width: 100% !important;
+      min-width: 0 !important;
+      padding: 9px 4px !important;
+      font-size: 12px !important;
     }
     #btn-crash-action {
+      width: 100% !important;
       height: 46px !important;
-      margin-bottom: 6px !important;
     }
     .crash-rocket-wrap.waiting-bg {
       left: 50% !important;
@@ -1517,84 +1489,7 @@
     .crash-rocket-wrap.flying {
       transform: translate(-50%, -50%) rotate(-18deg) !important;
     }
-    /* COMPACT_STICKY_V12_END */
-  
-    /* GAP_KILL_V13_START */
-    .topbar, header, .header-bar, .top-bar {
-      position: sticky !important;
-      top: 0 !important;
-      height: auto !important;
-      min-height: 52px !important;
-      margin-bottom: 0 !important;
-    }
-    .hero[style*="display: none"], .hero[style*="display:none"] {
-      display: none !important;
-      height: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    main, .container, .wrap, #tab-games, #tab-inv {
-      padding-top: 6px !important;
-      margin-top: 0 !important;
-      min-height: 0 !important;
-    }
-    #games-hub, #section-cases, #section-upgrade, #section-mines, #section-crash {
-      margin-top: 0 !important;
-      padding-top: 0 !important;
-    }
-    .crash-top-nav, .sec-head, .section-head {
-      margin-top: 0 !important;
-      padding-top: 0 !important;
-    }
-    /* GAP_KILL_V13_END */
-  
-    /* ZERO_GAP_V14_START */
-    body {
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: flex-start !important;
-      align-items: center !important;
-      min-height: 100vh !important;
-    }
-    .topbar, header, .header-bar, .top-bar {
-      position: relative !important;
-      top: 0 !important;
-      flex-shrink: 0 !important;
-      margin: 0 !important;
-    }
-    .hero {
-      display: none !important;
-      height: 0 !important;
-      min-height: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    main, .container, .wrap, #tab-games, #tab-inv {
-      flex: 0 1 auto !important;
-      margin-top: 0 !important;
-      padding-top: 6px !important;
-      min-height: 0 !important;
-      height: auto !important;
-    }
-    #games-hub[style*="none"],
-    #section-cases[style*="none"],
-    #section-upgrade[style*="none"],
-    #section-mines[style*="none"],
-    #section-crash[style*="none"] {
-      display: none !important;
-      height: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    #section-crash, #section-cases, #section-upgrade, #section-mines, #games-hub {
-      margin-top: 0 !important;
-      padding-top: 0 !important;
-    }
-    .crash-top-nav {
-      margin-top: 4px !important;
-      margin-bottom: 8px !important;
-    }
-    /* ZERO_GAP_V14_END */
+    /* VEXUP_MASTER_UI_V15_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
