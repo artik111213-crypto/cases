@@ -1805,7 +1805,10 @@
               <button class="steps-diff-btn" data-diff="hardcore" onclick="setStepsDiff('hardcore')">Хардкор</button>
             </div>
 
-            <button class="btn-primary" id="btn-steps-action" style="width:100%;height:46px;margin-top:10px;background:linear-gradient(135deg,#8b5cf6 0%,#6366f1 100%);" onclick="stepsAction()">Начать игру</button>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button class="btn-primary" id="btn-steps-action" style="flex:1;height:46px;background:linear-gradient(135deg,#8b5cf6 0%,#6366f1 100%);" onclick="stepsAction()">Начать игру</button>
+              <button class="btn-primary" id="btn-steps-cash" style="flex:1;height:46px;display:none;background:linear-gradient(135deg,#10b981 0%,#059669 100%);" onclick="stepsCashout()">Забрать</button>
+            </div>
           </div>
         </div>
 
@@ -3550,19 +3553,27 @@
 
     function updateStepsBtn() {
       const btn = document.getElementById('btn-steps-action');
+      const cashBtn = document.getElementById('btn-steps-cash');
       if (!btn) return;
       const cfg = STEPS_CONFIG[stepsState.diff] || STEPS_CONFIG.easy;
-      if (stepsState.active && stepsState.step > 0) {
-        const curMult = cfg.mults[stepsState.step - 1];
-        const winAmt = Math.max(1, Math.floor(stepsState.bet * curMult));
-        btn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
-        btn.textContent = 'Забрать ' + winAmt + ' ★ (×' + curMult.toFixed(2) + ')';
-      } else if (stepsState.active && stepsState.step === 0) {
+      if (stepsState.active) {
+        const nextIdx = Math.min(cfg.mults.length - 1, stepsState.step);
         btn.style.background = 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)';
-        btn.textContent = 'Сделать шаг (×' + cfg.mults[0].toFixed(2) + ')';
+        btn.textContent = 'Сделать шаг (×' + cfg.mults[nextIdx].toFixed(2) + ')';
+        if (cashBtn) {
+          if (stepsState.step > 0) {
+            const curMult = cfg.mults[stepsState.step - 1];
+            const winAmt = Math.max(1, Math.floor(stepsState.bet * curMult));
+            cashBtn.style.display = 'block';
+            cashBtn.textContent = 'Забрать ' + winAmt + ' ★';
+          } else {
+            cashBtn.style.display = 'none';
+          }
+        }
       } else {
         btn.style.background = 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)';
         btn.textContent = 'Начать игру';
+        if (cashBtn) cashBtn.style.display = 'none';
       }
     }
 
@@ -3587,13 +3598,11 @@
         });
       }
 
-      // С каждым шагом (1..15) идти становится ощутимо тяжелее
       const stepFactor = 0.60 + (nextStep - 1) * 0.13;
       const dynamicHitChance = Math.min(0.86, cfg.hitChance * stepFactor);
 
       if (Math.random() < dynamicHitChance) {
         stepsState.step = nextStep;
-      stepsState.jumpProg = 0;
         stepsState.hitStep = nextStep;
         stepsState.active = false;
         stepsState.over = true;
@@ -3613,7 +3622,6 @@
       }
 
       stepsState.step = nextStep;
-      stepsState.jumpProg = 0;
       if (nextStep === maxSteps) {
         const win = Math.max(1, Math.floor(stepsState.bet * cfg.mults[maxSteps - 1]));
         state.balance += win;
@@ -3640,8 +3648,7 @@
 
     function stepsAction() {
       if (stepsState.active) {
-        if (stepsState.step === 0) stepsTakeNextStep();
-        else stepsCashout();
+        stepsTakeNextStep();
         return;
       }
       const bet = parseInt((document.getElementById('steps-bet') || {}).value || '0', 10);
@@ -3657,8 +3664,9 @@
       stepsState.step = 0;
       stepsState.hitStep = -1;
       stepsState.catX = 114;
-      stepsState.camX = 0;
       stepsState.targetX = 114;
+      stepsState.camX = 0;
+      stepsState.jumpProg = 1;
       updateStepsBtn();
     }
 
@@ -4023,10 +4031,13 @@
         
 
         const prize = Math.max(1, Math.floor(betVal * cfg.mults[i - 1]));
-        ctx.fillStyle = passed ? '#6ee7b7' : '#fde047';
-        ctx.font = '900 17px sans-serif';
+        ctx.font = '900 26px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(2, 6, 23, 0.85)';
+        ctx.strokeText(prize + ' ★', lx, 212);
+        ctx.fillStyle = passed ? '#34d399' : '#fde047';
         ctx.fillText(prize + ' ★', lx, 212);
 
         const manholeG = ctx.createRadialGradient(lx - 10, 318, 6, lx, 332, 44);
@@ -4082,7 +4093,7 @@
 
       const targetPos = stepsState.step === 0 ? 114 : (198 + stepsState.step * 114);
       stepsState.targetX = targetPos;
-      if (Math.abs(targetPos - stepsState.catX) > 1.5) {
+      if (Math.abs(targetPos - stepsState.catX) > 0.8) {
         stepsState.catX += (targetPos - stepsState.catX) * 0.14;
       } else {
         stepsState.catX = targetPos;
