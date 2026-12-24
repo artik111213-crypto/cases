@@ -1410,6 +1410,42 @@
     .crash-rocket-wrap.waiting-bg { left: 50% !important; top: 56% !important; opacity: 0.78 !important; filter: none !important; }
     .crash-rocket-wrap.flying { opacity: 1 !important; filter: drop-shadow(0 8px 22px rgba(239, 68, 68, 0.55)) !important; }
     /* CRASH_CLEAN_FINAL_END */
+  
+    /* LAYOUT_POLISH_V11_START */
+    html, body {
+      margin: 0 auto !important;
+      padding: 0 !important;
+      width: 100% !important;
+      max-width: 440px !important;
+      overflow-x: hidden !important;
+    }
+    main, .container, .wrap, #tab-games, #tab-inv {
+      width: 100% !important;
+      max-width: 440px !important;
+      margin: 0 auto !important;
+      padding: 10px 14px 96px 14px !important;
+      box-sizing: border-box !important;
+    }
+    #games-hub, #section-cases, #section-upgrade, #section-mines, #section-crash {
+      margin-top: 0 !important;
+      padding-top: 2px !important;
+    }
+    .crash-top-nav {
+      margin-top: 0 !important;
+      margin-bottom: 10px !important;
+    }
+    .crash-rocket-wrap {
+      transition: left 0.14s linear, top 0.14s linear, transform 0.35s ease, opacity 0.2s ease !important;
+    }
+    .crash-rocket-wrap.waiting-bg {
+      left: 50% !important;
+      top: 56% !important;
+      transform: translate(-50%, -50%) rotate(0deg) !important;
+    }
+    .crash-rocket-wrap.flying {
+      transform: translate(-50%, -50%) rotate(-18deg) !important;
+    }
+    /* LAYOUT_POLISH_V11_END */
   </style>
   <link rel="preconnect" href="https://changes.tg" crossorigin />
   <link rel="dns-prefetch" href="https://changes.tg" />
@@ -2855,14 +2891,14 @@
         return;
       }
       btn.style.background = '';
-      if (crashQueuedBet > 0 || ((crashPhase === 'waiting' || crashPhase === 'idle') && crashMyBet > 0)) {
+      if (crashCashed > 0 || crashQueuedBet > 0 || ((crashPhase === 'waiting' || crashPhase === 'idle') && crashMyBet > 0)) {
         btn.disabled = true;
         btn.textContent = (isEn ? 'Bet placed: ' : 'Ставка принята: ') + (crashMyBet || crashQueuedBet) + ' ★';
         return;
       }
       btn.disabled = false;
       btn.textContent = crashPhase === 'flying'
-        ? (isEn ? 'Bet next round' : 'Ставка на след. раунд')
+        ? (isEn ? 'Wait next round' : 'Ждём след. раунд')
         : (isEn ? 'Place Bet' : 'Сделать ставку');
     }
     function pushCrashBet(betObj) {
@@ -2890,13 +2926,19 @@
       updateCrashBtn();
       renderCrashFeed();
     }
+    let crashActionLock = false;
     function crashAction() {
+      if (crashActionLock) return;
       const isEn = state.lang === 'en';
       if (crashPhase === 'flying' && crashMyBet > 0 && crashCashed === 0) {
+        crashActionLock = true;
         crashCashout();
+        setTimeout(function() { crashActionLock = false; }, 350);
         return;
       }
-      if (crashQueuedBet > 0 || ((crashPhase === 'waiting' || crashPhase === 'idle') && crashMyBet > 0)) return;
+      if (crashCashed > 0 || crashQueuedBet > 0 || ((crashPhase === 'waiting' || crashPhase === 'idle') && crashMyBet > 0)) return;
+      crashActionLock = true;
+      setTimeout(function() { crashActionLock = false; }, 350);
       const bet = parseInt((document.getElementById('crash-bet') || {}).value || '0', 10);
       if (!bet || bet < 1) return toast(isEn ? 'Enter a valid bet' : 'Укажи ставку');
       if (state.balance < bet) return toast(t('noStars'));
@@ -3073,8 +3115,9 @@
           if (rk) {
             const stride = Math.min(1, sec / 2.5);
             rk.style.opacity = '1';
-            rk.style.left = (24 + (1 - Math.pow(1 - stride, 2.2)) * 30).toFixed(1) + '%';
-            rk.style.top = '56%';
+            const ease = 1 - Math.pow(1 - stride, 2.2);
+            rk.style.left = (22 + ease * 32).toFixed(1) + '%';
+            rk.style.top = (68 - ease * 18).toFixed(1) + '%';
             rk.classList.remove('waiting-bg');
             rk.classList.add('flying');
           }
