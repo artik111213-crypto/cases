@@ -7,8 +7,8 @@
 <style>
 :root{--bg:#050811;--card:rgba(15,23,42,.9);--inner:#090f1d;--line:rgba(96,165,250,.28);--blue:linear-gradient(135deg,#38bdf8,#2563eb 55%,#1d4ed8);--gold:#fbbf24;--green:#10b981;--red:#ef4444;--text:#f8fafc;--muted:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{min-height:100vh;color:var(--text);padding-bottom:88px;user-select:none;overflow-x:hidden;background:radial-gradient(920px 420px at 18% -8%,rgba(56,189,248,.34),transparent 62%),radial-gradient(760px 380px at 86% -4%,rgba(45,212,191,.24),transparent 60%),radial-gradient(680px 420px at 50% 108%,rgba(125,211,252,.14),transparent 65%),linear-gradient(180deg,#061020,#050b16 58%,#040812)}
-header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:100%;height:50px;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;background:rgba(6,12,26,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(125,211,252,.22);box-shadow:0 8px 28px rgba(2,8,23,.65)}
+body{min-height:100vh;color:var(--text);padding-bottom:88px;user-select:none;overflow-x:hidden;background:radial-gradient(920px 420px at 18% -8%,rgba(56,189,248,.34),transparent 62%),radial-gradient(760px 380px at 86% -4%,rgba(45,212,191,.24),transparent 60%),linear-gradient(180deg,#061020,#050b16 58%,#040812)}
+header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;height:50px;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;background:rgba(6,12,26,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(125,211,252,.22);box-shadow:0 8px 28px rgba(2,8,23,.65)}
 header::after{content:'';position:absolute;left:10%;right:10%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#38bdf8,#2dd4bf,transparent);pointer-events:none;animation:garland 3s linear infinite}
 @keyframes garland{0%,100%{opacity:.4}50%{opacity:1}}
 .vexup-logo{display:inline-flex;align-items:baseline;font-weight:900;letter-spacing:.3px;line-height:1;background:rgba(15,29,56,.72);border:1px solid rgba(125,211,252,.24);border-radius:12px;padding:6px 11px;cursor:pointer;transition:.14s}
@@ -258,7 +258,29 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;z-ind
           <div class="hub-desc" id="hub-desc-crash">Красная 3D-ракета набирает высоту — успей забрать икс</div>
           <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
         </div>
-        <div class="showcase"><svg viewBox="0 0 140 100" style="width:100px;height:75px;overflow:visible"><defs><linearGradient id="rBodyH" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff1f2"/><stop offset=".28" stop-color="#f87171"/><stop offset=".7" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient><linearGradient id="rFlameH" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fef08a"/><stop offset=".45" stop-color="#fb923c"/><stop offset="1" stop-color="rgba(239,68,68,0)"/></linearGradient><radialGradient id="rGlassH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#082f49"/></radialGradient></defs><ellipse cx="70" cy="52" rx="54" ry="30" fill="rgba(239,68,68,.14)"/><path d="M22 50 C6 46 -4 44 -14 42 C-2 40 10 42 22 46 Z" fill="url(#rFlameH)"/><path d="M30 36 L62 32 C82 32 96 40 104 50 C96 60 82 68 62 68 L30 64 C26 64 24 60 24 56 L24 44 C24 40 26 36 30 36 Z" fill="url(#rBodyH)" stroke="#fecaca" stroke-width="1.5"/><path d="M104 50 C110 48 114 50 116 52 C114 54 110 56 104 54 Z" fill="#991b1b"/><circle cx="72" cy="50" r="9" fill="#0f172a" stroke="#fecaca" stroke-width="2"/><circle cx="72" cy="50" r="6" fill="url(#rGlassH)"/><path d="M40 36 L44 24 L54 32 Z" fill="#dc2626"/><path d="M40 64 L44 76 L54 68 Z" fill="#dc2626"/></svg></div>
+        <div class="showcase" style="width:136px;height:96px">
+          <svg viewBox="0 0 160 110" style="width:100%;height:100%;overflow:visible">
+            <defs>
+              <radialGradient id="hCrGlow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="rgba(168,85,247,.35)"/><stop offset=".6" stop-color="rgba(56,189,248,.15)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
+              <linearGradient id="hCrBody" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff1f2"/><stop offset=".3" stop-color="#f87171"/><stop offset=".7" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+              <linearGradient id="hCrFlame" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fef08a"/><stop offset=".45" stop-color="#fb923c"/><stop offset="1" stop-color="rgba(239,68,68,0)"/></linearGradient>
+              <radialGradient id="hCrGlass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#082f49"/></radialGradient>
+            </defs>
+            <ellipse cx="80" cy="58" rx="66" ry="36" fill="url(#hCrGlow)"/>
+            <path d="M30 58 C12 50 6 44 2 38 C14 40 24 46 32 54 Z" fill="#b91c1c"/>
+            <path d="M30 60 C12 66 6 72 2 78 C14 76 24 70 32 64 Z" fill="#b91c1c"/>
+            <path d="M24 58 C8 54 -2 52 -12 50 C0 48 12 50 24 54 Z" fill="url(#hCrFlame)"><animate attributeName="opacity" values="0.7;1;0.7" dur="0.2s" repeatCount="indefinite"/></path>
+            <path d="M34 42 L68 38 C88 38 102 46 110 58 C102 70 88 78 68 78 L34 74 C30 74 28 70 28 66 L28 50 C28 46 30 42 34 42 Z" fill="url(#hCrBody)" stroke="#fecaca" stroke-width="1.6"/>
+            <path d="M34 48 L104 52" stroke="rgba(255,255,255,.65)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M34 66 L104 62" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M110 58 C116 56 120 58 122 60 C120 62 116 64 110 62 Z" fill="#991b1b"/>
+            <circle cx="78" cy="58" r="10" fill="#0f172a" stroke="#fecaca" stroke-width="2"/>
+            <circle cx="78" cy="58" r="7" fill="url(#hCrGlass)"/>
+            <circle cx="75" cy="55" r="2" fill="rgba(255,255,255,.9)"/>
+            <path d="M46 42 L50 28 L60 38 Z" fill="#dc2626"/>
+            <path d="M46 74 L50 88 L60 78 Z" fill="#dc2626"/>
+          </svg>
+        </div>
       </div>
       <div class="hub-card hub-steps" onclick="openSection('steps')">
         <div class="hub-left">
@@ -267,7 +289,27 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;z-ind
           <div class="hub-desc" id="hub-desc-steps">Проведи кота VexUP через дорогу и забирай иксы</div>
           <div class="hub-cta green" id="hub-cta-steps">Играть →</div>
         </div>
-        <div class="showcase" style="width:116px;height:86px"><canvas id="hub-steps-canvas" width="220" height="160" style="width:110px;height:80px;display:block"></canvas></div>
+        <div class="showcase" style="width:136px;height:96px">
+          <svg viewBox="0 0 160 110" style="width:100%;height:100%;overflow:visible">
+            <defs>
+              <linearGradient id="hStGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#166534"/><stop offset="1" stop-color="#0f3d22"/></linearGradient>
+              <linearGradient id="hStRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2230"/><stop offset="1" stop-color="#111620"/></linearGradient>
+              <radialGradient id="hStGlow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="rgba(52,211,153,.35)"/><stop offset=".6" stop-color="rgba(56,189,248,.12)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
+            </defs>
+            <rect x="6" y="8" width="148" height="96" rx="16" fill="#0b1220"/>
+            <rect x="6" y="8" width="148" height="96" rx="16" fill="url(#hStGlow)"/>
+            <rect x="10" y="12" width="40" height="88" rx="10" fill="url(#hStGrass)"/>
+            <rect x="50" y="12" width="12" height="88" fill="#64748b"/>
+            <rect x="62" y="12" width="88" height="88" fill="url(#hStRoad)"/>
+            <path d="M62 30 H150 M62 48 H150 M62 66 H150 M62 84 H150" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+            <rect x="78" y="26" width="4" height="16" fill="#fde047" opacity=".9"/>
+            <rect x="98" y="48" width="4" height="16" fill="#fde047" opacity=".9"/>
+            <rect x="118" y="70" width="4" height="16" fill="#fde047" opacity=".9"/>
+            <circle cx="132" cy="44" r="16" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5"/>
+            <text x="132" y="49" font-size="10" font-weight="900" fill="#e9d5ff" text-anchor="middle">×2.22</text>
+            <ellipse cx="86" cy="86" rx="18" ry="4" fill="rgba(2,6,23,.6)"/>
+          </svg>
+        </div>
       </div>
     </div>
     <div id="section-cases" style="display:none">
@@ -566,7 +608,6 @@ setTimeout(()=>{document.querySelectorAll('img').forEach(im=>{if(!im.complete||i
 save();applyLang();
 let upgFast=false;
 function toggleUpgFast(){if(upgSpinning)return;upgFast=!upgFast;const b=document.getElementById('btn-upg-fast');if(b)b.classList.toggle('active',upgFast);}
-function flashUpgSide(isWin){const g=document.getElementById('upg-side-glow');if(!g)return;g.classList.remove('glow-win','glow-lose');void g.offsetWidth;g.classList.add(isWin?'glow-win':'glow-lose');clearTimeout(g._t);g._t=setTimeout(()=>{g.classList.remove('glow-win','glow-lose');},1000);}
 const _origOpenSec=openSection;
 openSection=function(sec){activeSec=sec;document.getElementById('games-hub').style.display=sec==='hub'?'block':'none';document.getElementById('section-cases').style.display=sec==='cases'?'block':'none';document.getElementById('section-upgrade').style.display=sec==='upgrade'?'block':'none';const sm=document.getElementById('section-mines');if(sm)sm.style.display=sec==='mines'?'block':'none';const sc=document.getElementById('section-crash');if(sc)sc.style.display=sec==='crash'?'block':'none';const st=document.getElementById('section-steps');if(st)st.style.display=sec==='steps'?'block':'none';if(sec==='cases')renderCases();if(sec==='upgrade')renderUpgrade();if(sec==='mines')renderMines();if(sec==='crash')initCrashLoop();if(sec==='steps')initSteps();};
 const _origBackHub=backToHub;
@@ -601,10 +642,7 @@ function loadCat(){if(catImg)return catImg;catImg=new Image();catImg.crossOrigin
 function drawVexUpRoadCat(ctx,cx,cy,scale,crashed){
 ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
 if(crashed)ctx.rotate(.65);
-const glow=ctx.createRadialGradient(0,52,6,0,52,48);
-glow.addColorStop(0,'rgba(168,85,247,.6)');glow.addColorStop(.6,'rgba(56,189,248,.22)');glow.addColorStop(1,'rgba(0,0,0,0)');
-ctx.fillStyle=glow;ctx.beginPath();ctx.ellipse(0,52,48,15,0,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='rgba(2,6,23,.55)';ctx.beginPath();ctx.ellipse(0,50,32,10,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='rgba(2,6,23,.5)';ctx.beginPath();ctx.ellipse(0,50,26,7,0,0,Math.PI*2);ctx.fill();
 const img=loadCat();
 if(img&&img.complete&&img.naturalWidth>0){
 const h=140,w=h*(img.naturalWidth/img.naturalHeight);
@@ -694,11 +732,8 @@ if(cv&&!cv._clickBound){cv._clickBound=true;cv.addEventListener('click',()=>{if(
 if(window.stepsState.loopOn)return;
 window.stepsState.loopOn=true;
 function stepFrame(){
-const sc=document.getElementById('section-steps'),mainCv=document.getElementById('steps-canvas'),hubCv=document.getElementById('hub-steps-canvas');
+const sc=document.getElementById('section-steps'),mainCv=document.getElementById('steps-canvas');
 if(mainCv&&sc&&sc.style.display!=='none')drawStepsScene(mainCv);
-if(hubCv&&(!sc||sc.style.display==='none')){
-const hCtx=hubCv.getContext('2d');if(hCtx){hCtx.clearRect(0,0,hubCv.width,hubCv.height);hCtx.fillStyle='#1e293b';hCtx.fillRect(40,10,170,140);hCtx.fillStyle='#15803d';hCtx.fillRect(0,10,46,140);hCtx.strokeStyle='#34d399';hCtx.lineWidth=3;hCtx.beginPath();hCtx.arc(145,85,26,0,Math.PI*2);hCtx.stroke();hCtx.fillStyle='#6ee7b7';hCtx.font='bold 15px sans-serif';hCtx.textAlign='center';hCtx.fillText('×2.22',145,90);drawVexUpRoadCat(hCtx,58,96,.95,false);}
-}
 requestAnimationFrame(stepFrame);
 }
 requestAnimationFrame(stepFrame);
