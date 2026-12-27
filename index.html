@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>VexUP</title>
+<title>Vexis Cases</title>
 <style>
 :root{--bg:#050914;--card:#0f172a;--inner:#090f1d;--line:rgba(125,211,252,.28);--blue:linear-gradient(135deg,#38bdf8,#2563eb);--gold:#fbbf24;--text:#f8fafc;--muted:#94a3b8;--r:20px;--sh:0 10px 26px rgba(2,6,23,.58),inset 0 1px 0 rgba(255,255,255,.14)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -313,20 +313,28 @@ function backToHub(){openSection('hub');}
 function goHomeHub(){goTab('games');backToHub();}
 function goTab(n,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('tab-'+n).classList.add('on');document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');if(n==='inv')renderInv();}
 const GIFTS=[
-  {id:'g1',name:'Подарок 1',price:50,r:'blue',img:'https://cdn.changes.tg/gifts/originals/5168103777563050263/Original.png'},
-  {id:'g2',name:'Подарок 2',price:120,r:'purple',img:'https://cdn.changes.tg/gifts/originals/5170521118301225164/Original.png'},
-  {id:'g3',name:'Подарок 3',price:300,r:'purple',img:'https://cdn.changes.tg/gifts/originals/5168043875654172773/Original.png'},
-  {id:'g4',name:'Подарок 4',price:80,r:'blue',img:'https://cdn.changes.tg/gifts/originals/5170233102089322756/Original.png'},
-  {id:'g5',name:'Подарок 5',price:500,r:'purple',img:'https://cdn.changes.tg/gifts/originals/5170690322832818290/Original.png'},
-  {id:'g6',name:'Подарок 6',price:200,r:'blue',img:'https://cdn.changes.tg/gifts/originals/5170250947678437525/Original.png'}
+  {id:'g1',name:'Цилиндр • Бархат',price:1009,r:'purple',img:'https://cdn.changes.tg/gifts/originals/5168103777563050263/Original.png'},
+  {id:'g2',name:'Весёлый шимпанзе',price:761,r:'purple',img:'https://cdn.changes.tg/gifts/originals/5170521118301225164/Original.png'},
+  {id:'g3',name:'Ключ • Матрица',price:685,r:'purple',img:'https://cdn.changes.tg/gifts/originals/5168043875654172773/Original.png'},
+  {id:'g4',name:'Сэвг-сумка • Неон',price:564,r:'blue',img:'https://cdn.changes.tg/gifts/originals/5170233102089322756/Original.png'},
+  {id:'g5',name:'Рамен • Дракон',price:521,r:'blue',img:'https://cdn.changes.tg/gifts/originals/5170690322832818290/Original.png'},
+  {id:'g6',name:'Мороженое • ...',price:487,r:'blue',img:'https://cdn.changes.tg/gifts/originals/5170250947678437525/Original.png'},
+  {id:'g7',name:'Стартовый бокс',price:15,r:'blue',img:'https://cdn.changes.tg/gifts/originals/5170233102089322756/Original.png'},
+  {id:'g8',name:'Романтик Сет',price:30,r:'purple',img:'https://cdn.changes.tg/gifts/originals/5170521118301225164/Original.png'},
+  {id:'g9',name:'Сладкий вечер',price:40,r:'blue',img:'https://cdn.changes.tg/gifts/originals/5168103777563050263/Original.png'},
+  {id:'g10',name:'Праздничный микс',price:55,r:'purple',img:'https://cdn.changes.tg/gifts/originals/5168043875654172773/Original.png'},
+  {id:'g11',name:'Сказочный карнавал',price:65,r:'purple',img:'https://cdn.changes.tg/gifts/originals/5170690322832818290/Original.png'},
+  {id:'g12',name:'Золотой трофей',price:85,r:'blue',img:'https://cdn.changes.tg/gifts/originals/5170250947678437525/Original.png'}
 ];
 function gName(g){return g.name||'Gift';}
 function giftImg(src,alt){return src?'<img src="'+src+'" alt="'+(alt||'')+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div style="width:50px;height:50px;background:var(--inner);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px">🎁</div>';}
 const CASES=[
-  {id:'c1',name:'Кейс 1',price:50,badge:'Хит',gifts:['g1','g4','g2','g6']},
-  {id:'c2',name:'Кейс 2',price:150,badge:'Топ',gifts:['g2','g3','g5','g6']},
-  {id:'c3',name:'Кейс 3',price:300,badge:'Новинка',gifts:['g3','g5','g6','g2']},
-  {id:'c4',name:'Кейс 4',price:500,badge:'VIP',gifts:['g5','g3','g2','g6']}
+  {id:'c1',name:'Стартовый бокс',price:15,badge:'Хит',gifts:['g7','g8','g9','g10']},
+  {id:'c2',name:'Романтик Сет',price:30,badge:'Топ',gifts:['g8','g9','g10','g11']},
+  {id:'c3',name:'Сладкий вечер',price:40,badge:'Новинка',gifts:['g9','g10','g11','g12']},
+  {id:'c4',name:'Праздничный микс',price:55,badge:'VIP',gifts:['g10','g11','g12','g1']},
+  {id:'c5',name:'Сказочный карнавал',price:65,badge:'Магия',gifts:['g11','g12','g1','g2']},
+  {id:'c6',name:'Золотой трофей',price:85,badge:'Золото',gifts:['g12','g1','g2','g3']}
 ];
 let activeCase=null,spinning=false,fastMode=false,demoMode=false,mult=1,lastWon=[];
 function renderCases(){document.getElementById('cases-grid').innerHTML=CASES.map(c=>{const img=GIFTS.find(g=>g.id===c.gifts[0]);return '<div class="ccard" onclick="openCase(\''+c.id+'\')"><span class="cbadge">'+c.badge+'</span>'+giftImg(img?img.img:'',c.name)+'<div class="ctitle">'+c.name+'</div><div class="price">★ '+c.price+'</div></div>';}).join('');}
