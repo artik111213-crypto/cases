@@ -141,7 +141,7 @@ header::after{content:'';position:absolute;left:10%;right:10%;bottom:0;height:1p
 .crash-mult-center{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:30px;font-weight:900;color:#f8fafc;text-shadow:0 0 24px rgba(56,189,248,.65);z-index:6;white-space:nowrap}
 .crash-mult-center.won{color:#34d399;text-shadow:0 0 24px rgba(16,185,129,.75)}
 .crash-mult-center.crashed{color:#f87171;text-shadow:0 0 24px rgba(239,68,68,.8)}
-.crash-rocket-wrap{position:absolute;left:50%;top:56%;width:176px;height:120px;transform:translate(-50%,-50%);z-index:4;display:flex;align-items:center;justify-content:center;transition:left .14s linear,top .14s linear,opacity .25s ease,filter .25s ease}
+.crash-rocket-wrap{position:absolute;left:50%;top:56%;width:120px;height:130px;transform:translate(-50%,-50%);z-index:4;display:flex;align-items:center;justify-content:center;transition:left .14s linear,top .14s linear,opacity .25s ease,filter .25s ease}
 .crash-rocket-wrap.waiting-bg{left:50%;top:52%;opacity:.72}
 @keyframes hover{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-53%)}}
 .crash-rocket-wrap.flying{opacity:1;filter:drop-shadow(0 8px 24px rgba(56,189,248,.55));animation:hover .65s ease-in-out infinite}
@@ -258,27 +258,26 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;z-ind
           <div class="hub-desc" id="hub-desc-crash">Красная 3D-ракета набирает высоту — успей забрать икс</div>
           <div class="hub-cta crash" id="hub-cta-crash">Взлететь →</div>
         </div>
-        <div class="showcase" style="width:136px;height:96px">
-          <svg viewBox="0 0 160 110" style="width:100%;height:100%;overflow:visible">
+        <div class="showcase" style="width:120px;height:96px">
+          <svg viewBox="0 0 120 130" style="width:100%;height:100%;overflow:visible">
             <defs>
-              <radialGradient id="hCrGlow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="rgba(168,85,247,.35)"/><stop offset=".6" stop-color="rgba(56,189,248,.15)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
-              <linearGradient id="hCrBody" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff1f2"/><stop offset=".3" stop-color="#f87171"/><stop offset=".7" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
-              <linearGradient id="hCrFlame" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fef08a"/><stop offset=".45" stop-color="#fb923c"/><stop offset="1" stop-color="rgba(239,68,68,0)"/></linearGradient>
-              <radialGradient id="hCrGlass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#082f49"/></radialGradient>
+              <linearGradient id="rkBody" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#dbeafe"/><stop offset=".5" stop-color="#f8fafc"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
+              <linearGradient id="rkNose" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+              <linearGradient id="rkFin" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></linearGradient>
+              <linearGradient id="rkFlame" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+              <radialGradient id="rkGlass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient>
             </defs>
-            <ellipse cx="80" cy="58" rx="66" ry="36" fill="url(#hCrGlow)"/>
-            <path d="M30 58 C12 50 6 44 2 38 C14 40 24 46 32 54 Z" fill="#b91c1c"/>
-            <path d="M30 60 C12 66 6 72 2 78 C14 76 24 70 32 64 Z" fill="#b91c1c"/>
-            <path d="M24 58 C8 54 -2 52 -12 50 C0 48 12 50 24 54 Z" fill="url(#hCrFlame)"><animate attributeName="opacity" values="0.7;1;0.7" dur="0.2s" repeatCount="indefinite"/></path>
-            <path d="M34 42 L68 38 C88 38 102 46 110 58 C102 70 88 78 68 78 L34 74 C30 74 28 70 28 66 L28 50 C28 46 30 42 34 42 Z" fill="url(#hCrBody)" stroke="#fecaca" stroke-width="1.6"/>
-            <path d="M34 48 L104 52" stroke="rgba(255,255,255,.65)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M34 66 L104 62" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M110 58 C116 56 120 58 122 60 C120 62 116 64 110 62 Z" fill="#991b1b"/>
-            <circle cx="78" cy="58" r="10" fill="#0f172a" stroke="#fecaca" stroke-width="2"/>
-            <circle cx="78" cy="58" r="7" fill="url(#hCrGlass)"/>
-            <circle cx="75" cy="55" r="2" fill="rgba(255,255,255,.9)"/>
-            <path d="M46 42 L50 28 L60 38 Z" fill="#dc2626"/>
-            <path d="M46 74 L50 88 L60 78 Z" fill="#dc2626"/>
+            <path d="M60 100 C46 108 42 122 46 130 C50 122 54 116 60 114 C66 116 70 122 74 130 C78 122 74 108 60 100 Z" fill="url(#rkFlame)"/>
+            <path d="M30 78 C18 84 14 100 16 112 C22 104 28 98 34 96 Z" fill="url(#rkFin)"/>
+            <path d="M90 78 C102 84 106 100 104 112 C98 104 92 98 86 96 Z" fill="url(#rkFin)"/>
+            <path d="M60 10 C44 24 38 44 38 66 L38 84 C38 92 44 98 60 100 C76 98 82 92 82 84 L82 66 C82 44 76 24 60 10 Z" fill="url(#rkBody)" stroke="#93c5fd" stroke-width="1.5"/>
+            <path d="M60 10 C50 20 45 34 43 50 L77 50 C75 34 70 20 60 10 Z" fill="url(#rkNose)"/>
+            <path d="M43 50 H77" stroke="#dc2626" stroke-width="2"/>
+            <circle cx="60" cy="62" r="12" fill="#1e3a8a" stroke="#e0f2fe" stroke-width="2.5"/>
+            <circle cx="60" cy="62" r="8" fill="url(#rkGlass)"/>
+            <circle cx="57" cy="59" r="2" fill="rgba(255,255,255,.9)"/>
+            <rect x="54" y="80" width="12" height="16" rx="2" fill="#dc2626"/>
+            <rect x="46" y="92" width="28" height="6" rx="2" fill="#64748b"/>
           </svg>
         </div>
       </div>
@@ -292,22 +291,21 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;z-ind
         <div class="showcase" style="width:136px;height:96px">
           <svg viewBox="0 0 160 110" style="width:100%;height:100%;overflow:visible">
             <defs>
-              <linearGradient id="hStGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#166534"/><stop offset="1" stop-color="#0f3d22"/></linearGradient>
-              <linearGradient id="hStRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2230"/><stop offset="1" stop-color="#111620"/></linearGradient>
-              <radialGradient id="hStGlow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="rgba(52,211,153,.35)"/><stop offset=".6" stop-color="rgba(56,189,248,.12)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
+              <linearGradient id="hStGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#0f3d22"/></linearGradient>
+              <linearGradient id="hStRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
             </defs>
             <rect x="6" y="8" width="148" height="96" rx="16" fill="#0b1220"/>
-            <rect x="6" y="8" width="148" height="96" rx="16" fill="url(#hStGlow)"/>
             <rect x="10" y="12" width="40" height="88" rx="10" fill="url(#hStGrass)"/>
-            <rect x="50" y="12" width="12" height="88" fill="#64748b"/>
-            <rect x="62" y="12" width="88" height="88" fill="url(#hStRoad)"/>
-            <path d="M62 30 H150 M62 48 H150 M62 66 H150 M62 84 H150" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
-            <rect x="78" y="26" width="4" height="16" fill="#fde047" opacity=".9"/>
-            <rect x="98" y="48" width="4" height="16" fill="#fde047" opacity=".9"/>
-            <rect x="118" y="70" width="4" height="16" fill="#fde047" opacity=".9"/>
-            <circle cx="132" cy="44" r="16" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5"/>
-            <text x="132" y="49" font-size="10" font-weight="900" fill="#e9d5ff" text-anchor="middle">×2.22</text>
-            <ellipse cx="86" cy="86" rx="18" ry="4" fill="rgba(2,6,23,.6)"/>
+            <rect x="50" y="12" width="10" height="88" fill="#94a3b8"/>
+            <rect x="60" y="12" width="90" height="88" fill="url(#hStRoad)"/>
+            <path d="M60 32 H150 M60 52 H150 M60 72 H150 M60 92 H150" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+            <rect x="80" y="24" width="4" height="16" fill="#fde047"/>
+            <rect x="104" y="54" width="4" height="16" fill="#fde047"/>
+            <rect x="128" y="80" width="4" height="16" fill="#fde047"/>
+            <circle cx="130" cy="42" r="16" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5"/>
+            <text x="130" y="47" font-size="10" font-weight="900" fill="#e9d5ff" text-anchor="middle">×2.22</text>
+            <rect x="68" y="78" width="10" height="18" rx="2" fill="#ef4444"/>
+            <ellipse cx="73" cy="98" rx="7" ry="3" fill="rgba(2,6,23,.6)"/>
           </svg>
         </div>
       </div>
@@ -347,7 +345,7 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;z-ind
     <div id="section-crash" style="display:none">
       <div class="crash-top-nav"><button class="btn-back" style="margin:0" id="btn-back-crash" onclick="backToHub()">← Игры</button><div class="section-head crash-centered-title" id="lbl-crash-head">Краш</div><div style="width:74px"></div></div>
       <div class="upg-box crash-box-clean">
-        <div class="crash-stage" id="crash-stage"><div class="crash-stars-bg" id="crash-stars"></div><div class="crash-mult-center" id="crash-mult">×1.00</div><div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><svg viewBox="0 0 140 100" style="width:100%;height:100%;overflow:visible"><defs><linearGradient id="rBody" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff1f2"/><stop offset=".28" stop-color="#f87171"/><stop offset=".7" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient><linearGradient id="rFlame" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fef08a"/><stop offset=".45" stop-color="#fb923c"/><stop offset="1" stop-color="rgba(239,68,68,0)"/></linearGradient><radialGradient id="rGlass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#082f49"/></radialGradient></defs><ellipse cx="70" cy="52" rx="54" ry="30" fill="rgba(239,68,68,.14)"/><path d="M28 50 C10 42 4 36 0 30 C12 32 22 38 30 46 Z" fill="#b91c1c"/><path d="M28 52 C10 58 4 64 0 70 C12 68 22 62 30 56 Z" fill="#b91c1c"/><path d="M22 50 C6 46 -4 44 -14 42 C-2 40 10 42 22 46 Z" fill="url(#rFlame)"><animate attributeName="opacity" values="0.75;1;0.75" dur="0.18s" repeatCount="indefinite"/></path><path d="M30 36 L62 32 C82 32 96 40 104 50 C96 60 82 68 62 68 L30 64 C26 64 24 60 24 56 L24 44 C24 40 26 36 30 36 Z" fill="url(#rBody)" stroke="#fecaca" stroke-width="1.5"/><path d="M30 42 L96 46" stroke="rgba(255,255,255,.65)" stroke-width="3" stroke-linecap="round"/><path d="M30 58 L96 54" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linecap="round"/><path d="M104 50 C110 48 114 50 116 52 C114 54 110 56 104 54 Z" fill="#991b1b"/><circle cx="72" cy="50" r="9" fill="#0f172a" stroke="#fecaca" stroke-width="2"/><circle cx="72" cy="50" r="6" fill="url(#rGlass)"/><circle cx="69" cy="47" r="2" fill="rgba(255,255,255,.9)"/><path d="M40 36 L44 24 L54 32 Z" fill="#dc2626"/><path d="M40 64 L44 76 L54 68 Z" fill="#dc2626"/></svg></div><div class="crash-countdown-ring" id="crash-cd-wrap" style="display:none"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="rgba(6,13,28,.68)" stroke="rgba(148,163,184,.24)" stroke-width="5.5"/><circle id="crash-cd-arc" cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0"/></svg><div class="crash-countdown-num" id="crash-cd-num">5</div></div><div class="crash-boom" id="crash-boom"><div class="boom-ring"></div><div class="boom-core">💥</div></div><div class="crash-idle-badge" id="crash-idle-badge">Сделай ставку для старта</div><div class="crash-bottom-bar"><div class="crash-bar-fill" id="crash-trail"><span class="crash-bar-dot"></span></div></div></div>
+        <div class="crash-stage" id="crash-stage"><div class="crash-stars-bg" id="crash-stars"></div><div class="crash-mult-center" id="crash-mult">×1.00</div><div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><svg viewBox="0 0 120 130" style="width:100%;height:100%;overflow:visible"><defs><linearGradient id="rkBody2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#dbeafe"/><stop offset=".5" stop-color="#f8fafc"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient><linearGradient id="rkNose2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><linearGradient id="rkFin2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></linearGradient><linearGradient id="rkFlame2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient><radialGradient id="rkGlass2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient></defs><path d="M60 100 C46 108 42 122 46 130 C50 122 54 116 60 114 C66 116 70 122 74 130 C78 122 74 108 60 100 Z" fill="url(#rkFlame2)"><animate attributeName="opacity" values="0.8;1;0.8" dur="0.25s" repeatCount="indefinite"/></path><path d="M30 78 C18 84 14 100 16 112 C22 104 28 98 34 96 Z" fill="url(#rkFin2)"/><path d="M90 78 C102 84 106 100 104 112 C98 104 92 98 86 96 Z" fill="url(#rkFin2)"/><path d="M60 10 C44 24 38 44 38 66 L38 84 C38 92 44 98 60 100 C76 98 82 92 82 84 L82 66 C82 44 76 24 60 10 Z" fill="url(#rkBody2)" stroke="#93c5fd" stroke-width="1.5"/><path d="M60 10 C50 20 45 34 43 50 L77 50 C75 34 70 20 60 10 Z" fill="url(#rkNose2)"/><path d="M43 50 H77" stroke="#dc2626" stroke-width="2"/><circle cx="60" cy="62" r="12" fill="#1e3a8a" stroke="#e0f2fe" stroke-width="2.5"/><circle cx="60" cy="62" r="8" fill="url(#rkGlass2)"/><circle cx="57" cy="59" r="2" fill="rgba(255,255,255,.9)"/><rect x="54" y="80" width="12" height="16" rx="2" fill="#dc2626"/><rect x="46" y="92" width="28" height="6" rx="2" fill="#64748b"/></svg></div><div class="crash-countdown-ring" id="crash-cd-wrap" style="display:none"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="rgba(6,13,28,.68)" stroke="rgba(148,163,184,.24)" stroke-width="5.5"/><circle id="crash-cd-arc" cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0"/></svg><div class="crash-countdown-num" id="crash-cd-num">5</div></div><div class="crash-boom" id="crash-boom"><div class="boom-ring"></div><div class="boom-core">💥</div></div><div class="crash-idle-badge" id="crash-idle-badge">Сделай ставку для старта</div><div class="crash-bottom-bar"><div class="crash-bar-fill" id="crash-trail"><span class="crash-bar-dot"></span></div></div></div>
         <div class="crash-hist-wrap"><div class="crash-hist-lbl" id="lbl-crash-hist">Прошлые иксы</div><div class="crash-hist-row" id="crash-history"></div></div>
         <input type="number" class="input-box crash-bet-full" id="crash-bet" value="10" min="1" autocomplete="off">
         <div class="quick-bets crash-q-grid"><button type="button" class="q-btn" onclick="setCrashBet(10)">10 ★</button><button type="button" class="q-btn" onclick="setCrashBet(25)">25 ★</button><button type="button" class="q-btn" onclick="setCrashBet(50)">50 ★</button><button type="button" class="q-btn" onclick="setCrashBet('max')">MAX</button></div>
