@@ -8,13 +8,13 @@
 :root{--bg:#050811;--card:rgba(15,23,42,.9);--inner:#090f1d;--line:rgba(96,165,250,.28);--blue:linear-gradient(135deg,#38bdf8,#2563eb 55%,#1d4ed8);--gold:#fbbf24;--green:#10b981;--red:#ef4444;--text:#f8fafc;--muted:#94a3b8;--r:18px;--sh:0 10px 26px rgba(2,6,23,.58)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 html{font-size:16px;-webkit-text-size-adjust:100%;background:var(--bg)}
-body{min-height:100vh;color:var(--text);padding:54px 0 88px;user-select:none;overflow-x:hidden;background:radial-gradient(920px 420px at 18% -8%,rgba(56,189,248,.34),transparent 62%),radial-gradient(760px 380px at 86% -4%,rgba(45,212,191,.24),transparent 60%),linear-gradient(180deg,#061020,#050b16 58%,#040812)}
+body{min-height:100vh;color:var(--text);padding:56px 0 88px;user-select:none;overflow-x:hidden;background:radial-gradient(920px 420px at 18% -8%,rgba(56,189,248,.34),transparent 62%),radial-gradient(760px 380px at 86% -4%,rgba(45,212,191,.24),transparent 60%),linear-gradient(180deg,#061020,#050b16 58%,#040812)}
 img,svg{max-width:100%;max-height:100%}
-header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;height:52px;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:rgba(6,12,26,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(125,211,252,.22);box-shadow:0 8px 28px rgba(2,8,23,.65)}
+header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;height:54px;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:rgba(6,12,26,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(125,211,252,.22);box-shadow:0 8px 28px rgba(2,8,23,.65)}
 header::after{content:'';position:absolute;left:10%;right:10%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#38bdf8,#2dd4bf,transparent);pointer-events:none;animation:garland 3s linear infinite}
 @keyframes garland{0%,100%{opacity:.4}50%{opacity:1}}
-.vx-logo{display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none;background:none;border:none;padding:0}
-.vx-logo svg{height:34px;width:auto;display:block}
+.vx-logo{display:inline-flex;align-items:center;gap:3px;cursor:pointer;user-select:none;background:none;border:none;padding:0}
+.vx-logo svg{height:38px;width:auto;display:block}
 .header-right{display:flex;align-items:center;gap:6px;min-width:0}
 .lang-btn{height:32px;padding:0 10px;border-radius:10px;background:linear-gradient(180deg,rgba(20,35,64,.94),rgba(10,18,36,.96));border:1px solid rgba(148,163,184,.34);color:#e0f2fe;font-size:11px;font-weight:900;cursor:pointer}
 .balance-pill{height:32px;display:inline-flex;align-items:center;gap:6px;padding:3px 3px 3px 10px;border-radius:11px;background:linear-gradient(135deg,rgba(30,27,16,.92),rgba(14,22,40,.96) 65%);border:1px solid rgba(251,191,36,.46);box-shadow:0 6px 18px rgba(2,6,23,.52);max-width:56vw}
@@ -141,7 +141,7 @@ header::after{content:'';position:absolute;left:10%;right:10%;bottom:0;height:1p
 .crash-mult-center{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:30px;font-weight:900;color:#f8fafc;text-shadow:0 0 24px rgba(56,189,248,.65);z-index:6;white-space:nowrap}
 .crash-mult-center.won{color:#34d399;text-shadow:0 0 24px rgba(16,185,129,.75)}
 .crash-mult-center.crashed{color:#f87171;text-shadow:0 0 24px rgba(239,68,68,.8)}
-.crash-rocket-wrap{position:absolute;left:50%;top:50%;width:150px;height:80px;transform:translate(-50%,-50%);z-index:4;display:flex;align-items:center;justify-content:center;transition:left .1s linear,opacity .2s ease,filter .2s ease}
+.crash-rocket-wrap{position:absolute;left:50%;top:50%;width:170px;height:90px;transform:translate(-50%,-50%);z-index:4;display:flex;align-items:center;justify-content:center;transition:left .1s linear,opacity .2s ease,filter .2s ease}
 .crash-rocket-wrap.waiting-bg{left:50%;top:50%;opacity:.9}
 .crash-rocket-wrap.flying{opacity:1;filter:drop-shadow(0 8px 24px rgba(56,189,248,.55))}
 .crash-countdown-ring{position:absolute;left:50%;top:56%;width:108px;height:108px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;z-index:6}
@@ -201,16 +201,16 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;z-ind
 <div class="snow-layer" aria-hidden="true"></div>
 <header>
   <button type="button" class="vx-logo" onclick="goHomeHub()" aria-label="VexUP">
-    <svg viewBox="0 0 190 54">
+    <svg viewBox="0 0 200 58">
       <defs>
         <linearGradient id="vxV" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
-        <linearGradient id="vxU" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+        <linearGradient id="vxU" x1="0" x2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
       </defs>
-      <g transform="translate(6 4)">
-        <path d="M6 24 L8 10 L14 17 L20 6 L26 17 L32 10 L34 24 Z" fill="none" stroke="#a855f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <g transform="translate(10 2)">
+        <path d="M2 16 L4 4 L10 10 L16 0 L22 10 L28 4 L30 16 Z" fill="none" stroke="#a855f7" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
       </g>
-      <text x="46" y="40" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="900" fill="url(#vxV)" letter-spacing="-1">VEX</text>
-      <text x="124" y="40" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="900" fill="url(#vxU)" letter-spacing="-1">UP</text>
+      <text x="46" y="46" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="900" fill="url(#vxV)" letter-spacing="-1">VEX</text>
+      <text x="124" y="46" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="900" fill="url(#vxU)" letter-spacing="-1">UP</text>
     </svg>
   </button>
   <div class="header-right">
