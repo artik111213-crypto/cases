@@ -201,16 +201,13 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;z-ind
 <div class="snow-layer" aria-hidden="true"></div>
 <header>
   <button type="button" class="vx-logo" onclick="goHomeHub()" aria-label="VexUP">
-    <svg viewBox="0 0 200 56">
+    <svg viewBox="0 0 180 44">
       <defs>
         <linearGradient id="vxV" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
         <linearGradient id="vxU" x1="0" x2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
       </defs>
-      <g transform="translate(12 2)">
-        <path d="M2 17 L4 5 L10 11 L16 1 L22 11 L28 5 L30 17 Z" fill="none" stroke="#a855f7" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-      </g>
-      <text x="46" y="44" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="900" fill="url(#vxV)" letter-spacing="-1">VEX</text>
-      <text x="124" y="44" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="900" fill="url(#vxU)" letter-spacing="-1">UP</text>
+      <text x="0" y="34" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="900" fill="url(#vxV)" letter-spacing="-1">VEX</text>
+      <text x="74" y="34" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="900" fill="url(#vxU)" letter-spacing="-1">UP</text>
     </svg>
   </button>
   <div class="header-right">
@@ -521,14 +518,14 @@ function loadCat(){if(catImg)return catImg;catImg=new Image();catImg.crossOrigin
 function drawVexUpRoadCat(ctx,cx,cy,scale,crashed){
 ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
 if(crashed)ctx.rotate(.65);
-ctx.fillStyle='rgba(2,6,23,.5)';ctx.beginPath();ctx.ellipse(0,44,26,7,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='rgba(2,6,23,.5)';ctx.beginPath();ctx.ellipse(0,40,22,6,0,0,Math.PI*2);ctx.fill();
 const img=loadCat();
 if(img&&img.complete&&img.naturalWidth>0){
-const h=140,w=h*(img.naturalWidth/img.naturalHeight);
-ctx.drawImage(img,-w/2,-h+36,w,h);
+const h=110,w=h*(img.naturalWidth/img.naturalHeight);
+ctx.drawImage(img,-w/2,-h+32,w,h);
 }else{
-ctx.fillStyle='#1e293b';ctx.beginPath();ctx.roundRect?ctx.roundRect(-30,-46,60,78,14):ctx.rect(-30,-46,60,78);ctx.fill();
-ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.moveTo(-18,-44);ctx.lineTo(-14,-56);ctx.lineTo(-6,-48);ctx.lineTo(0,-58);ctx.lineTo(6,-48);ctx.lineTo(14,-56);ctx.lineTo(18,-44);ctx.closePath();ctx.fill();
+ctx.fillStyle='#1e293b';ctx.beginPath();ctx.roundRect?ctx.roundRect(-24,-38,48,64,12):ctx.rect(-24,-38,48,64);ctx.fill();
+ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.moveTo(-15,-36);ctx.lineTo(-11,-46);ctx.lineTo(-5,-40);ctx.lineTo(0,-48);ctx.lineTo(5,-40);ctx.lineTo(11,-46);ctx.lineTo(15,-36);ctx.closePath();ctx.fill();
 }
 ctx.restore();
 }
@@ -592,7 +589,7 @@ if(passed&&st.step>i){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(lx-30,260,60,
 const endX=198+totalSteps*114+62;ctx.fillStyle='#15803d';ctx.fillRect(endX,0,260,H);
 for(let d=st.dust.length-1;d>=0;d--){const pt=st.dust[d];pt.x+=pt.vx;pt.y+=pt.vy;pt.alpha-=.04;if(pt.alpha<=0){st.dust.splice(d,1);continue;}ctx.fillStyle='rgba(226,232,240,'+pt.alpha.toFixed(2)+')';ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,Math.PI*2);ctx.fill();}
 const jumpArcY=Math.sin(st.jumpProg*Math.PI)*46,jumpStretch=1+Math.sin(st.jumpProg*Math.PI)*.14;
-drawVexUpRoadCat(ctx,st.catX,322-jumpArcY,1.42*(st.jumpProg<1?jumpStretch:1),st.over);
+drawVexUpRoadCat(ctx,st.catX,322-jumpArcY,1.15*(st.jumpProg<1?jumpStretch:1),st.over);
 for(let idx=st.cars.length-1;idx>=0;idx--){
 const c=st.cars[idx];c.jitterT=(c.jitterT||0)+.08;
 if(!c.killer){if(Math.random()<.04)c.baseSpeed=3.6+Math.random()*5.2;c.speed=Math.max(2.6,c.baseSpeed+Math.sin(c.jitterT*1.4)*2.2);}
