@@ -210,6 +210,22 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:flex;background:rg
 .step-win-tag,.lane-win,.step-prize{top:12px !important;transform:translateX(-50%) !important;font-size:12px !important;font-weight:900 !important;text-shadow:0 2px 6px rgba(0,0,0,.9)}
 .step-node,.lane-circle{top:58% !important}
 </style>
+<style id="vx-cat-override">
+#steps-board img[src*="cat3.png"], .steps-stage img[src*="cat3.png"], img[src*="cat3.png"] {
+  width: 72px !important;
+  height: 88px !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  transform: translateY(-10px) !important;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.75)) !important;
+}
+#steps-board [class*="prize"], #steps-board [class*="win"], #steps-board [class*="star"],
+.steps-lane > div:first-child, .step-col > div:first-child {
+  top: 8px !important;
+  margin-top: 0 !important;
+}
+</style>
 </head>
 <body>
 <div class="snow-layer" aria-hidden="true"></div>
@@ -327,7 +343,7 @@ const CASES=[
 {id:'c3',bRu:'ЛЮБОВЬ',bEn:'LOVE',ru:'Романтик Сет',en:'Romantic Set',price:30,drops:['heart','bear','rose','gift','rocket','champagne','ring','nft_hypno','nft_valentine','nft_trapped']},
 {id:'c4',bRu:'СЛАДКИЙ',bEn:'SWEET',ru:'Сладкий вечер',en:'Sweet Evening',price:40,drops:['heart','bear','gift','champagne','cake','bouquet','diamond','nft_sock','nft_ramen','nft_candle','nft_candycane']},
 {id:'c2',bRu:'ВЕЧЕРИНКА',bEn:'PARTY',ru:'Праздничный микс',en:'Festive Mix',price:55,drops:['rose','gift','cake','bouquet','trophy','nft_sock','nft_pop','nft_mood','nft_tie','nft_key2']},
-{id:'c7',bRu:'МАГИЯ',bEn:'MAGIC',ru:'Сказочный карнавал',en:'Wonder Carnival',price:65,drops:['gift','cake','bouquet','trophy','nft_sock','nft_jack','nft_mcake','nft_year2','nft_basket','nft_hat2']},
+
 {id:'c5',bRu:'ЗОЛОТО',bEn:'GOLD',ru:'Золотой трофей',en:'Golden Trophy',price:85,drops:['rose','gift','rocket','cake','trophy','ring','diamond','nft_snake','nft_jester','nft_berry','nft_heels']},
 {id:'c6',bRu:'ЛЮКС',bEn:'LUX',ru:'Винтажный люкс',en:'Vintage Luxury',price:95,drops:['rose','gift','rocket','cake','trophy','nft_cupcake','nft_year','nft_mood','nft_erose','nft_watch','nft_cigar']},
 {id:'c8',bRu:'МИФ',bEn:'MYTH',ru:'Тайна масок',en:'Myth Masks',price:100,drops:['gift','champagne','cake','diamond','nft_candycane','nft_drink','nft_medal','nft_cookie','nft_jester2','nft_mask1']},
@@ -772,6 +788,97 @@ document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>
       }
     }catch(e){}
   }, 250);
+})();
+</script>
+<script id="vx-steps-dom-fix">
+setInterval(()=>{
+  const catImg = document.querySelector('img[src*="cat3.png"]');
+  if(catImg){
+    catImg.style.width = '72px';
+    catImg.style.height = '88px';
+    if(catImg.parentElement){
+      catImg.parentElement.style.width = '72px';
+      catImg.parentElement.style.height = '88px';
+      catImg.parentElement.style.overflow = 'visible';
+    }
+  }
+  const board = document.getElementById('section-steps');
+  if(board && board.style.display !== 'none'){
+    board.querySelectorAll('div,span').forEach(el=>{
+      if(el.children.length === 0 && /^\d+\s*★$/.test(el.textContent.trim())){
+        el.style.position = 'absolute';
+        el.style.top = '10px';
+        el.style.fontSize = '12px';
+        el.style.fontWeight = '900';
+      }
+    });
+  }
+}, 200);
+</script>
+<script id="vx-rocket-master-fix">
+(function(){
+  let lastPhase = '';
+  let phaseEnteredAt = Date.now();
+  setInterval(()=>{
+    try{
+      if(typeof crashPhase === 'undefined') return;
+      const now = Date.now();
+      if(crashPhase !== lastPhase){ lastPhase = crashPhase; phaseEnteredAt = now; }
+      const elapsed = now - phaseEnteredAt;
+
+      const rk = document.getElementById('crash-rocket');
+      const mEl = document.getElementById('crash-mult');
+      const boom = document.getElementById('crash-boom');
+      const trail = document.getElementById('crash-trail');
+      const badge = document.getElementById('crash-idle-badge');
+
+      if(crashPhase === 'flying'){
+        if(rk){
+          rk.classList.remove('waiting-bg');
+          rk.classList.add('flying');
+          rk.style.opacity = '1';
+          rk.style.visibility = 'visible';
+        }
+        if(boom) boom.classList.remove('active');
+        if(badge) badge.style.display = 'none';
+      }
+      else if(crashPhase === 'crashed'){
+        if(elapsed < 900){
+          if(rk) rk.style.opacity = '0';
+        } else {
+          if(boom) boom.classList.remove('active');
+          if(rk){
+            rk.classList.remove('flying');
+            rk.classList.add('waiting-bg');
+            rk.style.left = '50%';
+            rk.style.top = '50%';
+            rk.style.opacity = '0.95';
+            rk.style.visibility = 'visible';
+          }
+          if(trail) trail.style.width = '0%';
+        }
+        if(elapsed > 3200){
+          crashPhase = 'waiting';
+          crashMyBet = 0;
+          if(mEl){ mEl.textContent = '×1.00'; mEl.className = 'crash-mult-center'; }
+          if(typeof updateCrashBtn === 'function') updateCrashBtn();
+          if(typeof syncCrashServer === 'function') syncCrashServer();
+        }
+      }
+      else if(crashPhase === 'waiting'){
+        if(boom) boom.classList.remove('active');
+        if(rk){
+          rk.classList.remove('flying');
+          rk.classList.add('waiting-bg');
+          rk.style.left = '50%';
+          rk.style.top = '50%';
+          rk.style.opacity = '1';
+          rk.style.visibility = 'visible';
+        }
+        if(trail) trail.style.width = '0%';
+      }
+    }catch(e){}
+  }, 120);
 })();
 </script>
 </body>
