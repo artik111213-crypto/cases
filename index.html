@@ -879,7 +879,7 @@ setInterval(()=>{
   CanvasRenderingContext2D.prototype.fillText = function(text, x, y, ...rest){
     try{
       if(typeof text === 'string' && text.includes('★') && this.canvas && this.canvas.closest('#section-steps')){
-        y = Math.max(18, y - 28);
+        y = Math.max(18, y - 28); this.shadowColor = 'transparent'; this.shadowBlur = 0; this.shadowOffsetX = 0; this.shadowOffsetY = 0;
       }
     }catch(e){}
     return origFillText.call(this, text, x, y, ...rest);
@@ -938,7 +938,7 @@ setInterval(()=>{
         el.style.fontSize = '12.5px';
         el.style.fontWeight = '900';
         el.style.color = '#fde047';
-        el.style.textShadow = '0 0 10px rgba(250,204,21,0.65), 0 2px 4px rgba(0,0,0,0.95)';
+        el.style.textShadow = 'none';
         el.style.zIndex = '12';
       }
     });
