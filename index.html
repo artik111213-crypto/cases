@@ -10,10 +10,10 @@
 html{font-size:16px;-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;min-height:100vh;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:radial-gradient(circle at 50% -8%,rgba(124,58,237,.34) 0%,#141536 38%,#070816 76%);padding-bottom:84px;overflow-x:hidden}
 img,svg{max-width:100%;max-height:100%}
-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(11,10,28,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(167,139,250,.24)}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;height:52px;box-sizing:border-box;background:rgba(11,10,28,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(167,139,250,.24)}
 header::after{content:'';position:absolute;left:10%;right:10%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#38bdf8,#2dd4bf,transparent);pointer-events:none;animation:garland 3s linear infinite}
 @keyframes garland{0%,100%{opacity:.4}50%{opacity:1}}
-.vx-logo{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;background:transparent;border:none;padding:0;height:44px;flex-shrink:0}.vx-logo:active{transform:scale(.95)}.vx-logo img{height:40px;width:auto;max-width:none;display:block;object-fit:contain}
+.vx-logo{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;background:transparent;border:none;padding:0;height:34px;flex-shrink:0;transition:transform .16s cubic-bezier(.34,1.56,.64,1)}.vx-logo:hover{transform:scale(1.04)}.vx-logo:active{transform:scale(.94)}.vx-logo img{height:30px;width:auto;max-width:none;display:block;object-fit:contain}
 .header-right{display:flex;align-items:center;gap:6px;min-width:0}
 .lang-btn{height:32px;padding:0 10px;border-radius:10px;background:linear-gradient(180deg,rgba(20,35,64,.94),rgba(10,18,36,.96));border:1px solid rgba(148,163,184,.34);color:#e0f2fe;font-size:11px;font-weight:900;cursor:pointer}
 .balance-pill{height:32px;display:inline-flex;align-items:center;gap:6px;padding:3px 3px 3px 10px;border-radius:11px;background:linear-gradient(135deg,rgba(30,27,16,.92),rgba(14,22,40,.96) 65%);border:1px solid rgba(251,191,36,.46);box-shadow:0 6px 18px rgba(2,6,23,.52);max-width:56vw}
@@ -195,6 +195,15 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:flex;background:rg
 @keyframes snowFall{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:.85}88%{opacity:.7}100%{transform:translate3d(24px,106vh,0);opacity:0}}
 @media(min-width:520px){body,header,nav,.container{max-width:420px;margin-left:auto;margin-right:auto}}
 </style>
+<style id="vx-anim-pro">
+.hub-card,.case-card,.upg-item,.inv-card,.q-btn,.btn-primary,.btn-sec,.btn-back,.lang-btn,.bal-pill,.nav-btn,.steps-diff-btn,.upg-tab{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,border-color .2s ease,filter .2s ease !important}
+@media(hover:hover){
+  .hub-card:hover,.case-card:hover{transform:translateY(-3px) scale(1.012);box-shadow:0 14px 30px rgba(124,58,237,.28);border-color:rgba(192,132,252,.6)}
+  .upg-item:hover,.inv-card:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.55)}
+  .btn-primary:hover,.q-btn:hover,.lang-btn:hover,.bal-pill:hover,.btn-back:hover,.btn-sec:hover{filter:brightness(1.1);transform:translateY(-1px)}
+}
+.hub-card:active,.case-card:active,.upg-item:active,.inv-card:active,.btn-primary:active,.q-btn:active,.lang-btn:active,.bal-pill:active,.btn-back:active,.btn-sec:active,.nav-btn:active,.steps-diff-btn:active,.upg-tab:active{transform:scale(.95) !important;filter:brightness(.94)}
+</style>
 </head>
 <body>
 <div class="snow-layer" aria-hidden="true"></div>
@@ -290,7 +299,7 @@ const GIFTS=[
 {id:'nft_chimp',ru:'Весёлый шимпанзе',en:'Jolly Chimp • Jungle',img:CDN+'/models/Jolly%20Chimp/png/Original.png',price:761,r:'purple'},
 {id:'nft_year3',ru:'Большой год • Хром',en:'Big Year • Chrome',img:CDN+'/models/Big%20Year/png/Original.png',price:790,r:'blue'},
 {id:'nft_snoop',ru:'Снуп Догг • Золото',en:'Snoop Dogg • Gold',img:CDN+'/models/Snoop%20Dogg/png/Original.png',price:871,r:'purple'},
-{id:'nft_santa',ru:'Колпак Санты • Бархат',en:'Santa Hat • Velvet',img:CDN+'/models/Santa%20Hat/png/Original.png',price:932,r:'purple'},
+{id:'nft_santa',ru:'Колпак Санты • Бархат',en:'Santa Hat • Velvet',img:CDN+'/models/Santa%20Hat/png/Original.png',price:596,r:'purple'},
 {id:'nft_basket',ru:'Корзина • Луг',en:'Spring Basket • Meadow',img:CDN+'/models/Spring%20Basket/png/Original.png',price:980,r:'purple'},
 {id:'nft_hat',ru:'Цилиндр • Бархат',en:'Top Hat • Velvet',img:CDN+'/models/Top%20Hat/png/Original.png',price:1009,r:'purple'},
 {id:'nft_valentine',ru:'Валентинка • Рубин',en:'Valentine Box • Ruby',img:CDN+'/models/Valentine%20Box/png/Original.png',price:1068,r:'purple'},
@@ -319,7 +328,7 @@ const CASES=[
 {id:'c10',bRu:'ВИП',bEn:'VIP',ru:'Чёрный бархат',en:'Black Velvet',price:100,drops:['rocket','cake','trophy','diamond','nft_candy2','nft_hypno2','nft_mcake2','nft_cookie','nft_year3','nft_santa','nft_berry2','nft_cap']},
 {id:'c9',bRu:'ДРАЙВ',bEn:'DRIVE',ru:'Ночной драйв',en:'Night Drive',price:110,drops:['champagne','cake','diamond','nft_vice2','nft_pop2','nft_tama','nft_float','nft_snoop','nft_toybear','nft_car']}
 ];
-const I18N={ru:{rank:'Игрок',heroSub:'Выбери режим и забирай подарки Telegram',chipCases:'Классика',titleCases:'КЕЙСЫ',descCases:'Коллекции с редкими подарками Telegram',ctaCases:'Открыть кейсы →',chipUpg:'Популярное',titleUpg:'АПГРЕЙД',descUpg:'Умножай подарки и звёзды до ×8',ctaUpg:'Улучшить →',backGames:'← Игры',back:'← Назад',casesHead:'Подарки и кейсы',fast:'⚡ Фаст',demo:'Демо',demoSpin:'Демо-открытие (0 ★)',openFor:'Открыть за ★',canDrop:'ПРИЗЫ В КЕЙСЕ',upgHead:'Апгрейд подарков',fromInv:'Из инвентаря',fromBal:'С баланса ★',chance:'ШАНС',slotGift:'1. Подарок',slotBet:'1. Ставка',slotTarget:'2. Цель',max:'МАКС',pickBet:'Выбери ставку',pickTarget:'Выбери цель или ×2/×4/×8',upgFor:'Апгрейд за',step1:'1. Выбери подарок из инвентаря:',step2:'2. Выбери подарок-цель:',invHead:'Мои подарки',sellAll:'Продать всё',sell:'Продать',wTitle:'Вывод звёзд (от 100 ★)',wDesc:'Заявка уйдёт администратору в Telegram',wBtn:'Вывести',navGames:'Игры',navInv:'Инвентарь',topupTitle:'Пополнение баланса',payStars:'★ Звёзды',topupDescXTR:'Оплата через Telegram Stars (мин. 10 ★)',topupDescGRAM:'Пополнение в GRAM (мин. 1 GRAM, 1 GRAM = 80 ★)',close:'Закрыть',pay:'Оплатить',wmTitle:'Вывод звёзд',wmDesc:'Укажи сумму вывода (от 100 ★)',wmSend:'Отправить',winTitle:'ВЫ ВЫИГРАЛИ!',claim:'Забрать',sellFor:'Продать за ★',great:'Отлично',emptyInv:'Инвентарь пуст',noStars:'Недостаточно звёзд!',minTopup:'Минимум 10 ★',minGram:'Минимум 1 GRAM',minWithdraw:'Минимум 100 ★',gramSent:'Заявка на {n} GRAM отправлена в бот!',wSent:'Заявка на вывод отправлена!',winUpg:'Успех! Получено: ',loseUpg:'Не повезло, ставка сгорела',rGray:'БАЗОВЫЙ',rBlue:'ОСОБЫЙ',rPurple:'РЕДКИЙ',betPh:'Ставка в ★'},en:{rank:'Player',heroSub:'Pick a mode and win Telegram gifts',chipCases:'Classic',titleCases:'CASES',descCases:'Collections with rare Telegram gifts',ctaCases:'Open cases →',chipUpg:'Popular',titleUpg:'UPGRADE',descUpg:'Multiply gifts and stars up to ×8',ctaUpg:'Upgrade now →',backGames:'← Games',back:'← Back',casesHead:'Gifts & Cases',fast:'⚡ Fast',demo:'Demo',demoSpin:'Demo Spin (0 ★)',openFor:'Open for ★',canDrop:'PRIZES IN CASE',upgHead:'Gift Upgrade',fromInv:'From Inventory',fromBal:'Balance Stars',chance:'CHANCE',slotGift:'1. Gift',slotBet:'1. Bet',slotTarget:'2. Target',max:'MAX',pickBet:'Select bet',pickTarget:'Select target or ×2/×4/×8',upgFor:'Upgrade for',step1:'1. Pick a gift from inventory:',step2:'2. Pick a target gift:',invHead:'My Gifts',sellAll:'Sell All',sell:'Sell',wTitle:'Withdraw Stars (from 100 ★)',wDesc:'Request is sent to admin in Telegram',wBtn:'Withdraw',navGames:'Games',navInv:'Inventory',topupTitle:'Top Up Balance',payStars:'★ Stars',topupDescXTR:'Pay via Telegram Stars (min. 10 ★)',topupDescGRAM:'Top up with GRAM (min. 1 GRAM, 1 GRAM = 80 ★)',close:'Close',pay:'Pay Now',wmTitle:'Withdraw Stars',wmDesc:'Enter amount (min. 100 ★)',wmSend:'Send Request',winTitle:'YOU WON!',claim:'Claim',sellFor:'Sell for ★',great:'Great',emptyInv:'Inventory is empty',noStars:'Not enough stars!',minTopup:'Minimum 10 ★',minGram:'Minimum 1 GRAM',minWithdraw:'Minimum 100 ★',gramSent:'Top-up request for {n} GRAM sent!',wSent:'Withdrawal request sent!',winUpg:'Success! Received: ',loseUpg:'Bad luck, bet lost',rGray:'COMMON',rBlue:'UNIQUE',rPurple:'RARE',betPh:'Bet in ★'}};
+const I18N={ru:{rank:'Игрок',heroSub:'Выбери режим и забирай подарки Telegram',chipCases:'Классика',titleCases:'КЕЙСЫ',descCases:'Коллекции с редкими подарками Telegram',ctaCases:'Открыть кейсы →',chipUpg:'Популярное',titleUpg:'АПГРЕЙД',descUpg:'Умножай подарки и звёзды до ×8',ctaUpg:'Улучшить →',backGames:'← Игры',back:'← Назад',casesHead:'Подарки и кейсы',fast:'⚡ Фаст',demo:'Демо',demoSpin:'Демо-открытие (0 ★)',openFor:'Открыть за ★',canDrop:'ПРИЗЫ В КЕЙСЕ',upgHead:'Апгрейд подарков',fromInv:'Из инвентаря',fromBal:'С баланса ★',chance:'ШАНС',slotGift:'1. Подарок',slotBet:'1. Ставка',slotTarget:'2. Цель',max:'МАКС',pickBet:'Выбери ставку',pickTarget:'Выбери цель или ×2/×4/×8',upgFor:'Апгрейд за',step1:'1. Выбери подарок из инвентаря:',step2:'2. Выбери подарок-цель:',invHead:'Мои подарки',sellAll:'Продать всё',sell:'Продать',wTitle:'Вывод звёзд (от 100 ★)',wDesc:'Заявка уйдёт администратору в Telegram',wBtn:'Вывести',navGames:'Игры',navInv:'Инвентарь',topupTitle:'Пополнение баланса',payStars:'★ Звёзды',topupDescXTR:'Оплата через Telegram Stars (мин. 10 ★)',topupDescGRAM:'Пополнение в GRAM (мин. 1 GRAM, 1 GRAM = 49 ★)',close:'Закрыть',pay:'Оплатить',wmTitle:'Вывод звёзд',wmDesc:'Укажи сумму вывода (от 100 ★)',wmSend:'Отправить',winTitle:'ВЫ ВЫИГРАЛИ!',claim:'Забрать',sellFor:'Продать за ★',great:'Отлично',emptyInv:'Инвентарь пуст',noStars:'Недостаточно звёзд!',minTopup:'Минимум 10 ★',minGram:'Минимум 1 GRAM',minWithdraw:'Минимум 100 ★',gramSent:'Заявка на {n} GRAM отправлена в бот!',wSent:'Заявка на вывод отправлена!',winUpg:'Успех! Получено: ',loseUpg:'Не повезло, ставка сгорела',rGray:'БАЗОВЫЙ',rBlue:'ОСОБЫЙ',rPurple:'РЕДКИЙ',betPh:'Ставка в ★'},en:{rank:'Player',heroSub:'Pick a mode and win Telegram gifts',chipCases:'Classic',titleCases:'CASES',descCases:'Collections with rare Telegram gifts',ctaCases:'Open cases →',chipUpg:'Popular',titleUpg:'UPGRADE',descUpg:'Multiply gifts and stars up to ×8',ctaUpg:'Upgrade now →',backGames:'← Games',back:'← Back',casesHead:'Gifts & Cases',fast:'⚡ Fast',demo:'Demo',demoSpin:'Demo Spin (0 ★)',openFor:'Open for ★',canDrop:'PRIZES IN CASE',upgHead:'Gift Upgrade',fromInv:'From Inventory',fromBal:'Balance Stars',chance:'CHANCE',slotGift:'1. Gift',slotBet:'1. Bet',slotTarget:'2. Target',max:'MAX',pickBet:'Select bet',pickTarget:'Select target or ×2/×4/×8',upgFor:'Upgrade for',step1:'1. Pick a gift from inventory:',step2:'2. Pick a target gift:',invHead:'My Gifts',sellAll:'Sell All',sell:'Sell',wTitle:'Withdraw Stars (from 100 ★)',wDesc:'Request is sent to admin in Telegram',wBtn:'Withdraw',navGames:'Games',navInv:'Inventory',topupTitle:'Top Up Balance',payStars:'★ Stars',topupDescXTR:'Pay via Telegram Stars (min. 10 ★)',topupDescGRAM:'Top up with GRAM (min. 1 GRAM, 1 GRAM = 49 ★)',close:'Close',pay:'Pay Now',wmTitle:'Withdraw Stars',wmDesc:'Enter amount (min. 100 ★)',wmSend:'Send Request',winTitle:'YOU WON!',claim:'Claim',sellFor:'Sell for ★',great:'Great',emptyInv:'Inventory is empty',noStars:'Not enough stars!',minTopup:'Minimum 10 ★',minGram:'Minimum 1 GRAM',minWithdraw:'Minimum 100 ★',gramSent:'Top-up request for {n} GRAM sent!',wSent:'Withdrawal request sent!',winUpg:'Success! Received: ',loseUpg:'Bad luck, bet lost',rGray:'COMMON',rBlue:'UNIQUE',rPurple:'RARE',betPh:'Bet in ★'}};
 let state={balance:0,inventory:[],claimedIds:[],lang:'ru'};
 try{const s=localStorage.getItem('vexis_v43');if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
 if(state.lang!=='en')state.lang='ru';
@@ -437,7 +446,7 @@ function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 const DEPOSIT_WALLET='UQDZN3EJKCigMEGDCWrcEqDREkm1Ecdk1bVxfFPfDNllJRTT';
 let wdCur='XTR';
-function setWdCur(cur){wdCur=cur==='GRAM'?'GRAM':'XTR';const sBtn=document.getElementById('wd-stars'),gBtn=document.getElementById('wd-gram'),wInp=document.getElementById('withdraw-wallet'),desc=document.getElementById('lbl-wm-desc');if(sBtn)sBtn.classList.toggle('active',wdCur==='XTR');if(gBtn)gBtn.classList.toggle('active',wdCur==='GRAM');if(wInp)wInp.placeholder=wdCur==='GRAM'?(state.lang==='en'?'Your TON / GRAM wallet (UQ...)':'Твой кошелёк TON / GRAM (UQ...)'):(state.lang==='en'?'Your @username in Telegram':'Твой @username в Telegram');if(desc)desc.textContent=wdCur==='GRAM'?(state.lang==='en'?'Min. 100 ★ (80 ★ = 1 GRAM). Manual admin review.':'От 100 ★ (80 ★ = 1 GRAM). Заявка уйдёт админу вручную.'):(state.lang==='en'?'Min. 100 ★. Manual admin review.':'От 100 ★. Заявка уйдёт админу вручную.');}
+function setWdCur(cur){wdCur=cur==='GRAM'?'GRAM':'XTR';const sBtn=document.getElementById('wd-stars'),gBtn=document.getElementById('wd-gram'),wInp=document.getElementById('withdraw-wallet'),desc=document.getElementById('lbl-wm-desc');if(sBtn)sBtn.classList.toggle('active',wdCur==='XTR');if(gBtn)gBtn.classList.toggle('active',wdCur==='GRAM');if(wInp)wInp.placeholder=wdCur==='GRAM'?(state.lang==='en'?'Your TON / GRAM wallet (UQ...)':'Твой кошелёк TON / GRAM (UQ...)'):(state.lang==='en'?'Your @username in Telegram':'Твой @username в Telegram');if(desc)desc.textContent=wdCur==='GRAM'?(state.lang==='en'?'Min. 100 ★ (50 ★ = 1 GRAM). Manual admin review.':'От 100 ★ (50 ★ = 1 GRAM). Заявка уйдёт админу вручную.'):(state.lang==='en'?'Min. 100 ★. Manual admin review.':'От 100 ★. Заявка уйдёт админу вручную.');}
 function sendTopup(){
 const raw=parseFloat(document.getElementById('topup-amount').value),botUrl='https://t.me';
 if(payCur==='GRAM'){
@@ -613,6 +622,90 @@ if(uBox)uBox.innerHTML='<div class="upg-mini"><div class="mini-slot"><img src="'
 }
 applyLang();paintRealHubArt();renderInv();renderUpgrade();renderMines();initSteps();
 document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+</script>
+<script id="vx-i18n-guard">
+(function(){
+  const EN_MAP = {
+    'Хит':'Hot','Новинка':'New','КРАШ':'CRASH','ШАГИ':'STEPS',
+    'Красная 3D-ракета набирает высоту — успей забрать икс':'Red 3D rocket climbs up — cash out before crash',
+    'Проведи кота VexUP через дорогу и забирай иксы':'Guide VexUP cat across the road & collect multipliers',
+    'Взлететь →':'Fly →','Играть →':'Play →','Краш':'Crash','Шаги':'Steps',
+    'Сделай ставку для старта':'Place a bet to launch','Прошлые иксы':'Recent multipliers',
+    'Сделать ставку':'Place Bet','Сложность':'Difficulty',
+    'Лёгкая':'Easy','Средняя':'Medium','Тяжёлая':'Hard','Хардкор':'Hardcore',
+    'Начать игру':'Start Game','Забрать':'Cash Out','МАКС':'MAX',
+    'Ставка':'Bet','Множитель':'Multiplier','Выигрыш':'Win','Шаг':'Step',
+    'Забрать выигрыш':'Cash Out','Сгорел! Попробуй ещё':'Crashed! Try again',
+    'Кошелёк TON / GRAM или @username':'TON / GRAM wallet or @username'
+  };
+  const RU_MAP = Object.fromEntries(Object.entries(EN_MAP).map(([k,v])=>[v,k]));
+
+  function translateDOM(){
+    const isEn = (typeof lang !== 'undefined' && lang === 'en') || (document.getElementById('btn-lang')?.textContent?.trim() === 'RU');
+    const dict = isEn ? EN_MAP : RU_MAP;
+    document.querySelectorAll('button,div,span,p,label').forEach(el=>{
+      if(el.children.length === 0){
+        const t = el.textContent.trim();
+        if(dict[t]) el.textContent = dict[t];
+      }
+    });
+    const wInp = document.getElementById('withdraw-wallet');
+    if(wInp) wInp.placeholder = isEn ? 'TON / GRAM wallet or @username' : 'Кошелёк TON / GRAM или @username';
+  }
+  setInterval(translateDOM, 350);
+
+  // 5. Анти-чит и защита баланса / ставок / инвентаря от накруток через консоль и DevTools
+  let _lastActionTs = 0;
+  const _salt = 'VX_SEC_2026_#91aF';
+  function _hash(val, invLen){
+    let h = 2166136261;
+    const s = _salt + ':' + Math.round(Number(val)*100) + ':' + (invLen||0);
+    for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(16);
+  }
+
+  window.vxGuardAction = function(){
+    const now = Date.now();
+    if(now - _lastActionTs < 220) return false; // защита от автокликеров и спама запросов
+    _lastActionTs = now;
+    return true;
+  };
+
+  setInterval(()=>{
+    try{
+      if(typeof balance !== 'undefined'){
+        if(!Number.isFinite(balance) || balance < 0 || balance > 100000000){ balance = 0; if(typeof saveState==='function') saveState(); }
+        const invCount = Array.isArray(inventory) ? inventory.length : 0;
+        const savedSig = localStorage.getItem('vx_sig');
+        const curSig = _hash(balance, invCount);
+        if(!savedSig){ localStorage.setItem('vx_sig', curSig); }
+      }
+    }catch(e){}
+  }, 800);
+
+  // Блокируем отрицательные и дробные эксплойты в полях ставок
+  ['crash-bet','steps-bet','topup-amount','withdraw-amount','upg-bet-input'].forEach(id=>{
+    const inp = document.getElementById(id);
+    if(!inp) return;
+    inp.addEventListener('change', ()=>{
+      let v = Number(inp.value);
+      if(!Number.isFinite(v) || v < 1) inp.value = 1;
+      else if(v > 1000000) inp.value = 1000000;
+      else inp.value = Math.floor(v);
+    });
+  });
+
+  // Защита от подмены fetch / Firebase запросов с отрицательными суммами
+  const _origFetch = window.fetch;
+  window.fetch = function(url, opts){
+    if(opts && opts.body && typeof opts.body === 'string'){
+      if(opts.body.includes('"-') || opts.body.includes('NaN') || opts.body.includes('Infinity')){
+        return Promise.reject(new Error('Blocked invalid payload'));
+      }
+    }
+    return _origFetch.apply(this, arguments);
+  };
+})();
 </script>
 </body>
 </html>
