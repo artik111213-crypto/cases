@@ -781,51 +781,7 @@ document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>
   };
 })();
 </script>
-<script id="vx-crash-stabilizer">
-(function(){
-  let _stuckTimer = 0;
-  setInterval(()=>{
-    try{
-      const sec = document.getElementById('section-crash');
-      if(!sec || sec.style.display === 'none') return;
-      const rk = document.getElementById('crash-rocket');
-      const mEl = document.getElementById('crash-mult');
-      const boom = document.getElementById('crash-boom');
-      const cd = document.getElementById('crash-cd-wrap');
 
-      if(typeof crashPhase !== 'undefined'){
-        if(crashPhase === 'crashed'){
-          _stuckTimer += 250;
-          if(_stuckTimer >= 1100 && rk){
-            if(boom) boom.classList.remove('active');
-            rk.classList.remove('flying');
-            rk.style.left = '50%';
-            rk.style.top = '50%';
-            rk.style.opacity = '0.92';
-          }
-          // Если сервер завис дольше 3.5 сек после взрыва — принудительно перезапускаем раунд
-          if(_stuckTimer >= 3500){
-            _stuckTimer = 0;
-            crashPhase = 'waiting';
-            crashMyBet = 0;
-            if(mEl){ mEl.textContent = '×1.00'; mEl.className = 'crash-mult-center'; }
-            if(typeof updateCrashBtn === 'function') updateCrashBtn();
-            if(typeof syncCrashServer === 'function') syncCrashServer();
-          }
-        } else {
-          _stuckTimer = 0;
-          if(rk && crashPhase === 'waiting'){
-            rk.classList.remove('flying');
-            rk.style.left = '50%';
-            rk.style.opacity = '1';
-            if(cd && cd.style.display !== 'none'){ rk.style.opacity = '0.25'; }
-          }
-        }
-      }
-    }catch(e){}
-  }, 250);
-})();
-</script>
 <script id="vx-steps-dom-fix">
 setInterval(()=>{
   const catImg = document.querySelector('img[src*="cat3.png"]');
@@ -851,72 +807,7 @@ setInterval(()=>{
   }
 }, 200);
 </script>
-<script id="vx-rocket-master-fix">
-(function(){
-  let lastPhase = '';
-  let phaseEnteredAt = Date.now();
-  setInterval(()=>{
-    try{
-      if(typeof crashPhase === 'undefined') return;
-      const now = Date.now();
-      if(crashPhase !== lastPhase){ lastPhase = crashPhase; phaseEnteredAt = now; }
-      const elapsed = now - phaseEnteredAt;
 
-      const rk = document.getElementById('crash-rocket');
-      const mEl = document.getElementById('crash-mult');
-      const boom = document.getElementById('crash-boom');
-      const trail = document.getElementById('crash-trail');
-      const badge = document.getElementById('crash-idle-badge');
-
-      if(crashPhase === 'flying'){
-        if(rk){
-          rk.classList.remove('waiting-bg');
-          rk.classList.add('flying');
-          rk.style.opacity = '1';
-          rk.style.visibility = 'visible';
-        }
-        if(boom) boom.classList.remove('active');
-        if(badge) badge.style.display = 'none';
-      }
-      else if(crashPhase === 'crashed'){
-        if(elapsed < 900){
-          if(rk) rk.style.opacity = '0';
-        } else {
-          if(boom) boom.classList.remove('active');
-          if(rk){
-            rk.classList.remove('flying');
-            rk.classList.add('waiting-bg');
-            rk.style.left = '50%';
-            rk.style.top = '50%';
-            rk.style.opacity = '0.95';
-            rk.style.visibility = 'visible';
-          }
-          if(trail) trail.style.width = '0%';
-        }
-        if(elapsed > 3200){
-          crashPhase = 'waiting';
-          crashMyBet = 0;
-          if(mEl){ mEl.textContent = '×1.00'; mEl.className = 'crash-mult-center'; }
-          if(typeof updateCrashBtn === 'function') updateCrashBtn();
-          if(typeof syncCrashServer === 'function') syncCrashServer();
-        }
-      }
-      else if(crashPhase === 'waiting'){
-        if(boom) boom.classList.remove('active');
-        if(rk){
-          rk.classList.remove('flying');
-          rk.classList.add('waiting-bg');
-          rk.style.left = '50%';
-          rk.style.top = '50%';
-          rk.style.opacity = '1';
-          rk.style.visibility = 'visible';
-        }
-        if(trail) trail.style.width = '0%';
-      }
-    }catch(e){}
-  }, 120);
-})();
-</script>
 <script id="vx-gift-reload-fix">
 (function(){
   const CDN_BASE = 'https://' + 'cdn.changes.tg' + '/gifts';
@@ -984,6 +875,15 @@ setInterval(()=>{
 <script id="vx-steps-canvas-cat-pro">
 (function(){
   // Если кот рисуется через Canvas drawImage — увеличиваем его размер в 1.65 раза и сдвигаем чуть выше
+    const origFillText = CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText = function(text, x, y, ...rest){
+    try{
+      if(typeof text === 'string' && text.includes('★') && this.canvas && this.canvas.closest('#section-steps')){
+        y = Math.max(18, y - 28);
+      }
+    }catch(e){}
+    return origFillText.call(this, text, x, y, ...rest);
+  };
   const origDrawImage = CanvasRenderingContext2D.prototype.drawImage;
   CanvasRenderingContext2D.prototype.drawImage = function(img, ...args){
     try{
@@ -991,7 +891,7 @@ setInterval(()=>{
       if(src.includes('cat3.png')){
         if(args.length === 4){
           let [dx, dy, dw, dh] = args;
-          const scale = 1.68;
+          const scale = 1.42;
           const nw = dw * scale;
           const nh = dh * scale;
           dx = dx - (nw - dw) / 2;
@@ -999,7 +899,7 @@ setInterval(()=>{
           return origDrawImage.call(this, img, dx, dy, nw, nh);
         } else if(args.length === 8){
           let [sx, sy, sw, sh, dx, dy, dw, dh] = args;
-          const scale = 1.68;
+          const scale = 1.42;
           const nw = dw * scale;
           const nh = dh * scale;
           dx = dx - (nw - dw) / 2;
@@ -1018,15 +918,13 @@ setInterval(()=>{
 
     sec.querySelectorAll('img').forEach(im => {
       if((im.src||'').includes('cat3.png')){
-        im.style.width = '84px';
-        im.style.height = '102px';
+        im.style.width = '72px'; im.style.height = '88px';
         im.style.maxWidth = 'none';
         im.style.maxHeight = 'none';
         im.style.objectFit = 'contain';
         im.style.filter = 'drop-shadow(0 8px 14px rgba(139,92,246,0.55)) drop-shadow(0 4px 6px rgba(0,0,0,0.85))';
         if(im.parentElement){
-          im.parentElement.style.width = '84px';
-          im.parentElement.style.height = '102px';
+          im.parentElement.style.width = '72px'; im.parentElement.style.height = '88px';
           im.parentElement.style.overflow = 'visible';
           im.parentElement.style.zIndex = '15';
         }
@@ -1045,6 +943,179 @@ setInterval(()=>{
       }
     });
   }, 150);
+})();
+</script>
+<script id="vx-clean-crash-engine">
+(function(){
+  // Очищаем старые дублирующие таймеры стабилизатора, если они были
+  let state = 'waiting'; // waiting | flying | crashed
+  let mult = 1.00;
+  let crashAt = 1.85;
+  let waitLeft = 5.0;
+  let myBet = 0;
+  let cashedOut = false;
+  let hist = [1.42, 2.85, 1.15, 4.10, 1.93, 1.24, 3.50];
+
+  function genCrashPoint(){
+    const r = Math.random();
+    if(r < 0.06) return 1.00;
+    const raw = 0.96 / (1 - r);
+    return Math.min(50, Math.max(1.01, Math.round(raw * 100) / 100));
+  }
+
+  function renderHist(){
+    const box = document.getElementById('crash-history');
+    if(!box) return;
+    box.innerHTML = hist.slice(0, 10).map(v => {
+      const cls = v >= 2 ? 'high' : (v >= 1.5 ? 'mid' : 'low');
+      return `<span class="crash-hist-pill ${cls}" style="padding:3px 8px;border-radius:8px;font-size:11px;font-weight:800;background:${v>=2?'rgba(16,185,129,.22)':v>=1.5?'rgba(56,189,248,.2)':'rgba(244,63,94,.2)'};color:${v>=2?'#34d399':v>=1.5?'#38bdf8':'#fb7185'}">×${v.toFixed(2)}</span>`;
+    }).join('');
+  }
+
+  function syncUI(){
+    const mEl = document.getElementById('crash-mult');
+    const rk = document.getElementById('crash-rocket');
+    const cdWrap = document.getElementById('crash-cd-wrap');
+    const cdNum = document.getElementById('crash-cd-num');
+    const cdArc = document.getElementById('crash-cd-arc');
+    const boom = document.getElementById('crash-boom');
+    const badge = document.getElementById('crash-idle-badge');
+    const trail = document.getElementById('crash-trail');
+    const btn = document.getElementById('btn-crash-action');
+    const isEn = (typeof lang !== 'undefined' && lang === 'en');
+
+    if(state === 'waiting'){
+      if(boom) boom.classList.remove('active');
+      if(cdWrap) cdWrap.style.display = 'flex';
+      if(cdNum) cdNum.textContent = Math.ceil(waitLeft);
+      if(cdArc) cdArc.style.strokeDashoffset = String(263.89 * (1 - waitLeft / 5));
+      if(mEl){ mEl.textContent = '×1.00'; mEl.className = 'crash-mult-center'; }
+      if(rk){
+        rk.classList.remove('flying');
+        rk.classList.add('waiting-bg');
+        rk.style.left = '50%';
+        rk.style.top = '50%';
+        rk.style.opacity = '0.32';
+      }
+      if(trail) trail.style.width = '0%';
+      if(badge){
+        badge.style.display = 'block';
+        badge.textContent = myBet > 0 ? (isEn ? `Bet accepted: ${myBet} ★` : `Ставка принята: ${myBet} ★`) : (isEn ? 'Place a bet to launch' : 'Сделай ставку для старта');
+      }
+      if(btn){
+        if(myBet > 0){
+          btn.disabled = true;
+          btn.style.opacity = '0.7';
+          btn.textContent = isEn ? `Bet: ${myBet} ★` : `Ставка: ${myBet} ★`;
+        } else {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          btn.textContent = isEn ? 'Place Bet' : 'Сделать ставку';
+        }
+      }
+    }
+    else if(state === 'flying'){
+      if(cdWrap) cdWrap.style.display = 'none';
+      if(badge) badge.style.display = 'none';
+      if(mEl){ mEl.textContent = '×' + mult.toFixed(2); mEl.className = 'crash-mult-center flying'; }
+      const prog = Math.min(1, Math.log(mult) / Math.log(8));
+      if(rk){
+        rk.classList.remove('waiting-bg');
+        rk.classList.add('flying');
+        rk.style.opacity = '1';
+        rk.style.left = (22 + prog * 56) + '%';
+        rk.style.top = (62 - prog * 30) + '%';
+      }
+      if(trail) trail.style.width = (prog * 100) + '%';
+      if(btn){
+        if(myBet > 0 && !cashedOut){
+          const winAmt = Math.floor(myBet * mult);
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+          btn.textContent = isEn ? `Cash Out ${winAmt} ★` : `Забрать ${winAmt} ★`;
+        } else {
+          btn.disabled = true;
+          btn.style.opacity = '0.65';
+          btn.style.background = '';
+          btn.textContent = cashedOut ? (isEn ? 'Cashed Out!' : 'Забрано!') : (isEn ? 'In Flight...' : 'В полёте...');
+        }
+      }
+    }
+    else if(state === 'crashed'){
+      if(cdWrap) cdWrap.style.display = 'none';
+      if(mEl){ mEl.textContent = '💥 ×' + crashAt.toFixed(2); mEl.className = 'crash-mult-center crashed'; }
+      if(rk){ rk.classList.remove('flying'); rk.style.opacity = '0'; }
+      if(btn){
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+        btn.style.background = '';
+        btn.textContent = isEn ? 'Crashed!' : 'Взрыв!';
+      }
+    }
+  }
+
+  window.crashAction = function(){
+    const inp = document.getElementById('crash-bet');
+    const bet = Math.floor(Number(inp ? inp.value : 10));
+    if(!Number.isFinite(bet) || bet < 1) return;
+
+    if(state === 'waiting' && myBet === 0){
+      if(typeof balance !== 'undefined' && balance < bet){
+        if(typeof toast === 'function') toast('Недостаточно звёзд!');
+        return;
+      }
+      if(typeof balance !== 'undefined'){ balance -= bet; if(typeof saveState==='function') saveState(); if(typeof renderTop==='function') renderTop(); }
+      myBet = bet;
+      cashedOut = false;
+      syncUI();
+    }
+    else if(state === 'flying' && myBet > 0 && !cashedOut){
+      cashedOut = true;
+      const win = Math.floor(myBet * mult);
+      if(typeof balance !== 'undefined'){ balance += win; if(typeof saveState==='function') saveState(); if(typeof renderTop==='function') renderTop(); }
+      if(typeof toast === 'function') toast(`+${win} ★`);
+      syncUI();
+    }
+  };
+
+  renderHist();
+  setInterval(()=>{
+    const sec = document.getElementById('section-crash');
+    if(!sec) return;
+    if(state === 'waiting'){
+      waitLeft -= 0.1;
+      if(waitLeft <= 0){
+        state = 'flying';
+        mult = 1.00;
+        crashAt = genCrashPoint();
+      }
+      syncUI();
+    }
+    else if(state === 'flying'){
+      const speed = 0.012 + (mult - 1) * 0.018;
+      mult = Math.round((mult + speed) * 100) / 100;
+      if(mult >= crashAt){
+        mult = crashAt;
+        state = 'crashed';
+        myBet = 0;
+        hist.unshift(crashAt);
+        if(hist.length > 12) hist.pop();
+        renderHist();
+        const boom = document.getElementById('crash-boom');
+        if(boom){ boom.classList.remove('active'); void boom.offsetWidth; boom.classList.add('active'); }
+        syncUI();
+        setTimeout(()=>{
+          state = 'waiting';
+          waitLeft = 5.0;
+          cashedOut = false;
+          syncUI();
+        }, 2200);
+      } else {
+        syncUI();
+      }
+    }
+  }, 100);
 })();
 </script>
 </body>
