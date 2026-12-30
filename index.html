@@ -226,6 +226,42 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:flex;background:rg
   margin-top: 0 !important;
 }
 </style>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<style id="vx-typography-pro">
+body, button, input, select, textarea {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  letter-spacing: -0.01em;
+}
+.hub-title {
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.03em !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+.hub-desc {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.38 !important;
+  color: rgba(226, 232, 240, 0.86) !important;
+}
+.hub-chip {
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  font-size: 10px !important;
+}
+.hub-cta {
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+}
+.section-head {
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.01em !important;
+}
+</style>
 </head>
 <body>
 <div class="snow-layer" aria-hidden="true"></div>
@@ -879,6 +915,136 @@ setInterval(()=>{
       }
     }catch(e){}
   }, 120);
+})();
+</script>
+<script id="vx-gift-reload-fix">
+(function(){
+  const CDN_BASE = 'https://' + 'cdn.changes.tg' + '/gifts';
+  const DIRECT_FIX = {
+    'Silk Tie': CDN_BASE + '/models/Silk%20Tie/png/Crimson.png',
+    'Lunar Mood': CDN_BASE + '/models/Lunar%20Mood/png/Black%20Hole.png',
+    'Chill Flame': CDN_BASE + '/models/Chill%20Flame/png/Ember.png',
+    'Vice Cream': CDN_BASE + '/models/Vice%20Cream/png/Mint.png'
+  };
+
+  function repairAllGiftImages(){
+    document.querySelectorAll('img').forEach(img => {
+      const s = img.getAttribute('src') || '';
+      if(!s || s.startsWith('data:image/svg+xml')){
+        const alt = img.getAttribute('alt') || '';
+        if(typeof GIFTS !== 'undefined'){
+          const g = GIFTS.find(x => x.ru === alt || x.en === alt);
+          if(g && g.img && g.img !== 'STAR'){
+            img.dataset.step = '0';
+            img.src = g.img;
+          }
+        }
+      }
+      for(const [key, fixedUrl] of Object.entries(DIRECT_FIX)){
+        if(s.includes(encodeURIComponent(key)) && s.includes('/Original.png')){
+          img.src = fixedUrl;
+        }
+      }
+    });
+  }
+
+  // Перехватываем нажатие на логотип VexUP: возвращаем в главное меню чисто и обновляем картинки
+  document.addEventListener('click', function(e){
+    const logoBtn = e.target.closest('.vx-logo');
+    if(logoBtn){
+      e.preventDefault();
+      if(typeof goTab === 'function'){
+        const gNav = document.querySelector('nav .nav-btn');
+        goTab('games', gNav);
+      }
+      if(typeof backToHub === 'function') backToHub();
+      setTimeout(repairAllGiftImages, 60);
+      setTimeout(repairAllGiftImages, 300);
+    }
+  }, true);
+
+  setInterval(repairAllGiftImages, 900);
+})();
+</script>
+<style id="vx-steps-ultra">
+#steps-stage, .steps-stage, .steps-road-wrap {
+  border-radius: 20px !important;
+  border: 1px solid rgba(167, 139, 250, 0.38) !important;
+  box-shadow: inset 0 0 36px rgba(15, 10, 40, 0.85), 0 12px 28px rgba(76, 29, 149, 0.25) !important;
+  background: linear-gradient(180deg, #0b1024 0%, #111827 50%, #090d1c 100%) !important;
+  overflow: hidden !important;
+}
+/* Детализация кружков множителей и звёзд над головой кота */
+.steps-node, .step-circle, [class*="step-btn"], [class*="lane-node"] {
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.35), inset 0 0 10px rgba(255, 255, 255, 0.12) !important;
+  border-width: 2px !important;
+  font-weight: 900 !important;
+}
+</style>
+<script id="vx-steps-canvas-cat-pro">
+(function(){
+  // Если кот рисуется через Canvas drawImage — увеличиваем его размер в 1.65 раза и сдвигаем чуть выше
+  const origDrawImage = CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage = function(img, ...args){
+    try{
+      const src = (img && img.src) ? img.src : '';
+      if(src.includes('cat3.png')){
+        if(args.length === 4){
+          let [dx, dy, dw, dh] = args;
+          const scale = 1.68;
+          const nw = dw * scale;
+          const nh = dh * scale;
+          dx = dx - (nw - dw) / 2;
+          dy = dy - (nh - dh) * 0.78;
+          return origDrawImage.call(this, img, dx, dy, nw, nh);
+        } else if(args.length === 8){
+          let [sx, sy, sw, sh, dx, dy, dw, dh] = args;
+          const scale = 1.68;
+          const nw = dw * scale;
+          const nh = dh * scale;
+          dx = dx - (nw - dw) / 2;
+          dy = dy - (nh - dh) * 0.78;
+          return origDrawImage.call(this, img, sx, sy, sw, sh, dx, dy, nw, nh);
+        }
+      }
+    }catch(e){}
+    return origDrawImage.apply(this, [img, ...args]);
+  };
+
+  // Если кот в DOM — увеличиваем его и добавляем неоновую тень + поднимаем звёзды выше
+  setInterval(()=>{
+    const sec = document.getElementById('section-steps');
+    if(!sec || sec.style.display === 'none') return;
+
+    sec.querySelectorAll('img').forEach(im => {
+      if((im.src||'').includes('cat3.png')){
+        im.style.width = '84px';
+        im.style.height = '102px';
+        im.style.maxWidth = 'none';
+        im.style.maxHeight = 'none';
+        im.style.objectFit = 'contain';
+        im.style.filter = 'drop-shadow(0 8px 14px rgba(139,92,246,0.55)) drop-shadow(0 4px 6px rgba(0,0,0,0.85))';
+        if(im.parentElement){
+          im.parentElement.style.width = '84px';
+          im.parentElement.style.height = '102px';
+          im.parentElement.style.overflow = 'visible';
+          im.parentElement.style.zIndex = '15';
+        }
+      }
+    });
+
+    // Поднимаем звёзды выигрыша под самый верх и подсвечиваем золотым неоном
+    sec.querySelectorAll('div, span').forEach(el => {
+      if(el.children.length === 0 && /^\d+(\.\d+)?\s*★$/.test(el.textContent.trim())){
+        el.style.top = '8px';
+        el.style.fontSize = '12.5px';
+        el.style.fontWeight = '900';
+        el.style.color = '#fde047';
+        el.style.textShadow = '0 0 10px rgba(250,204,21,0.65), 0 2px 4px rgba(0,0,0,0.95)';
+        el.style.zIndex = '12';
+      }
+    });
+  }, 150);
 })();
 </script>
 </body>
