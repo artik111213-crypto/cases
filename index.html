@@ -9,17 +9,15 @@
 :root{--bg:#0d0a14;--bg2:#141021;--card:#1b1530;--line:#2c2445;--ink:#f4eeff;--mute:#9a8fb8;--acc:#c060ff;--acc2:#8f24ff;--good:#3ddc97;--bad:#ff5c7a;--gold:#ffc23c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#2a1b4d 0%,var(--bg) 60%);color:var(--ink);padding-bottom:76px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#2a1b4d 0%,var(--bg) 60%);color:var(--ink);padding-bottom:86px}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0}
 [hidden]{display:none!important}
-header{position:sticky;top:0;z-index:30;background:rgba(13,10,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{max-width:1100px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:30;background:rgba(13,10,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{max-width:1100px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px}
 .brand{font-weight:900;font-size:22px;letter-spacing:-.5px;background:linear-gradient(90deg,#df52ff,#8f24ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.navItem{padding:8px 12px;border-radius:10px;color:var(--mute);font-weight:600;font-size:14px;background:none}
-.navItem:hover,.navItem.on{color:var(--ink);background:var(--card)}
 .balance{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:12px;font-weight:800;color:var(--gold)}
-.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#df52ff,#8f24ff)}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#df52ff,#8f24ff);color:#fff}
 main{max-width:1100px;margin:0 auto;padding:16px}
 h1{font-size:28px;margin:8px 0 14px;letter-spacing:-.5px}
 h2{font-size:18px;margin:18px 0 10px;color:var(--mute);font-weight:600}
@@ -37,12 +35,11 @@ h2{font-size:18px;margin:18px 0 10px;color:var(--mute);font-weight:600}
 .card small{color:var(--mute);font-size:12px}
 .hist{display:flex;flex-direction:column;gap:6px}
 .histRow{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
-#dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(13,10,20,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-#dock a{text-align:center;font-size:12px;color:var(--mute);padding:6px 0;border-radius:10px;font-weight:600}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(13,10,20,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+#dock a{text-align:center;font-size:12px;color:var(--mute);padding:8px 0;border-radius:10px;font-weight:600}
 #dock a.on{color:var(--acc);background:var(--card)}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px;width:min(92vw,440px);margin:auto}
 dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
-dialog h2{margin:0 0 10px;font-size:18px;color:var(--ink)}
 .row{display:flex;align-items:center;gap:10px;margin:10px 0}
 .row b{flex:1}
 input[type=number],input[type=text],select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px}
@@ -53,19 +50,12 @@ input[type=number],input[type=text],select{width:100%;background:var(--bg2);bord
 .readout{font-size:52px;font-weight:900;text-align:center;margin:24px 0 6px;color:var(--gold);letter-spacing:-2px;font-variant-numeric:tabular-nums}
 .outcome{text-align:center;color:var(--mute);margin-bottom:20px;min-height:22px}
 .danger .readout{color:var(--bad)}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--acc);padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--acc);padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .pf-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .pf-head a{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:18px}
 .pf-head h2{margin:0;color:var(--ink)}
-.pf-head button{margin-left:auto;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:10px;font-size:13px}
 .p-blk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.frCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.frRow{display:flex;gap:8px}
-.frRow button{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0 14px}
-.fPanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-code{display:block;background:var(--bg2);border-radius:8px;padding:8px;font-size:12px;word-break:break-all;color:var(--gold)}
-.fairLink{color:var(--acc);font-weight:600}
 .progress{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:6px 0}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,#df52ff,#8f24ff)}
 .case-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
@@ -81,10 +71,6 @@ code{display:block;background:var(--bg2);border-radius:8px;padding:8px;font-size
 <header>
 <nav>
 <a href="#games" class="brand">VexUP</a>
-<a href="#games" class="navItem" data-nav="games">Игры</a>
-<a href="#cases" class="navItem" data-nav="cases">Кейсы</a>
-<a href="#friends" class="navItem" data-nav="friends">Друзья</a>
-<a href="#vip" class="navItem" data-nav="vip">VIP</a>
 <div class="balance"><span>★</span><span id="bal">0</span></div>
 <a href="#profile" class="avatar" aria-label="Профиль">V</a>
 </nav>
@@ -132,27 +118,6 @@ code{display:block;background:var(--bg2);border-radius:8px;padding:8px;font-size
 <button class="btn" id="upGo">Улучшить</button>
 <p class="outcome" id="upOutcome"></p>
 </main>
-<main id="cases" hidden>
-<div class="pf-head"><a href="#games">‹</a><h2>Кейсы</h2></div>
-<div class="case-grid" id="caseGrid"></div>
-</main>
-<main id="friends" hidden>
-<div class="pf-head"><a href="#games">‹</a><h2>Друзья</h2></div>
-<div class="frCard"><h2>Приглашение</h2>
-<label style="color:var(--mute);font-size:13px">Моя ссылка</label>
-<div class="frRow"><input id="frLink" readonly><button id="frCopy">Копировать</button></div>
-<p style="color:var(--mute);font-size:13px">Бонусы за друзей пока отключены.</p>
-</div>
-</main>
-<main id="vip" hidden>
-<div class="pf-head"><a href="#games">‹</a><h2>VIP-клуб</h2></div>
-<div class="p-blk">
-<h2 style="margin-top:0">Уровень</h2>
-<b id="vipLevel">Бронза</b>
-<div class="progress"><i id="vipBar" style="width:0%"></i></div>
-<small style="color:var(--mute)">Оборот: <span id="vipTurn">0</span> ★</small>
-</div>
-</main>
 <main id="profile" hidden>
 <div class="pf-head"><a href="#games">‹</a><h2>Профиль</h2></div>
 <div class="p-blk">
@@ -167,33 +132,10 @@ code{display:block;background:var(--bg2);border-radius:8px;padding:8px;font-size
 <div class="histRow"><span>Лучший выигрыш</span><b id="stBest">0</b></div>
 </div>
 </main>
-<main id="fair" hidden>
-<div class="pf-head"><a href="#games">‹</a><h2>Честная игра</h2></div>
-<p style="color:var(--mute)">До ставки сервер публикует хеш сида. После раунда он раскрывает сид — браузер может повторить розыгрыш.</p>
-<div class="fPanel">
-<h2 style="margin-top:0">Текущий сид</h2>
-<label style="color:var(--mute);font-size:13px">Хеш сида сервера</label>
-<code id="fHash">…</code>
-<label style="color:var(--mute);font-size:13px">Сид сервера</label>
-<code id="fServer">…</code>
-</div>
-</main>
-<main id="arcade" hidden>
-<div class="pf-head"><a href="#games">‹</a><h2>Аркада</h2></div>
-<p style="color:var(--mute)">Скоро…</p>
-</main>
-<dialog id="game">
-<div class="row"><b id="gameTitle"></b><button class="x" data-close>✕</button></div>
-<p id="statusLine" style="color:var(--mute);font-size:14px"></p>
-<div class="row"><span>Ставка ★</span><input type="number" min="1" value="50" id="amount"></div>
-<button class="btn" id="play">Играть</button>
-</dialog>
 <div id="toast" role="status"></div>
 <nav id="dock">
 <a href="#games" data-tab="games" class="on">Игры</a>
-<a href="#cases" data-tab="cases">Кейсы</a>
-<a href="#friends" data-tab="friends">Друзья</a>
-<a href="#vip" data-tab="vip">VIP</a>
+<a href="#flight" data-tab="flight">Ракетка</a>
 <a href="#profile" data-tab="profile">Профиль</a>
 </nav>
 <script>
@@ -212,10 +154,6 @@ $('#bal2').textContent=money(state.bal);
 $('#stPlayed').textContent=state.played;
 $('#stTurn').textContent=money(state.turn);
 $('#stBest').textContent=money(state.best);
-const lvl=state.turn>=100000?'Золото':state.turn>=10000?'Серебро':'Бронза';
-$('#vipLevel').textContent=lvl;
-$('#vipTurn').textContent=money(state.turn);
-$('#vipBar').style.width=Math.min(100,state.turn/1000)+'%';
 }
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
 function addHist(name,bet,win){
@@ -232,10 +170,10 @@ box.innerHTML='<div class="hist">'+state.hist.map(h=>
 `<div class="histRow"><span>${h.name}</span><span style="color:${h.win>0?'var(--good)':'var(--bad)'}">${h.win>0?'+':''}${money(h.win)} ★</span></div>`
 ).join('')+'</div>';
 }
-const pages=['lobby','flight','fox','upgrade','cases','friends','vip','profile','fair','arcade'];
+const pages=['lobby','flight','fox','upgrade','profile'];
 function showPage(id){
 pages.forEach(p=>$('#'+p).hidden=(p!==id));
-const tab=(id==='flight'||id==='fox'||id==='upgrade'||id==='fair'||id==='arcade')?'games':id;
+const tab=(id==='flight'||id==='fox'||id==='upgrade')?'flight':id;
 $$('#dock a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
 if(id!=='flight')stopFlight();
 if(id!=='fox')stopFox();
@@ -250,9 +188,7 @@ window.addEventListener('hashchange',route);
 const GAMES=[
 {id:'rocket',name:'Ракетка',emo:'🚀',desc:'Множитель растёт — успей забрать',href:'#flight'},
 {id:'fox',name:'Лисичка',emo:'🦊',desc:'Прыгай по полосам, забирай выигрыш',href:'#fox'},
-{id:'upgrade',name:'Апгрейд',emo:'⬆️',desc:'Улучши подарок до цели',href:'#upgrade'},
-{id:'cases',name:'Кейсы',emo:'🎁',desc:'Открывай кейсы за звёзды',href:'#cases'},
-{id:'arcade',name:'Аркада',emo:'🕹️',desc:'Мини-игры',href:'#arcade'}
+{id:'upgrade',name:'Апгрейд',emo:'⬆️',desc:'Улучши подарок до цели',href:'#upgrade'}
 ];
 $('#games').innerHTML=GAMES.map(g=>`<a class="card" href="${g.href}"><span class="emo">${g.emo}</span><b>${g.name}</b><small>${g.desc}</small></a>`).join('');
 function stopFlight(){
@@ -343,37 +279,12 @@ addHist('Апгрейд',b,-b);
 }
 save();syncBal();
 };
-const CASES=[
-{name:'Новичок',emo:'📦',price:50,prizes:[0,50,100,200]},
-{name:'Средний',emo:'🎁',price:200,prizes:[0,200,500,1000]},
-{name:'Премиум',emo:'💎',price:1000,prizes:[0,1000,3000,10000]}
-];
-$('#caseGrid').innerHTML=CASES.map((c,i)=>`<div class="case-card" data-i="${i}"><span class="emo">${c.emo}</span><b>${c.name}</b><small style="color:var(--mute)">${c.price} ★</small></div>`).join('');
-$$('.case-card').forEach(el=>el.onclick=()=>{
-const c=CASES[+el.dataset.i];
-if(state.bal<c.price)return toast('Недостаточно звёзд');
-state.bal-=c.price;
-const prize=c.prizes[Math.floor(Math.random()*c.prizes.length)];
-state.bal+=prize;
-save();syncBal();
-addHist('Кейс '+c.name,c.price,prize-c.price);
-toast(prize>0?`Выигрыш: ${money(prize)} ★`:'Пусто…');
-});
-$('#frLink').value=location.origin+location.pathname+'#ref='+(LS.get('vid')||(()=>{const v=Math.random().toString(36).slice(2,8);LS.set('vid',v);return v;})());
-$('#frCopy').onclick=()=>{navigator.clipboard?.writeText($('#frLink').value);toast('Ссылка скопирована');};
 $('#reset').onclick=()=>{
 if(!confirm('Сбросить баланс и историю?'))return;
 state={bal:1000,hist:[],played:0,turn:0,best:0};
 save();syncBal();renderHist();
 toast('Прогресс сброшен');
 };
-function seedHex(n){return Array.from(crypto.getRandomValues(new Uint8Array(n))).map(b=>b.toString(16).padStart(2,'0')).join('');}
-const srv=seedHex(32);
-$('#fServer').textContent=srv;
-crypto.subtle?.digest('SHA-256',new TextEncoder().encode(srv))
-.then(buf=>$('#fHash').textContent=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join(''))
-.catch(()=>$('#fHash').textContent='недоступно');
-$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 syncBal();renderHist();route();
 </script>
 </body>
