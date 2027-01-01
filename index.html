@@ -537,7 +537,7 @@ const tg = window.Telegram & & window.Telegram.WebApp ? window.Telegram.WebApp: 
       clearTimeout(el._t);
       el._t = setTimeout(function() { el.style.display='none'; }, 2800);
     }
-    function openVexChat(){var u='https://'+'t.me/'+'vexupp_chatik';if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink){window.Telegram.WebApp.openTelegramLink(u);}else{window.open(u,'_blank');}}
+    function openVexChat(){var u='https://'+'t.me/'+'vexupp_chatik';if(window.Telegram){if(window.Telegram.WebApp){if(window.Telegram.WebApp.openTelegramLink){window.Telegram.WebApp.openTelegramLink(u);return;}}}window.open(u,'_blank');}
 function goTab(name, btn) {
       if (spinning || upgSpinning) return;
       document.querySelectorAll('.tab').forEach(function(tab) { tab.classList.remove('active'); });
