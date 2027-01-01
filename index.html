@@ -524,13 +524,24 @@ function goTab(n,btn){if(spinning||upgSpinning)return;document.querySelectorAll(
 function openSection(sec){activeSec=sec;document.getElementById('games-hub').style.display=sec==='hub'?'block':'none';['cases','upgrade','mines','crash','steps'].forEach(k=>{const el=document.getElementById('section-'+k);if(el)el.style.display=k===sec?'block':'none';});if(sec==='cases')renderCases();if(sec==='upgrade')renderUpgrade();if(sec==='mines')renderMines();if(sec==='crash')initCrashLoop();if(sec==='steps')initSteps();}
 function backToHub(){if(spinning||upgSpinning)return;activeSec='hub';activeCase=null;document.getElementById('cases-home').style.display='block';document.getElementById('case-room').style.display='none';['cases','upgrade','mines','crash','steps'].forEach(k=>{const el=document.getElementById('section-'+k);if(el)el.style.display='none';});document.getElementById('games-hub').style.display='block';}
 function renderCases(){const covers={c0:CDN+'/originals/5170250947678437525/Original.png',c1:CDN+'/models/Top%20Hat/png/Original.png',c3:CDN+'/models/Trapped%20Heart/png/Original.png',c4:CDN+'/models/B-Day%20Candle/png/Original.png',c2:CDN+'/models/Input%20Key/png/Original.png',c7:CDN+'/models/Spring%20Basket/png/Original.png',c5:CDN+'/models/Sky%20Stilettos/png/Original.png',c6:CDN+'/models/Swiss%20Watch/png/Original.png',c8:CDN+'/models/Mad%20Pumpkin/png/Original.png',c10:CDN+'/models/Durov%27s%20Cap/png/Original.png',c9:CDN+'/models/Low%20Rider/png/Original.png'};const sorted=CASES.slice().sort((a,b)=>a.price-b.price);document.getElementById('cases-grid').innerHTML=sorted.map(c=>{const title=state.lang==='en'?(c.en||c.ru):(c.ru||c.en),badge=state.lang==='en'?(c.bEn||'CASE'):(c.bRu||'КЕЙС'),cover=covers[c.id]||(CDN+'/originals/5170233102089322756/Original.png');return '<div class="case-card" onclick="openCase(\''+c.id+'\')"><div class="case-badge">'+badge+'</div><img src="'+cover+'" onerror="this.onerror=null;this.src=fallbackSvg(\''+badge+'\')"><div class="case-title">'+title+'</div><div class="price-pill" style="'+(c.free?'background:linear-gradient(135deg,rgba(16,185,129,.3),rgba(5,150,105,.22));border-color:rgba(52,211,153,.6);color:#6ee7b7':'')+'">'+(c.free?(state.lang==='en'?'FREE 24H':'\u0411\u0415\u0421\u041f\u041b\u0410\u0422\u041d\u041e'):('\u2605 '+c.price))+'</div></div>';}).join('');}
-function openCase(id){activeCase=CASES.find(c=>c.id===id);mult=1;demoMode=false;const mg=document.querySelector('.mult-group'),db=document.getElementById('btn-demo');if(mg)mg.style.display=activeCase.free?'none':'flex';if(db)db.style.display=activeCase.free?'none':'inline-block';document.getElementById('btn-demo').classList.remove('active');document.querySelectorAll('.mult-btn').forEach((b,i)=>b.classList.toggle('active',i===0));document.getElementById('cases-home').style.display='none';document.getElementById('case-room').style.display='block';document.getElementById('room-title').textContent=state.lang==='en'?activeCase.en:activeCase.ru;renderDrops();buildRoulettes();updateSpinBtn();}
+function openCase(id){
+  activeCase=CASES.find(c=>c.id===id);
+  mult=1;demoMode=false;
+  const mg=document.querySelector('.mult-group'),db=document.getElementById('btn-demo');
+  if(mg)mg.style.display=activeCase.free?'none':'flex';
+  if(db)db.style.display=activeCase.free?'none':'inline-block';
+  document.getElementById('btn-demo').classList.remove('active');
+  document.querySelectorAll('.mult-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.getElementById('cases-home').style.display='none';
+  document.getElementById('case-room').style.display='block';
+  document.getElementById('room-title').textContent=state.lang==='en'?activeCase.en:activeCase.ru;
+  renderDrops();buildRoulettes();updateSpinBtn();
+}
 function closeCaseRoom(){if(spinning)return;document.getElementById('cases-home').style.display='block';document.getElementById('case-room').style.display='none';activeCase=null;}
-function renderDrops(){const items=activeCase.drops.map(id=>GIFTS.find(g=>g.id===id)).filter(Boolean).sort((a,b)=>b.price-a.price);document.getElementById('room-drops').innerHTML=items.map(g=>'<div class="item-card rarity-'+(g.r||'gray')+'"><div class="drop-top">'+(g.label||g.price)+' ★</div>'+giftImg(g.img,gName(g))+'<div class="item-name">'+gName(g)+'</div><div class="item-rarity">'+rLbl(g.r)+'</div></div>').join('');}
+function renderDrops(){const items=activeCase.drops.map(id=>GIFTS.find(g=>g.id===id)).filter(Boolean).sort((a,b)=>b.price-a.price);document.getElementById('room-drops').innerHTML=items.map(g=>'<div class="item-card rarity-'+(g.r||'gray')+'"><div class="drop-top">'+(g.label||g.price)+' ?</div>'+giftImg(g.img,gName(g))+'<div class="item-name">'+gName(g)+'</div><div class="item-rarity">'+rLbl(g.r)+'</div></div>').join('');}
 function setMult(m,btn){if(spinning)return;mult=m;document.querySelectorAll('.mult-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');buildRoulettes();updateSpinBtn();}
 function toggleFast(){if(!spinning){fastMode=!fastMode;document.getElementById('btn-fast').classList.toggle('active',fastMode);}}
 function toggleDemo(){if(!spinning){demoMode=!demoMode;document.getElementById('btn-demo').classList.toggle('active',demoMode);updateSpinBtn();}}
-
 function getFreeCooldownMs(){
   const stVal=Number(state&&state.lastFreeSpin?state.lastFreeSpin:0);
   const lsVal=Number(localStorage.getItem('vx_last_free')||0);
@@ -552,19 +563,32 @@ function updateSpinBtn(){
   if(!btn)return;
   if(activeCase.free){
     const left=getFreeCooldownMs();
-    if(left>0){
-      btn.disabled=true;
-      btn.textContent=t('freeWait')+fmtCooldown(left);
-      return;
-    }
-    btn.disabled=spinning;
-    btn.textContent=t('freeSpin');
-    return;
+    if(left>0){btn.disabled=true;btn.textContent=t('freeWait')+fmtCooldown(left);return;}
+    btn.disabled=spinning;btn.textContent=t('freeSpin');return;
   }
-  btn.disabled=spinning;
-  btn.textContent=demoMode?t('demoSpin'):(t('openFor')+' '+(activeCase.price*mult));
+  btn.disabled=spinning;btn.textContent=demoMode?t('demoSpin'):(t('openFor')+' '+(activeCase.price*mult));
 }
 setInterval(()=>{if(activeCase&&activeCase.free)updateSpinBtn();},500);
+function getTopExpensive(c,count){return c.drops.map(id=>GIFTS.find(g=>g.id===id)).filter(Boolean).sort((a,b)=>b.price-a.price).slice(0,count||4);}
+function pickDrop(c){
+  if(c&&c.free){
+    const r=Math.random();
+    let pickId='star_1';
+    if(r<0.01) pickId='bear';
+    else if(r<0.12) pickId='star_5';
+    else if(r<0.42) pickId='star_3';
+    else pickId='star_1';
+    const g=GIFTS.find(x=>x.id===pickId)||GIFTS[0];
+    if(g.isStars){
+      const amt=g.price||1;
+      return Object.assign({},g,{price:amt,ru:'\u041d\u0430 \u0431\u0430\u043b\u0430\u043d\u0441 (+'+amt+' \u2605)',en:'Balance (+'+amt+' \u2605)'});
+    }
+    return Object.assign({},g);
+  }
+  const maxAllowed=c.price*1.5,allPool=c.drops.map(id=>GIFTS.find(g=>g.id===id)).filter(Boolean),eligible=allPool.filter(g=>g.isStars?true:g.price<=maxAllowed),pool=eligible.length?eligible:[allPool.slice().sort((a,b)=>a.price-b.price)[0]],weights=pool.map(g=>{const ep=g.isStars?Math.max(8,c.price*0.7):Math.max(5,g.price);return 100/Math.pow(ep,1.35);});let roll=Math.random()*weights.reduce((a,b)=>a+b,0),chosen=pool[0];for(let i=0;i<pool.length;i++){if(roll<weights[i]){chosen=pool[i];break;}roll-=weights[i];}if(chosen&&chosen.isStars){const amt=chosen.id==='stars1_5'?(Math.floor(Math.random()*5)+1):chosen.price;return Object.assign({},chosen,{price:amt,ru:'\u041d\u0430 \u0431\u0430\u043b\u0430\u043d\u0441 (+'+amt+' \u2605)',en:'Balance (+'+amt+' \u2605)'});}return Object.assign({},chosen);
+}
+function getShowcaseFour(c){const top=getTopExpensive(c,4);if(top.length<4)return top;return [top[2],top[0],top[1],top[3]];}
+function buildRoulettes(){const fullPool=activeCase.drops.map(id=>GIFTS.find(g=>g.id===id)).filter(Boolean),centerFour=getShowcaseFour(activeCase);let html='';for(let r=0;r<mult;r++){let strip='';for(let i=0;i<60;i++){const g=(i>=1&&i<1+centerFour.length)?centerFour[i-1]:fullPool[Math.floor(Math.random()*fullPool.length)];strip+='<div class="r-item r-'+(g.r||'gray')+'">'+giftImg(g.img,gName(g))+'<span>? '+(g.label||g.price)+'</span></div>';}html+='<div class="roulette-wrapper"><div class="roulette-pointer"></div><div class="roulette-track" id="track-'+r+'" style="transform:translateX(-306px)">'+strip+'</div></div>';}document.getElementById('roulettes-container').innerHTML=html;}
 let subStep1Done=false;
 function getTodayKey(){return new Date().toISOString().slice(0,10);}
 function isSubVerifiedToday(){return (state.subVerifiedDay||localStorage.getItem('vx_sub_day'))===getTodayKey();}
@@ -591,23 +615,32 @@ function verifyAndSpinFree(){
   try{localStorage.setItem('vx_sub_day',today);}catch(e){}
   save();closeModal('modal-sub');startSpin();
 }
-function getTopExpensive(c,count){return c.drops.map(id=>GIFTS.find(g=>g.id===id)).filter(Boolean).sort((a,b)=>b.price-a.price).slice(0,count||4);}
-function pickDrop(c){
-  if(c&&c.free){
-    const r=Math.random();
-    let pickId='star_1';
-    if(r<0.01) pickId='bear';
-    else if(r<0.12) pickId='star_5';
-    else if(r<0.42) pickId='star_3';
-    else pickId='star_1';
-    const g=GIFTS.find(x=>x.id===pickId)||GIFTS[0];
-    if(g.isStars){
-      const amt=g.price||1;
-      return Object.assign({},g,{price:amt,ru:'\u041d\u0430 \u0431\u0430\u043b\u0430\u043d\u0441 (+'+amt+' \u2605)',en:'Balance (+'+amt+' \u2605)'});
-    }
-    return Object.assign({},g);
-  }
-  const maxAllowed=c.price*1.5,allPool=c.drops.map(id=>GIFTS.find(g=>g.id===id)).filter(Boolean),eligible=allPool.filter(g=>g.isStars?true:g.price<=maxAllowed),pool=eligible.length?eligible:[allPool.slice().sort((a,b)=>a.price-b.price)[0]],weights=pool.map(g=>{const ep=g.isStars?Math.max(8,c.price*0.7):Math.max(5,g.price);return 100/Math.pow(ep,1.35);});let roll=Math.random()*weights.reduce((a,b)=>a+b,0),chosen=pool[0];for(let i=0;i<pool.length;i++){if(roll<weights[i]){chosen=pool[i];break;}roll-=weights[i];}if(chosen&&chosen.isStars){const amt=chosen.id==='stars1_5'?(Math.floor(Math.random()*5)+1):chosen.price;return Object.assign({},chosen,{price:amt,ru:'\u041d\u0430 \u0431\u0430\u043b\u0430\u043d\u0441 (+'+amt+' \u2605)',en:'Balance (+'+amt+' \u2605)'});}return Object.assign({},chosen);
+function startSpin(){
+if(spinning||!activeCase)return;
+if(activeCase.free){
+  if(getFreeCooldownMs()>0){updateSpinBtn();return toast(t('freeWait')+fmtCooldown(getFreeCooldownMs()));}
+  if(!isSubVerifiedToday()){openSubModal();return;}
+  const nowTs=Date.now();
+  state.lastFreeSpin=nowTs;
+  try{localStorage.setItem('vx_last_free',String(nowTs));}catch(e){}
+  save();
+  updateSpinBtn();
+}
+const cost=activeCase.price*mult;
+if(!demoMode&&cost>0){if(state.balance<cost)return toast(t('noStars'));state.balance-=cost;save();}
+spinning=true;document.getElementById('btn-spin').disabled=true;lastWon=[];
+const winIdx=50,dur=fastMode?0.65:3.2,fullPool=activeCase.drops.map(id=>GIFTS.find(g=>g.id===id)).filter(Boolean),centerFour=getShowcaseFour(activeCase);
+for(let r=0;r<mult;r++){const won=pickDrop(activeCase);lastWon.push(won);const tr=document.getElementById('track-'+r);let strip='';for(let i=0;i<60;i++){const g=i===winIdx?won:((i>=1&&i<1+centerFour.length)?centerFour[i-1]:fullPool[Math.floor(Math.random()*fullPool.length)]);strip+='<div class="r-item r-'+(g.r||'gray')+'">'+giftImg(g.img,gName(g))+'<span>? '+(g.label||g.price)+'</span></div>';}tr.style.transition='none';tr.style.transform='translateX(-306px)';tr.innerHTML=strip;void tr.offsetWidth;const tx=-(winIdx*102+46);setTimeout(()=>{tr.style.transition='transform '+dur+'s cubic-bezier(.08,.9,.14,1)';tr.style.transform='translateX('+tx+'px)';},10);}
+setTimeout(()=>{
+spinning=false;updateSpinBtn();
+const giftsOnly=lastWon.filter(g=>!g.isStars),starsSum=lastWon.filter(g=>g.isStars).reduce((a,b)=>a+b.price,0);
+document.getElementById('win-preview').innerHTML=lastWon.map(g=>'<div style="background:var(--inner);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:96px">'+giftImg(g.img,gName(g))+'<div style="font-size:11px;font-weight:800;margin-top:4px">'+gName(g)+'</div><div style="font-size:12px;font-weight:900;color:var(--gold);margin-top:2px">? '+g.price+'</div></div>').join('');
+const act=document.getElementById('win-actions');
+if(demoMode){lastWon=[];act.innerHTML=''+t('great')+'';}
+else{
+if(starsSum>0){state.balance+=starsSum;save();}
+if(!giftsOnly.length){lastWon=[];act.innerHTML=''+t('great')+'';}
+else{lastWon=giftsOnly;const total=giftsOnly.reduce((a,b)=>a+b.price,0);act.innerHTML=''+t('claim')+''+t('sellFor')+' '+total+'';}
 }
 openModal('modal-win');
 },fastMode?750:3350);
