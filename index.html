@@ -770,18 +770,18 @@ document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>
 
   setInterval(()=>{
     try{
-      if(typeof balance !== 'undefined'){
-        if(!Number.isFinite(balance) || balance < 0 || balance > 100000000){ balance = 0; if(typeof saveState==='function') saveState(); }
-        const invCount = Array.isArray(inventory) ? inventory.length : 0;
+      if(typeof state !== 'undefined'){
+        if(!Number.isFinite(state.balance) || state.balance < 0 || state.balance > 100000000){ state.balance = 0; if(typeof save==='function') save(); }
+        const invCount = Array.isArray(state.inventory) ? state.inventory.length : 0;
         const savedSig = localStorage.getItem('vx_sig');
-        const curSig = _hash(balance, invCount);
+        const curSig = _hash(state.balance, invCount);
         if(!savedSig){ localStorage.setItem('vx_sig', curSig); }
       }
     }catch(e){}
   }, 800);
 
   // Блокируем отрицательные и дробные эксплойты в полях ставок
-  ['crash-bet','steps-bet','topup-amount','withdraw-amount','upg-bet-input'].forEach(id=>{
+  ['crash-bet','steps-bet','topup-amount','withdraw-amount','custom-bal-bet'].forEach(id=>{
     const inp = document.getElementById(id);
     if(!inp) return;
     inp.addEventListener('change', ()=>{
@@ -1126,6 +1126,8 @@ setInterval(()=>{
 </script>
 </body>
 </html>
+
+
 
 
 
