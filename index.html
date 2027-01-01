@@ -326,20 +326,6 @@ body, button, input, select, textarea {
     </div>
     <div style="font-size:23px;font-weight:900;letter-spacing:.2px;line-height:1.2;margin-bottom:8px;background:linear-gradient(90deg,#ffffff 0%,#bae6fd 50%,#e9d5ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Влетай в наш чат!</div>
     <div style="font-size:13px;color:#94a3b8;line-height:1.48;margin:0 auto 18px;max-width:300px">Делись крупными заносами, общайся с игроками и лови эксклюзивные бонусы от команды VexUP</div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px">
-      <div style="background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:10px 6px">
-        <div style="font-size:18px;margin-bottom:3px">🎁</div>
-        <div style="font-size:10.5px;font-weight:800;color:#e2e8f0">Раздачи ★</div>
-      </div>
-      <div style="background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:10px 6px">
-        <div style="font-size:18px;margin-bottom:3px">🔥</div>
-        <div style="font-size:10.5px;font-weight:800;color:#e2e8f0">Заносы</div>
-      </div>
-      <div style="background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:10px 6px">
-        <div style="font-size:18px;margin-bottom:3px">⚡</div>
-        <div style="font-size:10.5px;font-weight:800;color:#e2e8f0">Инсайды</div>
-      </div>
-    </div>
     <button type="button" class="btn-primary" style="width:100%;padding:15px;border-radius:16px;background:linear-gradient(135deg,#38bdf8,#2563eb 50%,#7c3aed);font-size:15px;font-weight:900;letter-spacing:.3px;box-shadow:0 10px 26px rgba(37,99,235,.48),inset 0 1px 0 rgba(255,255,255,.3)" onclick="openVexChat()">🚀 Присоединиться в Telegram</button>
     <div style="margin-top:10px;font-size:11px;font-weight:700;color:#64748b">@vexupp_chatik</div>
   </div>
@@ -465,7 +451,14 @@ if(activeSec==='upgrade')renderUpgrade();
 if(document.getElementById('tab-inv').classList.contains('active'))renderInv();
 }
 function goHomeHub(){if(spinning||upgSpinning||minesActive)return;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.getElementById('tab-games').classList.add('active');document.querySelector('nav .nav-btn').classList.add('active');backToHub();window.scrollTo({top:0,behavior:'smooth'});}
-function openVexChat(){const u="https://t.me";if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink){window.Telegram.WebApp.openTelegramLink(u);}else{window.open(u,"_blank");}}
+function openVexChat(){
+  const u = "https://t.me";
+  if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === "function") {
+    window.Telegram.WebApp.openTelegramLink(u);
+  } else {
+    window.location.href = "tg://resolve?domain=vexupp_chatik";
+  }
+}
 function goTab(n,btn){if(spinning||upgSpinning)return;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');if(btn)btn.classList.add('active');if(n==='games'&&!activeSec)backToHub();if(n==='inv')renderInv();}
 function openSection(sec){activeSec=sec;document.getElementById('games-hub').style.display=sec==='hub'?'block':'none';['cases','upgrade','mines','crash','steps'].forEach(k=>{const el=document.getElementById('section-'+k);if(el)el.style.display=k===sec?'block':'none';});if(sec==='cases')renderCases();if(sec==='upgrade')renderUpgrade();if(sec==='mines')renderMines();if(sec==='crash')initCrashLoop();if(sec==='steps')initSteps();}
 function backToHub(){if(spinning||upgSpinning)return;activeSec='hub';activeCase=null;document.getElementById('cases-home').style.display='block';document.getElementById('case-room').style.display='none';['cases','upgrade','mines','crash','steps'].forEach(k=>{const el=document.getElementById('section-'+k);if(el)el.style.display='none';});document.getElementById('games-hub').style.display='block';}
