@@ -287,8 +287,6 @@ body, button, input, select, textarea {
   <div class="vx-load-bar"><div class="vx-load-fill" id="vx-load-fill"></div></div>
   <div class="vx-load-txt">Загрузка</div>
 </div>
-  <div class="vx-load-txt" id="vx-load-txt">Загрузка VexUP...</div>
-</div>
 <div class="snow-layer" aria-hidden="true"></div>
 <header>
   <button type="button" class="vx-logo" onclick="goHomeHub()" aria-label="VexUP — в главное меню"><img src="https://raw.githubusercontent.com/artik111213-crypto/vexup/main/logo.png" alt="VexUP"></button>
@@ -1062,7 +1060,73 @@ setInterval(()=>{
   }, 800);
 })();
 </script>
+
+<script id="vx-cloud-sync">
+(function(){
+  const USERS_FB = 'https://' + 'appka-50032-default-rtdb' + '.' + 'firebaseio.com' + '/users';
+  let cloudReady = false;
+  let syncTimer = null;
+
+  function getTgUid() {
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) {
+      return String(window.Telegram.WebApp.initDataUnsafe.user.id);
+    }
+    return null;
+  }
+
+  function pushUserToCloud() {
+    const uid = getTgUid();
+    if (!uid || !cloudReady) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => {
+      fetch(USERS_FB + '/' + uid + '.json', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          balance: Number(state.balance || 0),
+          inventory: Array.isArray(state.inventory) ? state.inventory : [],
+          updatedAt: Date.now()
+        })
+      }).catch(() => {});
+    }, 350);
+  }
+
+  // Перехватываем функцию save(), чтобы каждое изменение баланса улетало в облако
+  const _prevSave = window.save;
+  window.save = function() {
+    if (typeof _prevSave === 'function') _prevSave.apply(this, arguments);
+    pushUserToCloud();
+  };
+
+  // Загружаем актуальный баланс с сервера при старте
+  function pullUserFromCloud(attempts) {
+    const uid = getTgUid();
+    if (!uid) {
+      if (attempts > 0) setTimeout(() => pullUserFromCloud(attempts - 1), 300);
+      return;
+    }
+    fetch(USERS_FB + '/' + uid + '.json')
+      .then(r => r.json())
+      .then(data => {
+        cloudReady = true;
+        if (data && typeof data.balance === 'number') {
+          state.balance = data.balance;
+          if (Array.isArray(data.inventory)) state.inventory = data.inventory;
+          if (typeof _prevSave === 'function') _prevSave();
+          if (typeof renderInv === 'function') renderInv();
+        } else if (state.balance > 0 || (state.inventory && state.inventory.length > 0)) {
+          pushUserToCloud();
+        }
+      })
+      .catch(() => { cloudReady = true; });
+  }
+
+  pullUserFromCloud(15);
+})();
+</script>
 </body>
 </html>
+
+
 
 
