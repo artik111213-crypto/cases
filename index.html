@@ -437,6 +437,7 @@ else{window.open(u,'_blank');}}
 else{window.open(u,'_blank');}}
 else{window.open(u,'_blank');}}
 else{window.open(u,'_blank');}}
+else{window.open(u,'_blank');}}
 function openVexChat(){var u='https://'+'t.me/'+'vexupp_chatik';if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink){window.Telegram.WebApp.openTelegramLink(u);}else{window.open(u,'_blank');}}
 function goTab(n,btn){if(spinning||upgSpinning)return;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');if(btn)btn.classList.add('active');if(n==='games'&&!activeSec)backToHub();if(n==='inv')renderInv();}
 function openSection(sec){activeSec=sec;document.getElementById('games-hub').style.display=sec==='hub'?'block':'none';['cases','upgrade','mines','crash','steps'].forEach(k=>{const el=document.getElementById('section-'+k);if(el)el.style.display=k===sec?'block':'none';});if(sec==='cases')renderCases();if(sec==='upgrade')renderUpgrade();if(sec==='mines')renderMines();if(sec==='crash')initCrashLoop();if(sec==='steps')initSteps();}
