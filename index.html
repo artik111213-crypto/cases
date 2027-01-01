@@ -331,7 +331,7 @@ body, button, input, select, textarea {
     </div>
     <div style="font-size:23px;font-weight:900;letter-spacing:.2px;line-height:1.2;margin-bottom:8px;background:linear-gradient(90deg,#ffffff 0%,#bae6fd 50%,#e9d5ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Влетай в наш чат!</div>
     <div style="font-size:13px;color:#94a3b8;line-height:1.48;margin:0 auto 18px;max-width:300px">Делись крупными заносами, общайся с игроками и лови эксклюзивные бонусы от команды VexUP</div>
-    <a href="tg://resolve?domain=vexupp_chatik" class="vx-chat-btn" onclick="return openVexChat(event)">🚀 Присоединиться в Telegram</a>
+    <a href="tg://resolve?domain=vexupp_chatik" class="vx-chat-btn" onclick="return openVexChat()">🚀 Присоединиться в Telegram</a>
     <div style="margin-top:10px;font-size:11px;font-weight:700;color:#64748b">@vexupp_chatik</div>
   </div>
 </div>
@@ -456,17 +456,21 @@ if(activeSec==='upgrade')renderUpgrade();
 if(document.getElementById('tab-inv').classList.contains('active'))renderInv();
 }
 function goHomeHub(){if(spinning||upgSpinning||minesActive)return;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.getElementById('tab-games').classList.add('active');document.querySelector('nav .nav-btn').classList.add('active');backToHub();window.scrollTo({top:0,behavior:'smooth'});}
-function openVexChat(e){
-  if (e) e.preventDefault();
+function openVexChat(){
   const u = "https://t.me" + "/" + "vexupp_chatik";
   try {
-    if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === "function") {
-      window.Telegram.WebApp.openTelegramLink(u);
-      return false;
+    if (window.Telegram && window.Telegram.WebApp) {
+      if (typeof window.Telegram.WebApp.openTelegramLink === "function") {
+        window.Telegram.WebApp.openTelegramLink(u);
+      }
+      setTimeout(function(){
+        if (typeof window.Telegram.WebApp.close === "function") {
+          window.Telegram.WebApp.close();
+        }
+      }, 150);
     }
   } catch (err) {}
-  window.location.href = "tg://resolve?domain=vexupp_chatik";
-  return false;
+  return true;
 }
 function goTab(n,btn){if(spinning||upgSpinning)return;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');if(btn)btn.classList.add('active');if(n==='games'&&!activeSec)backToHub();if(n==='inv')renderInv();}
 function openSection(sec){activeSec=sec;document.getElementById('games-hub').style.display=sec==='hub'?'block':'none';['cases','upgrade','mines','crash','steps'].forEach(k=>{const el=document.getElementById('section-'+k);if(el)el.style.display=k===sec?'block':'none';});if(sec==='cases')renderCases();if(sec==='upgrade')renderUpgrade();if(sec==='mines')renderMines();if(sec==='crash')initCrashLoop();if(sec==='steps')initSteps();}
