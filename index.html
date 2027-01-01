@@ -590,12 +590,12 @@ let crashActionLock=false;
 function crashAction(){if(crashActionLock)return;const isEn=state.lang==='en';if(crashPhase==='flying'&&crashMyBet>0&&crashCashed===0){crashActionLock=true;crashCashout();setTimeout(()=>crashActionLock=false,350);return;}if(crashCashed>0||crashQueuedBet>0||((crashPhase==='waiting'||crashPhase==='idle')&&crashMyBet>0))return;crashActionLock=true;setTimeout(()=>crashActionLock=false,350);const bet=parseInt((document.getElementById('crash-bet')||{}).value||'0',10);if(!bet||bet<1)return toast(isEn?'Enter a valid bet':'Укажи ставку');if(state.balance<bet)return toast(t('noStars'));state.balance-=bet;save();const me=getMyCrashPlayer();if(crashPhase==='idle'||crashPhase==='waiting'){crashMyBet=bet;if(!crashRoundId)crashRoundId='r_'+Date.now();const b={uid:me.uid,name:me.name,bet,win:0,mult:1};crashBetsMap[me.uid]=b;pushCrashBet(b);if(crashPhase==='idle'){const wEnd=Date.now()+5000;crashPhase='waiting';crashWaitEnd=wEnd;fetch(CRASH_FB+'/state.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({phase:'waiting',waitEnd:wEnd})}).catch(()=>{});}}else crashQueuedBet=bet;updateCrashBtn();renderCrashFeed();}
 function applyCrashStateFromServer(st){if(!st||!st.roundId)return;const isNewRound=st.roundId!==crashRoundId;crashRoundId=st.roundId;crashPhase=st.phase||'idle';crashPoint=parseFloat(st.crashPoint||1.80);crashStartedAt=Number(st.startedAt||0);crashWaitEnd=Number(st.waitEnd||0);if(Array.isArray(st.history)&&st.history.length){crashHistory=st.history;renderCrashHistory();}crashBetsMap=(st.bets&&typeof st.bets==='object')?st.bets:{};const me=getMyCrashPlayer();if(isNewRound){crashMyBet=0;crashCashed=0;if(crashQueuedBet>0&&(crashPhase==='waiting'||crashPhase==='idle')){crashMyBet=crashQueuedBet;crashQueuedBet=0;const b={uid:me.uid,name:me.name,bet:crashMyBet,win:0,mult:1};crashBetsMap[me.uid]=b;pushCrashBet(b);}}else if(crashBetsMap[me.uid]){crashMyBet=Math.max(crashMyBet,Number(crashBetsMap[me.uid].bet||0));if(Number(crashBetsMap[me.uid].win||0)>0)crashCashed=Math.max(crashCashed,Number(crashBetsMap[me.uid].win));}updateCrashBtn();renderCrashFeed();}
 function syncCrashServer(){if(crashSyncBusy)return;crashSyncBusy=true;fetch(CRASH_FB+'/state.json').then(r=>r.json()).then(st=>{const now=Date.now();if(!st||!st.roundId||(st.phase==='crashed'&&now-Number(st.crashedAt||0)>2600)||(st.phase==='flying'&&now-Number(st.startedAt||now)>90000)){const newId='r_'+now,prevHist=(st&&Array.isArray(st.history))?st.history.slice(0,12):(crashHistory||[]),hasQ=crashQueuedBet>0;const nextState={roundId:newId,phase:hasQ?'waiting':'idle',waitEnd:hasQ?(now+5000):0,startedAt:0,crashedAt:0,crashPoint:genCrashPoint(),history:prevHist};return fetch(CRASH_FB+'/state.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(nextState)}).then(()=>applyCrashStateFromServer(nextState));}if(st.phase==='waiting'&&Number(st.waitEnd||0)>0&&now>=Number(st.waitEnd||0)){const flyState=Object.assign({},st,{phase:'flying',startedAt:now});return fetch(CRASH_FB+'/state.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({phase:'flying',startedAt:now})}).then(()=>applyCrashStateFromServer(flyState));}return fetch(CRASH_FB+'/rounds/'+st.roundId+'/bets.json').then(r2=>r2.json()).then(bets=>{const bMap=bets||{},hasAnyBet=Object.values(bMap).some(x=>x&&Number(x.bet||0)>0);if(st.phase==='idle'&&(hasAnyBet||crashQueuedBet>0)){const wEnd=now+5000;st.phase='waiting';st.waitEnd=wEnd;fetch(CRASH_FB+'/state.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({phase:'waiting',waitEnd:wEnd})}).catch(()=>{});}st.bets=bMap;applyCrashStateFromServer(st);});}).catch(()=>{}).finally(()=>{crashSyncBusy=false;});}
-function initCrashLoop(){renderCrashHistory();renderCrashFeed();updateCrashBtn();syncCrashServer();if(crashTimer)return;crashTimer=setInterval(()=>{const sc=document.getElementById('section-crash');if(!sc||sc.style.display==='none')return;const now=Date.now();const mEl=document.getElementById('crash-mult'),cdWrap=document.getElementById('crash-cd-wrap'),idleBadge=document.getElementById('crash-idle-badge'),rk=document.getElementById('crash-rocket'),trLine=document.getElementById('crash-trail'),boomEl=document.getElementById('crash-boom'),starsBg=document.getElementById('crash-stars');if(crashPhase==='idle'){if(mEl){mEl.className='crash-mult-center';mEl.textContent='×1.00';}if(cdWrap)cdWrap.style.display='none';if(idleBadge)idleBadge.style.display='block';if(starsBg)starsBg.classList.remove('active');if(trLine)trLine.style.width='0%';if(rk){rk.style.opacity='1';rk.style.left='50%';rk.classList.remove('flying');rk.classList.add('waiting-bg');}return;}if(idleBadge)idleBadge.style.display='none';if(crashPhase==='waiting'){const left=Math.max(0,(crashWaitEnd-now)/1000);if(mEl){mEl.className='crash-mult-center';mEl.textContent='×1.00';}if(cdWrap)cdWrap.style.display='flex';if(starsBg)starsBg.classList.remove('active');if(trLine)trLine.style.width='0%';if(rk){rk.style.opacity='1';rk.style.left='50%';rk.classList.remove('flying');rk.classList.add('waiting-bg');}const num=document.getElementById('crash-cd-num'),arc=document.getElementById('crash-cd-arc');if(num)num.textContent=Math.max(1,Math.ceil(left));if(arc)arc.style.strokeDashoffset=263.89*(1-Math.min(1,left/5));if(left<=0)syncCrashServer();return;}if(crashPhase==='flying'){if(cdWrap)cdWrap.style.display='none';if(starsBg)starsBg.classList.add('active');const sec=Math.max(0,(now-crashStartedAt)/1000);const calcMult=+(1+sec*0.16+Math.pow(sec,1.55)*0.045).toFixed(2);crashMult=Math.min(crashPoint,calcMult);if(mEl){mEl.textContent='×'+crashMult.toFixed(2);mEl.className=crashCashed>0?'crash-mult-center won':'crash-mult-center';}if(rk){const stride=Math.min(1,sec/2.5),ease=1-Math.pow(1-stride,2.2),prog=Math.min(1,Math.log(Math.max(1,crashMult))/Math.log(10));rk.style.opacity='1';rk.style.left=(24+ease*30).toFixed(1)+'%';rk.style.top=(56-prog*18).toFixed(1)+'%';rk.classList.remove('waiting-bg');rk.classList.add('flying');}if(trLine)trLine.style.width=Math.min(96,8+((crashMult-1)/19.0)*88).toFixed(1)+'%';if(crashMyBet>0&&crashCashed===0){updateCrashBtn();renderCrashFeed();}if(calcMult>=crashPoint){crashPhase='crashed';const newHist=[crashPoint].concat(crashHistory||[]).slice(0,12);crashHistory=newHist;renderCrashHistory();if(mEl){mEl.textContent='💥 ×'+crashPoint.toFixed(2);mEl.className='crash-mult-center crashed';}if(rk){rk.classList.remove('flying');rk.style.opacity='0';}if(boomEl&&crashBoomRound!==crashRoundId){crashBoomRound=crashRoundId;boomEl.classList.remove('active');void boomEl.offsetWidth;boomEl.classList.add('active');setTimeout(()=>{boomEl.classList.remove('active');if(rk&&crashPhase==='crashed'){rk.style.left='50%';rk.classList.add('waiting-bg');rk.style.opacity='0.9';}},950);}crashMyBet=0;updateCrashBtn();fetch(CRASH_FB+'/state.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({phase:'crashed',crashedAt:now,history:newHist})}).catch(()=>{});setTimeout(()=>{if(crashPhase==='crashed')syncCrashServer();},2700);}}},50);}
+function initCrashLoop(){renderCrashHistory();renderCrashFeed();updateCrashBtn();syncCrashServer();if(crashTimer)return;crashTimer=setInterval(()=>{const sc=document.getElementById('section-crash');if(!sc||sc.style.display==='none')return;const now=Date.now();const mEl=document.getElementById('crash-mult'),cdWrap=document.getElementById('crash-cd-wrap'),idleBadge=document.getElementById('crash-idle-badge'),rk=document.getElementById('crash-rocket'),trLine=document.getElementById('crash-trail'),boomEl=document.getElementById('crash-boom'),starsBg=document.getElementById('crash-stars');if(crashPhase==='idle'){if(mEl){mEl.className='crash-mult-center';mEl.textContent='×1.00';}if(cdWrap)cdWrap.style.display='none';if(idleBadge)idleBadge.style.display='block';if(starsBg)starsBg.classList.remove('active');if(trLine)trLine.style.width='0%';if(rk){rk.style.opacity='1';rk.style.left='50%';rk.classList.remove('flying');rk.classList.add('waiting-bg');}return;}if(idleBadge)idleBadge.style.display='none';if(crashPhase==='waiting'){const left=Math.max(0,(crashWaitEnd-now)/1000);if(mEl){mEl.className='crash-mult-center';mEl.textContent='×1.00';}if(cdWrap)cdWrap.style.display='flex';if(starsBg)starsBg.classList.remove('active');if(trLine)trLine.style.width='0%';if(rk){rk.style.opacity='1';rk.style.left='50%';rk.classList.remove('flying');rk.classList.add('waiting-bg');}const num=document.getElementById('crash-cd-num'),arc=document.getElementById('crash-cd-arc');if(num)num.textContent=Math.max(1,Math.ceil(left));if(arc)arc.style.strokeDashoffset=263.89*(1-Math.min(1,left/5));if(left<=0)syncCrashServer();return;}if(crashPhase==='flying'){if(cdWrap)cdWrap.style.display='none';if(starsBg)starsBg.classList.add('active');const sec=Math.max(0,(now-crashStartedAt)/1000);const calcMult=+(1+sec*0.16+Math.pow(sec,1.55)*0.045).toFixed(2);crashMult=Math.min(crashPoint,calcMult);if(mEl){mEl.textContent='×'+crashMult.toFixed(2);mEl.className=crashCashed>0?'crash-mult-center won':'crash-mult-center';}if(rk){const stride=Math.min(1,sec/2.5),ease=1-Math.pow(1-stride,2.2);rk.style.opacity='1';rk.style.left=(22+ease*32).toFixed(1)+'%';rk.classList.remove('waiting-bg');rk.classList.add('flying');}if(trLine)trLine.style.width=Math.min(96,8+((crashMult-1)/19.0)*88).toFixed(1)+'%';if(crashMyBet>0&&crashCashed===0){updateCrashBtn();renderCrashFeed();}if(calcMult>=crashPoint){crashPhase='crashed';const newHist=[crashPoint].concat(crashHistory||[]).slice(0,12);crashHistory=newHist;renderCrashHistory();if(mEl){mEl.textContent='💥 ×'+crashPoint.toFixed(2);mEl.className='crash-mult-center crashed';}if(rk){rk.classList.remove('flying');rk.style.opacity='0';}if(boomEl&&crashBoomRound!==crashRoundId){crashBoomRound=crashRoundId;boomEl.classList.remove('active');void boomEl.offsetWidth;boomEl.classList.add('active');setTimeout(()=>{boomEl.classList.remove('active');if(rk&&crashPhase==='crashed'){rk.style.left='50%';rk.classList.add('waiting-bg');rk.style.opacity='0.9';}},950);}crashMyBet=0;updateCrashBtn();fetch(CRASH_FB+'/state.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({phase:'crashed',crashedAt:now,history:newHist})}).catch(()=>{});setTimeout(()=>{if(crashPhase==='crashed')syncCrashServer();},2700);}}},50);}
 window.STEPS_CONFIG={easy:{mults:[1.14,1.30,1.49,1.71,1.97,2.27,2.62,3.03,3.51,4.07,4.73,5.50,6.40,7.46,8.70],hitChance:.18},medium:{mults:[1.22,1.50,1.85,2.29,2.84,3.53,4.40,5.50,6.88,8.62,10.80,13.55,17.00,21.40,27.00],hitChance:.26},hard:{mults:[1.32,1.76,2.36,3.18,4.30,5.82,7.90,10.75,14.65,20.00,27.40,37.60,51.80,71.50,99.00],hitChance:.36},hardcore:{mults:[1.45,2.15,3.20,4.80,7.25,11.00,16.80,25.80,39.80,61.50,95.50,149.00,233.00,365.00,575.00],hitChance:.46}};
 window.stepsState={active:false,over:false,won:false,diff:'easy',bet:10,step:0,hitStep:-1,cars:[],catX:114,camX:0,jumpProg:1,dust:[],loopOn:false,frame:0};
 const CAT_SPRITE='https://raw.githubusercontent.com/artik111213-crypto/vexup/main/cat3.png';
 let catImg=null;
-function loadCat(){if(catImg)return catImg;catImg=new Image();catImg.src=CAT_SPRITE;catImg.onerror=()=>{catImg=null;};return catImg;}loadCat();
+function loadCat(){if(catImg)return catImg;catImg=new Image();catImg.crossOrigin='anonymous';catImg.src=CAT_SPRITE;catImg.onerror=()=>{catImg=null;};return catImg;}
 function drawVexUpRoadCat(ctx,cx,cy,scale,crashed){
 ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
 if(crashed)ctx.rotate(.65);
@@ -974,14 +974,14 @@ setInterval(()=>{
   const fill = document.getElementById('vx-load-fill');
   const pre = document.getElementById('vx-preloader');
   const txt = document.querySelector('.vx-load-txt');
-  const GH = 'https://githubusercontent.com';
 
+  // Собираем все уникальные ссылки на картинки и 3D-модельки подарков
   const urlSet = new Set([
-    GH + 'logo.png',
-    GH + 'rocket.png',
-    GH + 'cat3.png',
-    GH + 'crash.png',
-    GH + 'steps.png'
+    'https://githubusercontent.com',
+    'https://githubusercontent.com',
+    'https://githubusercontent.com',
+    'https://githubusercontent.com',
+    'https://githubusercontent.com'
   ]);
 
   document.querySelectorAll('img').forEach(im => {
@@ -1003,23 +1003,23 @@ setInterval(()=>{
     if (!pre || pre.classList.contains('hide')) return;
     if (fill) fill.style.width = '100%';
     if (txt) txt.textContent = '100%';
-    setTimeout(() => pre.classList.add('hide'), 250);
+    setTimeout(() => pre.classList.add('hide'), 300);
   }
 
   function onAssetDone() {
     loaded++;
     const pct = Math.min(100, Math.round((loaded / total) * 100));
     if (fill) fill.style.width = pct + '%';
-    if (txt) txt.textContent = '???????? ' + pct + '%';
+    if (txt) txt.textContent = 'Загрузка ' + pct + '%';
     if (loaded >= total) hidePreloader();
   }
 
+  // Параллельная быстрая предзагрузка всех картинок и моделек в кэш
   urls.forEach(u => {
     const im = new Image();
     try { im.fetchPriority = 'high'; } catch(e) {}
     im.decoding = 'async';
     im.onload = () => {
-      if (u.endsWith('cat3.png') && typeof catImg !== 'undefined') catImg = im;
       if (im.decode) im.decode().catch(()=>{}).finally(onAssetDone);
       else onAssetDone();
     };
@@ -1027,8 +1027,10 @@ setInterval(()=>{
     im.src = u;
   });
 
-  setTimeout(hidePreloader, 9000);
+  // Страховочный лимит (если какая-то внешняя моделька зависнет в сети)
+  setTimeout(hidePreloader, 12000);
 
+  // Стабилизация ракеты при сворачивании/разворачивании и защита от зависаний
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && typeof syncCrashServer === 'function') {
       crashSyncBusy = false;
@@ -1044,6 +1046,16 @@ setInterval(()=>{
       if (window._syncHang > 3) { crashSyncBusy = false; window._syncHang = 0; }
     } else {
       window._syncHang = 0;
+    }
+    const rk = document.getElementById('crash-rocket');
+    if (rk && typeof crashPhase !== 'undefined') {
+      if (crashPhase === 'waiting' || crashPhase === 'idle') {
+        rk.style.top = '50%';
+        rk.style.left = '50%';
+      } else if (crashPhase === 'flying') {
+        const prog = Math.min(1, Math.log(Math.max(1, crashMult)) / Math.log(10));
+        rk.style.top = (56 - prog * 18).toFixed(1) + '%';
+      }
     }
   }, 800);
 })();
