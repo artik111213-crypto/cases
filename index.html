@@ -316,11 +316,32 @@ body, button, input, select, textarea {
     <div id="section-crash" style="display:none"><div class="crash-top-nav"><button class="btn-back" style="margin:0" id="btn-back-crash" onclick="backToHub()">← Игры</button><div class="section-head crash-centered-title" id="lbl-crash-head">Краш</div><div style="width:74px"></div></div><div class="upg-box crash-box-clean"><div class="crash-stage" id="crash-stage"><div class="crash-stars-bg" id="crash-stars"></div><div class="crash-mult-center" id="crash-mult">×1.00</div><div class="crash-rocket-wrap waiting-bg" id="crash-rocket"><img src="https://raw.githubusercontent.com/artik111213-crypto/vexup/main/rocket.png" alt="Ракета"></div><div class="crash-countdown-ring" id="crash-cd-wrap" style="display:none"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="rgba(6,13,28,.68)" stroke="rgba(148,163,184,.24)" stroke-width="5.5"/><circle id="crash-cd-arc" cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0"/></svg><div class="crash-countdown-num" id="crash-cd-num">5</div></div><div class="crash-boom" id="crash-boom"><div class="boom-ring"></div><div class="boom-core">💥</div></div><div class="crash-idle-badge" id="crash-idle-badge">Сделай ставку для старта</div><div class="crash-bottom-bar"><div class="crash-bar-fill" id="crash-trail"><span class="crash-bar-dot"></span></div></div></div><div class="crash-hist-wrap"><div class="crash-hist-lbl" id="lbl-crash-hist">Прошлые иксы</div><div class="crash-hist-row" id="crash-history"></div></div><input type="number" class="input-box crash-bet-full" id="crash-bet" value="10" min="1" autocomplete="off"><div class="quick-bets crash-q-grid"><button type="button" class="q-btn" onclick="setCrashBet(10)">10 ★</button><button type="button" class="q-btn" onclick="setCrashBet(25)">25 ★</button><button type="button" class="q-btn" onclick="setCrashBet(50)">50 ★</button><button type="button" class="q-btn" onclick="setCrashBet('max')">MAX</button></div><button type="button" class="btn-primary" id="btn-crash-action" onclick="crashAction()">Сделать ставку</button><div class="crash-feed" id="crash-feed"></div></div></div>
   </div>
   <div id="tab-chat" class="tab">
-  <div class="upg-box" style="text-align:center;padding:28px 18px;margin-top:8px;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.22),rgba(124,58,237,.16) 55%,rgba(15,23,42,.95));border:1px solid rgba(125,211,252,.42)">
-    <div style="width:74px;height:74px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(135deg,#38bdf8,#6366f1 55%,#a855f7);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 32px rgba(56,189,248,.48)">💬</div>
-    <div style="font-size:21px;font-weight:900;letter-spacing:.3px;margin-bottom:8px;background:linear-gradient(90deg,#ffffff,#7dd3fc,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Присоединяйся в наш чат!</div>
-    <div style="font-size:13px;color:#cbd5e1;line-height:1.45;margin-bottom:20px">Общайся с игроками VexUP, делись заносами, участвуй в розыгрышах звёзд и будь в курсе всех обновлений</div>
-    <button type="button" class="btn-primary" style="background:linear-gradient(135deg,#38bdf8,#2563eb 55%,#7c3aed);font-size:15px;padding:15px" onclick="openVexChat()">🚀 Перейти в чат Telegram</button>
+  <div style="position:relative;overflow:hidden;border-radius:24px;padding:26px 18px 22px;margin-top:6px;background:radial-gradient(220px 160px at 50% -10%,rgba(56,189,248,.34),transparent 70%),radial-gradient(200px 180px at 85% 95%,rgba(168,85,247,.28),transparent 70%),linear-gradient(165deg,#0f172a 0%,#0b1124 55%,#070b18 100%);border:1px solid rgba(125,211,252,.38);box-shadow:0 18px 40px rgba(2,6,23,.75),inset 0 1px 0 rgba(255,255,255,.18);text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.15);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-size:11px;font-weight:800;letter-spacing:.4px;margin-bottom:16px">
+      <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981"></span>
+      СООБЩЕСТВО VEXUP
+    </div>
+    <div style="position:relative;width:82px;height:82px;margin:0 auto 16px;border-radius:26px;background:linear-gradient(135deg,#38bdf8,#6366f1 50%,#a855f7);padding:2px;box-shadow:0 12px 32px rgba(99,102,241,.5)">
+      <div style="width:100%;height:100%;border-radius:24px;background:linear-gradient(160deg,rgba(15,23,42,.35),rgba(15,23,42,.8));display:flex;align-items:center;justify-content:center;font-size:38px">💬</div>
+    </div>
+    <div style="font-size:23px;font-weight:900;letter-spacing:.2px;line-height:1.2;margin-bottom:8px;background:linear-gradient(90deg,#ffffff 0%,#bae6fd 50%,#e9d5ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Влетай в наш чат!</div>
+    <div style="font-size:13px;color:#94a3b8;line-height:1.48;margin:0 auto 18px;max-width:300px">Делись крупными заносами, общайся с игроками и лови эксклюзивные бонусы от команды VexUP</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px">
+      <div style="background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:10px 6px">
+        <div style="font-size:18px;margin-bottom:3px">🎁</div>
+        <div style="font-size:10.5px;font-weight:800;color:#e2e8f0">Раздачи ★</div>
+      </div>
+      <div style="background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:10px 6px">
+        <div style="font-size:18px;margin-bottom:3px">🔥</div>
+        <div style="font-size:10.5px;font-weight:800;color:#e2e8f0">Заносы</div>
+      </div>
+      <div style="background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:10px 6px">
+        <div style="font-size:18px;margin-bottom:3px">⚡</div>
+        <div style="font-size:10.5px;font-weight:800;color:#e2e8f0">Инсайды</div>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%;padding:15px;border-radius:16px;background:linear-gradient(135deg,#38bdf8,#2563eb 50%,#7c3aed);font-size:15px;font-weight:900;letter-spacing:.3px;box-shadow:0 10px 26px rgba(37,99,235,.48),inset 0 1px 0 rgba(255,255,255,.3)" onclick="openVexChat()">🚀 Присоединиться в Telegram</button>
+    <div style="margin-top:10px;font-size:11px;font-weight:700;color:#64748b">@vexupp_chatik</div>
   </div>
 </div>
 <div id="tab-inv" class="tab"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="section-head" style="margin:0" id="lbl-inv-head"></div><button class="btn-back" style="margin:0" id="btn-sell-all" onclick="sellAll()"></button></div><div class="upg-box" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div style="font-size:13px;font-weight:800" id="lbl-w-title"></div><div style="font-size:11px;color:var(--muted);margin-top:2px" id="lbl-w-desc"></div></div><button class="btn-primary" style="width:auto;padding:10px 14px;font-size:12px" id="btn-withdraw" onclick="openWithdrawModal()"></button></div><div id="inv-grid"></div></div>
