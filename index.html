@@ -547,15 +547,46 @@ function updateSpinBtn(){
   const btn=document.getElementById('btn-spin');
   if(!btn)return;
   if(activeCase.free){
-  if(getFreeCooldownMs()>0){updateSpinBtn();return toast(t('freeWait')+fmtCooldown(getFreeCooldownMs()));}
-  if(!isSubVerifiedToday()){openSubModal();return;}
-  const nowTs=Date.now();
-  state.lastFreeSpin=nowTs;
-  try{localStorage.setItem('vx_last_free',String(nowTs));}catch(e){}
-  save();
-  updateSpinBtn();
+    const left=getFreeCooldownMs();
+    if(left>0){
+      btn.disabled=true;
+      btn.textContent=t('freeWait')+fmtCooldown(left);
+      return;
+    }
+    btn.disabled=spinning;
+    btn.textContent=t('freeSpin');
+    return;
+  }
+  btn.disabled=spinning;
+  btn.textContent=demoMode?t('demoSpin'):(t('openFor')+' '+(activeCase.price*mult));
 }
 setInterval(()=>{if(activeCase&&activeCase.free)updateSpinBtn();},500);
+let subStep1Done=false;
+function getTodayKey(){return new Date().toISOString().slice(0,10);}
+function isSubVerifiedToday(){return (state.subVerifiedDay||localStorage.getItem('vx_sub_day'))===getTodayKey();}
+function renderSubModalLang(){
+  const m={'lbl-sub-title':'subTitle','lbl-sub-s1':'subS1','btn-sub-verify':'subVerify'};
+  Object.keys(m).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=t(m[k]);});
+  const row=document.getElementById('sub-row-1'),btn=document.getElementById('btn-sub-s1');
+  if(row)row.classList.toggle('done',!!subStep1Done);
+  if(btn)btn.textContent=subStep1Done?t('subDone'):t('subBtn1');
+  const vBtn=document.getElementById('btn-sub-verify');
+  if(vBtn)vBtn.classList.toggle('ready',!!subStep1Done);
+}
+function openSubModal(){subStep1Done=false;renderSubModalLang();openModal('modal-sub');}
+function doSubStep(e){
+  if(e)e.preventDefault();
+  openVexChat(e);
+  setTimeout(()=>{subStep1Done=true;renderSubModalLang();},900);
+  return false;
+}
+function verifyAndSpinFree(){
+  if(!subStep1Done)return toast(t('subNeedAll'));
+  const today=getTodayKey();
+  state.subVerifiedDay=today;
+  try{localStorage.setItem('vx_sub_day',today);}catch(e){}
+  save();closeModal('modal-sub');startSpin();
+}
 function getTopExpensive(c,count){return c.drops.map(id=>GIFTS.find(g=>g.id===id)).filter(Boolean).sort((a,b)=>b.price-a.price).slice(0,count||4);}
 function pickDrop(c){
   if(c&&c.free){
