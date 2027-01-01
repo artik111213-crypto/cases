@@ -973,38 +973,66 @@ setInterval(()=>{
 
 <script id="vx-preload-and-rocket-fix">
 (function(){
-  const urls = [
+  const fill = document.getElementById('vx-load-fill');
+  const pre = document.getElementById('vx-preloader');
+  const txt = document.querySelector('.vx-load-txt');
+
+  // Собираем все уникальные ссылки на картинки и 3D-модельки подарков
+  const urlSet = new Set([
     'https://githubusercontent.com',
     'https://githubusercontent.com',
     'https://githubusercontent.com',
     'https://githubusercontent.com',
     'https://githubusercontent.com'
-  ];
-  if (typeof GIFTS !== 'undefined') {
-    GIFTS.forEach(g => { if (g.img && g.img !== 'STAR') urls.push(g.img); });
+  ]);
+
+  document.querySelectorAll('img').forEach(im => {
+    const s = im.getAttribute('src');
+    if (s && s.startsWith('http')) urlSet.add(s);
+  });
+
+  if (typeof GIFTS !== 'undefined' && Array.isArray(GIFTS)) {
+    GIFTS.forEach(g => {
+      if (g.img && g.img !== 'STAR' && g.img.startsWith('http')) urlSet.add(g.img);
+    });
   }
-  let loaded = 0;
+
+  const urls = Array.from(urlSet);
   const total = urls.length || 1;
-  const fill = document.getElementById('vx-load-fill');
-  const pre = document.getElementById('vx-preloader');
+  let loaded = 0;
 
   function hidePreloader() {
     if (!pre || pre.classList.contains('hide')) return;
     if (fill) fill.style.width = '100%';
-    setTimeout(() => pre.classList.add('hide'), 250);
+    if (txt) txt.textContent = '100%';
+    setTimeout(() => pre.classList.add('hide'), 300);
   }
 
+  function onAssetDone() {
+    loaded++;
+    const pct = Math.min(100, Math.round((loaded / total) * 100));
+    if (fill) fill.style.width = pct + '%';
+    if (txt) txt.textContent = 'Загрузка ' + pct + '%';
+    if (loaded >= total) hidePreloader();
+  }
+
+  // Параллельная быстрая предзагрузка всех картинок и моделек в кэш
   urls.forEach(u => {
     const im = new Image();
-    im.onload = im.onerror = () => {
-      loaded++;
-      if (fill) fill.style.width = Math.min(96, Math.round((loaded / total) * 100)) + '%';
-      if (loaded >= total) hidePreloader();
+    try { im.fetchPriority = 'high'; } catch(e) {}
+    im.decoding = 'async';
+    im.onload = () => {
+      if (im.decode) im.decode().catch(()=>{}).finally(onAssetDone);
+      else onAssetDone();
     };
+    im.onerror = onAssetDone;
     im.src = u;
   });
-  setTimeout(hidePreloader, 3000);
 
+  // Страховочный лимит (если какая-то внешняя моделька зависнет в сети)
+  setTimeout(hidePreloader, 12000);
+
+  // Стабилизация ракеты при сворачивании/разворачивании и защита от зависаний
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && typeof syncCrashServer === 'function') {
       crashSyncBusy = false;
@@ -1036,4 +1064,5 @@ setInterval(()=>{
 </script>
 </body>
 </html>
+
 
