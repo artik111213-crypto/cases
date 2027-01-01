@@ -263,19 +263,30 @@ body, button, input, select, textarea {
 }
 </style>
 <style id="vx-preloader-style">
-#vx-preloader{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 35%,#17193b 0%,#070816 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease,visibility .45s ease}
+#vx-preloader{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 38%,#1b1448 0%,#090a1f 55%,#04050e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .45s ease,visibility .45s ease}
 #vx-preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
-.vx-load-logo{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 0 24px rgba(56,189,248,.65));animation:vxPulseLogo 1.6s ease-in-out infinite}
-@keyframes vxPulseLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.vx-load-bar{width:210px;height:6px;border-radius:999px;background:rgba(15,23,42,.9);border:1px solid rgba(56,189,248,.35);overflow:hidden;box-shadow:0 0 16px rgba(56,189,248,.25)}
+.vx-brand-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;animation:vxFloat 2.4s ease-in-out infinite}
+@keyframes vxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.vx-emblem{width:76px;height:76px;border-radius:24px;background:linear-gradient(135deg,#38bdf8,#6366f1 55%,#a855f7);display:flex;align-items:center;justify-content:center;box-shadow:0 0 36px rgba(99,102,241,.65),inset 0 1px 1px rgba(255,255,255,.45)}
+.vx-wordmark{font-size:32px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#ffffff 0%,#7dd3fc 50%,#c084fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 6px 24px rgba(56,189,248,.3)}
+.vx-load-bar{width:220px;height:6px;border-radius:999px;background:rgba(15,23,42,.95);border:1px solid rgba(125,211,252,.3);overflow:hidden;box-shadow:0 0 20px rgba(56,189,248,.2)}
 .vx-load-fill{height:100%;width:15%;background:linear-gradient(90deg,#38bdf8,#818cf8,#34d399);border-radius:999px;transition:width .25s ease}
-.vx-load-txt{font-size:12px;font-weight:800;letter-spacing:1.2px;color:#bae6fd;text-transform:uppercase}
+.vx-load-txt{font-size:11px;font-weight:800;letter-spacing:2px;color:#94a3b8;text-transform:uppercase}
 </style>
 </head>
 <body>
 <div id="vx-preloader">
-  <img class="vx-load-logo" src="https://githubusercontent.com" alt="VexUP">
+  <div class="vx-brand-wrap">
+    <div class="vx-emblem">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="vx-wordmark">VexUP</div>
+  </div>
   <div class="vx-load-bar"><div class="vx-load-fill" id="vx-load-fill"></div></div>
+  <div class="vx-load-txt">Загрузка</div>
+</div>
   <div class="vx-load-txt" id="vx-load-txt">Загрузка VexUP...</div>
 </div>
 <div class="snow-layer" aria-hidden="true"></div>
@@ -1025,3 +1036,4 @@ setInterval(()=>{
 </script>
 </body>
 </html>
+
