@@ -641,11 +641,12 @@ spinning=false;updateSpinBtn();
 const giftsOnly=lastWon.filter(g=>!g.isStars),starsSum=lastWon.filter(g=>g.isStars).reduce((a,b)=>a+b.price,0);
 document.getElementById('win-preview').innerHTML=lastWon.map(g=>'<div style="background:var(--inner);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:96px">'+giftImg(g.img,gName(g))+'<div style="font-size:11px;font-weight:800;margin-top:4px">'+gName(g)+'</div><div style="font-size:12px;font-weight:900;color:var(--gold);margin-top:2px">★ '+g.price+'</div></div>').join('');
 const act=document.getElementById('win-actions');
-if(demoMode){lastWon=[];act.innerHTML=''+t('great')+'';}
+act.style.cssText='display:flex;gap:10px;margin-top:16px;width:100%';
+if(demoMode){lastWon=[];act.innerHTML='<button style="flex:1;width:100%;padding:13px 16px;border-radius:13px;border:none;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,.35)" onclick="closeModal(\'modal-win\')">'+t('great')+'</button>';}
 else{
 if(starsSum>0){state.balance+=starsSum;save();}
-if(!giftsOnly.length){lastWon=[];act.innerHTML=''+t('great')+'';}
-else{lastWon=giftsOnly;const total=giftsOnly.reduce((a,b)=>a+b.price,0);act.innerHTML=''+t('claim')+''+t('sellFor')+' '+total+'';}
+if(!giftsOnly.length){lastWon=[];act.innerHTML='<button style="flex:1;width:100%;padding:13px 16px;border-radius:13px;border:none;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,.35)" onclick="closeModal(\'modal-win\')">'+t('great')+'</button>';}
+else{lastWon=giftsOnly;const total=giftsOnly.reduce((a,b)=>a+b.price,0);act.innerHTML='<button style="flex:1;padding:13px 16px;border-radius:13px;border:1px solid rgba(148,163,184,.35);background:rgba(30,41,59,.95);color:#f1f5f9;font-size:14px;font-weight:800;cursor:pointer" onclick="claimWin()">'+t('claim')+'</button><button style="flex:1;width:100%;padding:13px 16px;border-radius:13px;border:none;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,.35)" onclick="sellWin()">'+t('sellFor')+' '+total+'</button>';}
 }
 openModal('modal-win');
 },fastMode?750:3350);
